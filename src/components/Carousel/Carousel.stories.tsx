@@ -120,7 +120,7 @@ export const AllVariants: Story = {
  *
  * There is no hover state for the selected dot, and that is Figma's decision
  * rather than an omission — a mark already painted in the emphasized token has
- * nowhere to go, and moving it would take the current slide off its own colour.
+ * nowhere to go, and moving it would take the current slide off its own color.
  *
  * The arrows are the library's ghost Button, icon-only, so their disabled state
  * is Button's flat 40%: previous is disabled on the first slide and next on the

@@ -51,7 +51,7 @@ The bar still reads as having no surface of its own — matching the canvas exac
 indistinguishable from being see-through, as long as nothing is behind it. But `MobileNav`'s sheet
 paints `--nav-background` too, and it opens *over* the page: at alpha 0 the sheet would have been
 genuinely see-through, with the content it covers showing through the rows. Making the token a solid
-colour that happens to equal the canvas keeps the transparent appearance where it is wanted and gives
+color that happens to equal the canvas keeps the transparent appearance where it is wanted and gives
 the sheet something to sit on. The rename followed, because `canvas` says what the value is where
 `transparent` said what it looked like.
 
@@ -127,7 +127,7 @@ reports the token at 100% and misses the fade entirely. Check `node.opacity` up 
 the paint.
 
 **The start slot is one 24px box, and the indent is a second one.** Figma's `Icon` and `Avatar`
-frames are both 24×24 with the glyph centred — a 16px icon lands at 4,4 and a 20px avatar at 2,2,
+frames are both 24×24 with the glyph centered — a 16px icon lands at 4,4 and a 20px avatar at 2,2,
 which is exactly what centring gives for free. The `New Indicator` is **pinned to the top-right
 corner** of that box (16,0), not laid out beside the icon, which is what the first reading had. The
 indent is 24px for a reason worth keeping: `8 padding + 24 box + 4 gap` puts a child's label at the
@@ -135,11 +135,11 @@ same x as its parent's. Measured at 68px for both.
 
 **The row gap is 4, not 8.** `spacing/1`. Easy to carry over wrong from the padding, which is 8.
 
-**The rule is centred because both sides are 8.** The space between one section's last row and the
+**The rule is centered because both sides are 8.** The space between one section's last row and the
 next section's first row is the Nav Sections gap *above* the rule and the Nav Section List's own gap
 *below* it. Figma briefly drew 8 above and 12 below, which put the rule high in that span; both at 8
-is what "vertically centred" actually means, and it keeps each half on `spacing/2`. 10 and 10 would
-have centred it inside the old 21px span too, but there is no token for 10 and inventing one for a
+is what "vertically centered" actually means, and it keeps each half on `spacing/2`. 10 and 10 would
+have centered it inside the old 21px span too, but there is no token for 10 and inventing one for a
 single gap is worse than tightening it.
 
 **Both sides agree as of 2026-09-01.** Nathan set the Nav Section List gap to 8 in Figma, and the
@@ -161,7 +161,7 @@ header gap were 12 here at first, which is what read as too loose.
 **The logo must be left-aligned, or it travels while the rail animates.** The collapsed header is a
 column and the expanded one is a row, and the direction flips on the same frame the state does —
 while the *width* takes 410ms to get there. With `items-center` the logo spends that whole animation
-being centred in a box that is still most of 224px wide, sliding left as it shrinks; Nathan called it
+being centered in a box that is still most of 224px wide, sliding left as it shrinks; Nathan called it
 out as too much movement, and it is. `items-start` pins it at x=8 from the first frame to the last —
 measured across ten samples while the rail went 224 → 56, with the logo's x and y both moving zero
 pixels. Figma agrees and always did: the collapsed Header's counter-axis alignment is MIN. The two
@@ -360,7 +360,7 @@ At `neutral-inverse` on Stone, against the Figma frames:
 | Rail width, expanded / collapsed | 224 / 56 | 224 / 56 |
 | Resizable rail: range / default | — | 192 – 400 / 224; collapsed stays 56 |
 | Resize handle, framed shell | — | 8 wide, `left` = rail `right`, `right` = page `left` |
-| Resize handle, docked | — | 8 wide, centred on the rail's edge |
+| Resize handle, docked | — | 8 wide, centered on the rail's edge |
 | Drag from collapsed | — | 192 at the first move, then the hand's travel; ArrowLeft no-op |
 | Width transition during a drag / after | — | `none` / `width` |
 | Flyout width after a resize to 400 | — | 400 |
@@ -650,7 +650,7 @@ exception seen from the ancestor's side.
 
 ## What this pulled into a neighbouring component
 
-**`Avatar` gained a `nav` surface.** The status dot rings itself in the colour behind it so it reads
+**`Avatar` gained a `nav` surface.** The status dot rings itself in the color behind it so it reads
 as a cut-out, and it cannot work out what that is — that is what `surface` is for. Its four values
 all named `--surface-*`, so on a dark rail the default `canvas` ring was a pale disc where Figma
 binds the nav `Background`. This shipped once as an arbitrary variant on the caller

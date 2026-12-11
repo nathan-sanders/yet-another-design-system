@@ -241,7 +241,7 @@ export function SideNav({
           `items-start`, not `items-center`, and that is the whole fix for the
           logo drifting during the collapse. The width animates over 410ms but
           the flex direction flips on the same frame the state does, so for the
-          length of the animation the logo is centred in a box that is still
+          length of the animation the logo is centered in a box that is still
           most of 224px wide and slides left as it shrinks. Left-aligned it
           starts and ends at x=8 and never moves. Figma agrees — the collapsed
           Header's counter-axis alignment is MIN, not CENTER; the two look
@@ -387,8 +387,8 @@ function SideNavSection({ children, header, className, ...props }: SideNavSectio
       section's last row and the next section's first row is the Nav Sections
       gap above the rule and this gap below it. Figma currently draws 8 above
       and 12 below, so the rule sits high in that span; 8 on both sides is what
-      "vertically centred" actually means, and it keeps both halves on
-      `spacing/2` — 10 and 10 would centre it too but there is no token for 10.
+      "vertically centered" actually means, and it keeps both halves on
+      `spacing/2` — 10 and 10 would center it too but there is no token for 10.
     */
     <div className={cn('flex flex-col', collapsed && 'gap-2', className)} {...props}>
       {header ? (

@@ -102,8 +102,8 @@ dump looks clean while hiding twelve tokens.
 
 The 181st variable was **`Status`, a BOOLEAN sitting in a color collection** with the value `false`
 in both modes — it would have made `generate.py` emit a broken `--status: False;` line. It was
-**deleted on 2026-08-31 at Nathan's instruction**, and `Semantic Theme` is now 180 variables, all
-`COLOR`.
+**deleted on 2026-08-31 at Nathan's instruction**, which left `Semantic Theme` at 180 variables, all
+`COLOR`. It is 199 now: CodeBlock added the nineteen `Syntax/*` tokens.
 
 **It was not a stray, and it is worth knowing why the first read said it was.** `Status` was doing
 real work: bound to `visible` on a `Status` instance inside the `Start Slot Items` slot of all six
@@ -171,7 +171,7 @@ Three things about it are worth knowing before building anything else on it:
   0. The look did not change and the mechanism did: matching the canvas exactly is indistinguishable
   from being see-through while nothing is behind it, but `MobileNav`'s sheet paints the same token and
   opens *over* the page, where alpha 0 would have shown the content straight through its rows. A solid
-  colour equal to the canvas keeps the transparent appearance and gives the sheet something to sit on;
+  color equal to the canvas keeps the transparent appearance and gives the sheet something to sit on;
   the name followed, saying what the value is rather than what it looks like. **Treat it as a
   constraint** — an alpha-0 background here breaks the sheet. The `data-nav-theme` attribute value
   changed with it, so an app pinning `transparent` needs the new spelling.
@@ -352,10 +352,11 @@ roundings; nearly all 288 primitives are Tailwind palette colors, so `generate.p
 `node_modules/tailwindcss/theme.css` and uses Tailwind's canonical value, falling back to converting
 the Figma hex only when there is no counterpart.
 
-The exceptions are the four **custom neutral ramps — Taupe, Mauve, Mist and Olive** — which Tailwind
-has no counterpart for, so their 44 values are converted from hex. Because they are scale-shaped
-names, `generate.py` lists all 44 under "scale-shaped names with no Tailwind counterpart" on every
-run. That warning exists to catch a *misspelling* in Figma; for these four it is expected.
+**All nine neutral ramps are Tailwind's.** Taupe, Mauve, Mist and Olive used to be custom ramps
+converted from the Figma hex, and `generate.py` listed their 44 values under "scale-shaped names
+with no Tailwind counterpart" on every run. Tailwind 4.2 added all four, so they now resolve to
+Tailwind's own values like every other ramp and the run prints no such list. **That warning is now
+a real signal**: a scale-shaped name with no Tailwind counterpart is a misspelling in Figma.
 
 **Consequence:** a primitive changed in Figma is ignored. `generate.py` reports any primitive that
 differs from Tailwind by more than hex rounding (>0.05 in OKLab) so the override is visible. A color
@@ -464,3 +465,41 @@ exactly how renaming `decorative-stone` reached `main` with Avatar's initials fa
 default variant silently unpainted. **When a token is renamed, grep the whole of `src` for the old
 name — and do not pipe that grep through `head`, because `theme.css` will fill the output before a
 component does.** That is precisely how those two were missed.
+
+## Traps in the token pipeline
+
+- **tailwind-merge only knows the names it is told.** A custom theme name (a radius role, a
+  shadow, a duration, an easing) and a caller's override of it are two unrelated classes to
+  tailwind-merge, so both survive and stylesheet order picks the winner. Nothing errors. The radius
+  roles are registered (`RADIUS_ROLES` in `src/lib/cn.ts`, set on both `cn` and tailwind-variants'
+  shared `defaultConfig`, held by `tokens.test.ts`). **Shadows, durations and easings are not yet**:
+  `cn('shadow-low', 'shadow-none')` keeps both. Any new custom namespace gets added to both mergers,
+  with a test copied from the radius one.
+- **OKLCH to a WCAG ratio takes no gamma decode.** The OKLab → sRGB matrix already produces
+  *linear* sRGB, which is what relative luminance wants. Running it through the usual
+  `c <= 0.04045 ? c / 12.92 : …` decode inflates every ratio: teal-600 on teal-50 reads 8.87:1
+  instead of 3.59:1, so every ramp looks like it passes. The decode belongs only on a hex channel.
+  `nav-contrast.test.ts` does it right; before trusting a new contrast helper, check one pair
+  against the same colors' published hex.
+- **A composed color's opacity arrives as a percent.** In both shapes Figma uses for an
+  alias-times-opacity (`VARIABLE_EXPRESSION`/`COMPOSE_COLOR`, and the newer bare
+  `{ color, opacity }` CodeBlock's record describes), the opacity FLOAT is `10` or `25`, not `0.1`.
+  `generate.py`'s `COMPOSE_RE` expects `0..1`, so whatever writes the JSON divides by 100. Give the
+  encoder a loud fallback (return null and collect the nulls) for any shape it does not recognize.
+- **Check a Figma variable change without waiting for a re-export.** `get_variable_defs` resolves
+  one mode only, so it can never show a dark value. Instead, read the collections in `use_figma`
+  (`figma.variables.getLocalVariableCollectionsAsync()`, then `getVariableByIdAsync` per id) with
+  both modes resolved, in the export's `{n, light, dark}` shape. Encode an alias as
+  `<collection>::<name>`, because `Neutral Palette`'s variables are bare numbers that would collapse
+  onto each other. Then compare by the per-group fingerprint described under the neutral tier above.
+  Apply the pending edit to the local JSON **in memory** and re-hash: if the hashes now match, that
+  edit is the whole delta and nothing else drifted.
+- **Token Reference captions are typed text.** The 🎨 Token Reference page binds each swatch's fill,
+  so a swatch follows its variable. The caption beside it (`Yellow/600`, `#292423`) does not, so
+  retuning a token leaves the label wrong on the page everyone reads. Find them by the exact old and
+  new primitive names, not by `#`. Tell a row's Light from Dark by its `explicitVariableModes`, not by
+  position. `Feedback/*` rows caption their alias target and stay right; `Decorative/*` rows name a
+  primitive and go stale.
+- **`Feedback/*/Foreground` is text for use *on* the feedback tint.** It renders near-black. A status
+  glyph or a mark sitting on a surface wants `Feedback/*/Highlight`, which is what ProgressBar's fills
+  and Stepper's status glyphs use.

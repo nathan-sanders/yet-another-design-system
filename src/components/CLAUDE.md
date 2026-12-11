@@ -403,3 +403,57 @@ component usually has fewer decisions in it than it looks.
   that is `w-full`. Asking the child produces a circular layout rather than an answer, so the caller
   declares it as `layout="fill" | "hug"`, reusing Tabs' and SegmentedControl's words. The general
   form: **derive from what a child *is*, never from what it wants to be given.**
+
+## Traps that hold across components
+
+Each was first found in one component and has the same shape everywhere. None of them errors: the
+code renders, the story passes, and the number on screen is wrong.
+
+- **Never forward a prop to a Base UI part as `undefined` if the part might compute it.** Base UI
+  merges your props over its own, and a key written as `undefined` still counts as written. So
+  `<Select.Trigger aria-labelledby={ariaLabelledBy} />` erases the `aria-labelledby` a Field
+  computed, on every Select in a Field. `id`, `role`, `tabIndex`, every `aria-*` and `children`
+  (`<Field.Error>{error}</Field.Error>` with no `error` erases Base UI's own message) are spread
+  only when set: `{...(ariaLabel ? { 'aria-label': ariaLabel } : {})}`. `className` is safe to
+  forward. Select's and Form's records have the cases that found it.
+- **A runtime value goes in a custom property read by a utility, never in an inline style.** An
+  inline `style={{ aspectRatio }}` outranks every class, so a caller's `md:aspect-square` is
+  emitted, matches and silently loses. Write the value inline and the declaration as a class:
+  `style={{ '--yads-ratio': ratio }}` with `aspect-(--yads-ratio)`. Tailwind emits a breakpoint
+  variant after the base utility in the same layer, so the caller's override still wins. This is
+  "the var-utility rule" other records cite.
+- **A handler that acts on "a press anywhere in me" needs a DOM containment check.** React bubbles
+  a portal's events through its React owner, not its DOM parent. So picking from a menu opened
+  inside a clickable Table row, card, drop zone or sortable item also fires that ancestor's
+  `onClick`, even though the menu is portalled to `<body>`. Menu rows are `div[role=menuitem]`, so
+  a "skip clicks on controls" selector doesn't catch them. Guard with
+  `event.currentTarget.contains(event.target as Node)`, and have the story pick from the menu and
+  assert nothing else happened.
+- **A story named for a behavior is a claim, so its `play` asserts that behavior.** `MultipleVisible`,
+  `Looping`, `Truncated`: the failing and passing versions usually differ by a number, not a shape,
+  and look identical in a screenshot. Carousel shipped `MultipleVisible` showing one item because the
+  one story nobody measured was the one with the bug. Measure the variant stories, not only the
+  flagship, and assert the mechanism (where the second item starts) rather than a round number.
+- **`getByText` and `querySelector` see hidden elements; `getByRole` does not.** A component that
+  keeps closed parts mounted (Questionnaire's hidden fieldsets, `keepMounted` Tabs panels) makes a
+  page-wide `getByText` throw "multiple elements" while the screen shows one. Scope with
+  `within(liveContainer)`, or query by role.
+- **Never call a DOM-mutating helper inside `waitFor`.** `waitFor` reruns on every mutation, so a
+  token color probe that appends and removes a node retriggers itself and loops instead of failing.
+  It held a CI run until the 15-minute job timeout. Read probe values into constants first, and run a
+  new play test locally under a timeout before pushing.
+- **A spacing change is one class and every place the number is written down.** Records quote
+  gutters in prose ("the same 12px"), and `GRID_GAP` is mirrored for span arithmetic in both
+  `DragAndDrop.stories.tsx` and `Chart/Dashboard.stories.tsx`. Grep sibling records and `GRID_GAP`
+  across `src`, and the play assertions. Every story grid of cards or blocks is on the gutter; a row
+  of controls keeps its own `gap-4`.
+- **Read a new dependency from its dist before planning around it.** `npm pack` it into a scratch
+  folder, read the `.d.ts`, and grep the runtime for each behavior the plan leans on. Questionnaire's
+  record lists what only the dist said, and two of those would have looked like bugs in our code.
+- **Opacity in Figma can live on the node, not the paint.** A faded element may carry `opacity` on
+  itself or an ancestor instance while its stroke reads 100%. In CSS, `bg-<token>/40` is right only
+  when the faded node draws one thing; otherwise it is `opacity-40` on the wrapper.
+- **A usage rule missed twice gets promoted.** A rule in a component's record never loads in
+  `apps/` or another component's stories. When one is missed a second time, add it to the root
+  `CLAUDE.md`'s pattern list (and `apps/CLAUDE.md`) and back it with a source-scanning test, the way
+  `Menu/groups.test.ts` holds the Menu.Group rule.

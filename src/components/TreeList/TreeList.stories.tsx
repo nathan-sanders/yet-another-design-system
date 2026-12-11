@@ -130,7 +130,7 @@ export const Guides: Story = {
     await expect(chevronX(withGuides, 'components')).toBe(24)
     await expect(chevronX(without, 'components')).toBe(24)
     // And the guide line sits under the parent's chevron: rail 1's right edge
-    // at x=16 is the centre of the 8–24 chevron box.
+    // at x=16 is the center of the 8–24 chevron box.
     const line = railIn(withGuides).getBoundingClientRect()
     await expect(line.right - withGuides.getBoundingClientRect().left).toBe(16)
   },

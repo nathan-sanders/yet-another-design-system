@@ -75,7 +75,7 @@ type Story = StoryObj<typeof meta>
 /**
  * No trail, so the search takes the start slot and there is no middle — what
  * the file draws on every bar without breadcrumbs. The field goes in bare:
- * without a centre to sit in, a wash would just be a box around it.
+ * without a center to sit in, a wash would just be a box around it.
  */
 export const Playground: Story = {}
 

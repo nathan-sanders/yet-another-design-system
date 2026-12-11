@@ -230,7 +230,7 @@ export const cell = tv({
 
     /**
      * Figma's `Align` axis. Two values, because that is what the file draws —
-     * there is no centre.
+     * there is no center.
      *
      * The gaps differ on purpose. Left is `gap-2` (8px) between the controls
      * and the value; right is `gap-0.5` (2px) between the value and the

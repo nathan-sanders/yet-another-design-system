@@ -58,7 +58,7 @@ export interface TopBarProps
    * The leading content: a `Breadcrumbs` when the page has a trail, and the
    * search when it does not. Figma's Start Slot. With no trail the file moves
    * the search here and turns the Middle slot off, rather than leaving a
-   * middle with nothing to be centred between.
+   * middle with nothing to be centered between.
    *
    * Content stretches to the slot's width up to **600px**, the same rule as
    * `middle`, so a search here fills its half of the bar and stops at 600 on
@@ -66,13 +66,13 @@ export interface TopBarProps
    */
   start?: ReactNode
   /**
-   * The centred content, usually a search in a `TopBar.Search`. Figma's Middle
+   * The centered content, usually a search in a `TopBar.Search`. Figma's Middle
    * Slot.
    *
    * Like the other two, the slot fills its equal share of the bar — Figma's
    * three slots are all FILL. What goes in it stretches to the slot's width up
    * to **600px** (`max-w-150` — 150 spacing steps, the same idiom as the
-   * `max-w-100` and `max-w-200` elsewhere in the library) and is centred in it,
+   * `max-w-100` and `max-w-200` elsewhere in the library) and is centered in it,
    * which is the `Search` frame's max width inside a CENTER-aligned slot.
    */
   middle?: ReactNode
@@ -113,7 +113,7 @@ export function TopBar({ start, middle, end, className, ...props }: TopBarProps)
       {/*
         Always rendered, even with nothing in it. All three slots are equal
         `flex-1` shares — Figma's three FILL slots — so dropping this one when
-        `end` is empty would widen the others and slide the middle off centre.
+        `end` is empty would widen the others and slide the middle off center.
       */}
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2">{end}</div>
     </header>
@@ -129,11 +129,11 @@ export interface TopBarSearchProps extends Omit<ComponentPropsWithRef<'div'>, 'c
 /**
  * Figma's `Search` frame: the wash a search wears in the Middle slot.
  *
- * A ghost field on a bare bar has no edges, so "centred" is something you have
+ * A ghost field on a bare bar has no edges, so "centered" is something you have
  * to take on trust — the `surface-overlay-subtle` fill (10% of the neutral, the
  * token the ghost hover uses) and `rounded-md` (8) give it a boundary you can
  * see sitting between the start and the end. Without a `start` there is no
- * centre to demonstrate, which is why the file's bars with no trail pass the
+ * center to demonstrate, which is why the file's bars with no trail pass the
  * field bare.
  */
 function TopBarSearch({ className, ...props }: TopBarSearchProps) {

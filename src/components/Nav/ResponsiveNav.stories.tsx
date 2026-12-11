@@ -59,7 +59,7 @@ export default meta
 type Story = StoryObj<typeof ResponsiveNav>
 
 /**
- * Resize the canvas across 768px. Above it you get the wide bar's centred page
+ * Resize the canvas across 768px. Above it you get the wide bar's centered page
  * list; below it, the pill and the sheet behind it.
  *
  * Note the two trees. `pages` is the handful that fits a top bar; `sections` is
