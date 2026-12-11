@@ -33,7 +33,7 @@ npm run dev          # token playground (localhost:5173)
 npm run storybook    # component library (localhost:6006)
 npm run apps:dev     # mock apps built on the library (localhost:5174)
 npm run build        # tsc -b && vite build
-npm run lint         # oxlint
+npm run lint         # oxlint, then the token checks (about 3s, no browser)
 npm test             # every story, in real Chromium, with axe
 python3 generate.py  # rebuild src/styles/theme.css from tokens/*.json
 ```
@@ -79,6 +79,17 @@ PR, never inside an app PR.
 `bg-action-primary-background`, `text-action-primary-foreground`, `hover:bg-action-primary-background-hover`,
 `shadow-low`, `rounded-button`. Primitive utilities (`bg-blue-500`) exist but are for defining semantics,
 not for use inside components.
+
+**`npm run lint` enforces it** through `src/styles/golden-rule.test.ts`, across `src` and `apps`.
+It fails on a primitive utility (`bg-stone-100`, `text-white`), a primitive read as a variable
+(`var(--color-blue-500)`), the neutral tier read directly (`var(--neutral-800)`), a raw color
+(`#1877F2`, `bg-[#…]`, `oklch(…)`), a `dark:` color variant, and a font weight the theme does not
+define (`font-medium` — see Text's record). Each failure prints the file, the line and what to write
+instead. It parses with the TypeScript compiler and checks only string literals, so a comment that
+*names* a primitive is fine, and so is a string rendered as a JSX child (a code sample on a docs
+page) or handed to `expect()` (a computed style a story asserts). **Do not work around a hit**;
+an exception is an entry in its `EXEMPT` list with the reason beside it, and `src/foundations/` is
+the only one so far.
 
 ### Dark mode
 
