@@ -36,6 +36,7 @@ npm run build        # tsc -b && vite build
 npm run lint         # oxlint, then the token checks (about 3s, no browser)
 npm test             # every story, in real Chromium, with axe
 python3 generate.py  # rebuild src/styles/theme.css from tokens/*.json
+npm run component-index  # rebuild docs/component-index.md from the component records
 ```
 
 `lint`, `build` and `test` run on every pull request and on `main`
@@ -65,10 +66,12 @@ reads a folder's `CLAUDE.md` when you work on a file inside it.
 | `src/components/<X>/CLAUDE.md` | one component's decision record and its Best practices | that component's folder |
 | `src/foundations/CLAUDE.md` | the Foundations pages in Storybook | `src/foundations/` |
 | `apps/CLAUDE.md` | the mock apps | `apps/` |
+| `docs/component-index.md` | generated: every component, what it is for, its import path and its Don'ts | `apps/`, imported by `apps/CLAUDE.md` |
 | `docs/build-history.md` | how the roadmap was worked through, and the lessons each build set | never on its own; read it when choosing what to build next |
 
-**Read `src/components/CLAUDE.md` before composing library components from `apps/`.** It does not
-load there by itself, and the patterns in it are about using components as much as building them.
+**Read `src/components/CLAUDE.md` before composing library components from `apps/`.** The
+component index loads there, but this file does not, and the patterns in it are about using
+components as much as building them.
 **Read `src/styles/CLAUDE.md` before running `generate.py`**, which sits at the repo root.
 
 ## Design tokens
@@ -213,8 +216,10 @@ written down. Most records end in a `## Best practices` section mirroring the Be
 on that component's Figma Docs page. **The two copies are one text**: change a rule in one and
 change the other in the same sitting, and check each rule against the code before mirroring it.
 
-The index of every built component, with a line on what it is for, is in
-`src/components/CLAUDE.md`.
+The index of every built component, with a line on what it is for, is the table in
+`src/components/CLAUDE.md`. `docs/component-index.md` is generated from that table and each record's
+Don'ts by `npm run component-index`, and `src/component-index.test.ts` fails when it is stale. **So a
+new component needs a table row, and a changed Best practices section needs the index rebuilt.**
 
 ### Which form control
 

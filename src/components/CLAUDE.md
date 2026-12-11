@@ -11,7 +11,9 @@ Each component gets its own folder with the component, its story, and a barrel `
 
 For each: read its Figma variants → model them as typed props → implement with `tailwind-variants` →
 cover all states → write a story showing every variant in light and dark. Then write the component's
-`CLAUDE.md` alongside it, and add a row to the table below.
+`CLAUDE.md` alongside it, add a row to the table below, and run `npm run component-index`. The
+generated `docs/component-index.md` is how apps sessions learn the component exists; its test fails
+on a folder with no row, and on an index that no longer matches the records.
 
 ## Focus
 
