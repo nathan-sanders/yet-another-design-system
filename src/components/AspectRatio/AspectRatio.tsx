@@ -26,7 +26,7 @@ import { cn } from '../../lib/cn'
  *
  * ## `fit`, and why it is optional
  * Left off, the children are rendered as they were passed and style themselves —
- * the shadcn behaviour the Figma description links out to, and the right default
+ * the shadcn behavior the Figma description links out to, and the right default
  * for a chart, a map or a video player that already knows how to fill a box.
  * Set, an inner slot fills the box and stretches every direct child into it,
  * which is what the Figma set draws. Pass one child in that case: two children

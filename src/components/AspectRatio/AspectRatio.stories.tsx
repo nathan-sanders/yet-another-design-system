@@ -95,7 +95,7 @@ export const Ratios: Story = {
  *
  * Left off, the child is rendered exactly as it was passed, with no wrapper and no
  * stretch — it sits at its natural size in the top-left and styles itself, which
- * is the shadcn behaviour the Figma set is documented against.
+ * is the shadcn behavior the Figma set is documented against.
  */
 export const Fit: Story = {
   parameters: { controls: { disable: true } },

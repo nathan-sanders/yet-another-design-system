@@ -174,7 +174,7 @@ export const Bounds: Story = {
  * The field is `NumberInput` with `steppers={false}`, which is Input's own box at
  * exactly the height Figma draws — no new chrome, which is why this waited for
  * those two components rather than being invented here. It also means the number
- * behaviour comes free: **type past a bound and it clamps on blur, and the arrow
+ * behavior comes free: **type past a bound and it clamps on blur, and the arrow
  * keys step it.**
  *
  * **Dragging pushes, typing clamps** — the one deliberate divergence, on the range

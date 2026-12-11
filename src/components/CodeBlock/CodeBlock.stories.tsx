@@ -358,7 +358,7 @@ npm run storybook -- --port 6006 && open "http://localhost:$PORT"`}
         raise ValueError(f"bad color {hex}")
     return None`}
       />
-      <CodeBlock language="plaintext" code={'Plain text, no colour at all.\nTwo lines of it.'} />
+      <CodeBlock language="plaintext" code={'Plain text, no color at all.\nTwo lines of it.'} />
     </div>
   ),
 }

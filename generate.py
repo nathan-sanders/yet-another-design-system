@@ -47,7 +47,7 @@ NEUTRAL_ROLE = "Stone"
 # --surface-* / --content-* and .dark redefines those on the same <html> element.
 #
 # "canvas" was called "transparent" and its Background was Surface/Canvas at
-# alpha 0, so the bar dissolved into the page. It is the canvas colour itself
+# alpha 0, so the bar dissolved into the page. It is the canvas color itself
 # now: the nav sits flush with the page rather than disappearing into it, which
 # is what the new name says. Renamed in Figma 2026-09-02.
 #

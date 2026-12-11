@@ -29,7 +29,7 @@ cloned, with the page surface, the content padding and the nav's `Floating` set 
 `styles.ts`; the Top variants gained a `Page` wrapper so all eight share one layer structure. `Content` is a
 real SLOT (`Content#40005268:9`, one property on the set, bound to the frame in each variant with
 `stretchChildOnInsert` on so a dropped grid fills it) — the Plugin API grew slot support since the
-Dialog page found it could not make one, and the root record's note on that is stale. One thing the
+Dialog page found it could not make one (the root record's Figma section now says so). One thing the
 canvas says differently from the code: the contained Page's stroke is `INSIDE` with
 `strokesIncludedInLayout` on, which is CSS's border-box (the content sits 1px in). The Docs preview's `Contained` instances carry an explicit `Navigation
 Theme = Canvas` mode, which is the pairing the mode is drawn for.

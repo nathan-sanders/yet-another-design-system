@@ -21,7 +21,9 @@ trigger when several are chosen, and Base UI's own multi-select example sets it 
 never passes it; measured falling back to 4px below the trigger.
 **No ARIA to patch, unlike Tooltip** — `role="combobox"` + `aria-expanded` + `aria-haspopup` on the
 trigger, `role="listbox"` on the List, `role="option"` + `aria-selected` on items, `role="group"` +
-`aria-labelledby` on groups. Read in `node_modules` *and* measured. `Select.Root` uses `useField`,
+`aria-labelledby` on groups. Read in `node_modules` *and* measured. **Keep the `Select.List`:** the
+Popup takes `role="listbox"` itself only when no List is rendered (with one it drops to
+`presentation`), and the scroll arrows scroll the List, so removing it leaves them nothing to move. `Select.Root` uses `useField`,
 so a Field labels it and marks it invalid with no wiring, and it renders its own hidden input.
 **An explicit `undefined` clobbers Base UI's computed ARIA.** Forwarding `aria-label` to the trigger
 as a plain attribute stripped the `aria-labelledby` off every Select inside a Field, because writing

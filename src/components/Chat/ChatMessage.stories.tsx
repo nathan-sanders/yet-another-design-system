@@ -482,7 +482,7 @@ export const InContext: Story = {
           end={<Button appearance="ghost" startIcon={Ellipsis} aria-label="More" />}
         />
         {/* The log scrolls at full width; the thread inside it, like the
-            composer under it, is capped at Figma's 700 and centred. */}
+            composer under it, is capped at Figma's 700 and centered. */}
         <div role="log" aria-label="Conversation" className="min-h-0 flex-1 overflow-y-auto p-4">
           <div className="mx-auto flex w-full max-w-175 flex-col gap-2">
             <ChatMessage
@@ -549,7 +549,7 @@ export const InContext: Story = {
     await expect(within(log).getAllByRole('article')).toHaveLength(2)
     await expect(within(log).getByText('Nathan:')).toBeInTheDocument()
 
-    // The thread and the composer are both capped at Figma's 700 and centred
+    // The thread and the composer are both capped at Figma's 700 and centered
     // in the page, edge to edge with each other.
     const thread = log.firstElementChild!.getBoundingClientRect()
     const composer = canvas.getByRole('textbox', { name: 'Reply' }).closest('form')!.getBoundingClientRect()

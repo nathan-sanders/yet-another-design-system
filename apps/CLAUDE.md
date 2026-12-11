@@ -53,10 +53,27 @@ Deployed with Storybook: the Pages workflow builds the apps with
   frame; an area with no design says that instead (`screens/NotBuilt.tsx`).
 - **Mock data is typed, and relative to today.** Yet Social's data is written around Figma's
   Monday "today", and `postDate` slides the whole schedule so that Monday lands on the real
-  date, so there is always something scheduled ahead (`screens/calendar/model.ts`).
+  date, so there is always something scheduled ahead (`screens/calendar/model.ts`). Yet Project's
+  today is always a Thursday: data is written in the file's dates and `day()` in `data/dates.ts`
+  slides them onto this week. So dates inside prose are `{2026-11-18}` / `{2026-11-18:th}`
+  placeholders rendered through `datedText`, never typed out, and a date saved from a picker goes
+  through `fileIso()` or it lands a week off. Yet Social's `data/changelog.ts` is the exception:
+  history, with real dates, one release per day something shipped.
 - **Every `Menu.Popup` opens with a `Menu.Group`**, even for two items with no heading — the
   Group carries the 8px padding, and without it the rows sit flush against the popup's edge.
   `groups.test.ts` in `src/components/Menu/` checks the apps too.
+- **Every scroll region a screen adds takes `floatingYakClearance`** (`yak/floating.ts`), so its
+  last row can scroll out from behind the floating Yak bar.
+- **Read each Figma block before coding it, not a screenshot.** Dump the block's node with
+  `use_figma`: each instance's variant props (`Size`, `Appearance`), each text's `textStyleId`, the
+  auto-layout padding and gap, and the full list of children (count them). Code from that table,
+  then read the same numbers back from the DOM. The app's defaults are not the frame, and a
+  composer built from a screenshot came back with seven fixes.
+- **A Yak reply has a fixed shape.** The user's sent message has no avatar. The reply's Thought
+  Process is open with a `Card` holding its tool calls, never loose in the scroll. Prose is in Ghost
+  bubbles. Anything Yak proposes (a caption, a draft) is a Subtle `Card` among the bubbles with its
+  actions inside it, and follow-ups are a "Next, I can" label over a row of small Secondary chips.
+  `ChatMessage`'s InContext story is the reference.
 - The library's rules hold here too: semantic tokens only, `focusRing` for focus, default sizes
   first, runtime values in custom properties read by utilities.
 
@@ -70,6 +87,8 @@ Deployed with Storybook: the Pages workflow builds the apps with
 - **The Browser pane freezes transitions.** A `Panel` reads 60px wide mid-slide forever. Call
   `document.getAnimations().forEach(a => a.finish())` before measuring, and do not trust a
   screenshot taken right after a state change: it can show the frame before.
+- **Two files whose names differ only in case break the build on macOS.** `privateChat.ts` beside
+  `PrivateChat.tsx` makes an import resolve to the wrong one and `tsc` fail. Name them apart.
 - **axe runs on the live app** by fetching
   `/@fs/<repo>/node_modules/axe-core/axe.min.js` through the dev server and `axe.run(document)`.
   The stories' a11y run only sees stories; this sees composed screens.

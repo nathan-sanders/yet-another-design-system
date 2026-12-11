@@ -13,7 +13,7 @@ Built on 2026-09-19 with `Drawer`, as a pair: the one that **pushes** and the on
 Page **`↪ Panel`** (`40004748:43534`), which was `(In Progress)` until 2026-09-19. It began as two
 1440 × 1024 layout frames — one on the floating shell (`40005363:61614`), one on the contained
 (`40005363:61794`) — each with a `Side Navigation`, a `Page` and a bare `Panel` frame
-(384 × 1008, one centred text reading "Panel") beside it. That was the whole brief, and it said
+(384 × 1008, one centered text reading "Panel") beside it. That was the whole brief, and it said
 two things clearly: the panel is a **sibling of the Page**, and it is a 384-wide card 8 from it,
 in both modes. The code was built from those two facts, and the page was drawn out from the
 code the same day.
@@ -290,7 +290,7 @@ regions — and it names the handle ("Resize Details"), SideNav's reason.
   paint relies on. And the child's layout effect that inerts the parent ran before the parent's
   content ref was attached, so the middle was never inerted; *setting* inert is a passive
   effect now, *clearing* it stays a layout effect for the focus-return reason above. The phone
-  story hit-tests the front card's centre and reads `inert` on every level.
+  story hit-tests the front card's center and reads `inert` on every level.
 
 ## Measurements to check if this changes
 

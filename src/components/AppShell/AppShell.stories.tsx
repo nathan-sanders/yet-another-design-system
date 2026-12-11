@@ -638,7 +638,7 @@ export const ResizableRailKeyboard: Story = {
 
 /**
  * Docked, there is no gap for the handle to be, so it straddles the seam —
- * still 8px, centred on the rail's edge, 4px over the rail's own padding and
+ * still 8px, centered on the rail's edge, 4px over the rail's own padding and
  * 4px over the page's. `Table`'s arrangement.
  */
 export const ResizableRailDocked: Story = {

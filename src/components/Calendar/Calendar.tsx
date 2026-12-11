@@ -216,7 +216,7 @@ interface MonthHeaderProps {
  *
  * With two months, only the outer arrows are drawn: the file gives January a
  * left arrow and February a right one, and nothing in between. The slots are
- * still occupied by a spacer so both captions stay centred over their own grid.
+ * still occupied by a spacer so both captions stay centered over their own grid.
  */
 function MonthHeader({
   month,

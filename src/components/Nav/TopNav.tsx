@@ -42,7 +42,7 @@ import { navSurface } from './styles'
 
 export interface TopNavProps
   extends Omit<ComponentPropsWithRef<'nav'>, 'children' | 'className'> {
-  /** The pages. `NavItem`s, in the centre of the bar. */
+  /** The pages. `NavItem`s, in the center of the bar. */
   children: ReactNode
   /**
    * Names the landmark. Required: a page with a top bar often has a side rail
@@ -56,7 +56,7 @@ export interface TopNavProps
   /**
    * Whether the bar is lifted off the page. Figma's `Floating` axis, and it is
    * **only the drop shadow**. `false`, the default, is what the marketing
-   * example draws: a `canvas`-themed bar painted in the page's own background colour, sitting
+   * example draws: a `canvas`-themed bar painted in the page's own background color, sitting
    * flush with it rather than floating above it, so there is nothing to cast.
    *
    * Inside an `AppShell` the default comes from the shell: lifted in
@@ -108,7 +108,7 @@ export function TopNav({
           flex-1 on both ends and nothing on the middle: the list sits centered
           because the ends are equal, which is how the Figma frame is built.
           min-w-0 so a long brand name truncates instead of pushing the list off
-          centre.
+          center.
         */}
         <div className="flex min-w-0 flex-1 items-center">
           {logo ? (

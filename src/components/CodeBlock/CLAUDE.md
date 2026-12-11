@@ -13,12 +13,12 @@ Astryx `CodeBlock` owns the API — one `code` string, a `language`, booleans fo
 its anatomy, which the Figma set already follows (the headerless copy column is Astryx's rule,
 written into the set's description).
 
-**The colour is the `Syntax/*` group**, nineteen tokens Nathan added to `Semantic Theme` for these
+**The color is the `Syntax/*` group**, nineteen tokens Nathan added to `Semantic Theme` for these
 two components. They came into `tokens/semantic.json` by the diff method, not a re-export: all
 eight existing groups fingerprinted identical to Figma, so the new group was provably the whole
-delta. Thirteen colour code text (`text-syntax-keyword` … `text-syntax-punctuation`); the other six
+delta. Thirteen color code text (`text-syntax-keyword` … `text-syntax-punctuation`); the other six
 are surfaces — `Background` (the card), `Added` / `Removed` (row fills, 25% of Green/Red 300 light,
-900 dark), `Diff Header` (transparent in both themes, as drawn), and the two marker colours.
+900 dark), `Diff Header` (transparent in both themes, as drawn), and the two marker colors.
 
 **Encoding note for the next diff.** The three composed `Syntax` values arrive as a *fourth* value
 shape: `{ color: VARIABLE_ALIAS, opacity: VARIABLE_ALIAS }` on `valuesByMode`, with no `type` field
@@ -46,7 +46,7 @@ reason.
   brackets in `Syntax/Punctuation`, as the preview does (zoomed and checked) — unless it is inside an
   embedded script (`onClick={…}`), where it is a type again.
 - A **CSS `--custom-property` is a property**, not Prism's `variable`; a `unit` is a number, so
-  `0.75rem` is one colour.
+  `0.75rem` is one color.
 - A **backtick is a string**, not punctuation — it is the template literal's quote mark.
 - **`maybe-class-name` is unmapped.** Prism's JSX grammar puts it on capitalised words in JSX *text*,
   so "Clicked {count} times" would paint "Clicked" as a type.
@@ -110,7 +110,7 @@ references dropped (Title, Language, the Copy and Chevron toggles, and the slot)
 copied back node by node after appending to the set. A clone that renders complete is not a clone
 that is wired; read `componentPropertyReferences` back.
 
-Astryx props kept because they are behaviour the canvas cannot show: `startLineNumber`, `wrap`,
+Astryx props kept because they are behavior the canvas cannot show: `startLineNumber`, `wrap`,
 `maxHeight`, `diff`, `onCopy` / `onCopyError`, and `endContent` — renamed **`actions`**, the word
 ContentBlock already uses for the same slot. Dropped: `width` (the block fills its parent, the way
 Figma draws it — size the parent), `collapsibleThreshold` (the guidance already says not to fold a
@@ -147,7 +147,7 @@ Two translations worth knowing:
 `Preview` asserts the result: 41 + 24 + 24 × lines + 2 for the card, 50 for the headerless snippet,
 Copy level with the first line and right of all code.
 
-## Behaviour and accessibility
+## Behavior and accessibility
 
 - **The scroll region takes a tab stop and a name** (`role="group"`, `aria-label` = the title, else
   the language, else "Code") — axe's `scrollable-region-focusable`, and Astryx does the same. Always
@@ -180,7 +180,7 @@ From the Guidance block on the `↪ Code Block` Docs frame (`40006582:927`).
   in the header next to Copy.
 - Turn Header off for a one-line command. The copy button moves into its own column beside the line,
   so the block reads as one row. (In code: no `title` and `languageLabel={false}`.)
-- Colour tokens with the Syntax variables, never raw hex, so dark mode and any re-themed palette
+- Color tokens with the Syntax variables, never raw hex, so dark mode and any re-themed palette
   follow along.
 
 **Don't**

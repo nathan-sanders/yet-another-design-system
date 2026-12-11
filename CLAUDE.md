@@ -67,6 +67,8 @@ reads a folder's `CLAUDE.md` when you work on a file inside it.
 | `src/foundations/CLAUDE.md` | the Foundations pages in Storybook | `src/foundations/` |
 | `apps/CLAUDE.md` | the mock apps | `apps/` |
 | `docs/component-index.md` | generated: every component, what it is for, its import path and its Don'ts | `apps/`, imported by `apps/CLAUDE.md` |
+| `docs/figma.md` | the Plugin API and file traps for `use_figma` | never on its own; read it before writing a `use_figma` script |
+| `docs/verifying.md` | which browser to check a change in, and how each one lies | never on its own; read it before measuring in the Browser pane or Playwright |
 | `docs/build-history.md` | how the roadmap was worked through, and the lessons each build set | never on its own; read it when choosing what to build next |
 
 **Read `src/components/CLAUDE.md` before composing library components from `apps/`.** The
@@ -169,9 +171,17 @@ fills the output before a component does. The full process is in `src/styles/CLA
 ## Figma is the source of truth
 
 - File key: `8bRBn0lf6TfPyFWR2XttDP` (Yet Another Design System)
+- **Read `docs/figma.md` before writing a `use_figma` script.** It holds the Plugin API and file
+  traps: the ones that render plausibly or fail silently.
 - **Trap:** calling `get_metadata` with no `nodeId` lists only the 📓 Cover page, making the file look
-  empty. It is not — components live under high-numbered node ids (`400020xx:xxxxx`). Ask for a link
-  to the specific node rather than concluding the components are elsewhere.
+  empty. It is not — components live under high-numbered node ids (`400020xx:xxxxx`). **List the
+  pages yourself** rather than asking for a link: one `use_figma` call,
+  `return figma.root.children.map(p => ({ id: p.id, name: p.name }))`, returns every page without
+  loading them. Ask for a link only when that list is ambiguous.
+- **Before "make Figma match the code", or the reverse, read both sides** and move whichever is
+  behind; say so in one line if it is not the direction asked for. The same goes for a record's
+  "owed to Figma" list: check each item against the file before drawing it, and re-read a node at
+  build time rather than building from an earlier read or your own earlier proposal.
 - `search_design_system` also surfaces look-alike components from the Sprout Social org libraries
   ("Seeds Components", "Seeds Foundations"). Those are a different, read-only source — use this file.
 - Code Connect (`get_context_for_code_connect`) requires a Dev/Full seat on an Org plan and is **not**
@@ -293,4 +303,10 @@ list, is in `docs/build-history.md`.
 - Propose a short plan and get a yes before scaffolding or installing.
 - Keep commits/steps small and explain them in plain language.
 - Don't hardcode colors, spacing, radii, or shadows — always tokens.
-- Verify by measuring (computed styles, screenshots) rather than assuming.
+- Verify by measuring (computed styles, screenshots) rather than assuming. **Read
+  `docs/verifying.md` first**: the Browser pane makes correct work look broken in several ways.
+- **American spelling** in code, comments and records: color, behavior, gray, center, -ize. It
+  matches CSS's `color` and the rest of the record.
+- **Format only the files you edited**, with `npx prettier --write <files>`; `.prettierrc` holds the
+  house style (single quotes, no semicolons, width 100, trailing commas). Some files on `main` have
+  drifted from it, so formatting a whole folder makes an unrelated diff.

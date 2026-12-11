@@ -308,7 +308,7 @@ export const FocusRing: Story = {
 /**
  * The welcome screen from the Figma mock (`40005203:42343`): the rail with the
  * chat list, a `TopBar` reading "New chat", and the greeting with the
- * composer under it, centred on the page. The mark beside the greeting is the
+ * composer under it, centered on the page. The mark beside the greeting is the
  * application's — a story-only SVG here.
  */
 export const InContext: Story = {

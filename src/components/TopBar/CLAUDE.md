@@ -79,12 +79,12 @@ it on a wide bar; Nathan asked for all three to fill.
 library. It also scales with the root font size, which an arbitrary pixel value would not.
 
 **The cap rarely bites with a trail.** Three equal thirds of a 1504px bar are 488 each, so the
-search fills its slot; the 600 only applies past roughly 1850, and then the search sits centred in
+search fills its slot; the 600 only applies past roughly 1850, and then the search sits centered in
 the middle third while all three slots keep filling.
 
 **Without a trail the search takes the start slot (2026-09-25).** Nathan's call, and every
 no-breadcrumb bar in the file now has the search in `Start Slot` with `Show Middle Slot` off. A
-middle with nothing either side of it has nothing to be centred between; in the start it sits at
+middle with nothing either side of it has nothing to be centered between; in the start it sits at
 the left edge and fills its half of the bar up to 600. The start slot stretches and caps its content
 with the same `*:flex-1 *:max-w-150` rule as the middle, so a trail there is simply laid out wider
 than it draws — the breadcrumb items still sit where they did.
@@ -113,7 +113,7 @@ At the default theme, against the Figma frames (re-measured 2026-09-25 after the
 | Search fill, `TopBar.Search` / bare | wash / none | `surface-overlay-subtle` at 10% / transparent |
 | Search radius | 8 (`rounded-md`) | 8 |
 | No trail (search in start), 1504 / 2352px bar | two halves, search left, max 600 | 736 ×2 / 1160 ×2; search 600 at 12px, the padding |
-| Start on: middle | centred | equal either side at both widths |
+| Start on: middle | centered | equal either side at both widths |
 
 ## Figma defects
 
