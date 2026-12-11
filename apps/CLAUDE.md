@@ -5,6 +5,17 @@ to anyone with a link, and **stress-test it** — every app screen is a place a 
 use it was not written for. Started 2026-10-17 with Yet Social; Yet Project, a project manager
 from the Figma page ↪ Yet Project, followed on 2026-11-08.
 
+## The library, from here
+
+Component records load only when a file in their folder is read, so working here would otherwise
+mean composing from memory. The generated index below is imported so it is always in context:
+every component, what it is for, where it imports from, and its Don'ts. **Before using a component
+you have not used yet in this session, open a file in its folder** (`src/components/<X>/`); that
+loads its full record, the Do's and the props with it. The patterns every component follows are in
+`src/components/CLAUDE.md`, which does not load here by itself.
+
+@../docs/component-index.md
+
 ## Layout
 
 - `apps/vite.config.ts` — its own Vite project, multi-page. `index.html` is the showcase; each
