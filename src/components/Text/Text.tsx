@@ -19,8 +19,9 @@ type TypographyVariants = VariantProps<typeof typography>
  *
  * It exists because that pairing was being hand-written everywhere —
  * `text-sm text-content-subtle` alone appeared in 14 places — and the hand
- * version has one way to go wrong that nothing catches: `font-medium` is not a
- * weight in this theme and renders at 400. Here only the real ones are offered.
+ * version has one way to go wrong that looks deliberate: `font-medium` is not a
+ * weight in this theme and renders at 400. Here only the real ones are offered,
+ * and `golden-rule.test.ts` fails on a hand-written one.
  *
  * **A `<p>` by default.** Text inside a sentence, a label or a flex row wants
  * `render={<span />}`; Base UI's `render` is the library's one spelling for

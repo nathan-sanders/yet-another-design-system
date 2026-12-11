@@ -14,10 +14,11 @@ and `<h*>` elements** across components and stories, with the same pairs over an
 were **not migrated** in the same change; that is a sweep of its own, and doing it alongside the
 build would have hidden the component inside a diff of 151 edits.
 
-The second reason is the one nothing else catches. **`font-medium` is not a weight here** — the
+The second reason is the one that used to go uncaught. **`font-medium` is not a weight here** — the
 theme defines `normal`, `semibold` and `bold` only — so the class compiles to a variable that does
 not exist and renders at 400, which looks like a choice. A component that offers three weights
-cannot say a fourth.
+cannot say a fourth. Since 2026-12-11 `npm run lint` also fails on a `font-medium` written by
+hand anywhere in `src` or `apps` (`src/styles/golden-rule.test.ts`), so the trap is caught either way.
 
 ## The Figma side is the text styles, not a component
 
