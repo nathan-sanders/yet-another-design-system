@@ -470,11 +470,12 @@ component does.** That is precisely how those two were missed.
 
 - **tailwind-merge only knows the names it is told.** A custom theme name (a radius role, a
   shadow, a duration, an easing) and a caller's override of it are two unrelated classes to
-  tailwind-merge, so both survive and stylesheet order picks the winner. Nothing errors. The radius
-  roles are registered (`RADIUS_ROLES` in `src/lib/cn.ts`, set on both `cn` and tailwind-variants'
-  shared `defaultConfig`, held by `tokens.test.ts`). **Shadows, durations and easings are not yet**:
-  `cn('shadow-low', 'shadow-none')` keeps both. Any new custom namespace gets added to both mergers,
-  with a test copied from the radius one.
+  tailwind-merge, so both survive and stylesheet order picks the winner. Nothing errors. Every
+  custom name is registered in `src/lib/cn.ts` (`RADIUS_ROLES`, `SHADOWS`, `INSET_SHADOWS`,
+  `DURATIONS`, `EASES`), on both `cn` and tailwind-variants' shared `defaultConfig`, and
+  `tokens.test.ts` holds each list to `theme.css` and checks both mergers. **A new custom
+  namespace gets a list there too.** Duration is not a theme key in tailwind-merge, so it extends
+  the `duration` class group instead.
 - **OKLCH to a WCAG ratio takes no gamma decode.** The OKLab → sRGB matrix already produces
   *linear* sRGB, which is what relative luminance wants. Running it through the usual
   `c <= 0.04045 ? c / 12.92 : …` decode inflates every ratio: teal-600 on teal-50 reads 8.87:1

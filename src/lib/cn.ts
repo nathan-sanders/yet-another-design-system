@@ -3,12 +3,14 @@ import { extendTailwindMerge } from 'tailwind-merge'
 import { defaultConfig } from 'tailwind-variants'
 
 /**
- * The radius roles from Figma's Border Radius collection — section 2c of
- * `theme.css`. tailwind-merge only knows Tailwind's own scale, so without this
- * `rounded-input` and a caller's `rounded-none` are two unrelated classes, both
- * survive, and which one paints is down to stylesheet order. `tokens.test.ts`
- * holds this list to the generated file.
+ * tailwind-merge only knows Tailwind's own scale names. A name YADS adds to the
+ * theme, and a caller's override of it, are two unrelated classes to it: both
+ * survive, and which one paints is down to stylesheet order. Nothing errors.
+ * So every custom name in `theme.css` is listed here, and `tokens.test.ts`
+ * holds each list to the generated file.
  */
+
+/** The radius roles from Figma's Border Radius collection (section 2c of `theme.css`). */
 export const RADIUS_ROLES = [
   'button',
   'input',
@@ -20,7 +22,46 @@ export const RADIUS_ROLES = [
   'bubble-tip',
 ]
 
-const mergeConfig = { extend: { theme: { radius: RADIUS_ROLES } } }
+/** `--shadow-*`: the elevation scale. */
+export const SHADOWS = [
+  'extra-low',
+  'low',
+  'low-top',
+  'medium',
+  'medium-top',
+  'high',
+  'high-top',
+  'high-right',
+  'high-left',
+]
+
+/** `--inset-shadow-*`: the scroll-edge shadows. */
+export const INSET_SHADOWS = ['top', 'bottom', 'left', 'right']
+
+/** `--transition-duration-*`: the nine motion durations. */
+export const DURATIONS = [
+  'fast-min',
+  'fast',
+  'fast-max',
+  'medium-min',
+  'medium',
+  'medium-max',
+  'slow-min',
+  'slow',
+  'slow-max',
+]
+
+/** `--ease-*`: the motion curve. */
+export const EASES = ['standard']
+
+// Duration is not a theme key in tailwind-merge, so its class group is
+// extended instead.
+const mergeConfig = {
+  extend: {
+    theme: { radius: RADIUS_ROLES, shadow: SHADOWS, 'inset-shadow': INSET_SHADOWS, ease: EASES },
+    classGroups: { duration: [{ duration: DURATIONS }] },
+  },
+}
 
 const twMerge = extendTailwindMerge(mergeConfig)
 
