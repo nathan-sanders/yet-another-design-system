@@ -13,10 +13,11 @@ const SERIES = [
 /**
  * **VerticalBar**: how much, per category.
  *
- * In this repo, import it from `src/components/VerticalBar`, relative to the importing file. In
- * another project, install it with `npx shadcn@latest add @yads/vertical-bar` and import it from
- * `@/components/VerticalBar`. The import lines in the examples below are written by Storybook and
- * name a package that does not exist.
+ * Import it as the examples below do, `import { VerticalBar } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../VerticalBar`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/vertical-bar` and
+ * import it from `@/components/VerticalBar`.
  *
  * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
  *

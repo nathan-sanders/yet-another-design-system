@@ -11,10 +11,11 @@ const shapes = ['rectangle', 'ellipse'] as const
 /**
  * **AspectRatio**: a box that keeps its shape.
  *
- * In this repo, import it from `src/components/AspectRatio`, relative to the importing file. In
- * another project, install it with `npx shadcn@latest add @yads/aspect-ratio` and import it from
- * `@/components/AspectRatio`. The import lines in the examples below are written by Storybook and
- * name a package that does not exist.
+ * Import it as the examples below do, `import { AspectRatio } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../AspectRatio`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/aspect-ratio` and
+ * import it from `@/components/AspectRatio`.
  *
  * **Do**
  *

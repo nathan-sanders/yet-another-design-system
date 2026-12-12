@@ -131,22 +131,43 @@ export function describeStory(root: string, file: string, rows: Row[]): StoryDoc
   const groups = mine?.length ? mine : (practices ?? [])
 
   const summary = own ? row.purpose : `part of ${row.name}: ${row.purpose}`
+  // What the import names: the export, so `Radio.Card` imports `Radio`.
+  const exportName = component.split('.')[0]
+  // Components the examples render from the story folder's own `story-*`
+  // files (Nav's `Logo`) are stand-ins; Storybook lists them on the import
+  // line all the same.
+  const placeholders = [...story.matchAll(/import \{([^}]*)\} from '\.\/story-[^']*'/g)]
+    .flatMap((m) => m[1].split(',').map((n) => n.trim().split(' as ')[0].trim()))
+    .filter((n) => /^[A-Z]/.test(n) && new RegExp(`<${n}[\\s.>/]`).test(story))
   const item = registryName(root, folder)
   const body: string[] = [
     ...wrap(`**${name}**: ${summary}.`, '', ''),
     '',
     ...wrap(
-      `In this repo, import it from \`src/components/${folder}\`, relative to the importing file.` +
+      `Import it as the examples below do, \`import { ${exportName} } from` +
+        ` 'yet-another-design-system'\`. In this repo that name is \`src/index.ts\`, so it works` +
+        ` in \`apps/\` and anywhere outside \`src/\`. Inside \`src/\`, import from the folder` +
+        ` (\`../${folder}\`) instead, because the index imports every component.` +
         (item
           ? ` In another project, install it with \`npx shadcn@latest add @yads/${item}\` and import it` +
             ` from \`@/components/${folder}\`.`
-          : '') +
-        ' The import lines in the examples below are written by Storybook and name a package that' +
-        ' does not exist.',
+          : ''),
       '',
       '',
     ),
     '',
+    ...(placeholders.length
+      ? [
+          ...wrap(
+            `${placeholders.map((p) => `\`${p}\``).join(' and ')} in the examples ` +
+              `${placeholders.length > 1 ? 'are placeholders' : 'is a placeholder'} from the story ` +
+              `file, not part of the library; pass your own.`,
+            '',
+            '',
+          ),
+          '',
+        ]
+      : []),
   ]
   if (groups.length) {
     if (family)

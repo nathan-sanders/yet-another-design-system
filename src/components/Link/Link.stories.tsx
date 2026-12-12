@@ -24,10 +24,11 @@ const sizes = [
 /**
  * **Link**: inline and standalone navigation.
  *
- * In this repo, import it from `src/components/Link`, relative to the importing file. In another
- * project, install it with `npx shadcn@latest add @yads/link` and import it from
- * `@/components/Link`. The import lines in the examples below are written by Storybook and name a
- * package that does not exist.
+ * Import it as the examples below do, `import { Link } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Link`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/link` and import it from
+ * `@/components/Link`.
  *
  * **Do**
  *
