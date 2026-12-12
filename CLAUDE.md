@@ -46,6 +46,19 @@ so Storybook and the story suite both pass happily on code `tsc` rejects. That i
 exactly how a type error reached `main` once — every story green, `npm run build`
 red — and it is the reason the check exists.
 
+## Skills for the work that repeats
+
+`.claude/skills/` holds the four workflows this repo keeps doing, in order, with every place the
+work has to be registered. Type the name as a slash command (`/new-component`) or just describe the
+task; Claude Code picks the skill from its description.
+
+- **`new-component`**: a component from its Figma set, through stories, record, index and registry.
+- **`library-change`**: a fix or addition to an existing component, or an open FINDINGS entry.
+- **`app-screen`**: a mock-app screen from its Figma frames, logging library gaps in FINDINGS.md.
+- **`token-refresh`**: a Figma variable change, from `tokens/*.json` to every file that names it.
+
+They point into the records rather than repeat them, so a rule changes in one place.
+
 ## Mock apps
 
 `apps/` holds real, routed products built only from the library — Yet Social first — to show
