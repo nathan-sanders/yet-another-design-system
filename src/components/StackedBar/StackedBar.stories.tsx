@@ -15,10 +15,11 @@ const budget = [
 /**
  * **StackedBar**: the parts of one whole, in a row or a table cell.
  *
- * In this repo, import it from `src/components/StackedBar`, relative to the importing file. In
- * another project, install it with `npx shadcn@latest add @yads/stacked-bar` and import it from
- * `@/components/StackedBar`. The import lines in the examples below are written by Storybook and
- * name a package that does not exist.
+ * Import it as the examples below do, `import { StackedBar } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../StackedBar`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/stacked-bar` and
+ * import it from `@/components/StackedBar`.
  *
  * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
  *

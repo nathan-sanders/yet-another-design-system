@@ -40,10 +40,11 @@ const visibility = [
 /**
  * **Combobox**: a long list, filtered by typing.
  *
- * In this repo, import it from `src/components/Combobox`, relative to the importing file. In
- * another project, install it with `npx shadcn@latest add @yads/combobox` and import it from
- * `@/components/Combobox`. The import lines in the examples below are written by Storybook and name
- * a package that does not exist.
+ * Import it as the examples below do, `import { Combobox } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Combobox`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/combobox` and import
+ * it from `@/components/Combobox`.
  *
  * **Do**
  *

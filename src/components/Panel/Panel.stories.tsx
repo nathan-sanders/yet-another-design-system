@@ -205,10 +205,11 @@ function Details({ children }: { children?: React.ReactNode }) {
 /**
  * **Panel**: a region beside the page that pushes it over.
  *
- * In this repo, import it from `src/components/Panel`, relative to the importing file. In another
- * project, install it with `npx shadcn@latest add @yads/panel` and import it from
- * `@/components/Panel`. The import lines in the examples below are written by Storybook and name a
- * package that does not exist.
+ * Import it as the examples below do, `import { Panel } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Panel`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/panel` and import it from
+ * `@/components/Panel`.
  *
  * **Do**
  *

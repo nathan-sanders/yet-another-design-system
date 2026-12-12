@@ -75,7 +75,8 @@ ignores.
 ## Mock apps
 
 `apps/` holds real, routed products built only from the library — Yet Social first — to show
-its range and to stress-test it. They import from `src/` directly, deploy beside Storybook at
+its range and to stress-test it. They import from `src/` directly (as `yet-another-design-system`,
+an alias for `src/index.ts`; never use that name inside `src/`), deploy beside Storybook at
 `/apps/`, and log what they find about the library in each app's `FINDINGS.md`. **Read
 `apps/CLAUDE.md` before working there**; the short version is that library fixes go in their own
 PR, never inside an app PR.

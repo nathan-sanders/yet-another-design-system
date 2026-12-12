@@ -22,6 +22,14 @@ export default defineConfig({
   root,
   base: process.env.APPS_BASE ?? '/',
   plugins: [react(), tailwindcss()],
+  // `yet-another-design-system` is the library's public index, `src/index.ts`:
+  // the same modules as a relative import, under the name the Storybook MCP's
+  // examples use. The root config and tsconfig.app.json say the same.
+  resolve: {
+    alias: {
+      'yet-another-design-system': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
+    },
+  },
   server: { port: 5174 },
   build: {
     outDir: fileURLToPath(new URL('../dist-apps', import.meta.url)),

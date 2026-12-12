@@ -39,8 +39,12 @@ Deployed with Storybook: the Pages workflow builds the apps with
 
 ## Rules
 
-- **Import the library from `../../src`, never copy it.** A component edit has to show up in every
-  app on the next reload. That is the whole stress test.
+- **Import the library, never copy it.** A component edit has to show up in every app on the next
+  reload. That is the whole stress test. Write `import { Button } from 'yet-another-design-system'`
+  in new code: the name is an alias for `src/index.ts` (`paths` in `tsconfig.app.json`,
+  `resolve.alias` in both Vite configs), it is the line the Storybook MCP's examples show, and it
+  survives a file moving. The relative imports already here (`../../../src/components/Button`) are
+  the same modules; leave them be.
 - **Library changes go in their own PR.** An app PR touches `apps/` (and the wiring files), never
   `src/`. When a screen needs the library to change, log it in that app's `FINDINGS.md` as open,
   work around it in the app with a comment pointing at the entry, and fix it in `src/` separately.

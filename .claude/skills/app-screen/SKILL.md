@@ -33,7 +33,8 @@ Code from that table, not from the app's defaults.
 
 - Screens go in `apps/<app>/screens/<area>/`, pieces drawn as Figma `_` local components in
   `apps/<app>/components/`, typed fixtures in `apps/<app>/data/`.
-- **Import the library from `../../src`, never copy it.**
+- **Import the library, never copy it**: `from 'yet-another-design-system'`, the alias for
+  `src/index.ts` that the Storybook MCP's examples use.
 - **Hash routes, with view state in the URL** (tab, open panel, selected item), so every state worth
   showing has a link. Every nav item goes somewhere; an unbuilt screen says so and links its frame.
 - **Dates are relative to today.** In Yet Project, write the file's dates and let `day()` slide

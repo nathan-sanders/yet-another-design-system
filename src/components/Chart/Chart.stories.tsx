@@ -20,10 +20,11 @@ import { Text } from '../Text'
 /**
  * **Chart**: the chrome every chart sits in.
  *
- * In this repo, import it from `src/components/Chart`, relative to the importing file. In another
- * project, install it with `npx shadcn@latest add @yads/chart` and import it from
- * `@/components/Chart`. The import lines in the examples below are written by Storybook and name a
- * package that does not exist.
+ * Import it as the examples below do, `import { ChartContainer } from 'yet-another-design-system'`.
+ * In this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`.
+ * Inside `src/`, import from the folder (`../Chart`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/chart` and import it
+ * from `@/components/Chart`.
  *
  * **Do**
  *

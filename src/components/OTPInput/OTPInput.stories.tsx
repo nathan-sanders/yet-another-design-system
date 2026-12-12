@@ -20,10 +20,11 @@ const states = [
 /**
  * **OTPInput**: a code somebody was just sent.
  *
- * In this repo, import it from `src/components/OTPInput`, relative to the importing file. In
- * another project, install it with `npx shadcn@latest add @yads/otp-input` and import it from
- * `@/components/OTPInput`. The import lines in the examples below are written by Storybook and name
- * a package that does not exist.
+ * Import it as the examples below do, `import { OTPInput } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../OTPInput`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/otp-input` and import
+ * it from `@/components/OTPInput`.
  *
  * **Do**
  *

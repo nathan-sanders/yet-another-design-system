@@ -104,10 +104,11 @@ function Panels({ show }: { show: 'vertical' | 'horizontal' | 'both' }) {
 /**
  * **Resize**: the strip you drag to change a size.
  *
- * In this repo, import it from `src/components/Resize`, relative to the importing file. In another
- * project, install it with `npx shadcn@latest add @yads/resize` and import it from
- * `@/components/Resize`. The import lines in the examples below are written by Storybook and name a
- * package that does not exist.
+ * Import it as the examples below do, `import { ResizeHandle } from 'yet-another-design-system'`.
+ * In this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`.
+ * Inside `src/`, import from the folder (`../Resize`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/resize` and import it
+ * from `@/components/Resize`.
  *
  * **Do**
  *
