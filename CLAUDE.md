@@ -33,18 +33,26 @@ npm run dev          # token playground (localhost:5173)
 npm run storybook    # component library (localhost:6006)
 npm run apps:dev     # mock apps built on the library (localhost:5174)
 npm run build        # tsc -b && vite build
+npm run typecheck    # tsc -b alone: the type-check without the build
 npm run lint         # oxlint, then the token checks (about 3s, no browser)
 npm test             # every story, in real Chromium, with axe
 python3 generate.py  # rebuild src/styles/theme.css from tokens/*.json
 npm run component-index  # rebuild docs/component-index.md from the component records
 ```
 
+**While working on one component, run only its stories**:
+`npx vitest --run --project storybook src/components/<Name>` takes seconds, where `npm test` takes
+minutes. `npx vitest --run --project tokens` runs the node tests (tokens, contrast, the generated
+files) without a browser. Run the whole of `npm test` before the PR. In a git worktree, run `npm ci`
+first: a symlinked `node_modules` breaks the browser project (see `docs/verifying.md`).
+
 `lint`, `build` and `test` run on every pull request and on `main`
 (`.github/workflows/ci.yml`). **`npm run build` is the load-bearing one**, because
 it is the only step that type-checks: Vite strips types without looking at them,
 so Storybook and the story suite both pass happily on code `tsc` rejects. That is
 exactly how a type error reached `main` once — every story green, `npm run build`
-red — and it is the reason the check exists.
+red — and it is the reason the check exists. `npm run typecheck` runs the same `tsc -b` without the
+build, for checking types mid-change.
 
 ## Skills for the work that repeats
 
@@ -58,6 +66,11 @@ task; Claude Code picks the skill from its description.
 - **`token-refresh`**: a Figma variable change, from `tokens/*.json` to every file that names it.
 
 They point into the records rather than repeat them, so a rule changes in one place.
+
+`.claude/settings.json` pre-approves the commands that only read or rebuild the repo: lint,
+typecheck, build, the tests, the generators, prettier, and reading a PR. Anything that installs,
+pushes or merges still asks. Personal additions go in `.claude/settings.local.json`, which git
+ignores.
 
 ## Mock apps
 
