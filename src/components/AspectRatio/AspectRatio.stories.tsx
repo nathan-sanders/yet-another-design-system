@@ -8,6 +8,29 @@ const ratios = ['1/1', '5/4', '4/5', '16/9', '9/16'] as const
 const fits = ['cover', 'contain', 'center'] as const
 const shapes = ['rectangle', 'ellipse'] as const
 
+/**
+ * **AspectRatio**: a box that keeps its shape.
+ *
+ * In this repo, import it from `src/components/AspectRatio`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/aspect-ratio` and import it from
+ * `@/components/AspectRatio`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for media that has to keep its proportions — thumbnails, video, cover art — and let the
+ *   grid set the width.
+ *
+ * **Don't**
+ *
+ * - Don't reach for it as a general layout container, don't nest one inside another, and don't
+ *   constrain its height on its own.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/AspectRatio/CLAUDE.md`.
+ *
+ * @summary a box that keeps its shape
+ */
 const meta = {
   title: 'Components/AspectRatio',
   component: AspectRatio,

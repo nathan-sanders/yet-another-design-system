@@ -14,6 +14,34 @@ const selectedStates = [
   { name: 'On', props: { checked: true } },
 ] as const
 
+/**
+ * **Switch**: a setting that applies at once.
+ *
+ * In this repo, import it from `src/components/Switch`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/switch` and import it from
+ * `@/components/Switch`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for a setting that takes effect the moment you let go.
+ * - Word the label as the thing being turned on, so on and off read correctly without checking the
+ *   track.
+ * - Keep it beside the setting it controls, in a panel rather than in a form.
+ *
+ * **Don't**
+ *
+ * - Do not put a switch in a form that a Save button commits. That is a Checkbox: an intention, not
+ *   the commit.
+ * - Do not use a switch to pick between two named options. Two named options are a Segmented
+ *   Control.
+ * - Do not use one for a change that can fail or take a while. A switch says the thing is done.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Switch/CLAUDE.md`.
+ *
+ * @summary a setting that applies at once
+ */
 const meta = {
   title: 'Components/Switch',
   component: Switch,

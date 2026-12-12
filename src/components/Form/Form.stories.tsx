@@ -73,6 +73,40 @@ const phone = {
   },
 }
 
+/**
+ * **Form**: the form around a set of fields, and when they are checked.
+ *
+ * In this repo, import it from `src/components/Form`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/form` and import it from
+ * `@/components/Form`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Put every control in a Field, and put `name` on the Field, so the form can find the field that
+ *   failed.
+ * - Let the browser check what it can — required, email, a pattern — and keep `validate` for the
+ *   rules it cannot.
+ * - Show server errors through `errors`, keyed by the field's `name`. They clear on their own when
+ *   the person edits that field.
+ * - Put the Submit button in Form Actions and make it `type="submit"`, so Enter in any field
+ *   submits.
+ * - Pair fields in a Row only when they belong together — first and last name, city and state.
+ *
+ * **Don't**
+ *
+ * - Do not validate on every keystroke by default. The form checks on submit and only then follows
+ *   the field as it changes.
+ * - Do not put unrelated fields side by side. A Row reads as one question.
+ * - Do not disable Submit until the form is valid. Submit, and let the first invalid field take
+ *   focus.
+ * - Do not wrap a single control in a Form just to get a message. Field's `error` does that on its
+ *   own.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Form/CLAUDE.md`.
+ *
+ * @summary the form around a set of fields, and when they are checked
+ */
 const meta = {
   title: 'Components/Form',
   component: Form,

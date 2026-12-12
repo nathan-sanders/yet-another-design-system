@@ -48,6 +48,35 @@ function Surface({
   )
 }
 
+/**
+ * **ContextMenu**: a Menu's actions, opened by right-click.
+ *
+ * In this repo, import it from `src/components/ContextMenu`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/context-menu` and import it from
+ * `@/components/ContextMenu`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it as a shortcut to actions that are already reachable somewhere else on the row or the
+ *   canvas.
+ * - Give the popup a label. A context menu has no trigger to take its name from, so without one it
+ *   announces as a menu with no name at all.
+ * - Keep the items to what applies to the thing you right-clicked, and put a destructive row last.
+ *
+ * **Don't**
+ *
+ * - Do not make right-click the only route to an action. There is no keyboard way into a context
+ *   menu, and there should not be one.
+ * - Do not use a context menu for navigation. A list of links announces as the wrong thing.
+ * - Do not swallow the browser's own menu when the trigger is disabled. Handing the gesture back is
+ *   the right behavior.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/ContextMenu/CLAUDE.md`.
+ *
+ * @summary a Menu's actions, opened by right-click
+ */
 const meta = {
   title: 'Components/ContextMenu',
   component: ContextMenu,

@@ -92,7 +92,7 @@ function Panels({ show }: { show: 'vertical' | 'horizontal' | 'both' }) {
   )
 }
 
-/**
+/*
  * The strip you drag to change a size. It sits *in* the gap between two
  * things, at the gap's own width — 12px here, 8px beside an app's rail — and
  * is a focusable `separator`: the arrow keys step it, Shift steps further, Home
@@ -100,6 +100,43 @@ function Panels({ show }: { show: 'vertical' | 'horizontal' | 'both' }) {
  *
  * It reports a value in whatever unit the caller works in. Here that is
  * pixels; in the composable dashboard the same component reports column spans.
+ */
+/**
+ * **Resize**: the strip you drag to change a size.
+ *
+ * In this repo, import it from `src/components/Resize`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/resize` and import it from
+ * `@/components/Resize`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Put the handle in the gap, at the gap's size. The 12px between dashboard blocks, the 8px beside
+ *   the rail — never wider than the space it sits in, and never on the last block in a row, which
+ *   has nothing to its right to take from.
+ * - Name what it resizes (`label`): "Resize Revenue", "Resize Main". The name is what a screen
+ *   reader hears, and two handles with the same name cannot be told apart.
+ * - Say the value in the user's words (`valueText`): "6 of 12 columns", "224 pixels", not a bare
+ *   number.
+ * - Switch the size's transition off for the length of a drag (`onResizeStart` / `onResizeEnd`). An
+ *   ease that trails the pointer reads as a broken handle; keep it for the keyboard, where a step
+ *   should ease.
+ * - Give every size a floor and a ceiling (`min` / `max`), and let the handle clamp to them. A
+ *   panel dragged to nothing is a panel somebody cannot find again.
+ *
+ * **Don't**
+ *
+ * - Don't reach for a handle to reorder or move something. Sizing is continuous; moving is Drag and
+ *   Drop.
+ * - Don't make the handle a button. It does a continuous thing, and a `separator` with a value is
+ *   what a screen reader can read and step.
+ * - Don't put a handle on a size that has nothing to give — the last block in a row, a collapsed
+ *   rail's 56px. Where a collapsed thing can still be resized, let the resize open it first.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Resize/CLAUDE.md`.
+ *
+ * @summary the strip you drag to change a size
  */
 const meta = {
   title: 'Components/Resize',

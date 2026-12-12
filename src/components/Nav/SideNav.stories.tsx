@@ -24,7 +24,7 @@ import { NavItem } from './NavItem'
 import { SideNav } from './SideNav'
 import { Heading, Text } from '../Text'
 
-/**
+/*
  * The vertical navigation rail of an application.
  *
  * Its colors come from the **navigation theme** tier, which is switched by
@@ -32,6 +32,47 @@ import { Heading, Text } from '../Text'
  * thirty-seven modes are absolute, so switching **Theme** to Dark moves the
  * page around a rail that does not move with it. `canvas` is the one that follows, and
  * the two neutral modes follow the **Neutral** ramp as well.
+ */
+/**
+ * **SideNav**: the application rail.
+ *
+ * In this repo, import it from `src/components/Nav`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/nav` and import it from `@/components/Nav`.
+ * The import lines in the examples below are written by Storybook and name a package that does not
+ * exist.
+ *
+ * **Do**
+ *
+ * - Name every bar. A nav is a landmark, an app with a rail usually has a second one in its header,
+ *   and two unnamed landmarks of the same role cannot be told apart in a screen reader's list.
+ * - Reach for Responsive Nav when the layout has to work on a phone. It swaps Top Navigation for
+ *   Mobile Navigation at 768px in CSS, so nobody writes a breakpoint of their own. In an App Shell
+ *   with a Side Navigation, give the shell a Mobile Navigation instead and it does the same swap.
+ * - Keep a label on every item, collapsed or not. A 40px square with its text hidden has no
+ *   accessible name at all; collapsed, the label becomes the tooltip so it is there for everybody.
+ * - Group pages into sections with headers. Collapsed, a header becomes the rule that keeps the
+ *   groups apart once their names are gone.
+ * - Mark the page somebody is on as selected. That is what aria-current is for, and a rail without
+ *   it makes you work out where you are from the content.
+ * - Let the rail be resized from its seam when the app has room to give (`resizable`). The handle
+ *   is the shell's gap, the range is 192 to 400, and a collapsed rail opens on the first pull
+ *   rather than pretending 56 can be resized.
+ *
+ * **Don't**
+ *
+ * - Do not stack a Top Bar under a Top Navigation. Both are full-width strips, and the pair buys a
+ *   second row of chrome and no information. A Top Bar belongs beside a Side Navigation.
+ * - Do not build navigation out of Tabs or a Menu. A set of links is a nav of anchors with a
+ *   different accessibility contract: no tablist, no roving focus, and aria-current rather than
+ *   aria-selected.
+ * - Do not narrow a Top Navigation to fit a phone. It keeps one shape on purpose — a responsive app
+ *   swaps the component for Mobile Navigation rather than collapsing this one.
+ * - Do not put an action in a nav item. A row goes somewhere; something that acts on the page is a
+ *   Button, and something that opens or folds is a disclosure.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Nav/CLAUDE.md`.
+ *
+ * @summary the application rail
  */
 const meta = {
   title: 'Components/SideNav',

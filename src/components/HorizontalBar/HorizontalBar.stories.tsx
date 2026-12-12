@@ -13,6 +13,35 @@ const SERIES = [
   { key: 'sessions', label: 'Sessions' },
 ]
 
+/**
+ * **HorizontalBar**: how much, per named category, when the label needs the room.
+ *
+ * In this repo, import it from `src/components/HorizontalBar`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/horizontal-bar` and import it from
+ * `@/components/HorizontalBar`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Reach for it when the category names need the room. A column label sits under a 24px bar; a row
+ *   label has the whole row.
+ * - Give it the rows in the order you want them read. It reads top-down like a table, and a ranked
+ *   list arrives sorted.
+ * - Let the height follow the rows. Set `height` only when something else owns it, as a dashboard
+ *   row does.
+ *
+ * **Don't**
+ *
+ * - Don't use it for change over time. Time reads left to right; a bar over time is a Vertical Bar.
+ * - Don't stack series that do not sum to something. The rule is the column chart's, on its side.
+ * - Don't give it a paragraph for a category name. The axis takes the room it needs from the plot,
+ *   and it has no cap.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/HorizontalBar/CLAUDE.md`.
+ *
+ * @summary how much, per named category, when the label needs the room
+ */
 const meta = {
   title: 'Data Viz/HorizontalBar',
   component: HorizontalBar,

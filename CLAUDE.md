@@ -37,7 +37,7 @@ npm run typecheck    # tsc -b alone: the type-check without the build
 npm run lint         # oxlint, then the token checks (about 3s, no browser)
 npm test             # every story, in real Chromium, with axe
 python3 generate.py  # rebuild src/styles/theme.css from tokens/*.json
-npm run component-index  # rebuild docs/component-index.md from the component records
+npm run component-index  # rebuild docs/component-index.md and the story comments the Storybook MCP serves
 ```
 
 **While working on one component, run only its stories**:
@@ -256,6 +256,12 @@ The index of every built component, with a line on what it is for, is the table 
 `src/components/CLAUDE.md`. `docs/component-index.md` is generated from that table and each record's
 Don'ts by `npm run component-index`, and `src/component-index.test.ts` fails when it is stale. **So a
 new component needs a table row, and a changed Best practices section needs the index rebuilt.**
+
+The same command writes the `/** */` block above `const meta` in every story file: the row as the
+`@summary`, then where to import it from and the whole Best practices section. That block is what the
+Storybook MCP (`list-all-documentation`, `get-documentation`) tells an agent about a component, and
+`src/story-docs.test.ts` fails when it is stale. Never write that block by hand; a comment for people
+reading the story goes above it as `/* */`.
 
 ### Which form control
 

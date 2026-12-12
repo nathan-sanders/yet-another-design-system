@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ChartContainer } from './ChartContainer'
 import { ChartSwatch, type ChartSwatchShape } from './Swatch'
 import { ChartLegend } from './ChartLegend'
 import { ChartTooltip } from './ChartTooltip'
@@ -8,7 +9,7 @@ import { chartMarkers } from './shapes'
 import { onSurface } from './story-surface'
 import { Text } from '../Text'
 
-/**
+/*
  * The pieces every chart is made of: the swatch that stands for a series, the
  * legend that names them, and the tooltip that gives the exact numbers.
  *
@@ -16,13 +17,57 @@ import { Text } from '../Text'
  * every chart in the library at once, so it is worth being able to look at them
  * without a chart around them.
  */
+/**
+ * **Chart**: the chrome every chart sits in.
+ *
+ * In this repo, import it from `src/components/Chart`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/chart` and import it from
+ * `@/components/Chart`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Pick the chart by the question. Change over time is a line or an area, amounts per category a
+ *   bar — on its side when the category names need the room — parts of one whole a donut, two
+ *   measures against each other a scatter.
+ * - Keep the legend on, even for one series. The swatch is what says which color and shape mean the
+ *   thing the title names.
+ * - Keep every series in the order the data was given. Color and marker come from position, which
+ *   is what lets two charts on one dashboard agree.
+ * - Put a chart inside a Content Block. The block owns the title and the overflow menu; the chart
+ *   owns the plot.
+ * - Give every chart a label that says what it shows, as a sentence. It is the accessible name and
+ *   the hidden table's caption.
+ *
+ * **Don't**
+ *
+ * - Don't put more than twelve series on one chart. Past twelve the scale returns gray on purpose;
+ *   group, facet or filter instead.
+ * - Don't color text in the series color. Identity comes from the swatch beside it, and three of
+ *   the twelve hues are illegible as text.
+ * - Don't add a target as a series. A benchmark takes the neutral gray and a dashed line, and no
+ *   categorical slot.
+ * - Don't dash a gridline. A dashed line means a projection or a benchmark, and it has to stay the
+ *   only dashed thing on the plot.
+ * - Don't animate a chart. Motion comes from the tokens, not from the chart library.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Chart/CLAUDE.md`.
+ *
+ * @summary the chrome every chart sits in
+ */
 const meta = {
   title: 'Data Viz/Chart',
+  // Named so the Storybook manifest documents the parts' props; every story
+  // here renders its own tree, so there is nothing for Controls to drive.
+  component: ChartContainer,
+  subcomponents: { ChartLegend, ChartTooltip, ChartSwatch },
+  parameters: { controls: { disable: true } },
   decorators: [onSurface],
 } satisfies Meta
 
 export default meta
-type Story = StoryObj<typeof meta>
+// Untyped: the stories render their own trees rather than ChartContainer's args.
+type Story = StoryObj
 
 const SHAPES: ChartSwatchShape[] = [...chartMarkers, 'colorSwatch', 'solidLine', 'dashedLine']
 

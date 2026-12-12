@@ -10,6 +10,37 @@ import { Heading, Text } from '../Text'
 
 const columns = [2, 3, 4] as const
 
+/**
+ * **BentoGrid**: the mosaic of Content Blocks a dashboard sits in.
+ *
+ * In this repo, import it from `src/components/BentoGrid`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/bento-grid` and import it from
+ * `@/components/BentoGrid`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for a dashboard of Content Blocks at varied sizes. It owns the columns, the gutter and
+ *   the spans; what goes in the cells is yours.
+ * - Keep a view to nine tiles or fewer. It stays guidance rather than a check, because it is a
+ *   judgment about a whole view and a component would be wrong about it as often as it was right.
+ * - Put a block that covers one column straight in the grid. A cell is only needed to span, which
+ *   is most of how little of this component a layout usually touches.
+ *
+ * **Don't**
+ *
+ * - Do not span wider than the grid has columns. CSS clamps it to the full width, so nothing breaks
+ *   and it reads as a bug.
+ * - Do not build a span class out of a variable. Tailwind finds classes by scanning source text, so
+ *   a template literal generates nothing and the cell silently lays out one column wide.
+ * - Do not write your own breakpoint around it. Everything including the column count is behind
+ *   md:, so below 768px the grid is one column and the spans stop applying at the same moment.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/BentoGrid/CLAUDE.md`.
+ *
+ * @summary the mosaic of Content Blocks a dashboard sits in
+ */
 const meta = {
   title: 'Components/BentoGrid',
   component: BentoGrid,

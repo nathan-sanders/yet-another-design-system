@@ -67,6 +67,10 @@ Tooltip's record is the example of a docs claim that was false.
 - Never call a DOM-mutating probe inside `waitFor`. A Data Viz meta wears `onSurface`.
 - Run the component's stories alone as you go (about 3 seconds):
   `npx vitest --run --project storybook src/components/<Name>`.
+- **Leave the `/** */` block above `const meta` to the generator.** `npm run component-index`
+  writes it from the table row and the Best practices, and it is what the Storybook MCP tells agents
+  about the component. A comment for people reading the story file goes above it as `/* */`, which
+  Storybook does not read. `meta` must name a `component`, or the manifest has no props for it.
 
 ## 6. Write the record
 
@@ -84,10 +88,14 @@ reads those bullets.
 ## 7. Register it
 
 1. Add a row to the Built table in `src/components/CLAUDE.md`: name linked to `<Name>/CLAUDE.md`,
-   what it is for, and the decisions worth knowing at a glance.
-2. `npm run component-index`. `src/component-index.test.ts` fails on a folder with no row, and on a
-   stale index.
-3. `node scripts/build-registry.ts`. `src/registry.test.ts` fails when `registry.json` is stale.
+   what it is for, and the decisions worth knowing at a glance. What it is for becomes the
+   component's one-line summary in the Storybook MCP's list, so write it to stand on its own
+   ("a Calendar in a panel", not "that grid in a panel"). Each story file gets its own row.
+2. `node scripts/build-registry.ts`. `src/registry.test.ts` fails when `registry.json` is stale.
+3. `npm run component-index`, after the registry, because the story comment names the shadcn item
+   it reads from `registry.json`. It rebuilds `docs/component-index.md` and the comment above each
+   story's `meta`; `src/component-index.test.ts` and `src/story-docs.test.ts` fail when either is
+   stale, or when a folder has no row.
 
 ## 8. Verify, then open the PR
 

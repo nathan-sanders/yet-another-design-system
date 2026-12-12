@@ -5,6 +5,34 @@ import { expect } from 'storybook/test'
 import { Slider } from './Slider'
 import { Heading, Text } from '../Text'
 
+/**
+ * **Slider**: an approximate number.
+ *
+ * In this repo, import it from `src/components/Slider`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/slider` and import it from
+ * `@/components/Slider`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Reach for it when the number is approximate: a volume, an opacity, a price filter.
+ * - Give it a label, or an aria-label. An unnamed slider will not compile, and a range would
+ *   otherwise carry two unnamed thumbs.
+ * - Pass an array value when two ends are being picked. The range follows from the value rather
+ *   than from a prop.
+ *
+ * **Don't**
+ *
+ * - Do not use a slider for a number somebody has to be exact about. Pair it with an input, or use
+ *   the input alone.
+ * - Do not put the chosen value in the bounds labels. They label where the track starts and ends.
+ * - Do not use a slider for a handful of steps. That is a Segmented Control or a Radio Group.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Slider/CLAUDE.md`.
+ *
+ * @summary an approximate number
+ */
 const meta = {
   title: 'Components/Slider',
   component: Slider,

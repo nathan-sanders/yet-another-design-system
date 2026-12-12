@@ -21,6 +21,38 @@ import { Text } from '../Text'
 const emphases = ['default', 'ghost'] as const
 const paddings = [0, 2, 3, 4] as const
 
+/**
+ * **Radio.Card**: exactly one of a visible set, each option a card.
+ *
+ * In this repo, import it from `src/components/Radio`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/radio` and import it from
+ * `@/components/Radio`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it when exactly one answer is allowed and the options need room to be explained.
+ * - Keep it to between two and seven options.
+ * - Put the question, the description and the message on a Field above the group. Each option keeps
+ *   its own label.
+ * - Use Radio Cards when each option is something to look at, like a chart type or a report
+ *   template. Keep sentences in a radio list.
+ * - Give every card a short title. It is what a screen reader announces as the option; the rest of
+ *   the card describes it.
+ *
+ * **Don't**
+ *
+ * - Do not run more than four options horizontally. They wrap awkwardly past that.
+ * - Do not use a radio list where the options are short and sit beside a button. That is a
+ *   Segmented Control.
+ * - Do not offer a radio group somebody may want to answer with nothing. A radio cannot be unpicked
+ *   once it is picked.
+ * - Do not mix card sizes in one group. Keep the grid even, one card size per row.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Radio/CLAUDE.md`.
+ *
+ * @summary exactly one of a visible set, each option a card
+ */
 const meta = {
   title: 'Components/RadioCard',
   component: Radio.Card,

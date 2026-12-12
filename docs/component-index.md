@@ -62,9 +62,12 @@ Don't:
 - Do not auto-highlight the first suggestion. It nudges towards an on-list answer, which is the one thing this control is not for.
 - Do not open the menu when somebody clicks an empty field. Suggestions are for working from, not an ambush.
 
-## Avatar — a person, and a stack of them
+## Avatar
 
 `src/components/Avatar` · [record](../src/components/Avatar/CLAUDE.md)
+
+- **Avatar** — a person
+- **AvatarGroup** — a stack of people, overlapped
 
 Don't:
 
@@ -93,7 +96,7 @@ Don't:
 - Do not stack banners. Two competing messages at the top of a page means neither one gets read.
 - Do not spend danger on something that is merely important. Keep it for what is actually wrong.
 
-## BentoGrid — the mosaic those blocks sit in
+## BentoGrid — the mosaic of Content Blocks a dashboard sits in
 
 `src/components/BentoGrid` · [record](../src/components/BentoGrid/CLAUDE.md)
 
@@ -128,7 +131,7 @@ Don't:
 `src/components/Calendar` · [record](../src/components/Calendar/CLAUDE.md)
 
 - **Calendar** — pick a date, or a range, from a month grid
-- **DatePicker** — that grid in a panel, with presets and a footer
+- **DatePicker** — a Calendar in a panel, with presets and a footer
 - **DateInput** — one date, typed or picked from a month under the field
 
 Don't:
@@ -141,7 +144,7 @@ Don't:
 `src/components/Card` · [record](../src/components/Card/CLAUDE.md)
 
 - **Card** — the plain container
-- **ClickableCard** — the same card as a hit target
+- **ClickableCard** — a Card that is one hit target
 
 Don't:
 
@@ -244,7 +247,7 @@ Don't:
 
 - Use Card when you mean Content Block. Cards are for discrete items (one notification, one profile). Content Blocks are for page regions.
 
-## ContextMenu — the same actions, on right-click
+## ContextMenu — a Menu's actions, opened by right-click
 
 `src/components/ContextMenu` · [record](../src/components/ContextMenu/CLAUDE.md)
 
@@ -321,7 +324,7 @@ Don't:
 - Don't use it to choose a folder; only files are supported.
 - Don't wrap a disabled File Input in a Tooltip to explain why. Disabled controls never get the hover, so say it in the sub label.
 
-## Form — the form those fields sit in, and when they are checked
+## Form — the form around a set of fields, and when they are checked
 
 `src/components/Form` · [record](../src/components/Form/CLAUDE.md)
 
@@ -364,9 +367,12 @@ Don't:
 - Resize icons with arbitrary pixel values; use the provided size props.
 - Render raw SVG elements; always wrap in Icon for consistent sizing and color.
 
-## Input — a line of free text
+## Input
 
 `src/components/Input` · [record](../src/components/Input/CLAUDE.md)
+
+- **Input** — a line of free text
+- **InputGroup** — a line of free text with attachments
 
 Don't, for Input:
 

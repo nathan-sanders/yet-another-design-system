@@ -290,7 +290,7 @@ function Page() {
   )
 }
 
-/**
+/*
  * The frame an application sits in — a nav, and the page beside or below it.
  *
  * Two modes, and they are about the page rather than the nav. **Contained**, the
@@ -304,6 +304,44 @@ function Page() {
  * Every story here fills the viewport: the shell is `h-dvh`, and the global
  * decorator's 24px is switched off (`canvasPadding: false`) so the only padding
  * on screen is the shell's own 8px frame.
+ */
+/**
+ * **AppShell**: the frame an app sits in.
+ *
+ * In this repo, import it from `src/components/AppShell`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/app-shell` and import it from
+ * `@/components/AppShell`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Pick the mode for the page, not the nav. `contained`, the default, puts the blocks in a panel
+ *   and reads best with the `canvas` nav theme, so the panel is the only surface on screen;
+ *   `floating` puts them on the canvas and works with every nav theme.
+ * - Let the shell decide whether the nav floats. Write `mode` once; the rail and the bar take their
+ *   shadow from it. Reach for `floating` on the nav only to disagree on purpose.
+ * - Put a `TopBar` beside a `SideNav` and the actions in a `TopNav`'s `utilities`. The shell does
+ *   not stop you stacking a bar under a bar; Nav's rule does.
+ * - Keep one `<h1>` in `AppShell.Content` and start blocks at `headingLevel={2}`.
+ * - Let the rail be resized from the seam when the app has room to give — `resizable` on the
+ *   `SideNav`. The shell's gap is the handle; collapsed, the first pull opens the rail.
+ * - Give the shell a Mobile Navigation after the page and it swaps to it below 768 on its own — the
+ *   rail or top bar hides, the bar sits in the frame. Hand the sheet the rail's own sections so the
+ *   navigation is written once.
+ *
+ * **Don't**
+ *
+ * - Do not give `AppShell.Content` a height or make something inside it scroll. It is the shell's
+ *   one scrolling region, and a second one nests scrollbars.
+ * - Do not pin a Mobile Navigation over the shell's page. Inside the frame it is placed by the
+ *   shell; a second, fixed one covers content the shell already made room for.
+ * - Do not paint a surface on `AppShell.Page` in `floating`. If the page wants a panel, that is
+ *   `contained`.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/AppShell/CLAUDE.md`.
+ *
+ * @summary the frame an app sits in
  */
 const meta = {
   title: 'Components/AppShell',

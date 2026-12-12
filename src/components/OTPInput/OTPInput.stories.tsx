@@ -17,6 +17,37 @@ const states = [
   { name: 'Disabled', props: { disabled: true } },
 ] as const
 
+/**
+ * **OTPInput**: a code somebody was just sent.
+ *
+ * In this repo, import it from `src/components/OTPInput`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/otp-input` and import it from
+ * `@/components/OTPInput`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for a short code that arrived out of band: two-factor sign-in, email verification, a
+ *   device pairing code.
+ * - Let people paste. A pasted code fills every box at once, which is how most codes actually get
+ *   entered.
+ * - Draw as many boxes as the code you send has characters. The length is what tells the field the
+ *   code is complete.
+ *
+ * **Don't**
+ *
+ * - Do not use it for anything typed from memory. A password or an account number belongs in an
+ *   Input, where it can be corrected as one string.
+ * - Do not let the boxes be the only thing naming the field. The label names it, and it reaches the
+ *   first box only.
+ * - Do not stretch it past a code somebody can hold in their head. Past eight boxes the row stops
+ *   reading as one value.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/OTPInput/CLAUDE.md`.
+ *
+ * @summary a code somebody was just sent
+ */
 const meta = {
   title: 'Components/OTPInput',
   component: OTPInput,

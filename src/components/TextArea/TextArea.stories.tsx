@@ -23,6 +23,39 @@ const states = [
  */
 const HEIGHT = { small: 64, default: 80, large: 88 } as const
 
+/**
+ * **TextArea**: more than one line of free text.
+ *
+ * In this repo, import it from `src/components/TextArea`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/text-area` and import it from
+ * `@/components/TextArea`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for free text that runs past one line: a description, a comment, a message.
+ * - Give it a name. A Field around it, or an aria-label where the surrounding context already says
+ *   what it is for.
+ * - Set a character limit when one exists. The counter shows the count as they type and turns red
+ *   past the limit, without cutting anything off.
+ * - Set the rows to the answer you expect. Three lines ask for a sentence or two; eight ask for the
+ *   whole story.
+ *
+ * **Don't**
+ *
+ * - Do not use it for a single-line value like a name or an email. Input is the field for those.
+ * - Do not explain the field in the placeholder. It disappears exactly when somebody needs to check
+ *   what was asked.
+ * - Do not rely on the counter to enforce a limit. It reports and warns; the form that submits the
+ *   value decides.
+ * - Do not turn off resizing unless the field sits in a fixed-height slot. Pulling a field taller
+ *   is how people read back what they wrote.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/TextArea/CLAUDE.md`.
+ *
+ * @summary more than one line of free text
+ */
 const meta = {
   title: 'Components/TextArea',
   component: TextArea,

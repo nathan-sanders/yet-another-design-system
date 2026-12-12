@@ -9,6 +9,35 @@ import { Text } from '../Text'
 const appearances = ['secondary', 'ghost'] as const
 const sizes = ['small', 'default', 'large'] as const
 
+/**
+ * **SegmentedControl**: one of a few, all visible.
+ *
+ * In this repo, import it from `src/components/SegmentedControl`, relative to the importing file.
+ * In another project, install it with `npx shadcn@latest add @yads/segmented-control` and import it
+ * from `@/components/SegmentedControl`. The import lines in the examples below are written by
+ * Storybook and name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for a few mutually exclusive options that all fit, sitting beside the content they
+ *   change.
+ * - Keep the labels to a word or two, and about the same length as each other.
+ * - Reach for Fill when the strip sits in a fixed-width panel, and let it hug everywhere else.
+ *
+ * **Don't**
+ *
+ * - Do not use it to switch between panels of content. Tabs navigate; this is an input, and
+ *   arrowing through it selects as you go.
+ * - Do not put more than about five segments in one strip. Past that the labels shrink and it
+ *   becomes a Select.
+ * - Do not leave it with nothing selected. A segmented control always has exactly one, which is why
+ *   it is not a group of toggles.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/SegmentedControl/CLAUDE.md`.
+ *
+ * @summary one of a few, all visible
+ */
 const meta = {
   title: 'Components/SegmentedControl',
   component: SegmentedControl,

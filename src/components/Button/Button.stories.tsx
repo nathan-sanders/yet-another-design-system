@@ -6,6 +6,35 @@ import { Button } from './Button'
 const appearances = ['primary', 'secondary', 'destructive', 'ghost', 'overlay'] as const
 const sizes = ['small', 'default', 'large'] as const
 
+/**
+ * **Button**: the action control.
+ *
+ * In this repo, import it from `src/components/Button`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/button` and import it from
+ * `@/components/Button`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Say what the button does. A verb and its object beats OK, Submit or Continue.
+ * - Keep one primary button per view, and let everything beside it be secondary or ghost.
+ * - Give an icon-only button an aria-label. The props are a union, so one without a label will not
+ *   compile.
+ *
+ * **Don't**
+ *
+ * - Do not use a button to navigate. A link belongs in an anchor, which is what the Link component
+ *   is for.
+ * - Do not lean on destructive alone to signal danger. The label itself has to say what will
+ *   happen.
+ * - Do not reach past the default size. Small is for fitting inside something, large is for a
+ *   page's main action.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Button/CLAUDE.md`.
+ *
+ * @summary the action control
+ */
 const meta = {
   title: 'Components/Button',
   component: Button,

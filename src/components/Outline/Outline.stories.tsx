@@ -19,6 +19,41 @@ const docs: OutlineItem[] = [
   { id: 'accessibility', label: 'Accessibility', level: 2 },
 ]
 
+/**
+ * **Outline**: the headings on this page, with the one in view marked.
+ *
+ * In this repo, import it from `src/components/Outline`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/outline` and import it from
+ * `@/components/Outline`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Pass a flat, ordered list of headings and let level set the indent. The outline is not a tree;
+ *   it is the page, top to bottom.
+ * - Give every heading a stable id. The outline links to it, and the scroll-spy reads it.
+ * - Use activeId when your own scroll logic owns the section — a virtualized document, a stepper.
+ *   The built-in spy steps aside.
+ * - Pass scrollContainerRef when the content scrolls in a panel, drawer or split pane rather than
+ *   the viewport.
+ * - Set offset to the height of a fixed header, so a heading activates exactly where clicking it
+ *   lands.
+ *
+ * **Don't**
+ *
+ * - Do not use it for app routes. That is Side Navigation or Top Navigation — a different page, not
+ *   a different place on this one.
+ * - Do not use it for a hierarchy people fold. That is Tree List.
+ * - Do not nest past four levels. Each one costs 16px, and at 240 wide the labels run out of room.
+ * - Do not treat onNavigateEnd as "arrived". It also fires when the reader interrupts the scroll.
+ * - Do not put two on a page without distinct names. Two landmarks called "Table of contents" are
+ *   one landmark to a screen reader.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Outline/CLAUDE.md`.
+ *
+ * @summary the headings on this page, with the one in view marked
+ */
 const meta = {
   title: 'Components/Outline',
   component: Outline,

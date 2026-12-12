@@ -11,6 +11,37 @@ import { Menu } from '../Menu'
 import { Dialog } from './Dialog'
 import { Text } from '../Text'
 
+/**
+ * **Dialog**: a modal surface that blocks the page.
+ *
+ * In this repo, import it from `src/components/Dialog`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/dialog` and import it from
+ * `@/components/Dialog`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Give every dialog a title. It is what names the dialog for a screen reader, and it tells
+ *   everybody else what they are being asked.
+ * - Turn the close button off when the user has to choose. A dialog that can be dismissed is a
+ *   dialog whose question can be skipped.
+ * - Put long content in a scrolling body, so the title and the close button stay in place while the
+ *   content moves under them.
+ *
+ * **Don't**
+ *
+ * - Do not use a dialog for a message. If nothing is being asked, a Banner or a Toast is the right
+ *   shape.
+ * - Do not nest one dialog inside another. Restructure the flow into steps within a single dialog
+ *   instead.
+ * - Do not lean on the red alone to signal danger. The action label itself should say what will
+ *   happen.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Dialog/CLAUDE.md`.
+ *
+ * @summary a modal surface that blocks the page
+ */
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,

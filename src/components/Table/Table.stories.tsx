@@ -92,9 +92,48 @@ function lightness(color: string, surface: Element): number {
   return r + g + b
 }
 
+/**
+ * **Table**: structured data in rows and columns.
+ *
+ * In this repo, import it from `src/components/Table`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/table` and import it from
+ * `@/components/Table`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Set numbers in the mono face so a column of figures lines up on the decimal. A cell holding a
+ *   real number does it on its own; a column of formatted values like `$1.2M` has to be marked
+ *   numeric.
+ * - Match the density to the data. Compact suits a dense numeric table somebody scans down;
+ *   spacious suits rows carrying a name and an avatar.
+ * - Give a column a width when it should not just take an equal share. Columns are fixed rather
+ *   than sized to their content, so an omitted width means one equal share with a 120px floor —
+ *   right for most columns, wrong for a 64px icon column.
+ * - Right-align a numeric column so the digits line up on the edge they are read from. Leave an
+ *   identifier like an order number on the left — it reads as a label, not a quantity.
+ * - Name every row checkbox after its row. Six boxes all called "Select row" is a list a screen
+ *   reader cannot navigate.
+ *
+ * **Don't**
+ *
+ * - Don't reach for a table when the fields vary from one item to the next. A table promises that
+ *   every row answers the same questions; use `Card` or a list when they don't.
+ * - Don't turn on every feature at once. Sorting, selection, expansion and resizing each put
+ *   another control in the row — add only the ones the table is actually for.
+ * - Don't let the stripe carry meaning. It is a scanning aid, and it is deliberately quieter than
+ *   hover and selection so those two still read on every other row.
+ * - Don't reserve the sort spacer in a column that has no sort control. It holds the button's 32px
+ *   open so a right-aligned value stays under its label; with no button above it the value just
+ *   sits short of the edge.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Table/CLAUDE.md`.
+ *
+ * @summary structured data in rows and columns
+ */
 const meta = {
   title: 'Components/Table',
-  component: Table<Row>,
+  component: Table,
   argTypes: {
     density: { control: 'inline-radio', options: ['compact', 'balanced', 'spacious'] },
     dividers: { control: 'inline-radio', options: ['rows', 'columns', 'grid', 'none'] },
@@ -112,7 +151,9 @@ const meta = {
 } satisfies Meta<typeof Table<Row>>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// `component` is the bare `Table` so the Storybook manifest can find its file
+// (it cannot read `Table<Row>`), and the stories get the row type back here.
+type Story = StoryObj<Omit<typeof meta, 'component'> & { component: typeof Table<Row> }>
 
 /** A table with controls — use the Theme switch in the toolbar for dark mode. */
 export const Playground: Story = {}

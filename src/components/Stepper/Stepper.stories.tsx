@@ -37,6 +37,38 @@ function Controlled({
   )
 }
 
+/**
+ * **Stepper**: where someone is in a sequence of steps.
+ *
+ * In this repo, import it from `src/components/Stepper`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/stepper` and import it from
+ * `@/components/Stepper`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Keep step labels short: "Payment," not "Enter your payment information."
+ * - Use the vertical orientation when steps carry descriptions or content of their own.
+ * - Show a step's content on the current step only, so the flow opens one step at a time.
+ * - Below 112px a step, use Compact rather than squeezing the labels: a segmented track with the
+ *   current step named under it. *(In code it collapses on its own.)*
+ * - Set a step's Indicator to Success, Warning or Error to report a status. The track still shows
+ *   progress. *(In code, `status`.)*
+ * - Let people click back to a completed step when they may need to change an answer. *(In code,
+ *   `onStepClick`.)*
+ *
+ * **Don't**
+ *
+ * - Use a stepper for fewer than 3 steps. A heading or a Progress Bar says it more simply.
+ * - Use more than 7 steps. Group related steps or split the flow.
+ * - Use it as navigation between unrelated pages. It is an ordered list of one flow, not a nav
+ *   landmark.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Stepper/CLAUDE.md`.
+ *
+ * @summary where someone is in a sequence of steps
+ */
 const meta = {
   title: 'Components/Stepper',
   component: Stepper,

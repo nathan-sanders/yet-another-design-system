@@ -10,6 +10,43 @@ import { Text } from '../Text'
 const sizes = ['x-small', 'small', 'base', 'large', 'x-large'] as const
 const statuses = ['online', 'offline', 'unavailable'] as const
 
+/**
+ * **Avatar**: a person.
+ *
+ * In this repo, import it from `src/components/Avatar`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/avatar` and import it from
+ * `@/components/Avatar`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Always pass a name so the avatar can show initials if the photo fails to load, and so screen
+ *   readers can announce who it represents.
+ * - Add a status dot when knowing someone's availability matters, like in chat or team views.
+ * - Wrap an Avatar in `Tooltip` when it needs to show its name. There is no built-in tooltip to
+ *   turn off — Astryx's was left out deliberately, and composing one is the whole answer.
+ * - Keep a group to three to five visible avatars when the list is long. There is no `max` prop —
+ *   slice the list yourself and pass the remainder to `AvatarGroup.Overflow`.
+ * - Pass the real hidden count to count so the accessible label matches the visible indicator.
+ * - Use short custom text such as +12 or 99+. The indicator is circular for short counts and grows
+ *   into a pill for wider counts so the number always fits.
+ * - Provide onClick when the overflow opens a member list, popover, or detail view.
+ *
+ * **Don't**
+ *
+ * - Use Avatar for logos, product images, or anything that isn't a person or team. Use an image or
+ *   icon instead.
+ * - Force a square or custom shape. Avatars are always circular to stay consistent across the
+ *   system.
+ * - Don't nest AvatarGroups; use a single group with all avatars.
+ * - Do not use long labels inside the indicator; place longer participant details next to the group
+ *   instead.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Avatar/CLAUDE.md`.
+ *
+ * @summary a person
+ */
 const meta = {
   title: 'Components/Avatar',
   component: Avatar,

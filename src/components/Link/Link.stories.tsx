@@ -21,6 +21,34 @@ const sizes = [
   '9xl',
 ] as const
 
+/**
+ * **Link**: inline and standalone navigation.
+ *
+ * In this repo, import it from `src/components/Link`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/link` and import it from
+ * `@/components/Link`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use a link to navigate and a Button to act. If it changes data, it is not a link.
+ * - Let an inline link inherit the size and weight of the sentence around it, and pin a size only
+ *   when it stands on its own.
+ * - Set External for a link that opens a new tab, so the arrow and the announcement come with it.
+ *
+ * **Don't**
+ *
+ * - Do not write click here or read more. The words in a link are what gets read out of context, so
+ *   they have to say where it goes.
+ * - Do not put an aria-label on a text link. It replaces the visible words, which are already the
+ *   best name the link has.
+ * - Do not dress a button as a link. It loses middle-click, command-click and open in new tab, and
+ *   it announces as a button.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Link/CLAUDE.md`.
+ *
+ * @summary inline and standalone navigation
+ */
 const meta = {
   title: 'Components/Link',
   component: Link,

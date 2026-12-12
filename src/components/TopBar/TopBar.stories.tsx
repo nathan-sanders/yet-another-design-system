@@ -52,13 +52,44 @@ const trailNamed = (label: string) => (
   </Breadcrumbs>
 )
 
-/**
+/*
  * The page header that sits above the content, beside a `SideNav`.
  *
  * Unlike `SideNav` and `TopNav` this draws from the ordinary semantic tokens,
  * not the navigation theme — it is part of the page rather than part of the
  * navigation surface, so it follows light and dark like everything else and the
  * **Nav** toolbar does nothing to it.
+ */
+/**
+ * **TopBar**: the page header beside a SideNav.
+ *
+ * In this repo, import it from `src/components/TopBar`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/top-bar` and import it from
+ * `@/components/TopBar`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Pair it with a Side Navigation. It is the page header that sits above the content, beside the
+ *   rail rather than under another bar.
+ * - Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the
+ *   search a centre to sit in, so the arrangement follows from passing it.
+ * - Keep it to one per page. It is the page's banner, and a page that genuinely needs a second
+ *   wants each one inside its own labelled section.
+ *
+ * **Don't**
+ *
+ * - Do not put it under a Top Navigation. Top Navigation already has a utilities slot for the
+ *   things that would otherwise come here.
+ * - Do not treat it as the navigation. It is a header — the links in it are page chrome, and the
+ *   rail beside it is what a screen reader should find as the nav.
+ * - Do not put a bordered field in the search slot. Ghost is what the file draws: the default
+ *   appearance puts a second rectangle inside the one the bar already has.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/TopBar/CLAUDE.md`.
+ *
+ * @summary the page header beside a SideNav
  */
 const meta = {
   title: 'Components/TopBar',

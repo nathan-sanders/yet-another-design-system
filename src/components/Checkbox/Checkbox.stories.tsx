@@ -17,6 +17,51 @@ const selectedStates = [
   { name: 'Selected', props: { checked: true } },
 ] as const
 
+/**
+ * **Checkbox**: tick one thing on or off.
+ *
+ * In this repo, import it from `src/components/Checkbox`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/checkbox` and import it from
+ * `@/components/Checkbox`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do, for Checkbox**
+ *
+ * - Use it for an intention that a Save button later commits.
+ * - Word the label as the thing being turned on, so the meaning of a tick is obvious without
+ *   reading the state.
+ * - Wrap a set in a Field. Only the Field can carry a message, and it marks every control inside it
+ *   invalid at once.
+ *
+ * **Don't, for Checkbox**
+ *
+ * - Do not use a checkbox for something that takes effect the moment you let go. That is a Switch.
+ * - Do not offer indeterminate as a third thing somebody can pick. It reports the state of the
+ *   boxes underneath it.
+ * - Do not use a lone checkbox where exactly one of several is meant. Radio is for one, checkboxes
+ *   are for any number.
+ *
+ * **Do, for Checkbox Group**
+ *
+ * - Reach for the group whenever the boxes belong together. It owns the array value and the parent
+ *   checkbox's arithmetic.
+ * - Put the question on a Field above the group. The Field names the set; each box keeps its own
+ *   label.
+ * - Pass allValues alongside a select-all option, or the parent cannot tell all from some.
+ *
+ * **Don't, for Checkbox Group**
+ *
+ * - Do not compute the parent's mixed state by hand. The group already does it, and a half-selected
+ *   parent drawing a tick is the usual result.
+ * - Do not run a long list horizontally. Vertical is easier to scan and does not wrap awkwardly.
+ * - Do not use a checkbox group where only one answer is allowed. Radio Group is the shape for
+ *   that.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Checkbox/CLAUDE.md`.
+ *
+ * @summary tick one thing on or off
+ */
 const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
