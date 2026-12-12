@@ -31,3 +31,6 @@ dist-registry
 
 *storybook.log
 storybook-static
+
+# Claude Code: settings.json is shared, settings.local.json is personal
+.claude/settings.local.json

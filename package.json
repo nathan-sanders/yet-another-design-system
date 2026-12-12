@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && npm run apps:build",
+    "typecheck": "tsc -b",
     "lint": "oxlint && npm run lint:tokens",
     "lint:tokens": "vitest --run --project tokens src/styles/golden-rule.test.ts src/styles/tokens.test.ts",
     "test": "vitest --run",
