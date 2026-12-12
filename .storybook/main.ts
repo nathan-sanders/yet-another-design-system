@@ -12,6 +12,14 @@ const config: StorybookConfig = {
     "@storybook/addon-docs",
     "@storybook/addon-mcp"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // The Storybook MCP's `get-documentation` reads props from the components
+  // manifest. Its default reader (react-docgen) failed on 48 of 100 entries —
+  // every file importing tailwind-variants, whose package `exports` it cannot
+  // resolve — so those components went out with no props at all. This reader
+  // uses the TypeScript compiler, finds props on all 90 components, and drops
+  // the inherited DOM attributes. It changes only the manifest: Controls and
+  // the docs pages still use the default reader.
+  "features": { "experimentalReactComponentMeta": true }
 };
 export default config;

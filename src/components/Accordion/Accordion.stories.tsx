@@ -6,6 +6,35 @@ import { Badge } from '../Badge'
 import { Link } from '../Link'
 import { Heading, Text } from '../Text'
 
+/**
+ * **Accordion**: a stack of sections, one open at a time.
+ *
+ * In this repo, import it from `src/components/Accordion`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/accordion` and import it from
+ * `@/components/Accordion`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for detail somebody can choose to read, with a trigger that says what is inside the
+ *   section.
+ * - Set headingLevel to the depth the page is at. A trigger is a heading, and one that skips a
+ *   level is an accessibility failure rather than a matter of taste.
+ * - Turn Container off when the accordion already sits inside something that draws its own frame,
+ *   so the borders do not double up.
+ *
+ * **Don't**
+ *
+ * - Do not hide anything on the main path through a page. A closed panel is not in the document at
+ *   all until somebody opens it.
+ * - Do not nest an accordion inside an accordion. Content with two levels wants a different
+ *   structure.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Accordion/CLAUDE.md`.
+ *
+ * @summary a stack of sections, one open at a time
+ */
 const meta = {
   title: 'Components/Accordion',
   component: Accordion,

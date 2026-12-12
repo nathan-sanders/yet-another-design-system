@@ -35,6 +35,45 @@ function Slide({ n }: { n: number }) {
 
 const slides = [1, 2, 3, 4].map((n) => <Slide key={n} n={n} />)
 
+/**
+ * **Carousel**: a browsable set, one screen at a time.
+ *
+ * In this repo, import it from `src/components/Carousel`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/carousel` and import it from
+ * `@/components/Carousel`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use a carousel when the content is browsable rather than essential. Everything past the first
+ *   item is hidden until somebody moves, and not everybody will.
+ * - Name what is inside — Featured products, Team members — not the component. That name is what a
+ *   screen reader announces alongside the role. In code it is `aria-label`, and the types require
+ *   it.
+ * - Decide whether a slide fills the view or hugs its content. One item per screen is a gallery;
+ *   several narrower ones are a strip, and it is the same component either way. In code that is
+ *   `layout="fill" | "hug"`.
+ * - Reach for wrap-around on a small, cyclable set like a photo gallery, where coming back round to
+ *   the first item feels natural. In code that is `hasLoop`.
+ * - Keep the item width and the gap consistent, so the track reads as a decision rather than as
+ *   content overflowing by accident.
+ *
+ * **Don't**
+ *
+ * - Do not put anything every reader must see behind it. Critical content goes above the fold, not
+ *   one slide to the right.
+ * - Do not advance it on a timer. There is no property for it, and adding one would take the pace
+ *   away from the person reading.
+ * - Do not nest one inside another. Two scrolling tracks fighting for the same arrow keys is not
+ *   navigable from a keyboard.
+ * - Do not turn the pagination off unless something else on the page is doing the pointing. A track
+ *   with no affordance is the carousel people complain about.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Carousel/CLAUDE.md`.
+ *
+ * @summary a browsable set, one screen at a time
+ */
 const meta = {
   title: 'Components/Carousel',
   component: Carousel,

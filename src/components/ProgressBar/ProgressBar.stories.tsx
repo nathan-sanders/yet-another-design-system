@@ -41,6 +41,21 @@ function fillOf(bar: HTMLElement): HTMLElement {
   return indicator
 }
 
+/**
+ * **ProgressBar**: how far along a task is.
+ *
+ * In this repo, import it from `src/components/ProgressBar`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/progress-bar` and import it from
+ * `@/components/ProgressBar`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * No Best practices section in its record yet.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/ProgressBar/CLAUDE.md`.
+ *
+ * @summary how far along a task is
+ */
 const meta = {
   title: 'Components/ProgressBar',
   component: ProgressBar,

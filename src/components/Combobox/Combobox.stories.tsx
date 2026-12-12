@@ -37,6 +37,39 @@ const visibility = [
   { value: 'anyone', label: 'Anyone with the link', description: 'Anyone who has the address' },
 ]
 
+/**
+ * **Combobox**: a long list, filtered by typing.
+ *
+ * In this repo, import it from `src/components/Combobox`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/combobox` and import it from
+ * `@/components/Combobox`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Reach for it when the value must come from a list too long to scroll, and typing is how you
+ *   find it.
+ * - Pass the options as items. Rows written as children are never filtered, so the search would
+ *   silently match nothing.
+ * - Give every row an icon or none. The trigger shows the chosen row's icon, and a list where only
+ *   some rows have one reads as misaligned.
+ * - Use the multi-select shape when several values are chosen: the field becomes the input, and the
+ *   chosen values sit in front of the caret as Tokens.
+ *
+ * **Don't**
+ *
+ * - Do not use it when an answer off the list is still allowed. That is Autocomplete, and it is the
+ *   only difference between them.
+ * - Do not leave the empty state out. A filter that empties the list without saying so looks
+ *   broken.
+ * - Do not color the tokens in the field. A token is a value somebody chose, in the card color;
+ *   something colored that you read is a Badge.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Combobox/CLAUDE.md`.
+ *
+ * @summary a long list, filtered by typing
+ */
 const meta = {
   title: 'Components/Combobox',
   component: Combobox,

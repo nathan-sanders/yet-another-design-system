@@ -32,6 +32,35 @@ const appleItems = apples.map(({ value, label }) => (
   </Select.Item>
 ))
 
+/**
+ * **Select**: one value from a long list.
+ *
+ * In this repo, import it from `src/components/Select`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/select` and import it from
+ * `@/components/Select`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it when the value must come from a list too long to show at once and short enough to
+ *   scroll.
+ * - Order the options the way somebody would look for them, not the way the data arrives.
+ * - Let a Field label it. The trigger draws the value, never the label.
+ * - Give every row an icon or none. The trigger shows the chosen row's icon, and a list where only
+ *   some rows have one reads as misaligned.
+ *
+ * **Don't**
+ *
+ * - Do not use a Select for a list you would have to search. Past scrolling, it is a Combobox.
+ * - Do not use one for two or three options. Radio or a Segmented Control shows them all at once.
+ * - Do not put the label or a real option in the placeholder. It is italic because it is not a
+ *   value anybody chose.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Select/CLAUDE.md`.
+ *
+ * @summary one value from a long list
+ */
 const meta = {
   title: 'Components/Select',
   component: Select,

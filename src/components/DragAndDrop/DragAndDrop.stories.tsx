@@ -43,7 +43,7 @@ import { Token } from '../Token'
 import { cn } from '../../lib/cn'
 import { Text } from '../Text'
 
-/**
+/*
  * The drag foundation: a root, sortable containers and items, the grip you
  * carry an item by, and the handle you resize one with. Mirrors the
  * `↪ Drag and Drop` page (`40005289:447`): `Drag Handle`, `Sortable Item`
@@ -62,6 +62,44 @@ import { Text } from '../Text'
  * writes one, so the keyboard path is the one that can regress unnoticed —
  * and a synthetic pointer drag in a browser runner is flaky in a way that
  * teaches you nothing. `Table.ResizeHandle`'s ruling, kept.
+ */
+/**
+ * **DragAndDrop**: the drag foundation: a root, sortable containers and items, a grip.
+ *
+ * In this repo, import it from `src/components/DragAndDrop`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/drag-and-drop` and import it from
+ * `@/components/DragAndDrop`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Give every item and container a name that says what it is (`label`). The grip is named after it
+ *   and the screen reader reads it; an id is not a name.
+ * - Put the grip beside a clickable card inside the item, never inside it. The item wrapper is what
+ *   lets the two coexist.
+ * - Keep the container state yourself and let the drag report into it: one handler for crossing a
+ *   boundary (`onDragOver`), one for settling (`onDragEnd`), and a snapshot so Escape can put
+ *   everything back.
+ * - Mark a control that must not start a drag — a remove button, a menu trigger — so a press on it
+ *   stays a press (`data-drag-ignore`).
+ * - Give a container that has a limit a `capacity`, and one that can empty a minimum height. A full
+ *   row refuses a fifth block; an emptied row keeps a place to come back to.
+ *
+ * **Don't**
+ *
+ * - Don't make a draggable card a link. A link is natively draggable and the browser's own drag
+ *   wins; use a click action instead (`onClick`, or take responsibility for `draggable={false}`).
+ * - Don't put a ring on the card inside the item. The drop ring belongs on the item wrapper, where
+ *   it cannot fight the card's focus ring.
+ * - Don't reach for the overlay by default. The item itself moves, on the motion tokens; the
+ *   overlay copy (`DragAndDrop.Overlay`) is only for an item carried out of a scroll container.
+ * - Don't reach for this to reorder a short, static list — a move up / move down pair is smaller,
+ *   and a keyboard user does not have to learn a mode.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/DragAndDrop/CLAUDE.md`.
+ *
+ * @summary the drag foundation: a root, sortable containers and items, a grip
  */
 const meta = {
   title: 'Components/DragAndDrop',

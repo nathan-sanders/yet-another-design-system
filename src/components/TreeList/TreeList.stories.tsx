@@ -36,6 +36,42 @@ const files: TreeListItem[] = [
   { id: 'readme', label: 'README.md' },
 ]
 
+/**
+ * **TreeList**: a hierarchy you can fold and walk.
+ *
+ * In this repo, import it from `src/components/TreeList`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/tree-list` and import it from
+ * `@/components/TreeList`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Name the tree: a header people can see, or an aria-label when the name is already on the page.
+ * - Give every row an id that survives re-renders. Expansion, selection and focus are all keyed on
+ *   it.
+ * - Put an href on a row that goes somewhere and an onClick on one that does something. A link row
+ *   is a real link, and Enter follows it.
+ * - Start with the branches people need already open. A tree that opens fully closed is a list of
+ *   folders.
+ * - Keep the start slot to a 16px icon and the end slot to a Badge, so labels line up down the
+ *   column.
+ *
+ * **Don't**
+ *
+ * - Do not use it for a flat list. With no children anywhere it is a list with a chevron column;
+ *   use a plain list.
+ * - Do not use it for site navigation. That is Side Navigation — a landmark with aria-current, not
+ *   a widget with aria-selected.
+ * - Do not nest past four levels. Each one costs 16px, and at 280 wide the labels run out of room.
+ * - Do not put a button in a row's end slot. The row is already a control, and a second one inside
+ *   it can only be reached with the pointer.
+ * - Do not hide the guides to save space. The rails stay either way, so nothing gets narrower.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/TreeList/CLAUDE.md`.
+ *
+ * @summary a hierarchy you can fold and walk
+ */
 const meta = {
   title: 'Components/TreeList',
   component: TreeList,

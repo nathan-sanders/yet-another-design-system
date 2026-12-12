@@ -44,6 +44,33 @@ const tokens = [
   'pagedown',
 ] as const
 
+/**
+ * **Kbd**: a keyboard shortcut.
+ *
+ * In this repo, import it from `src/components/Kbd`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/kbd` and import it from `@/components/Kbd`.
+ * The import lines in the examples below are written by Storybook and name a package that does not
+ * exist.
+ *
+ * **Do**
+ *
+ * - Write the shortcut as one keys string. It splits on the plus and draws one key per keystroke.
+ * - Reach for mod rather than cmd or ctrl. One call site, and it resolves to the right glyph on
+ *   each platform.
+ * - Put it in a menu row's end slot when that row has a shortcut. That is what the slot is for.
+ *
+ * **Don't**
+ *
+ * - Do not use Kbd for code, a file path or a value. It is set in the body face on purpose, because
+ *   a shortcut is not code.
+ * - Do not spell out a modifier the glyph already says. The group is announced as one name, so the
+ *   glyphs never get read out.
+ * - Do not let a shortcut hint be the only way to discover an action.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Kbd/CLAUDE.md`.
+ *
+ * @summary a keyboard shortcut
+ */
 const meta = {
   title: 'Components/Kbd',
   component: Kbd,

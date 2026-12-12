@@ -11,6 +11,34 @@ import { Text } from '../Text'
 const sides = ['top', 'right', 'bottom', 'left'] as const
 const alignments = ['start', 'center', 'end'] as const
 
+/**
+ * **Tooltip**: a label for what you point at.
+ *
+ * In this repo, import it from `src/components/Tooltip`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/tooltip` and import it from
+ * `@/components/Tooltip`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it to describe what somebody is pointing at, in a few words.
+ * - Give an icon-only control its own label as well. A tooltip describes; it never names.
+ * - Share one delay across a toolbar with a Provider, so the second tooltip in a row does not make
+ *   you wait again.
+ *
+ * **Don't**
+ *
+ * - Do not put anything somebody needs in order to finish the task in a tooltip. It cannot be
+ *   reached by touch and it goes away.
+ * - Do not put a link, a button or anything else interactive inside one.
+ * - Do not repeat the label that is already on the control. A tooltip that says what you can
+ *   already read is noise.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Tooltip/CLAUDE.md`.
+ *
+ * @summary a label for what you point at
+ */
 const meta = {
   title: 'Components/Tooltip',
   component: Tooltip,

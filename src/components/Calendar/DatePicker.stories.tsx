@@ -18,6 +18,37 @@ import { Text } from '../Text'
 const JANUARY_2025 = new Date(2025, 0, 1)
 const RANGE: DateRange = [new Date(2025, 0, 12), new Date(2025, 1, 8)]
 
+/**
+ * **DatePicker**: a Calendar in a panel, with presets and a footer.
+ *
+ * In this repo, import it from `src/components/Calendar`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/calendar` and import it from
+ * `@/components/Calendar`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Set `min` and `max` to the window that is actually valid — future dates only for a booking, the
+ *   current quarter for a report.
+ * - Pass a pair to `value` when the user needs a start and an end. Range mode is the value's shape,
+ *   not a prop.
+ * - Use `dateConstraints` for rules a range cannot express — weekends, holidays — and say somewhere
+ *   why those days are unavailable.
+ * - Use `numberOfMonths={2}` when the two ends usually fall in different months, which is most
+ *   booking and travel flows.
+ *
+ * **Don't**
+ *
+ * - Reach for a calendar for a date far from today, like a birth date. A text field is faster for
+ *   open-ended entry; `monthHeader="picker"` only narrows the gap.
+ * - Disable large blocks of dates with no explanation. A user who cannot tell why half the month is
+ *   grey assumes the picker is broken.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Calendar/CLAUDE.md`.
+ *
+ * @summary a Calendar in a panel, with presets and a footer
+ */
 const meta = {
   title: 'Components/DatePicker',
   component: DatePicker,

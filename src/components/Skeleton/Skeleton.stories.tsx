@@ -10,6 +10,39 @@ import { Table } from '../Table'
 const appearances = ['default', 'subtle'] as const
 const sizes = ['sm', 'base', 'lg', 'xl'] as const
 
+/**
+ * **Skeleton**: the shape of content still loading.
+ *
+ * In this repo, import it from `src/components/Skeleton`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/skeleton` and import it from
+ * `@/components/Skeleton`. The import lines in the examples below are written by Storybook and name
+ * a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Match the size and shape of the content it stands in for — a circle for an avatar, one
+ *   `Skeleton.Text` per line at that line's size — so nothing jumps when the content lands.
+ * - Vary the widths of text lines. Real lines are not all the same length, and a stack of identical
+ *   bars reads as a pattern rather than as text.
+ * - Mark the loading region as busy (`aria-busy`) with a visually hidden "Loading…". The skeletons
+ *   themselves are hidden from assistive technology; the region does the announcing.
+ * - Replace the skeleton with the content when it arrives. Swap, never overlay.
+ *
+ * **Don't**
+ *
+ * - Do not use one when the content's dimensions are unknown. A `ProgressBar` with `value={null}`
+ *   is the loading indicator for that.
+ * - Do not combine it with a progress indicator on the same content area. Pick one loading pattern.
+ * - Do not show skeletons indefinitely. If loading fails or drags on, show an error or an empty
+ *   state instead.
+ * - Do not use `inverse` on a plain surface. It is the white fill for an emphasized background, and
+ *   on the canvas it disappears.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Skeleton/CLAUDE.md`.
+ *
+ * @summary the shape of content still loading
+ */
 const meta = {
   title: 'Components/Skeleton',
   component: Skeleton,

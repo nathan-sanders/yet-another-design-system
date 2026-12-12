@@ -5,6 +5,33 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button'
 import { AlertDialog } from './AlertDialog'
 
+/**
+ * **AlertDialog**: confirm something you cannot undo.
+ *
+ * In this repo, import it from `src/components/AlertDialog`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/alert-dialog` and import it from
+ * `@/components/AlertDialog`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Make the action label say what will happen. “Delete project” is better than “OK” or “Confirm”.
+ * - Say what the consequence is in the description, so the choice is made with the facts in front
+ *   of it.
+ * - Keep Cancel as the focused option. It is what a Return key presses the moment the dialog opens.
+ *
+ * **Don't**
+ *
+ * - Do not use an alert dialog for anything that is not destructive. A plain Dialog is the right
+ *   shape.
+ * - Do not lean on the red alone to signal danger. Somebody who cannot see it still has to know.
+ * - Do not close the dialog before the work finishes. Hold it open while the action runs.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/AlertDialog/CLAUDE.md`.
+ *
+ * @summary confirm something you cannot undo
+ */
 const meta = {
   title: 'Components/AlertDialog',
   component: AlertDialog,

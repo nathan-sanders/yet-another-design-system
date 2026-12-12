@@ -192,7 +192,7 @@ function Details({ children }: { children?: React.ReactNode }) {
   )
 }
 
-/**
+/*
  * A region beside the page that **pushes** the page over to make room, where
  * a `Drawer` slides over it. Non-modal: it is an `<aside>` — a landmark next
  * to the `<main>` — with no scrim and no focus trap, so the user works in
@@ -201,6 +201,37 @@ function Details({ children }: { children?: React.ReactNode }) {
  *
  * Every story fills the viewport, the AppShell stories' way: the shell is
  * `h-dvh` and the global decorator's padding is off.
+ */
+/**
+ * **Panel**: a region beside the page that pushes it over.
+ *
+ * In this repo, import it from `src/components/Panel`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/panel` and import it from
+ * `@/components/Panel`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Reach for a Panel when the user works in it *and* the page at the same time — details beside a
+ *   list, a chat beside a document. If the page should wait, it is a Drawer.
+ * - Write it after the Page for `side="right"`, before it for `side="left"`: where it is in the DOM
+ *   is where it lands, on a desktop and on a phone.
+ * - Give the shell a `MobileNav` when the app has a phone layout; the panel stacks under the page
+ *   and above the bar on its own.
+ * - Give it an `aria-label` that says what it holds — it names the landmark and the resize handle.
+ * - Open a follow-up step as a Panel written inside the first one; it stacks over its parent, 12px
+ *   in, and the page moves over by the same 12. The edge that peeks out is a way back.
+ *
+ * **Don't**
+ *
+ * - Do not put a second scrolling region inside `Panel.Body`; the body is the scroll region.
+ * - Do not open it with `defaultOpen` and expect focus to move; a panel that starts open takes
+ *   nothing from the page.
+ * - Do not write your own breakpoint around it; the shell owns the one line.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Panel/CLAUDE.md`.
+ *
+ * @summary a region beside the page that pushes it over
  */
 const meta = {
   title: 'Components/Panel',

@@ -10,6 +10,36 @@ import { Heading, Text } from '../Text'
 
 const sizes = ['small', 'default', 'large'] as const
 
+/**
+ * **InputGroup**: a line of free text with attachments.
+ *
+ * In this repo, import it from `src/components/Input`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/input` and import it from
+ * `@/components/Input`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it when something has to travel with the field: a leading icon, a unit, a button that acts
+ *   on what was typed.
+ * - Put a single glyph inline and a row of actions on its own line. The two are separate decisions
+ *   per addon, not one switch.
+ * - Disable a button inside an addon yourself. The group's fade stops pointers on the box but does
+ *   not reach arbitrary children.
+ *
+ * **Don't**
+ *
+ * - Do not fill both ends with controls. A field with something attached at every edge stops
+ *   reading as a field.
+ * - Do not put the label in an addon. Field owns the label, and these two are the control and
+ *   nothing else.
+ * - Do not let an icon be the only thing naming the field. An icon is an affordance, not an
+ *   accessible name.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Input/CLAUDE.md`.
+ *
+ * @summary a line of free text with attachments
+ */
 const meta = {
   title: 'Components/InputGroup',
   component: InputGroup,

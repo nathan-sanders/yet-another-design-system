@@ -9,6 +9,38 @@ import { Switch } from '../Switch'
 import { Field } from './Field'
 import { Heading, Text } from '../Text'
 
+/**
+ * **Field**: label, sub-label, validation.
+ *
+ * In this repo, import it from `src/components/Field`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/field` and import it from
+ * `@/components/Field`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Wrap every form control in a Field, so the label, the sub-label and the message are wired to it
+ *   without anybody writing an id.
+ * - Let the Field carry validity. Marking it invalid reaches the control inside and colors its own
+ *   border.
+ * - Use the sub-label for what somebody needs before they answer, not for what they get told
+ *   afterwards.
+ * - Put `name` on the Field when it is inside a Form. Every control reads it from there, and a
+ *   Checkbox Group is only reachable that way.
+ *
+ * **Don't**
+ *
+ * - Do not use the placeholder as the label. It goes the moment somebody types, and it is italic
+ *   because it is not something they entered.
+ * - Do not add a second label to a Checkbox, Radio or Switch. Their own label is what makes the
+ *   text clickable; the Field names the set above them.
+ * - Do not show a red message beside a neutral border. A message implies the field is invalid, and
+ *   it should be marked as such.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Field/CLAUDE.md`.
+ *
+ * @summary label, sub-label, validation
+ */
 const meta = {
   title: 'Components/Field',
   component: Field,

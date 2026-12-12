@@ -57,6 +57,43 @@ function Items({ items }: { items: readonly QuestionnaireItemDefinition[] }) {
   ))
 }
 
+/**
+ * **Questionnaire**: an assistant asking before it acts, one question at a time.
+ *
+ * In this repo, import it from `src/components/Questionnaire`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/questionnaire` and import it from
+ * `@/components/Questionnaire`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Ask one thing per question, and keep it to between two and seven answers.
+ * - Use multi select (`multiple`) when more than one answer can be true at once. The rows become
+ *   boxes and the answer becomes a list.
+ * - Add the free-text field only where "something else" is a real answer, and give it a label
+ *   (`aria-label`) that says what an answer typed there is.
+ * - Leave a question optional (`required` off) when it may honestly go unanswered. That is what
+ *   gives it a Skip.
+ * - Put it in the assistant's own turn, filling the message (`layout="fill"`), so the answers read
+ *   as part of the conversation.
+ * - Once it is answered, put the recap (`Questionnaire.Recap`) where the form was, in the same
+ *   turn. The log keeps the answers, not a dead form.
+ *
+ * **Don't**
+ *
+ * - Do not use it for one question with no follow-up. That is a Radio or a Checkbox under a Field,
+ *   and it does not need a footer.
+ * - Do not turn shortcuts off where a keyboard is expected. They are the fastest way through, and
+ *   they never advance on their own.
+ * - Do not put a second form inside it, or it inside another form. The root is the form.
+ * - Do not read the answers off the rows. The submitted answers (`onAnswers`) already have them,
+ *   lists and all.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Questionnaire/CLAUDE.md`.
+ *
+ * @summary an assistant asking before it acts, one question at a time
+ */
 const meta = {
   title: 'Components/Questionnaire',
   component: Questionnaire,

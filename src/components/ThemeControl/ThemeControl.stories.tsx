@@ -4,12 +4,43 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ThemeControl, type Theme } from './ThemeControl'
 import { Text } from '../Text'
 
-/**
+/*
  * The button that switches between the light and dark themes.
  *
  * It reports the intent and stops — no `classList.toggle`, no `localStorage`.
  * The theme usually has to survive a reload and sync with a user setting, and
  * those are the application's decisions. See `Wired` for the three lines.
+ */
+/**
+ * **ThemeControl**: the light/dark switch.
+ *
+ * In this repo, import it from `src/components/ThemeControl`, relative to the importing file. In
+ * another project, install it with `npx shadcn@latest add @yads/theme-control` and import it from
+ * `@/components/ThemeControl`. The import lines in the examples below are written by Storybook and
+ * name a package that does not exist.
+ *
+ * **Do**
+ *
+ * - Wire it up. Out of the box it changes its own icon and nothing else, and the three lines that
+ *   add the class and remember the choice belong where the rest of the app's state lives.
+ * - Put it where the app-level controls already are — a side rail's utilities, or a top bar's
+ *   actions.
+ * - Trust the direction. The icon is the theme you would get rather than the one you are in, and
+ *   the accessible name says so out loud so nobody has to infer it from a glyph.
+ *
+ * **Don't**
+ *
+ * - Do not expect it to change the theme by itself. It never touches the document — no class
+ *   toggle, no storage, no media listener — because the application owns all three.
+ * - Do not add a system option here. Three states are a Segmented Control or a Select, not one
+ *   button.
+ * - Do not reach for a Switch, and do not add aria-pressed. Neither theme is on, so both would
+ *   announce an off state that does not exist.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/ThemeControl/CLAUDE.md`.
+ *
+ * @summary the light/dark switch
  */
 const meta = {
   title: 'Components/ThemeControl',

@@ -21,6 +21,32 @@ import { Text } from '../Text'
 const sizes = ['default', 'small'] as const
 const radii = ['md', 'sm'] as const
 
+/**
+ * **Token**: one chosen value as a pill.
+ *
+ * In this repo, import it from `src/components/Token`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/token` and import it from
+ * `@/components/Token`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it for one piece of data somebody chose: a tag, an active filter, a recipient.
+ * - Give it a remove button when the choice can be taken back. That is what most tokens are for.
+ * - Keep the label short. The pill is 20 or 24px tall and it does not grow to hold a sentence.
+ *
+ * **Don't**
+ *
+ * - Do not use a Token for status. Something colored that you read is a Badge; a value you chose
+ *   and can take back is this.
+ * - Do not color tokens individually to mean something. They are all the card color on purpose.
+ * - Do not put a Badge in a small token's end slot. It is taller than the pill, and it makes the
+ *   field around it grow.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Token/CLAUDE.md`.
+ *
+ * @summary one chosen value as a pill
+ */
 const meta = {
   title: 'Components/Token',
   component: Token,

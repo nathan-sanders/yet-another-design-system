@@ -28,6 +28,7 @@ export const OUT = 'docs/component-index.md'
 
 type Entry = { name: string; purpose: string }
 type DontGroup = { part: string | null; items: string[] }
+export type PracticeGroup = { part: string | null; dos: string[]; donts: string[] }
 type Folder = {
   folder: string
   entries: Entry[]
@@ -47,43 +48,54 @@ export function readTable(markdown: string): { folder: string; entry: Entry }[] 
 }
 
 /**
- * The Don'ts of a record's `## Best practices` section, grouped by its `###`
- * part headings when it has them (Checkbox and Checkbox Group share a record).
- * Two spellings are read: a `**Don't**` label over a bullet list, and Calendar's
- * `| **Don't** | text |` table rows. Returns null when there is no section.
+ * The Do's and Don'ts of a record's `## Best practices` section, grouped by its
+ * `###` part headings when it has them (Checkbox and Checkbox Group share a
+ * record). Two spellings are read: a `**Do**` or `**Don't**` label over a bullet
+ * list, and Calendar's `| **Don't** | text |` table rows. Returns null when there
+ * is no section.
  */
-export function readDonts(record: string): DontGroup[] | null {
+export function readPractices(record: string): PracticeGroup[] | null {
   const section = /^## Best practices\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(record)
   if (!section) return null
-  const groups: DontGroup[] = []
+  const groups: PracticeGroup[] = []
   let part: string | null = null
-  let inDonts = false
-  const add = (text: string) => {
+  let list: 'dos' | 'donts' | null = null
+  let last: { items: string[] } | null = null
+  const add = (which: 'dos' | 'donts', text: string) => {
     let g = groups.find((x) => x.part === part)
-    if (!g) groups.push((g = { part, items: [] }))
-    g.items.push(text)
+    if (!g) groups.push((g = { part, dos: [], donts: [] }))
+    g[which].push(text)
+    last = { items: g[which] }
   }
   for (const line of section[1].split('\n')) {
     const heading = /^### (.+)/.exec(line)
     if (heading) {
       part = heading[1].trim()
-      inDonts = false
+      list = null
       continue
     }
-    const row = /^\| \*\*Don['’]t\*\* \| (.+?) \|\s*$/.exec(line)
+    const row = /^\| \*\*(Do|Don['’]t)\*\* \| (.+?) \|\s*$/.exec(line)
     if (row) {
-      add(row[1].trim())
+      add(row[1] === 'Do' ? 'dos' : 'donts', row[2].trim())
       continue
     }
-    if (/^\*\*Don['’]t\*\*\s*$/.test(line)) inDonts = true
-    else if (/^\*\*[^*]+\*\*\s*$/.test(line)) inDonts = false
-    else if (inDonts && line.startsWith('- ')) add(line.slice(2).trim())
-    else if (inDonts && /^ {2,}\S/.test(line) && groups.length) {
-      const items = groups[groups.length - 1].items
+    if (/^\*\*Do\*\*\s*$/.test(line)) list = 'dos'
+    else if (/^\*\*Don['’]t\*\*\s*$/.test(line)) list = 'donts'
+    else if (/^\*\*[^*]+\*\*\s*$/.test(line)) list = null
+    else if (list && line.startsWith('- ')) add(list, line.slice(2).trim())
+    else if (list && /^ {2,}\S/.test(line) && last) {
+      const items = (last as { items: string[] }).items
       items[items.length - 1] += ' ' + line.trim()
     }
   }
   return groups
+}
+
+/** The Don'ts alone, which are what the index carries. */
+export function readDonts(record: string): DontGroup[] | null {
+  const practices = readPractices(record)
+  if (!practices) return null
+  return practices.filter((g) => g.donts.length).map((g) => ({ part: g.part, items: g.donts }))
 }
 
 /** A component in the data-viz family builds on Chart, whose record holds the family's rules. */

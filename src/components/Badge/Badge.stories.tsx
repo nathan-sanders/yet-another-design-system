@@ -25,6 +25,33 @@ const colors = [
   'rose',
 ] as const
 
+/**
+ * **Badge**: a status label.
+ *
+ * In this repo, import it from `src/components/Badge`, relative to the importing file. In another
+ * project, install it with `npx shadcn@latest add @yads/badge` and import it from
+ * `@/components/Badge`. The import lines in the examples below are written by Storybook and name a
+ * package that does not exist.
+ *
+ * **Do**
+ *
+ * - Use it to label a status somebody reads: a state, a category, a stage.
+ * - Keep the label to a word or two. It is one 20px line and it does not wrap gracefully.
+ * - Use the same hue for the same meaning everywhere, and let the word carry the meaning too.
+ *
+ * **Don't**
+ *
+ * - Do not make a badge a hit target. It has no hover, focus or disabled state and renders as a
+ *   span; a value somebody chose and can take back is a Token.
+ * - Do not lean on the color alone. Somebody who cannot see it still has to know what the badge
+ *   says.
+ * - Do not line several colored badges up as a filter row. Past two or three they stop reading as
+ *   status.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Badge/CLAUDE.md`.
+ *
+ * @summary a status label
+ */
 const meta = {
   title: 'Components/Badge',
   component: Badge,
