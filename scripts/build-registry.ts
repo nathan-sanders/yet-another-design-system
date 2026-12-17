@@ -21,7 +21,7 @@ import ts from 'typescript'
 /** The namespace the docs tell people to register in their components.json. */
 export const NAMESPACE = '@yads'
 
-const HOMEPAGE = 'https://nathan-sanders.github.io/yet-another-design-system/'
+const HOMEPAGE = 'https://yet-ds.com/'
 
 /**
  * Packages a person's app already has. React is the host, not a dependency of

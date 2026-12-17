@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "yads",
-  "homepage": "https://nathan-sanders.github.io/yet-another-design-system/",
+  "homepage": "https://yet-ds.com/",
   "items": [
     {
       "name": "theme",
