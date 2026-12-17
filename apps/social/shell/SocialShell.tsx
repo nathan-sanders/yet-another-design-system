@@ -45,7 +45,7 @@ import { ShellContext, type ShellPanel, type ShellState } from './ShellContext'
  * the 384-wide panel when one is open (`40005911:33082`).
  *
  * `contained`, because the file draws the page as a bordered white panel with
- * the rail flush on the canvas — AppShell's Example 2. That mode reads best on
+ * the rail flush on the canvas — AppShell's Example 2. That page style reads best on
  * the `canvas` nav theme, which `main.tsx` writes on `<html>` before the first
  * paint.
  */
@@ -254,7 +254,7 @@ export function SocialShell() {
   return (
     <ShellContext.Provider value={shell}>
       <YakChatContext.Provider value={yakChat}>
-        <AppShell mode="contained">
+        <AppShell page="contained">
           <SideNav
             aria-label="Main"
             logo={<HomeLogo />}

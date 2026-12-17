@@ -643,7 +643,7 @@ the one the file shows.
 
 **`AppShell` owns it now** (2026-09-17; see `src/components/AppShell/CLAUDE.md`). One thing about
 that reaches into this folder: both bars read `AppShellContext` for their `floating` default —
-lifted in the shell's `floating` mode, flush in `contained` and whenever the shell's frame is off. An
+lifted in the shell's `floating` page, flush in `contained` and whenever the shell's frame is off. An
 explicit `floating` still wins, and a bar outside a shell is flush, bar `MobileNav`. The shell can tell
 the bar what it sits in where the bar cannot find out for itself, which is the Avatar `surface`
 exception seen from the ancestor's side.

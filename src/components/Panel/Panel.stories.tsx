@@ -274,7 +274,7 @@ function Shell({
   defaultOpen = false,
   resizable = false,
   side = 'right',
-  mode,
+  page,
   frame,
   floating,
   phone = false,
@@ -283,7 +283,7 @@ function Shell({
   defaultOpen?: boolean
   resizable?: boolean
   side?: 'right' | 'left'
-  mode?: 'floating' | 'contained'
+  page?: 'floating' | 'contained'
   frame?: boolean
   floating?: boolean
   phone?: boolean
@@ -304,7 +304,7 @@ function Shell({
     </Panel>
   )
   return (
-    <AppShell id="shell" mode={mode} frame={frame}>
+    <AppShell id="shell" page={page} frame={frame}>
       <Rail />
       {side === 'left' && panel}
       <Page open={open} onOpenChange={setOpen} />
@@ -488,12 +488,12 @@ export const LeftKeyboard: Story = {
 
 /**
  * The floating shell: the panel takes its shadow from the shell the way the
- * rail does, so a caller who wrote `mode="floating"` gets a lifted card
+ * rail does, so a caller who wrote `page="floating"` gets a lifted card
  * without saying so twice. An explicit `floating={false}` still wins.
  */
 export const Floating: Story = {
   globals: { navTheme: 'neutral-inverse' },
-  render: () => <Shell defaultOpen mode="floating" />,
+  render: () => <Shell defaultOpen page="floating" />,
   play: async ({ canvasElement }) => {
     const { card } = measure(canvasElement)
     const style = getComputedStyle(card()!)
@@ -510,7 +510,7 @@ export const Floating: Story = {
 export const FloatingOverridden: Story = {
   name: 'Floating, overridden',
   globals: { navTheme: 'neutral-inverse' },
-  render: () => <Shell defaultOpen mode="floating" floating={false} />,
+  render: () => <Shell defaultOpen page="floating" floating={false} />,
   play: async ({ canvasElement }) => {
     const { card } = measure(canvasElement)
     await expect(getComputedStyle(card()!).boxShadow).toBe('none')
@@ -528,7 +528,7 @@ function ContainedShell() {
   const [open, setOpen] = useState(false)
   const moreRef = useRef<HTMLButtonElement>(null)
   return (
-    <AppShell id="shell" mode="contained">
+    <AppShell id="shell" page="contained">
       <Rail />
       <AppShell.Page>
         <TopBar
