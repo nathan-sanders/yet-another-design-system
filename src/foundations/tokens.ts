@@ -41,7 +41,13 @@ function parseBlocks(css: string): Block[] {
     // Statements before the block (@import, @custom-variant) end in `;` —
     // the selector is whatever follows the last one.
     const head = clean.slice(i, open)
-    const selector = head.slice(head.lastIndexOf(';') + 1).trim()
+    // A selector list keys on its first entry: `:root[data-neutral="taupe"],
+    // [data-neutral="taupe"]` is the taupe ramp, `:root, [data-neutral]` the
+    // light semantic block. The other entries only widen where it applies.
+    const selector = head
+      .slice(head.lastIndexOf(';') + 1)
+      .split(',')[0]
+      .trim()
     let depth = 1
     let j = open + 1
     while (j < clean.length && depth > 0) {
@@ -65,11 +71,15 @@ function block(match: (b: Block) => boolean): Decl[] {
 const THEME = block((b) => b.selector === '@theme')
 
 /** The theme-aware tiers. Light lives on the `:root` that defines the surfaces. */
-const LIGHT = block((b) => b.selector === ':root' && b.decls.some((d) => d.name === '--surface-canvas'))
+const LIGHT = block(
+  (b) => b.selector === ':root' && b.decls.some((d) => d.name === '--surface-canvas'),
+)
 const DARK = block((b) => b.selector === '.dark')
 
 /** Tokens Tailwind already generates utilities for; kept for reference only. */
-const REFERENCE = block((b) => b.selector === ':root' && b.decls.some((d) => d.name === '--opacity-50'))
+const REFERENCE = block(
+  (b) => b.selector === ':root' && b.decls.some((d) => d.name === '--opacity-50'),
+)
 
 function pick(decls: Decl[], re: RegExp): Decl[] {
   return decls.filter((d) => re.test(d.name))
@@ -115,8 +125,9 @@ export const chromaticRamps = ramps.filter((r) => !swappableNeutrals.includes(r.
 export const neutralRamps = ramps.filter((r) => swappableNeutrals.includes(r.name))
 
 /** The eleven steps of the indirection tier, `--neutral-50` … `--neutral-950`. */
-export const neutralSteps: string[] = block((b) => b.selector === ':root[data-neutral="stone"]')
-  .map((d) => d.name.slice('--neutral-'.length))
+export const neutralSteps: string[] = block(
+  (b) => b.selector === ':root[data-neutral="stone"]',
+).map((d) => d.name.slice('--neutral-'.length))
 
 /* ---------------------------------------------------------------- semantic */
 
@@ -233,8 +244,8 @@ export function primaryMode(mode: string): Map<string, string> {
 }
 
 /** The semantic tokens the switch moves — the ones a themed section declares again. */
-export const primaryTokens: string[] = block((b) => b.selector === '[data-primary-theme]').map((d) =>
-  d.name.slice(2),
+export const primaryTokens: string[] = block((b) => b.selector === '[data-primary-theme]').map(
+  (d) => d.name.slice(2),
 )
 
 /* -------------------------------------------------------------- dimensions */
@@ -321,8 +332,9 @@ const PRIMITIVE_BY_NAME = new Map(
  * what makes the Theme and Neutral switches move these pages.
  */
 export function paint(value: string): string {
-  return value.replace(/var\((--color-[\w-]+)\)/g, (whole, name: string) =>
-    PRIMITIVE_BY_NAME.get(name) ?? whole,
+  return value.replace(
+    /var\((--color-[\w-]+)\)/g,
+    (whole, name: string) => PRIMITIVE_BY_NAME.get(name) ?? whole,
   )
 }
 

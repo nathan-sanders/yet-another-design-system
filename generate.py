@@ -558,7 +558,7 @@ def neutral_block(selector, scale):
 neutral_lines = neutral_block(":root", NEUTRAL_SCALES[0])
 for scale in NEUTRAL_SCALES:
     neutral_lines.append("")
-    neutral_lines += neutral_block(f':root[data-neutral="{scale}"]', scale)
+    neutral_lines += neutral_block(f':root[data-neutral="{scale}"],\n[data-neutral="{scale}"]', scale)
 
 # ---- 1c. the primary theme tier ----
 def primary_block(selector, mode):
@@ -643,7 +643,7 @@ def radius_block(selector, mode):
 radius_lines = radius_block(":root", RADIUS_MODES[0])
 for mode in RADIUS_MODES:
     radius_lines.append("")
-    radius_lines += radius_block(f':root[data-radius="{mode}"]', mode)
+    radius_lines += radius_block(f':root[data-radius="{mode}"],\n[data-radius="{mode}"]', mode)
 
 radius_theme_lines = [f"  --radius-{slug(r['n'])}: var(--shape-{slug(r['n'])});" for r in radii]
 
@@ -676,7 +676,9 @@ out.append("/*    Deliberately NOT in @theme: there it would generate bg-neutral
 out.append("/*    shadow the real Neutral primitive scale's utilities. The tier is an       */")
 out.append("/*    indirection for the semantic layer, not a palette anyone paints with.     */")
 out.append("/*    :root[data-neutral=…] is (0,2,0) so it beats bare :root whatever the      */")
-out.append("/*    source order — both land on the same <html> element.                      */")
+out.append("/*    source order — both land on the same <html> element. The bare          */")
+out.append("/*    [data-neutral=…] lets one section carry its own ramp, as a Figma frame   */")
+out.append("/*    can carry its own mode; section 2 is declared again there to follow it.  */")
 out += neutral_lines
 out.append("")
 out.append("/* ---- 1c. The primary theme. Ten values across %d modes, switched by ---- */" % len(PRIMARY_MODES))
@@ -696,11 +698,19 @@ out.append("/*    Figma plan (Professional) caps a collection at ten modes.     
 out += primary_lines
 out.append("")
 out.append("/* ---- 2. Semantic tokens (theme-aware). Light is default; .dark overrides. ---- */")
-out.append(":root {")
+out.append("/*    Declared again on any element with data-neutral, because a custom       */")
+out.append("/*    property resolves on the element that declares it: without this, a     */")
+out.append("/*    section's ramp would move --neutral-* and nothing painted with it.      */")
+out.append("/*    .dark [data-neutral] is (0,2,0), so a ramp inside a dark page stays     */")
+out.append("/*    dark; .dark[data-neutral] covers both on one element.                   */")
+out.append(":root,")
+out.append("[data-neutral] {")
 out += light_lines
 out.append("}")
 out.append("")
-out.append(".dark {")
+out.append(".dark,")
+out.append(".dark[data-neutral],")
+out.append(".dark [data-neutral] {")
 out += dark_lines
 out.append("}")
 out.append("")
@@ -737,7 +747,9 @@ out += nav_lines
 out.append("")
 out.append("/* ---- 2c. The radius roles. Eight corner radii across %d modes, switched by ---- */" % len(RADIUS_MODES))
 out.append("/*     one attribute: <html data-radius=\"soft\">. Default is the default, and   */")
-out.append("/*     also has its own block so the attribute is never a lie.                 */")
+out.append("/*     also has its own block so the attribute is never a lie. It works on a   */")
+out.append("/*     section too: the roles are declared right here and the utilities read   */")
+out.append("/*     them inline, so the element that carries the attribute re-rounds.       */")
 out.append("/*                                                                              */")
 out.append("/*     A component rounds with a role (rounded-button, rounded-container-outer) */")
 out.append("/*     wherever Figma binds one, and with a primitive step only where Figma     */")
