@@ -178,7 +178,7 @@ export function ProjectShell() {
   return (
     <ShellContext.Provider value={shell}>
       <YakChatContext.Provider value={yakChat}>
-        <AppShell mode="contained">
+        <AppShell page="contained">
           <SideNav
             aria-label="Main"
             logo={<HomeLogo />}

@@ -16,7 +16,7 @@ export type {
   AppShellProps,
   AppShellPageProps,
   AppShellContentProps,
-  AppShellMode,
+  AppShellPageStyle,
   AppShellNavigation,
 } from './components/AppShell'
 

@@ -185,7 +185,7 @@ export interface PanelProps extends Omit<
   headingLevel?: PanelHeadingLevel
   /**
    * Lift the card off the canvas with the low drop shadow — ContentBlock's
-   * `Floating`. Defaults to the shell's mode: lifted in a floating framed
+   * `Floating`. Defaults to the shell's `page`: lifted in a floating framed
    * shell, flush otherwise.
    */
   floating?: boolean
@@ -240,7 +240,7 @@ export function Panel({
   // The stack is one region, so every level is on the root's side.
   const side = nested ? stack.side : sideProp
   // The nav's rule: the shell states the fact once, an explicit prop wins.
-  const floating = floatingProp ?? (shell ? shell.mode === 'floating' && shell.frame : false)
+  const floating = floatingProp ?? (shell ? shell.page === 'floating' && shell.frame : false)
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const open = openProp ?? uncontrolledOpen
