@@ -270,15 +270,15 @@ function AgentsCard(placed: Placed) {
  * edge, so the card crops it on both sides.
  */
 const SCREENS: readonly { src: string; x: number; y: number; phone?: boolean }[] = [
-  { src: 'app-1.jpg', x: 0, y: 0 },
-  { src: 'app-7.jpg', x: 288, y: 0, phone: true },
-  { src: 'app-6.jpg', x: 396, y: 0 },
-  { src: 'app-9.jpg', x: 0, y: 210, phone: true },
-  { src: 'app-4.jpg', x: 107.25, y: 210 },
-  { src: 'app-2.jpg', x: 396, y: 210 },
-  { src: 'app-3.jpg', x: 0, y: 420 },
-  { src: 'app-8.jpg', x: 288, y: 420, phone: true },
-  { src: 'app-5.jpg', x: 396, y: 420 },
+  { src: 'app-1.png', x: 0, y: 0 },
+  { src: 'app-7.png', x: 288, y: 0, phone: true },
+  { src: 'app-6.png', x: 396, y: 0 },
+  { src: 'app-9.png', x: 0, y: 210, phone: true },
+  { src: 'app-4.png', x: 107.25, y: 210 },
+  { src: 'app-2.png', x: 396, y: 210 },
+  { src: 'app-3.png', x: 0, y: 420 },
+  { src: 'app-8.png', x: 288, y: 420, phone: true },
+  { src: 'app-5.png', x: 396, y: 420 },
 ]
 
 function DemoCard(placed: Placed) {
@@ -332,7 +332,7 @@ function ThemingCard(placed: Placed) {
       />
       <div className="flex w-full items-end gap-4 group-data-narrow/bento:flex-col group-data-narrow/bento:items-start">
         <img
-          src="/home/theme.jpg"
+          src="/home/theme.png"
           alt="Yet Social in a purple theme: a floating purple nav, rounded corners, light mode and the gray neutral."
           loading="lazy"
           className="aspect-[3008/2176] min-w-0 flex-1 group-data-narrow/bento:w-full"

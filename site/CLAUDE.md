@@ -58,7 +58,8 @@ Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
 - `Bento.tsx` — the Figma `Bento` frame drawn at 1158 × 1072 and scaled to the page; three cards
   start as a small tilted deck and spread into the grid. Under 720px it is a plain stack. Colors
   are the `decorative-*` tokens, which also follow dark mode. Images in `public/home/`, from the
-  frame, at 2x.
+  frame, at 2x, **as PNG**: the screenshots have transparent rounded corners and shadows, which a
+  JPG fills with white.
 - `motion.ts` — the pieces both share. **The shell's `<main>` scrolls, not the window**, so scroll
   listeners, viewport height and IntersectionObserver roots all go through `useShellScroll()`.
   Transforms are written straight to the DOM each frame, never through React state. The bento
