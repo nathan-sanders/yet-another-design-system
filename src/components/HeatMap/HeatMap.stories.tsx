@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { HeatMap } from './HeatMap'
 import { heatMapData } from '../Chart/sample-data'
@@ -54,6 +55,7 @@ const meta = {
   argTypes: {
     scale: { control: 'inline-radio', options: ['a', 'b', 'c'] },
     cellHeight: { control: { type: 'range', min: 16, max: 56, step: 4 } },
+    columnLabelEvery: { control: { type: 'number', min: 1, max: 12, step: 1 } },
   },
   args: {
     rows: DATA.rows,
@@ -126,5 +128,77 @@ export const SmallGrid: Story = {
     valueLabel: 'Revenue',
     cellHeight: 48,
     legend: { start: 'Quiet', end: 'Busy' },
+  },
+}
+
+/**
+ * Twenty-four hours in a card, labeled every fourth hour.
+ *
+ * At this width a column is about 12px, so labeling all 24 cut each one to its
+ * cell and the axis read "1, 1, 1, 2…". `columnLabelEvery={4}` draws 12AM, 4, 8,
+ * 12PM, 4, 8, as Figma's narrow card does, each centered on its own column and
+ * free to run past it into the unlabeled ones beside it.
+ *
+ * The other 18 names are not gone: hover the 1am column and the tooltip still
+ * says "1", and the hidden table keeps every column. The rule under the grid is
+ * Figma's baseline, drawn at every width.
+ */
+export const EveryFourthHour: Story = {
+  args: {
+    label: 'Engagement by day of the week and hour of the day',
+    valueLabel: 'Engagements',
+    cellHeight: 34,
+    columnLabelEvery: 4,
+    legend: { start: 'Fewer', end: 'More' },
+  },
+  parameters: { surfaceWidth: 'w-96' },
+  play: async ({ canvasElement, step }) => {
+    const grid = canvasElement.querySelector<HTMLElement>('[data-testid="heat-map-grid"]')!
+    const strip = canvasElement.querySelector<HTMLElement>(
+      '[data-testid="heat-map-column-labels"]',
+    )!
+
+    await step('every fourth column is labeled, in full', async () => {
+      const drawn = [...strip.querySelectorAll<HTMLElement>(':scope > span > span')]
+      await expect(drawn.map((label) => label.textContent)).toEqual([
+        '12AM',
+        '4',
+        '8',
+        '12PM',
+        '4',
+        '8',
+      ])
+      // Untruncated: the label is wider than its ~12px column and not clipped to it.
+      const twelve = drawn[0]!
+      await expect(twelve.getBoundingClientRect().width).toBeGreaterThan(
+        twelve.parentElement!.getBoundingClientRect().width,
+      )
+      await expect(getComputedStyle(twelve).textOverflow).not.toBe('ellipsis')
+    })
+
+    await step('each label is centered on its column', async () => {
+      const cells = [...strip.children] as HTMLElement[]
+      for (const c of [0, 4, 8, 12, 16, 20]) {
+        const cell = cells[c]!.getBoundingClientRect()
+        const label = cells[c]!.firstElementChild!.getBoundingClientRect()
+        await expect(
+          Math.abs(label.left + label.width / 2 - (cell.left + cell.width / 2)),
+        ).toBeLessThan(1)
+      }
+    })
+
+    await step("the tooltip keeps an unlabeled column's name", async () => {
+      // Row 2 (Tue), hour 10: the sample data's busiest stretch, never empty.
+      const cell = grid.children[2 * 24 + 10] as HTMLElement
+      await userEvent.hover(cell)
+      await waitFor(() => expect(grid).toHaveTextContent('Tue · 10'))
+    })
+
+    await step('a baseline rule sits under the grid', async () => {
+      const style = getComputedStyle(grid)
+      await expect(style.borderBottomWidth).toBe('1px')
+      await expect(style.borderBottomStyle).toBe('solid')
+      await expect(style.paddingBottom).toBe('1px')
+    })
   },
 }

@@ -10,7 +10,7 @@ rounded squares — no axis to scale, no path to compute, no layout to solve. Th
 `ScatterChart` with a custom shape, which buys a harder version of `grid-template-columns`.
 
 It still goes through `ChartContainer` with **`responsive={false}`**, a prop added for it, because
-`ResponsiveContainer` requires a Recharts child while everything *else* the container does is wanted
+`ResponsiveContainer` requires a Recharts child while everything _else_ the container does is wanted
 here: the `role="img"` labeling, the hidden data table, the legend header.
 
 `Spark` is the opposite call — it uses no container at all, because it wants none of those things.
@@ -18,7 +18,7 @@ The two are different answers to different questions, not one question at two se
 
 ## The numbers, and where they came from
 
-Cell radius **4** and a **2px** gap. The gap is *derived* rather than read: Figma's frame reports
+Cell radius **4** and a **2px** gap. The gap is _derived_ rather than read: Figma's frame reports
 `itemSpacing: 8`, which its GRID layout does not use as the visual gap. The real number falls out of
 its own geometry — 24 columns of 39.3px in a 992px frame leaves 2.1px per gap, and 7 rows of 32.3px
 in 240px leaves 2.0. Measured back out of the DOM at 4px and 2px.
@@ -31,7 +31,7 @@ value there first and had to be corrected. **An `itemSpacing` on a Figma GRID fr
 ## Color is sequential, never categorical
 
 Cells encode **magnitude**, so they take one hue getting darker — one of `monoScales`. The twelve
-categorical colors would say that Tuesday 9am is a different *kind* of thing from Tuesday 10am,
+categorical colors would say that Tuesday 9am is a different _kind_ of thing from Tuesday 10am,
 rather than more of the same.
 
 **The domain is computed once over the whole grid.** Per-row scaling would make every row's darkest
@@ -58,14 +58,52 @@ logged it on every render — 176 lines out of `Chart`'s stories and 704 out of 
 without failing a single test, which is exactly how it sat there unnoticed.
 
 Position is the right identity here: a heat map's rows and columns are an axis, nothing ever
-reorders, and the label is the thing being *drawn* rather than the thing being identified. So the
+reorders, and the label is the thing being _drawn_ rather than the thing being identified. So the
 index is the key in all five places — the hidden table's header, its rows and cells, the two label
-strips and the grid itself.
+strips and the grid itself. `columnLabelEvery` keys by the same index, so a skipped column is an
+empty cell in the strip, not a missing one.
 
 **Duplicate keys are silent.** Nothing in `npm test` fails on them, `tsc` sees a valid `ReactNode`
 and axe has no opinion, so the only signal is console noise on a run nobody reads to the bottom.
 Same shape of failure as a Tailwind class naming a token that does not exist — see the root
 `CLAUDE.md` on `tokens.test.ts`.
+
+## Column labels: every column, or every *n*th
+
+`columnLabelEvery` draws the label of column 0, _n_, 2*n*… and nothing under the rest. It exists
+because 24 hours in a 340–408px card (the doc site's Best time to post) left each column about
+12px, and a label cut to its own cell read "1, 1, 1, 2…". Figma's narrow card labels every fourth
+hour — 12AM, 4, 8, 12PM, 4, 8 — and `4` reproduces it.
+
+**A drawn label is centered on its column and spills past it.** That is how Figma builds it: each
+`.X-Label` is a zero-width frame on the column's center with the text centered on it. In code the
+cell is a `justify-center` flex box and the text `whitespace-nowrap`, so a label wider than its
+column overflows both ways equally. At the default, `1`, every column is labeled and each label
+still truncates to its cell, because there a spill would run into the next label.
+
+**A number, not a formatter.** A formatter returning `''` for skipped columns looks more general,
+but `columns` is also the name the tooltip and the hidden table read, so blanking it there blanks
+"Tue · " in the tooltip — which is what the site card ran into and why it kept all 24 instead.
+The interval leaves `columns` whole and decides only which of them are _drawn_. Nothing so far
+wants a label the column name does not already say; if something does, that is a separate
+`formatColumnLabel`, and it should leave the tooltip alone too.
+
+It is not computed from the width, as the line charts' `tickInterval` is. That rule exists because
+Figma has 13 date presets to reproduce; here the caller knows its own columns (hours, weekdays,
+months) and the step that reads naturally for them, which no width can guess.
+
+## The baseline
+
+A 1px rule under the cells, 1px clear of the last row. Figma draws it as a bottom-only inside
+stroke on `_Heat Map / Heat Map`, a frame 2px taller than its rows, so the code is `border-b pb-px`
+and the height adds `BASELINE` (2). It was in the file from the start and the first build missed
+it.
+
+Figma binds it to `Surface/Background Emphasized`; the code uses `Surface/Border Emphasized`. They
+are the same value in both themes (see Calendar's record), the border role is the one a line
+takes, and it is the x baseline every other chart draws (`axisLine` in `Chart/palette.ts`). The
+classes are `border-b` and `border-surface-border-emphasized` apart, not `border-b-surface-…`,
+which `tokens.test.ts` cannot see.
 
 ## The tooltip is an addition to the file
 
@@ -81,6 +119,6 @@ is not there. That prop was added to `ChartTooltip` for this, mirroring `ChartCo
 
 ## Dark mode inverts the ramp, on purpose
 
-`--data-viz-mono-a01` is the *lightest* purple in light mode and the *darkest* in dark. So in both
+`--data-viz-mono-a01` is the _lightest_ purple in light mode and the _darkest_ in dark. So in both
 themes a higher value is the more prominent mark, and the gradient legend inverts with it. That is
 the semantic layer working, not a bug to fix.

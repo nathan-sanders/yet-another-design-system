@@ -1,7 +1,13 @@
 import { useMemo, useState } from 'react'
 
 import { cn } from '../../lib/cn'
-import { ChartContainer, ChartLegend, ChartTooltip, formatFullNumber, type ChartMonoScale } from '../Chart'
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTooltip,
+  formatFullNumber,
+  type ChartMonoScale,
+} from '../Chart'
 import { heatScale } from './scale'
 
 /**
@@ -51,7 +57,10 @@ import { heatScale } from './scale'
 export interface HeatMapProps {
   /** Row labels, top to bottom. Figma's example is days of the week. */
   rows: readonly string[]
-  /** Column labels, left to right. Figma's example is hours. */
+  /**
+   * Column names, left to right. Figma's example is hours. Every one is kept in
+   * the tooltip and the hidden table, whichever of them `columnLabelEvery` draws.
+   */
   columns: readonly string[]
   /**
    * Values as `[row][column]`, matching `rows` and `columns`. `null` for a cell
@@ -67,6 +76,14 @@ export interface HeatMapProps {
   max?: number
   /** Row height in px. Columns share the width equally. */
   cellHeight?: number
+  /**
+   * Draw the label of every *n*th column, starting with the first: `4` on 24
+   * hours writes 12AM, 4, 8, 12PM, 4, 8, as Figma's narrow card does. A drawn
+   * label is centered on its column and may run past it, so pick an `n` that
+   * leaves each label the room of `n` columns. The default, `1`, labels every
+   * column and cuts each label to its own cell.
+   */
+  columnLabelEvery?: number
   /** Labels for the two ends of the gradient legend, or `false` for no legend. */
   legend?: { start: string; end: string } | false
   /** How a value reads in the tooltip and the table. */
@@ -86,6 +103,11 @@ const CELL_RADIUS = 'rounded-xs'
  * leaves 2.1px per gap, and 7 rows of 32.3px in 240px leaves 2.0.
  */
 const CELL_GAP = 2
+/**
+ * The rule under the grid: 1px clear of the last row, then 1px of line. Figma
+ * draws it as an inside stroke on a frame 2px taller than its cells.
+ */
+const BASELINE = 2
 
 interface HoverState {
   row: number
@@ -103,6 +125,7 @@ export function HeatMap({
   min,
   max,
   cellHeight = 32,
+  columnLabelEvery = 1,
   legend = { start: 'Low', end: 'High' },
   formatValue = formatFullNumber,
   valueLabel = 'Value',
@@ -111,16 +134,30 @@ export function HeatMap({
   const [hover, setHover] = useState<HoverState | null>(null)
 
   const colorFor = useMemo(
-    () => heatScale(values.flat().filter((v): v is number => v !== null), { scale, min, max }),
+    () =>
+      heatScale(
+        values.flat().filter((v): v is number => v !== null),
+        { scale, min, max },
+      ),
     [values, scale, min, max],
   )
 
   // Its height is its data, not a prop: rows times the row height plus the gaps
-  // between them, and the column labels underneath.
-  const gridHeight = rows.length * cellHeight + (rows.length - 1) * CELL_GAP
+  // between them, the baseline under them, and the column labels underneath.
+  const gridHeight = rows.length * cellHeight + (rows.length - 1) * CELL_GAP + BASELINE
   const height = gridHeight + 24
 
-  const hovered = hover ? { row: rows[hover.row], column: columns[hover.column], value: values[hover.row]?.[hover.column] } : null
+  // Below 1 means nothing; a fraction would label nothing past the first.
+  const labelEvery = Math.max(1, Math.floor(columnLabelEvery))
+  const sparse = labelEvery > 1
+
+  const hovered = hover
+    ? {
+        row: rows[hover.row],
+        column: columns[hover.column],
+        value: values[hover.row]?.[hover.column],
+      }
+    : null
 
   const table = (
     <table>
@@ -148,7 +185,11 @@ export function HeatMap({
             <th scope="row">{row}</th>
             {columns.map((_column, c) => {
               const value = values[r]?.[c]
-              return <td key={c}>{value === null || value === undefined ? 'No data' : formatValue(value)}</td>
+              return (
+                <td key={c}>
+                  {value === null || value === undefined ? 'No data' : formatValue(value)}
+                </td>
+              )
             })}
           </tr>
         ))}
@@ -170,7 +211,12 @@ export function HeatMap({
       className={className}
       header={
         legend === false ? undefined : (
-          <ChartLegend type="gradient" scale={scale} startLabel={legend.start} endLabel={legend.end} />
+          <ChartLegend
+            type="gradient"
+            scale={scale}
+            startLabel={legend.start}
+            endLabel={legend.end}
+          />
         )
       }
     >
@@ -193,8 +239,16 @@ export function HeatMap({
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {/*
+            The bottom rule is Figma's: a 1px inside stroke on the cell grid,
+            1px clear of the last row. Its variable is Surface/Background
+            Emphasized, which is Surface/Border Emphasized's value in both
+            themes; the border role is the one a line takes, and it is the x
+            baseline every other chart draws (`axisLine`).
+          */}
           <div
-            className="relative grid min-w-0"
+            className="border-surface-border-emphasized relative grid min-w-0 border-b pb-px"
+            data-testid="heat-map-grid"
             style={{
               gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
               gap: CELL_GAP,
@@ -237,7 +291,13 @@ export function HeatMap({
                   // A cell is an area, not a point on a line, so its key is the
                   // plain color square — the same rule Area, Bar and Donut follow.
                   swatch="colorSwatch"
-                  series={[{ key: 'value', label: valueLabel, color: colorFor(hovered.value) ?? undefined }]}
+                  series={[
+                    {
+                      key: 'value',
+                      label: valueLabel,
+                      color: colorFor(hovered.value) ?? undefined,
+                    },
+                  ]}
                   payload={[{ dataKey: 'value', value: hovered.value }]}
                 />
               </div>
@@ -247,14 +307,35 @@ export function HeatMap({
           {/* Column labels under the grid, as Figma places them. */}
           <div
             className="grid min-w-0"
-            style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`, gap: CELL_GAP }}
+            style={{
+              gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
+              gap: CELL_GAP,
+            }}
             aria-hidden="true"
+            data-testid="heat-map-column-labels"
           >
-            {columns.map((column, c) => (
-              <span key={c} className="text-content-subtle truncate text-center font-mono text-sm">
-                {column}
-              </span>
-            ))}
+            {columns.map((column, c) =>
+              !sparse ? (
+                <span
+                  key={c}
+                  className="text-content-subtle truncate text-center font-mono text-sm"
+                >
+                  {column}
+                </span>
+              ) : c % labelEvery === 0 ? (
+                // Figma's x-label is a zero-width frame on the column's center
+                // with the text centered on it, so a label wider than its column
+                // spills both ways rather than being cut. A sparse label has the
+                // empty cells beside it to spill into.
+                <span key={c} className="flex min-w-0 justify-center">
+                  <span className="text-content-subtle font-mono text-sm whitespace-nowrap">
+                    {column}
+                  </span>
+                </span>
+              ) : (
+                <span key={c} />
+              ),
+            )}
           </div>
         </div>
       </div>
