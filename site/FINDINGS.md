@@ -31,3 +31,8 @@ fixes go in their own PR.
    value in its own row, as the showcase does. Fine as a default, but worth knowing. Open.
 9. **Button still has no link form** (see 1): the bento's three Explore buttons navigate with
    `navigate()` / `location.assign`, so they can't be middle-clicked. Open.
+10. **Button's `startIcon` takes Lucide icons only.** The hero's "Open the Figma file" and "Browse
+    the Storybook" carry brand glyphs (Figma, Storybook), which aren't Lucide, so they go in the
+    children instead. They render the same, since Button's gap spaces children, but the icon-only
+    form and the icon sizing don't apply to them. Same gap as NavItem's (the rail's `start` slot).
+    Open.
