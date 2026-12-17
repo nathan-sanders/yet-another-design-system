@@ -48,7 +48,7 @@ or written by hand).
 
    ```json
    "registries": {
-     "@yads": "https://nathan-sanders.github.io/yet-another-design-system/r/{name}.json"
+     "@yads": "https://yet-ds.com/r/{name}.json"
    }
    ```
 
