@@ -360,7 +360,7 @@ function ThemingCard(placed: Placed) {
       <CardHeading
         title="Make it yours"
         lead="Pick a neutral, a primary color, a corner radius and light or dark. Each is a variable mode in Figma and a setting in code, so both re-brand together."
-        onExplore={() => navigate('/docs/theming')}
+        onExplore={() => navigate('/customize')}
       />
       <div className="flex w-full items-end gap-4 group-data-narrow/bento:flex-col group-data-narrow/bento:items-start">
         <img

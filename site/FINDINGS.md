@@ -36,3 +36,26 @@ fixes go in their own PR.
     children instead. They render the same, since Button's gap spaces children, but the icon-only
     form and the icon sizing don't apply to them. Same gap as NavItem's (the rail's `start` slot).
     Open.
+11. **HeatMap labels every column, and can't skip any.** Best time to post has 24 hour columns;
+    Figma labels every fourth (12AM, 4, 8, 12PM…) under a baseline rule. Each label sits in its
+    own cell and truncates, so at the 340–408px showcase width they read "1,1,1,2…". Blank
+    labels would also blank the cell tooltip ("Tue · "), so the card keeps all 24. Wants a
+    label interval or formatter (and the baseline). Library PR. Open.
+12. **A Menu or Combobox can't be drawn open in place.** Figma's Export report and Assign
+    reviewers cards show their menus open; the library opens them only as portalled popups that
+    take focus (and Menu locks scroll), so on a page they render closed and open on click. The
+    cards are shorter than Figma's as a result. Fine for a product; a showcase gap only. Open.
+13. **Combobox chips have no avatar.** Assign reviewers' chips carry a 16px avatar in Figma; the
+    chip takes text only. Open.
+14. **Pagination's range always says "items".** Recent orders reads "1 – 10 of 48 orders" in
+    Figma; the card says "items". Wants a noun prop. Open.
+15. **Select's trailing icon is always the chevron.** Publish date's field shows a calendar glyph
+    in Figma. Open.
+16. **Field's label only stacks above.** Edit product's "Units in stock" is a subtle label to the
+    left of its NumberInput; Field draws a semibold label on top, so the card writes the label
+    itself and names the input with `aria-labelledby`. Open.
+17. **The `days` axis preset crowds on a phone.** Site traffic's x-axis reads "Oct 27Nov 1" at
+    375px, where the month label meets the next tick. Figma ticks weekly. Open.
+18. **Ask Yak imports the Yak mark from a story helper.** `src/components/Chat/story-mark.tsx` is
+    the only copy in `src` and isn't exported; `apps/` has two `YakMark` copies of its own. With
+    the site's that is the fourth use, so it has earned a shared, exported mark. Open.

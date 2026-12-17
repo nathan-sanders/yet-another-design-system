@@ -69,13 +69,41 @@ Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
 - Reduced motion: both render their end state, unpinned. Check it by stubbing `matchMedia` and
   remounting Home through the router: a reload resets the stub.
 
+## Customize
+
+`/customize` is the Figma Customize frame (App Shell `40006666:53299`, section "Home ·
+Customize"): a page header, 28 showcase cards in three columns, a Spans grid of four, and the
+Customize panel beside the page.
+
+- **Cards.** `blocks/kit.tsx` holds the card recipe both pages share (`Block`, `Header`, `Tile`,
+  `Row`, `BLOCK_WIDTH`). Home's eight wall blocks stay in `home/blocks.tsx`, now exported; the
+  other 24 are in `customize/cards/a.tsx`, `b.tsx`, `c.tsx`, each built from its Figma node.
+  Home floats its blocks; Customize draws them flat, through the `BlockFloating` context.
+  Banner and Toast are bare, as Figma draws them, with no card around them.
+- **Columns.** From 66rem of page width (not window width: the panel takes 384), the cards sit
+  in Figma's three columns exactly. Narrower, each column is `display: contents` and the same
+  cards flow into two CSS columns, then one. The page stops at Figma's 1274.
+- **Panel.** `customize/CustomizePanel.tsx`, in the shell, because App frame, Page and the
+  floating rail redraw the shell. Each option is a Clickable Card that opens a Menu of every
+  value, current one checked (settled with Nathan, 2026-12-17). It starts open from 768px, where
+  Panel sits beside the page, and closed on a phone, where it would stack under it.
+- **State.** `customize/state.tsx`'s `CustomizeProvider` wraps the shell, so settings survive
+  leaving and coming back. They go onto `<html>` only while the route is `/customize`, and come
+  off when you leave, as Theming's previews do. UI is the site's own light/dark setting.
+- **Fonts.** Four curated pairs, swapped through `--font-sans` / `--font-mono`. Geist and IBM Plex
+  are site-only dev dependencies, fetched the first time a pair is picked (`FONT_FILES`).
+- **Copy theme.css** (the panel's button and the top bar's icon) builds a stylesheet to load
+  after the library's: each picked mode's variable block from `theme.css`, read with `?raw` only
+  on copy, redeclared on `:root` so no attribute is needed, plus notes for dark, page, frame and a
+  floating rail. Defaults are left out.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: Customize, the eight Foundations pages,
+Not written yet, each with a Figma frame in `↪ Doc site`: the eight Foundations pages,
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
