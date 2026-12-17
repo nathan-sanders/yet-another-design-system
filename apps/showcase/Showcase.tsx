@@ -9,7 +9,7 @@ import { focusRing } from '../../src/lib/focus'
 import { useDocumentTheme } from '../shared/theme'
 import { apps } from './apps'
 
-const STORYBOOK = 'https://nathan-sanders.github.io/yet-another-design-system/'
+const STORYBOOK = 'https://yet-ds.com/storybook/'
 
 /**
  * The front door: what the apps are for, and a row per app — the screenshot on

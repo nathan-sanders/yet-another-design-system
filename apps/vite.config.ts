@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 // up in every app on the next reload — there is no package to publish in between.
 //
 // `APPS_BASE` is set by the Pages workflow, which serves the build under
-// /yet-another-design-system/apps/. Locally it is the root.
+// https://yet-ds.com/apps/. Locally it is the root.
 const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({

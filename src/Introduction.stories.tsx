@@ -41,8 +41,8 @@ const componentCount = Object.keys(import.meta.glob('./components/*/index.ts')).
 const FIGMA = 'https://www.figma.com/community/file/1677462869180640981/yet-another-design-system'
 const FIGMA_WORKING = 'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
 const GITHUB = 'https://github.com/nathan-sanders/yet-another-design-system'
-const STORYBOOK = 'https://nathan-sanders.github.io/yet-another-design-system/'
-const APPS = 'https://nathan-sanders.github.io/yet-another-design-system/apps/'
+const STORYBOOK = 'https://yet-ds.com/storybook/'
+const APPS = 'https://yet-ds.com/apps/'
 
 /**
  * A code sample.
