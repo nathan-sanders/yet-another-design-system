@@ -56,7 +56,9 @@ Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
   to the column. Each wears its own `data-neutral` / `data-primary-theme` / `data-radius` / `.dark`
   (#432 made the first and third work on a section). A block is `inert` until it lands.
 - `Bento.tsx` — the Figma `Bento` frame drawn at 1158 × 1072 and scaled to the page; three cards
-  start as a small tilted deck and spread into the grid. Under 720px it is a plain stack. Colors
+  start as a small tilted deck and spread into the grid. Under 720px it is a plain stack, and each card rises in once as it
+  comes on screen (from 50px lower at 60% size, as the case studies on nathansanders.me do), on
+  `duration-medium-max` and `ease-standard`. Colors
   are the `decorative-*` tokens, which also follow dark mode. Images in `public/home/`, from the
   frame, at 2x, **as PNG**: the screenshots have transparent rounded corners and shadows, which a
   JPG fills with white.

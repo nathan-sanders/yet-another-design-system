@@ -7,7 +7,7 @@ import {
   SquareRoundCorner,
   Sun,
 } from 'lucide-react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 
 import { Mark } from '../../src/components/Chat/story-mark'
@@ -18,6 +18,7 @@ import { Heading, Text } from '../../src/components/Text'
 import { Token } from '../../src/components/Token'
 import { cn } from '../../src/lib/cn'
 import { APPS } from '../paths'
+import { useShellScroll } from '../shell/scroll'
 import {
   clamp,
   standardEase,
@@ -142,6 +143,31 @@ export function Bento() {
 
   useScrollFrame(draw)
 
+  // In a narrow section the cards are a plain stack, so the deck has nothing
+  // to spread into. Each card rises in instead, once, as it comes on screen:
+  // from 50px lower at 60% size, as the case studies on nathansanders.me do.
+  // The classes on BentoCard do the moving; this only marks a card as shown.
+  const scroller = useShellScroll()
+  useEffect(() => {
+    const els = ORDER.map((key) => cards.current[key]).filter((el) => el != null)
+    if (reduce) {
+      for (const el of els) el.setAttribute('data-shown', '')
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.setAttribute('data-shown', '')
+          observer.unobserve(entry.target)
+        }
+      },
+      { root: scroller?.current ?? null, threshold: 0.15 },
+    )
+    for (const el of els) observer.observe(el)
+    return () => observer.disconnect()
+  }, [reduce, scroller])
+
   const place = (key: CardKey) => ({
     ref: (el: HTMLDivElement | null) => {
       cards.current[key] = el
@@ -181,7 +207,8 @@ type Placed = {
 
 /**
  * One bento card. Placed absolutely on the canvas and moved by `draw`; in a
- * narrow section it drops back into the flow at the page's width.
+ * narrow section it drops back into the flow at the page's width, and waits
+ * small and clear until it is shown (see the observer in Bento).
  */
 function BentoCard({
   placed,
@@ -199,6 +226,8 @@ function BentoCard({
       className={cn(
         'absolute top-0 left-0 flex flex-col overflow-clip rounded-xl px-10 pt-10 pb-13 shadow-high will-change-transform',
         'group-data-narrow/bento:static group-data-narrow/bento:h-auto! group-data-narrow/bento:w-auto! group-data-narrow/bento:px-6 group-data-narrow/bento:pt-6 group-data-narrow/bento:pb-8',
+        'group-data-narrow/bento:transition-[opacity,translate,scale] group-data-narrow/bento:duration-medium-max group-data-narrow/bento:ease-standard',
+        'group-data-narrow/bento:not-data-shown:translate-y-12.5 group-data-narrow/bento:not-data-shown:scale-60 group-data-narrow/bento:not-data-shown:opacity-0',
         className,
       )}
     >

@@ -156,9 +156,12 @@ export function SiteShell() {
       <AppShell.Page>
         <TopBar
           start={
-            <TopBar.Search className="w-full max-w-150">
+            // The ghost field goes in bare. TopBar.Search's wash is for a search
+            // centered in the middle slot, where it shows the centering; on the
+            // start side there is no center to show, so Figma passes it bare.
+            <div className="w-full max-w-150">
               <SiteSearch />
-            </TopBar.Search>
+            </div>
           }
           end={themeControl}
         />
