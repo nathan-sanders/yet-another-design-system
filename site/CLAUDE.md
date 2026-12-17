@@ -1,0 +1,52 @@
+# Doc site
+
+The documentation site at **https://yet-ds.com**, built from the library it documents. Started
+2026-12-17 from the Figma page `↪ Doc site` (`40006666:8405`).
+
+```bash
+npm run site:dev      # localhost:5175
+npm run site:build    # into dist-site/; `npm run build` runs it too, so CI type-checks and builds it
+```
+
+## Where it lives on the domain
+
+The Pages workflow (`.github/workflows/deploy-storybook.yml`) assembles one site: this build at
+`/`, Storybook at `/storybook/`, the mock apps at `/apps/`, and the shadcn registry at `/r/` once
+`PUBLISH_REGISTRY` is on. Before the custom domain, Storybook was the root, so `index.html`
+forwards an old story link (`?path=` / `?id=`) to `/storybook/`, and `public/404.html` forwards
+Storybook's own files (`/iframe.html`, `/index.json`).
+
+## Layout
+
+- `paths.ts` — every page in nav order: path, title, nav group, and a Storybook story id for a page
+  that is designed but not written yet. Plain data, because `vite.config.ts` imports it too.
+- `main.tsx` — the router. `written` maps a path to its page; every other entry in `paths.ts`
+  renders `pages/NotWritten.tsx`, which says so and links to Storybook.
+- `shell/` — `SiteShell` (contained AppShell, the rail, the top bar's search and theme switch),
+  `SiteSearch`, `Logo`, `BrandIcons` (GitHub, Figma, Storybook glyphs from the file's Brand Icons).
+- `docs/DocPage.tsx` — `DocPage` (article ≤ 800 + sticky 280 Outline, 40 apart), `DocSection`
+  (an `h2` the Outline lists), `Callout` (the file's `_Best Practice Guidance` box).
+- `pages/` — one file per page.
+
+## Rules
+
+- **Real paths, not hashes.** The apps use `#/` routes because Pages cannot rewrite a deep path.
+  Here the build copies `index.html` into each page's folder instead (`pageFolders()` in
+  `vite.config.ts`), so `/docs/theming` is a real file that answers 200. **A new page is an entry
+  in `paths.ts` and a line in `main.tsx`'s `written`**, and the folder comes with it.
+- **Links inside the site go through the router**: `render={<RouterLink to=… />}` on NavItem,
+  ClickableCard and Link. Links that leave the site are plain `href`s.
+- The golden rule and the Menu.Group test scan `site/` as well as `src/` and `apps/`.
+- Library gaps go in `FINDINGS.md`, and library fixes in their own PR, as in `apps/`.
+
+## Built so far
+
+Shell, Home (interim: the words of the Home frame `40006873:65555`, not its hero art or
+component wall), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
+tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
+`<html>`, and take them off again when the page unmounts.
+
+Not written yet, each with a Figma frame in `↪ Doc site`: Customize, the eight Foundations pages,
+Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
+of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
+`Home · Motion options`), so which one to build is Nathan's call.

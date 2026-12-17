@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Yet Another Design System: React components you copy into your project with the shadcn CLI, every token from Figma."
+    />
     <title>Yet Another Design System</title>
     <script>
       // Before the custom domain, Storybook was the root of the site, so an old
@@ -12,27 +16,19 @@
       if (/[?&](path|id)=/.test(location.search)) {
         location.replace('/storybook/' + location.search + location.hash)
       }
+      // Paint the remembered theme before React does, so a dark visit never
+      // flashes light. `useDocumentTheme` keeps it from here.
+      try {
+        var saved = localStorage.getItem('yads-site-theme')
+        var dark = saved
+          ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
     </script>
-    <style>
-      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
-      main { max-width: 32rem; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
-      h1 { margin: 0; font-size: 1.75rem; }
-      p { margin: 0; line-height: 1.5; opacity: 0.75; }
-      nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-      a { color: inherit; font-weight: 600; }
-    </style>
   </head>
   <body>
-    <main>
-      <h1>Yet Another Design System</h1>
-      <p>The documentation site is on its way. Until then, the components and the apps built from them are here:</p>
-      <nav>
-        <a href="/storybook/">Storybook</a>
-        <a href="/apps/">Mock apps</a>
-        <a href="https://github.com/nathan-sanders/yet-another-design-system">GitHub</a>
-        <a href="https://www.figma.com/community/file/1677462869180640981/yet-another-design-system">Figma</a>
-      </nav>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
   </body>
 </html>

@@ -28,6 +28,15 @@
         "apps:dev"
       ],
       "port": 5174
+    },
+    {
+      "name": "yads-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "site:dev"
+      ],
+      "port": 5175
     }
   ]
 }

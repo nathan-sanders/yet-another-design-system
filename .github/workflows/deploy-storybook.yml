@@ -3,7 +3,7 @@ name: Deploy site
 # Publishes the site to GitHub Pages at https://yet-ds.com, the custom domain set
 # under the repo's Settings → Pages:
 #
-#   /            the doc site (a placeholder in `site/` until the real one lands)
+#   /            the doc site, `site/` (npm run site:build)
 #   /storybook/  Storybook
 #   /apps/       the mock apps
 #
@@ -60,9 +60,14 @@ jobs:
         env:
           APPS_BASE: /apps/
 
+      # The doc site is the root. The build writes an index.html into each
+      # page's folder (site/vite.config.ts), so every path is a real file.
+      - name: Build the doc site
+        run: npm run site:build
+
       - name: Assemble the site
         run: |
-          cp -R site _site
+          cp -R dist-site _site
           cp -R storybook-static _site/storybook
           cp -R dist-apps _site/apps
 

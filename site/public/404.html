@@ -7,9 +7,8 @@
     <title>Not found · Yet Another Design System</title>
     <script>
       // Storybook used to be the root of the site, so an old link to one of its
-      // own pages (/iframe.html?id=…) lives under /storybook/ now. Anything
-      // already under /storybook/ or /apps/ really is missing: show the page.
-      if (!/^\/(storybook|apps)(\/|$)/.test(location.pathname)) {
+      // own files (/iframe.html?id=…, /index.json) lives under /storybook/ now.
+      if (/^\/(iframe\.html|index\.json|project\.json|sb-[^/]+\/)/.test(location.pathname)) {
         location.replace('/storybook' + location.pathname + location.search + location.hash)
       }
     </script>

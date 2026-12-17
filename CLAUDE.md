@@ -32,6 +32,7 @@ Figma, so the code matches Figma and both stay in sync.
 npm run dev          # token playground (localhost:5173)
 npm run storybook    # component library (localhost:6006)
 npm run apps:dev     # mock apps built on the library (localhost:5174)
+npm run site:dev     # the doc site, yet-ds.com (localhost:5175)
 npm run build        # tsc -b && vite build
 npm run typecheck    # tsc -b alone: the type-check without the build
 npm run lint         # oxlint, then the token checks (about 3s, no browser)
@@ -81,6 +82,12 @@ an alias for `src/index.ts`; never use that name inside `src/`), deploy beside S
 `apps/CLAUDE.md` before working there**; the short version is that library fixes go in their own
 PR, never inside an app PR.
 
+## Doc site
+
+`site/` is the documentation site served at https://yet-ds.com, built from the library and the
+Figma page `↪ Doc site`. Storybook and the apps deploy beside it at `/storybook/` and `/apps/`.
+**Read `site/CLAUDE.md` before working there.**
+
 ## Where the rest of the record lives
 
 This file holds the rules every session needs. The rest loads only when it is relevant: Claude Code
@@ -93,6 +100,7 @@ reads a folder's `CLAUDE.md` when you work on a file inside it.
 | `src/components/<X>/CLAUDE.md` | one component's decision record and its Best practices | that component's folder |
 | `src/foundations/CLAUDE.md` | the Foundations pages in Storybook | `src/foundations/` |
 | `apps/CLAUDE.md` | the mock apps | `apps/` |
+| `site/CLAUDE.md` | the doc site at yet-ds.com | `site/` |
 | `docs/component-index.md` | generated: every component, what it is for, its import path and its Don'ts | `apps/`, imported by `apps/CLAUDE.md` |
 | `docs/figma.md` | the Plugin API and file traps for `use_figma` | never on its own; read it before writing a `use_figma` script |
 | `docs/verifying.md` | which browser to check a change in, and how each one lies | never on its own; read it before measuring in the Browser pane or Playwright |

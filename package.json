@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && npm run apps:build",
+    "build": "tsc -b && vite build && npm run apps:build && npm run site:build",
     "typecheck": "tsc -b",
     "lint": "oxlint && npm run lint:tokens",
     "lint:tokens": "vitest --run --project tokens src/styles/golden-rule.test.ts src/styles/tokens.test.ts",
@@ -17,6 +17,9 @@
     "apps:dev": "vite --config apps/vite.config.ts",
     "apps:build": "vite build --config apps/vite.config.ts",
     "apps:preview": "vite preview --config apps/vite.config.ts",
+    "site:dev": "vite --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts",
+    "site:preview": "vite preview --config site/vite.config.ts",
     "registry": "node scripts/build-registry.ts && shadcn build --output dist-registry/r",
     "component-index": "node scripts/build-component-index.ts && node scripts/build-story-docs.ts"
   },
