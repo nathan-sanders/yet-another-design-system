@@ -39,9 +39,15 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 - The golden rule and the Menu.Group test scan `site/` as well as `src/` and `apps/`.
 - Library gaps go in `FINDINGS.md`, and library fixes in their own PR, as in `apps/`.
 
-## Home's scroll scenes
+## Home
 
-`home/` holds Home's two scroll-driven sections, from the Home frame (`40006873:65555`) and
+`home/Hero.tsx` is the Figma `Hero` frame (`40006889:60966`): four warped Yet wordmarks
+framing the headline. The SVGs are the frame's own exports in `public/home/hero-*.svg`, used as
+masks over a `decorative-green` box, so the marks follow dark mode. It lays out by its own width
+(`@container`), not the window's: from 896px of panel it is the whole frame, the headline block
+scaled with it; narrower, only the top and bottom marks, in proportion.
+
+`home/` also holds Home's two scroll-driven sections, from the Home frame (`40006873:65555`) and
 Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
 
 - `HowItWasBuilt.tsx` — eight blocks ride in on a wide arc, peel off and settle into a 4-column
@@ -62,8 +68,7 @@ Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
 
 ## Built so far
 
-Shell, Home (the pitch, the two scroll scenes, the footer's four ways in; the hero art is still to
-come), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
@@ -71,4 +76,5 @@ Not written yet, each with a Figma frame in `↪ Doc site`: Customize, the eight
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
-on the Home frame itself, as Nathan asked on 2026-12-17; the hero is still his call.
+on the Home frame itself, as Nathan asked on 2026-12-17, and so does the hero (the `Hero` frame
+there, the warped-wordmark one).

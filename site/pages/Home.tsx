@@ -4,9 +4,10 @@ import type { ComponentType, SVGProps } from 'react'
 
 import { ClickableCard } from '../../src/components/Card'
 import { Icon } from '../../src/components/Icon'
-import { Heading, Text } from '../../src/components/Text'
+import { Text } from '../../src/components/Text'
 import { FIGMA_COMMUNITY, GITHUB, STORYBOOK } from '../paths'
 import { Bento } from '../home/Bento'
+import { Hero } from '../home/Hero'
 import { HowItWasBuilt } from '../home/HowItWasBuilt'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from '../shell/BrandIcons'
 
@@ -59,20 +60,12 @@ const destinations: {
  * The home page, from the file's `Home` frame (`40006873:65555`): the pitch,
  * How it was built with its wall of themed blocks, the bento, and the
  * footer's four ways in. The two middle sections play on scroll, after the
- * scroll prototype. The hero art is still to come.
+ * scroll prototype.
  */
 export function Home() {
   return (
     <div className="mx-auto flex w-full max-w-290 flex-col gap-12 py-8">
-      <header className="flex flex-col gap-3">
-        <Heading level={1} size="4xl" weight="bold">
-          Human designed. Agent built.
-        </Heading>
-        <Text size="lg" color="subtle">
-          Yet Another Design System: React components you copy into your own project, every token
-          from Figma.
-        </Text>
-      </header>
+      <Hero />
 
       <HowItWasBuilt
         stats={[
