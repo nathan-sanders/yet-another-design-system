@@ -33,9 +33,8 @@ npm run apps:dev      # localhost:5174 — the showcase; each app at /<slug>/
 npm run apps:build    # into dist-apps/; `npm run build` runs it too, so CI type-checks and builds the apps
 ```
 
-Deployed with Storybook: the Pages workflow builds the apps with
-`APPS_BASE=/yet-another-design-system/apps/` into `storybook-static/apps/`, so they live at
-`…github.io/yet-another-design-system/apps/`.
+Deployed with Storybook: the Pages workflow builds the apps with `APPS_BASE=/apps/` and puts
+them beside Storybook in the site it publishes, so they live at `https://yet-ds.com/apps/`.
 
 ## Rules
 

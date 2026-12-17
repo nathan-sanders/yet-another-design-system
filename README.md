@@ -10,7 +10,7 @@ Figma — so the code and the design file stay in sync, and dark mode costs noth
 Built with React 19, TypeScript, Vite, Tailwind CSS v4, and [Base UI](https://base-ui.com), with
 [Recharts](https://recharts.org) behind the charts. Previewed in Storybook.
 
-**[Browse the components →](https://nathan-sanders.github.io/yet-another-design-system/)** ·
+**[Browse the components →](https://yet-ds.com/storybook/)** ·
 **[Open the Figma file →](https://www.figma.com/community/file/1677462869180640981/yet-another-design-system)**
 
 ## Quick start

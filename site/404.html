@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Not found · Yet Another Design System</title>
+    <script>
+      // Storybook used to be the root of the site, so an old link to one of its
+      // own pages (/iframe.html?id=…) lives under /storybook/ now. Anything
+      // already under /storybook/ or /apps/ really is missing: show the page.
+      if (!/^\/(storybook|apps)(\/|$)/.test(location.pathname)) {
+        location.replace('/storybook' + location.pathname + location.search + location.hash)
+      }
+    </script>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
+      main { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+      h1 { margin: 0; font-size: 1.75rem; }
+      a { color: inherit; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <a href="/">Back to Yet Another Design System</a>
+    </main>
+  </body>
+</html>
