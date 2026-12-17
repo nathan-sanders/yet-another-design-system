@@ -58,8 +58,12 @@ const modes = new Map(
 )
 
 const surfaces: Record<Theme, Map<string, string>> = {
-  light: declarations(/:root\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/.exec(THEME)?.[1] ?? ''),
-  dark: declarations(/\.dark\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/.exec(THEME)?.[1] ?? ''),
+  light: declarations(
+    /:root,\s*\[data-neutral\]\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/.exec(THEME)?.[1] ?? '',
+  ),
+  dark: declarations(
+    /\.dark \[data-neutral\]\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/.exec(THEME)?.[1] ?? '',
+  ),
 }
 
 /**

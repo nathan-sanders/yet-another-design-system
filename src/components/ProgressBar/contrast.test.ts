@@ -145,8 +145,8 @@ function resolve(token: string): Themed {
   }
 
   const primaryBlock = block(/:root\s*\{\s*\n(\s*--primary-[\s\S]*?)\n\}/)
-  const lightBlock = block(/:root\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/)
-  const darkBlock = block(/\.dark\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/)
+  const lightBlock = block(/:root,\s*\[data-neutral\]\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/)
+  const darkBlock = block(/\.dark \[data-neutral\]\s*\{\s*\n(\s*--surface-canvas:[\s\S]*?)\n\}/)
 
   return { light: toPrimitive(lightBlock, token), dark: toPrimitive(darkBlock, token) }
 }

@@ -118,11 +118,12 @@ components as much as building them.
 - `@theme { --color-* … }` — the **primitive** palette → utilities like `bg-blue-500`. Also static
   dimensions: `--spacing: 0.25rem`, `--radius-*`, `--text-*` (+ `--text-*--line-height`), `--blur-*`,
   `--shadow-*`, `--inset-shadow-*`, `--font-sans/-mono`, `--font-weight-*`.
-- `:root { --neutral-50 … --neutral-950 }` plus one `:root[data-neutral="…"]` block per ramp — the
-  **neutral tier**, see below.
-- `:root { --surface-canvas … }` and `.dark { … }` — the **semantic** tokens (role-based, theme-aware).
-- `:root { --shape-button … }` plus one `:root[data-radius="…"]` block per mode — the **radius
-  roles**, see below.
+- `:root { --neutral-50 … --neutral-950 }` plus one `:root[data-neutral="…"], [data-neutral="…"]`
+  block per ramp — the **neutral tier**, see below.
+- `:root, [data-neutral] { --surface-canvas … }` and `.dark, .dark [data-neutral] { … }` — the
+  **semantic** tokens (role-based, theme-aware), declared again wherever a ramp is.
+- `:root { --shape-button … }` plus one `:root[data-radius="…"], [data-radius="…"]` block per
+  mode — the **radius roles**, see below.
 - `:root { --primary-background-light … }` plus one `[data-primary-theme="…"]` block per mode, and
   the semantic tokens that resolve through it declared again — the **primary theme**, see below.
 - `@theme inline { --color-surface-canvas: var(--surface-canvas) … }` — exposes semantic tokens as
@@ -165,6 +166,8 @@ Each is a swappable collection with one attribute as its switch, and each has a 
   token names a ramp and no component reads a primitive. **`--neutral-800` is the tier;
   `--color-neutral-800` is Tailwind's Neutral ramp.** The `--color-` prefix marks a primitive
   everywhere. Contrast is not automatic across ramps: `npm test` runs axe at the default ramp only.
+  **It works on a section too**, like `data-primary-theme` and `data-radius`, as a Figma frame can
+  set its own mode: the doc site's Home shows blocks in different themes side by side.
 - **Navigation** — `data-nav-theme="blue-inverse"`, 37 modes, **Canvas** the default
   (`NAV_MODES[0]`, which Storybook's `initialGlobals` has to name too). Not theme-aware on purpose:
   only Canvas follows `.dark`. `nav-contrast.test.ts` holds every mode; a mode from the Figma export

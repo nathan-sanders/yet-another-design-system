@@ -26,6 +26,12 @@ Three things that are easy to get wrong:
   and shadow the real scale's utilities.
 - **`:root[data-neutral=…]` is (0,2,0)**, so it beats bare `:root` (0,1,0) regardless of source
   order. Both selectors land on the same `<html>` element, so specificity is doing real work here.
+- **A ramp on a section needs section 2 again.** `[data-neutral=…]` also matches any element, but
+  moving `--neutral-*` there would not move a `--surface-*` already computed on `<html>`, so the
+  semantic blocks are `:root, [data-neutral]` and `.dark, .dark[data-neutral], .dark [data-neutral]`.
+  `.dark [data-neutral]` is (0,2,0), so a ramp inside a dark page stays dark. Tests that find those
+  blocks by regex (`primary-contrast`, `ProgressBar/contrast`) match the lists, and
+  `src/foundations/tokens.ts` keys a selector list on its first entry.
 - **The ramp is orthogonal to the theme.** It composes with `.dark` instead of multiplying against
   it — the semantic layer already decides which step each theme uses.
 
@@ -318,7 +324,8 @@ across four modes — **Default**, Soft, Round, Sharp. Each value aliases a step
 `tokens/radius.json` (the export, same shape as `navigation.json`) → section 2c of `generate.py` →
 section 2c of `theme.css` → `@theme inline { --radius-button: var(--shape-button) }`, which is what
 makes `rounded-button`, `rounded-l-input`, `rounded-br-bubble-tip` and the rest exist. The switch is
-`<html data-radius="soft">`, and the Storybook toolbar has a **Radius** menu for it. **Foundations →
+`<html data-radius="soft">` (or any element: the roles are declared in the mode's own block and the
+utilities read them inline, so a section re-rounds with no section-2-style repeat), and the Storybook toolbar has a **Radius** menu for it. **Foundations →
 Shape → Radius Roles** is its page, the radius counterpart of Color → The neutral ramp: a live sample,
 the same sample pinned to each of the four modes, and the role-by-mode table. The pinned columns
 re-declare the `--shape-*` properties on a wrapper, which works because the roles are custom

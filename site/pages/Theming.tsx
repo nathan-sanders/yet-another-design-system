@@ -148,7 +148,8 @@ export function Theming() {
       <DocSection id="neutral-ramps" title="Neutral ramps">
         <Text>
           Nine ramps ship, with Stone as the default. Pick one to preview it on this page, or set{' '}
-          <Code>data-neutral</Code> on the html element. Check contrast on the non-default ramps.
+          <Code>data-neutral</Code> on the html element, or on one section. Check contrast on the
+          non-default ramps.
         </Text>
         <Choices label="Neutral ramp" options={NEUTRALS} value={neutral} onChange={setNeutral} />
         <CodeBlock
@@ -175,7 +176,8 @@ export function Theming() {
       <DocSection id="radius" title="Radius">
         <Text>
           Four radius sets reshape every component at once. Default is the house shape; Soft, Round
-          and Sharp are the alternatives.
+          and Sharp are the alternatives. Like the others, <Code>data-radius</Code> works on the
+          html element or on one section.
         </Text>
         <Choices label="Radius" options={RADII} value={radius} onChange={setRadius} />
         <CodeBlock
