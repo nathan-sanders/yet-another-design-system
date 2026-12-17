@@ -6,6 +6,8 @@ import { ClickableCard } from '../../src/components/Card'
 import { Icon } from '../../src/components/Icon'
 import { Heading, Text } from '../../src/components/Text'
 import { FIGMA_COMMUNITY, GITHUB, STORYBOOK } from '../paths'
+import { Bento } from '../home/Bento'
+import { HowItWasBuilt } from '../home/HowItWasBuilt'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from '../shell/BrandIcons'
 
 /** Every folder under `src/components`, counted rather than written down. */
@@ -13,8 +15,12 @@ const componentCount = Object.keys(import.meta.glob('../../src/components/*/inde
 
 /** The chart components, as `src/components/Chart/CLAUDE.md` lists them. */
 const CHART_TYPES = 14
-/** Yet Social and Yet Project. Yet Order is designed, not built. */
-const DEMO_APPS = 2
+/**
+ * Yet Social, Yet Project and Yet Order, as the Home frame counts them and
+ * the bento's "Three demo apps" says. Yet Order is designed in Figma but not
+ * built yet, so /apps/ shows two (site/FINDINGS.md).
+ */
+const DEMO_APPS = 3
 
 const destinations: {
   title: string
@@ -50,14 +56,14 @@ const destinations: {
 ]
 
 /**
- * The home page, for now: the words of the file's `Home` frame
- * (`40006873:65555`) — the pitch, How it was built and its numbers, and the
- * footer's four ways in — without its hero art or the component wall, which
- * come next.
+ * The home page, from the file's `Home` frame (`40006873:65555`): the pitch,
+ * How it was built with its wall of themed blocks, the bento, and the
+ * footer's four ways in. The two middle sections play on scroll, after the
+ * scroll prototype. The hero art is still to come.
  */
 export function Home() {
   return (
-    <div className="mx-auto flex max-w-290 flex-col gap-12 py-8">
+    <div className="mx-auto flex w-full max-w-290 flex-col gap-12 py-8">
       <header className="flex flex-col gap-3">
         <Heading level={1} size="4xl" weight="bold">
           Human designed. Agent built.
@@ -68,23 +74,15 @@ export function Home() {
         </Text>
       </header>
 
-      <section aria-labelledby="how-it-was-built" className="grid gap-8 md:grid-cols-2">
-        <div className="flex flex-col gap-3">
-          <Heading id="how-it-was-built" level={2} size="xl" weight="bold">
-            How it was built
-          </Heading>
-          <Text>
-            I'm one designer. I created the foundations, visual language and rules. Every component
-            starts in Figma, bound to variables. Claude Code writes the React, the stories and the
-            tests against the rules I set, and I review and correct what comes back.
-          </Text>
-        </div>
-        <dl className="grid grid-cols-3 gap-4 self-end">
-          <Stat value={componentCount} label="components" />
-          <Stat value={CHART_TYPES} label="chart types" />
-          <Stat value={DEMO_APPS} label="demo apps" />
-        </dl>
-      </section>
+      <HowItWasBuilt
+        stats={[
+          { value: componentCount, label: 'components' },
+          { value: CHART_TYPES, label: 'chart types' },
+          { value: DEMO_APPS, label: 'demo apps' },
+        ]}
+      />
+
+      <Bento />
 
       <section aria-label="Where to go next" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {destinations.map((d) => (
@@ -106,22 +104,6 @@ export function Home() {
       <Text size="sm" color="subtle">
         MIT licensed. Built on Base UI, delivered with the shadcn CLI, charts on Recharts.
       </Text>
-    </div>
-  )
-}
-
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="flex flex-col border-l border-surface-border pl-4">
-      <dt className="sr-only">{label}</dt>
-      <dd className="flex flex-col">
-        <Text render={<span />} size="3xl" weight="bold">
-          {value}
-        </Text>
-        <Text render={<span />} color="subtle">
-          {label}
-        </Text>
-      </dd>
     </div>
   )
 }

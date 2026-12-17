@@ -22,3 +22,12 @@ fixes go in their own PR.
 6. **The frames' registry URL is the old github.io one.** Getting started's `components.json`
    names `nathan-sanders.github.io/yet-another-design-system/r/{name}.json`; the site says
    `yet-ds.com/r/{name}.json`, where #430 publishes it. The frame is behind. Open.
+7. **Home counts three demo apps; /apps/ has two.** The Home frame says "Three demo apps" and
+   counts 3, and its contact sheet shows Yet Order beside Social and Project. Yet Order is
+   designed, not built. Home follows the frame. Either build Yet Order or make the copy say two.
+   Nathan's call. Open.
+8. **Slider shows its number box by default.** `numberInput` defaults to true, so a Slider that
+   only wants a track draws a value box too; the Delivery settings block turns it off and puts the
+   value in its own row, as the showcase does. Fine as a default, but worth knowing. Open.
+9. **Button still has no link form** (see 1): the bento's three Explore buttons navigate with
+   `navigate()` / `location.assign`, so they can't be middle-clicked. Open.
