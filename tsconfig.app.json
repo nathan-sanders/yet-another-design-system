@@ -24,6 +24,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "apps"],
-  "exclude": ["apps/vite.config.ts"]
+  "include": ["src", "apps", "site"],
+  "exclude": ["apps/vite.config.ts", "site/vite.config.ts"]
 }

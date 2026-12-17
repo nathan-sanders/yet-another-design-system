@@ -30,6 +30,7 @@ npm run storybook    # component library at localhost:6006
 | `npm run lint` | Lint with oxlint |
 | `npm test` | Run every story in real Chromium, checked with axe |
 | `python3 generate.py` | Rebuild `theme.css` from `tokens/*.json` |
+| `npm run site:dev` | The doc site, [yet-ds.com](https://yet-ds.com), at localhost:5175 |
 | `npm run registry` | Rebuild `registry.json` and the shadcn registry in `dist-registry/r` |
 
 Lint, build and the story suite all run on every pull request — see

@@ -212,9 +212,9 @@ function exempt(file: string, rule: RuleId): boolean {
 }
 
 describe('the golden rule', () => {
-  it('no component or app paints outside the semantic layer', () => {
+  it('no component, app or doc page paints outside the semantic layer', () => {
     const failures = new Map<RuleId, string[]>()
-    for (const abs of [...sourceFiles(join(REPO, 'src')), ...sourceFiles(join(REPO, 'apps'))]) {
+    for (const abs of ['src', 'apps', 'site'].flatMap((dir) => sourceFiles(join(REPO, dir)))) {
       const file = abs.slice(REPO.length + 1)
       for (const h of scan(readFileSync(abs, 'utf8'), file)) {
         if (exempt(file, h.rule)) continue
