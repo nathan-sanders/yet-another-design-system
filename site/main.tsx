@@ -13,6 +13,7 @@ import { GettingStarted } from './pages/GettingStarted'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { NotWritten } from './pages/NotWritten'
+import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
 import { SiteShell } from './shell/SiteShell'
 
@@ -20,6 +21,7 @@ import { SiteShell } from './shell/SiteShell'
 const written: Record<string, () => React.JSX.Element> = {
   '/': Home,
   '/docs/getting-started': GettingStarted,
+  '/customize': Customize,
   '/docs/theming': Theming,
 }
 

@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import { Avatar, AvatarGroup } from '../../src/components/Avatar'
 import { Badge } from '../../src/components/Badge'
 import { Button } from '../../src/components/Button'
-import { Card } from '../../src/components/Card'
 import { ChartLegend } from '../../src/components/Chart'
 import { Checkbox } from '../../src/components/Checkbox'
 import { Divider } from '../../src/components/Divider'
@@ -24,6 +23,9 @@ import { Text } from '../../src/components/Text'
 import { TextArea } from '../../src/components/TextArea'
 import { Token } from '../../src/components/Token'
 import { VerticalBar } from '../../src/components/VerticalBar'
+import { Block, Header, Row, Tile } from '../blocks/kit'
+
+export { BLOCK_WIDTH } from '../blocks/kit'
 
 /**
  * The eight blocks Home's "How it was built" wall is made of. Each is a card
@@ -32,9 +34,6 @@ import { VerticalBar } from '../../src/components/VerticalBar'
  * frame (`How it was built · End state`, `40006906:174070`). Real components,
  * not pictures of them, so every block follows the library as it changes.
  */
-
-/** The showcase's card width. The wall scales a block down from this. */
-export const BLOCK_WIDTH = 408
 
 export interface BlockTheme {
   neutral?: string
@@ -49,56 +48,6 @@ export interface WallBlock {
   label: string
   theme: BlockTheme
   Block: () => ReactNode
-}
-
-/** A block's header: the showcase's Titles, with an optional control at the end. */
-function Header({
-  title,
-  description,
-  end,
-}: {
-  title: string
-  description: string
-  end?: ReactNode
-}) {
-  return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex flex-col">
-        <Text size="lg" weight="semibold">
-          {title}
-        </Text>
-        <Text color="subtle">{description}</Text>
-      </div>
-      {end}
-    </div>
-  )
-}
-
-function Block({ children }: { children: ReactNode }) {
-  return (
-    <Card floating>
-      <div className="flex flex-col gap-4">{children}</div>
-    </Card>
-  )
-}
-
-/** The showcase's `Tile`: a subtle card holding a small mono label over a value. */
-function Tile({ label, value, children }: { label: string; value: string; children?: ReactNode }) {
-  return (
-    <Card emphasis="subtle" className="flex-1">
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col">
-          <Text size="sm" color="subtle" mono>
-            {label}
-          </Text>
-          <Text size="xl" weight="semibold" mono>
-            {value}
-          </Text>
-        </div>
-        {children}
-      </div>
-    </Card>
-  )
 }
 
 const REACH = [
@@ -121,7 +70,7 @@ const REACH = [
   search: [240, 300, 460, 400, 120, 260, 560, 380, 380, 260, 340, 260][i],
 }))
 
-function CampaignReach() {
+export function CampaignReach() {
   return (
     <Block>
       <Header title="Campaign reach" description="Last 12 months across all channels" />
@@ -162,7 +111,7 @@ const STORAGE = [
   { label: 'Docs', value: 9.7 },
 ]
 
-function TeamGoals() {
+export function TeamGoals() {
   return (
     <Block>
       <Header
@@ -183,7 +132,7 @@ function TeamGoals() {
   )
 }
 
-function DeliverySettings() {
+export function DeliverySettings() {
   return (
     <Block>
       <Header
@@ -239,16 +188,7 @@ const TARGET = [
   { name: 'Search', value: 5600 },
 ]
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between">
-      <Text color="subtle">{label}</Text>
-      <Text weight="semibold">{value}</Text>
-    </div>
-  )
-}
-
-function QuarterlyTarget() {
+export function QuarterlyTarget() {
   return (
     <Block>
       <Gauge
@@ -284,7 +224,7 @@ function QuarterlyTarget() {
   )
 }
 
-function Notifications() {
+export function Notifications() {
   return (
     <Block>
       <Header title="Notifications" description="Choose what you want to hear about." />
@@ -306,7 +246,7 @@ function Notifications() {
 
 const MEMBERS = ['Ana Ruiz', 'Ben Okafor', 'Chloe Park', 'Dev Mehta']
 
-function InviteTeammates() {
+export function InviteTeammates() {
   return (
     <Block>
       <Header title="Invite teammates" description="They get access as soon as they accept." />
@@ -339,7 +279,7 @@ function InviteTeammates() {
   )
 }
 
-function FocusMode() {
+export function FocusMode() {
   return (
     <Block>
       <Header
@@ -361,7 +301,7 @@ function FocusMode() {
   )
 }
 
-function TwoStep() {
+export function TwoStep() {
   return (
     <Block>
       <Header

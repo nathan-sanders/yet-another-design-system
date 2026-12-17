@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Link as RouterLink, Outlet, useLocation } from 'react-router'
 import {
   ArrowUpRight,
+  Copy,
   ChartNoAxesColumnIncreasing,
   Diamond,
   House,
@@ -18,10 +19,13 @@ import {
 
 import { useDocumentTheme } from '../../apps/shared/theme'
 import { AppShell } from '../../src/components/AppShell'
+import { Button } from '../../src/components/Button'
 import { Icon } from '../../src/components/Icon'
 import { MobileNav, NavItem, SideNav } from '../../src/components/Nav'
 import { SegmentedControl } from '../../src/components/SegmentedControl'
 import { TopBar } from '../../src/components/TopBar'
+import { CustomizePanel, useCopy } from '../customize/CustomizePanel'
+import { CustomizeProvider, themeCss, useCustomize } from '../customize/state'
 import { APPS, FIGMA_COMMUNITY, GITHUB, pages, STORYBOOK, type SiteGroup } from '../paths'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from './BrandIcons'
 import { HomeLogo } from './Logo'
@@ -57,8 +61,21 @@ const external = <Icon icon={ArrowUpRight} size="small" />
  */
 export function SiteShell() {
   const location = useLocation()
+  // Pages serves a page's folder as `/docs/theming/`, so drop a trailing slash.
+  const pathname = location.pathname.replace(/(.)\/$/, '$1')
+  return (
+    <CustomizeProvider active={pathname === '/customize'}>
+      <Shell />
+    </CustomizeProvider>
+  )
+}
+
+function Shell() {
+  const location = useLocation()
   const [theme, setTheme] = useDocumentTheme({ storageKey: 'yads-site-theme' })
   const content = useRef<HTMLElement>(null)
+  const customize = useCustomize()
+  const copy = useCopy()
 
   // The page's `<main>` is the one scroller, so a new page starts at its top
   // rather than wherever the last one was left; a `#heading` link still lands.
@@ -68,6 +85,10 @@ export function SiteShell() {
 
   // Pages serves a page's folder as `/docs/theming/`, so drop a trailing slash.
   const pathname = location.pathname.replace(/(.)\/$/, '$1')
+  // On Customize the panel's App frame, Page and floating-nav options draw
+  // the shell itself; everywhere else it is the contained default.
+  const customizing = pathname === '/customize'
+  const { settings } = customize
   const page = pages.find((p) => p.path === pathname)
   useEffect(() => {
     document.title =
@@ -148,8 +169,16 @@ export function SiteShell() {
   )
 
   return (
-    <AppShell page="contained">
-      <SideNav aria-label="Main" logo={<HomeLogo />} utilities={utilities}>
+    <AppShell
+      page={customizing ? settings.page : 'contained'}
+      frame={customizing ? settings.frame : true}
+    >
+      <SideNav
+        aria-label="Main"
+        logo={<HomeLogo />}
+        utilities={utilities}
+        floating={customizing && settings.navFloating ? true : undefined}
+      >
         {sections}
       </SideNav>
 
@@ -163,7 +192,30 @@ export function SiteShell() {
               <SiteSearch />
             </div>
           }
-          end={themeControl}
+          end={
+            customizing ? (
+              // Figma's Customize frame swaps the light/dark switch (the
+              // panel's UI option sets it) for Copy and the panel's toggle.
+              <>
+                <Button
+                  appearance="ghost"
+                  startIcon={Copy}
+                  aria-label={copy.done ? 'Copied theme.css' : 'Copy theme.css'}
+                  onClick={() => void themeCss(settings, theme === 'dark').then(copy)}
+                />
+                <Button
+                  appearance="ghost"
+                  startIcon={Palette}
+                  aria-pressed={customize.panelOpen}
+                  onClick={() => customize.setPanelOpen(!customize.panelOpen)}
+                >
+                  Customize
+                </Button>
+              </>
+            ) : (
+              themeControl
+            )
+          }
         />
         <AppShell.Content ref={content}>
           <ShellScrollContext.Provider value={content}>
@@ -171,6 +223,8 @@ export function SiteShell() {
           </ShellScrollContext.Provider>
         </AppShell.Content>
       </AppShell.Page>
+
+      {customizing && <CustomizePanel theme={theme} setTheme={setTheme} />}
 
       {/* The theme switch stays in the top bar, which a phone keeps, so the bar
         here does not repeat it. */}
