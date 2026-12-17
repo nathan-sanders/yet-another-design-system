@@ -144,9 +144,13 @@ export function Bento() {
   useScrollFrame(draw)
 
   // In a narrow section the cards are a plain stack, so the deck has nothing
-  // to spread into. Each card rises in instead, once, as it comes on screen:
-  // from 50px lower at 60% size, as the case studies on nathansanders.me do.
-  // The classes on BentoCard do the moving; this only marks a card as shown.
+  // to spread into. Each card rises in instead as it comes on screen: from
+  // 50px lower at 60% size, as the case studies on nathansanders.me do. It
+  // replays: once a card has left the screen entirely it resets, unseen, and
+  // rises in again on the way back. Resetting can't bring it back on screen,
+  // since shrinking about its center and dropping 50px only moves its edges
+  // further out. The classes on BentoCard do the moving; this only marks a
+  // card as shown or not.
   const scroller = useShellScroll()
   useEffect(() => {
     const els = ORDER.map((key) => cards.current[key]).filter((el) => el != null)
@@ -157,12 +161,11 @@ export function Bento() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.setAttribute('data-shown', '')
-          observer.unobserve(entry.target)
+          if (entry.intersectionRatio >= 0.15) entry.target.setAttribute('data-shown', '')
+          else if (!entry.isIntersecting) entry.target.removeAttribute('data-shown')
         }
       },
-      { root: scroller?.current ?? null, threshold: 0.15 },
+      { root: scroller?.current ?? null, threshold: [0, 0.15] },
     )
     for (const el of els) observer.observe(el)
     return () => observer.disconnect()
