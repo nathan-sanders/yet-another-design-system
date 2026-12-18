@@ -140,13 +140,22 @@ so `pages/foundations/spacingScale.ts` lists the steps and works out each value 
 variable name from the 4px base; `spacingScale.test.ts` fails if `--spacing` in `theme.css`
 stops being 4px. Each Size bar is `w-{step}`, the step itself, so it moves with the token.
 
+## Radius
+
+`/docs/foundations/radius` is `Foundations / Radius` (`40006764:39006`). Both tables live in
+`pages/foundations/radiusScale.ts`, and `radiusScale.test.ts` fails if a step's value, or the step
+a role points at in any mode, stops matching `theme.css`. The Shape modes demo is the library's
+own Input and Button inside four cards that each set `data-radius`, so it shows the real modes
+rather than a drawing of them. The frame's copy says the attribute works at the root only; it
+works on any element (FINDINGS 22).
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the other five Foundations pages,
+Not written yet, each with a Figma frame in `↪ Doc site`: the other four Foundations pages (All tokens, Elevation, Icons, Motion),
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
