@@ -87,3 +87,9 @@ fixes go in their own PR.
     every mode as `:root[data-radius="…"], [data-radius="…"]`, so any element can set one. The
     page says a section can set its own, and its Shape modes frames each do, live. Figma text to
     update. Open.
+23. **No component paints the inset shadows.** The Elevation frame calls `inset-shadow-top`,
+    `-bottom`, `-left` and `-right` "the scroll-edge fades that tell you a list continues past the
+    fold", and they are in `theme.css` with their own color (`--surface-inner-shadow`). But
+    nothing in `src/` uses them: no list, Menu, Select or Table fades at its scroll edge. The page
+    shows them as tokens, as the frame does. Either a scroll-fade pattern adopts them, or the copy
+    should call them available rather than in use. Open.

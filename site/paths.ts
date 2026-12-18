@@ -33,12 +33,7 @@ export const pages: readonly SitePage[] = [
     storybook: 'foundations-overview--overview',
   },
   { path: '/docs/foundations/color', title: 'Color', group: 'Foundations' },
-  {
-    path: '/docs/foundations/elevation',
-    title: 'Elevation',
-    group: 'Foundations',
-    storybook: 'foundations-elevation--shadows',
-  },
+  { path: '/docs/foundations/elevation', title: 'Elevation', group: 'Foundations' },
   {
     path: '/docs/foundations/icons',
     title: 'Icons',
