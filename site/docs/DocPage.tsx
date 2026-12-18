@@ -8,8 +8,9 @@ import { useShellScroll } from '../shell/scroll'
 
 /**
  * A docs page as the Doc site frames draw it: the article, at most 800 wide,
- * and the Outline beside it, 280 wide and sticky, 40 between them. The
- * article is a page header, then sections with a Divider before each.
+ * and the Outline beside it, 280 wide and sticky, 40 between them. The two
+ * are one 1120-wide block centered in the page area (800 alone below `lg`).
+ * The article is a page header, then sections with a Divider before each.
  *
  * The Outline is read off the article's own `h2`s by `useOutlineFromDOM`, so
  * it cannot disagree with the page, and follows the shell's `<main>`, which
@@ -29,7 +30,7 @@ export function DocPage({
   const scroller = useShellScroll()
 
   return (
-    <div className="flex items-start gap-10">
+    <div className="mx-auto flex w-full max-w-200 items-start gap-10 lg:max-w-280">
       <article ref={article} className="flex max-w-200 min-w-0 flex-1 flex-col gap-8">
         <header className="flex flex-col gap-2">
           <Heading level={1} size="2xl" weight="bold">
