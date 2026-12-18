@@ -182,13 +182,23 @@ fails if a size's utility changes, a size is added, or the 1.5 stroke weight and
 render the real `Icon`, so they can't drift from it. The Best practices are `Icon`'s own, word for
 word, so change them in `src/components/Icon/CLAUDE.md` and Figma's `↪ Icon` too.
 
+## All tokens
+
+`/docs/foundations/all-tokens` is `Foundations / All tokens` (`40006768:43613`). Its numbers live in
+`pages/foundations/tokenCollections.ts` (not `allTokens.ts`: on a case-insensitive disk that
+collides with `AllTokens.tsx`). `tokenCollections.test.ts` reads `tokens/*.json` and `theme.css`,
+and fails if a collection's variable or mode count, a switch's values or scope, a reference-only
+value, or a token the examples name stops matching; it also fails if anything starts reading
+`--border-width-*` or `--opacity-*` directly, which the page says nothing does. The Foundations
+table links to the other seven pages. The frame's switch-scope line is stale (FINDINGS 24).
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the last Foundations page (All tokens),
+Not written yet, each with a Figma frame in `↪ Doc site`:
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames

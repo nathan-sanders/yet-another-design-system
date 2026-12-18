@@ -26,12 +26,7 @@ export const pages: readonly SitePage[] = [
   { path: '/docs/theming', title: 'Theming' },
 
   // `Docs · Foundations` (40006772:103786)
-  {
-    path: '/docs/foundations/all-tokens',
-    title: 'All tokens',
-    group: 'Foundations',
-    storybook: 'foundations-overview--overview',
-  },
+  { path: '/docs/foundations/all-tokens', title: 'All tokens', group: 'Foundations' },
   { path: '/docs/foundations/color', title: 'Color', group: 'Foundations' },
   { path: '/docs/foundations/elevation', title: 'Elevation', group: 'Foundations' },
   { path: '/docs/foundations/icons', title: 'Icons', group: 'Foundations' },
