@@ -148,8 +148,8 @@ export type LinkSize = NonNullable<LinkVariants['size']>
  *
  * It stops growing at `x-large`. A link at `text-9xl` with a 24px arrow is a
  * strange thing to build, and the alternative — an off-scale icon size — would be
- * a second untokenized value in a library that is trying to keep Avatar's
- * `tracking-[-0.02em]` as its only one.
+ * a second untokenized value in a library that is trying to keep the focus
+ * ring's `rounded-[0.4em]` as its only one.
  */
 const ARROW_SIZE: Record<LinkSize, IconProps['size']> = {
   xs: 'small', // 14px

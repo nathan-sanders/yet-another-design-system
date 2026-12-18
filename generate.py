@@ -510,10 +510,19 @@ for k in radius_order:
 theme.append("")
 theme.append("  /* type scale */")
 size_order = ["xs","sm","base","lg","xl","2xl","3xl","4xl","5xl","6xl","7xl","8xl","9xl"]
+# Letter spacing lives on Figma's text styles, not on variables, so the export
+# never carries it. The sans styles from text-3xl up (3xl–6xl, the largest Figma
+# has) set -2%; text-2xl and below set 0. Figma's percent is of the font size,
+# which is exactly what em means, so -2% is -0.02em. 7xl–9xl have no Figma style
+# and continue the run, or the biggest headings would set looser than 6xl.
+# Tailwind v4 applies --text-*--letter-spacing with the text-* utility.
+TRACKED_FROM = "3xl"
+text_ls = {k: "-0.02em" for k in size_order[size_order.index(TRACKED_FROM):]}
 for k in size_order:
     if k in text_fs:
         theme.append(f"  --text-{k}: {text_fs[k]};")
         if k in text_lh: theme.append(f"  --text-{k}--line-height: {text_lh[k]};")
+        if k in text_ls: theme.append(f"  --text-{k}--letter-spacing: {text_ls[k]};")
 theme.append("")
 theme.append("  /* blur */")
 for k in ["xs","sm","md","lg","xl","2xl","3xl"]:

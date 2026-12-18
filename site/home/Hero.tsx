@@ -79,7 +79,7 @@ export function Hero() {
             size="4xl"
             weight="bold"
             color="inverse"
-            className="text-center tracking-[-0.02em] @4xl:text-5xl"
+            className="text-center @4xl:text-5xl"
           >
             Human designed.
             <br />
