@@ -22,11 +22,12 @@ function Family({ token, name, mono }: { token: string; name: string; mono?: boo
           {name}
         </Text>
       </div>
-      {/* Figma's text-3xl/normal carries −2% tracking; its mono style none. */}
+      {/* text-3xl brings Figma's −2% tracking, which text-3xl/normal carries;
+          text-3xl/mono regular carries none, so mono sets it back to 0. */}
       <Text
         mono={mono}
         color="emphasized"
-        className={mono ? 'text-3xl' : 'text-3xl tracking-[-0.02em]'}
+        className={mono ? 'text-3xl tracking-normal' : 'text-3xl'}
       >
         The quick brown fox jumps
       </Text>
@@ -228,9 +229,10 @@ export function Typography() {
 
       <DocSection id="scale" title="Scale">
         <Text>
-          Each step sets its own line height. Figma carries <Code>xs</Code> through <Code>6xl</Code>
-          ; code adds <Code>7xl</Code>, <Code>8xl</Code> and <Code>9xl</Code> (72, 96 and 128px) for
-          display sizes.
+          Each step sets its own line height, and from <Code>3xl</Code> up a −2% letter spacing that
+          tightens large type. The <Code>text-*</Code> class brings both. Figma carries{' '}
+          <Code>xs</Code> through <Code>6xl</Code>; code adds <Code>7xl</Code>, <Code>8xl</Code> and{' '}
+          <Code>9xl</Code> (72, 96 and 128px) for display sizes, tracked like <Code>6xl</Code>.
         </Text>
         <Table
           label="Type scale"

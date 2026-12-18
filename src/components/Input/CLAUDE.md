@@ -71,8 +71,9 @@ nothing reaches into arbitrary children, so the box fades and stops taking point
 button keeps its place in the tab order unless you disable it too.
 **No new tokens, and no `generate.py` run** — the `input-*` ramp already existed for Checkbox and
 Radio. Also **no untokenized values**: the text row's 22 / 30 / 38 are `min-h-5.5` / `-7.5` /
-`-9.5`, real half-steps of the 4px spacing scale rather than arbitrary pixels, so Avatar's
-`tracking-[-0.02em]` and Link's `rounded-[0.4em]` are still the only two in the library.
+`-9.5`, real half-steps of the 4px spacing scale rather than arbitrary pixels, so Link's
+`rounded-[0.4em]` is still the only one in the library (Avatar's `tracking-[-0.02em]` became a
+token).
 **`Display` stays one property in Figma, settled deliberately.** The code can mix the two — an
 icon inline while a row of actions sits underneath — and Figma's single property cannot express
 that. The call was to leave the file documenting the two common cases rather than drawing four

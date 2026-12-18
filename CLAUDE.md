@@ -116,7 +116,7 @@ components as much as building them.
 `src/styles/theme.css` is **generated — never hand-edit it.** Structure:
 
 - `@theme { --color-* … }` — the **primitive** palette → utilities like `bg-blue-500`. Also static
-  dimensions: `--spacing: 0.25rem`, `--radius-*`, `--text-*` (+ `--text-*--line-height`), `--blur-*`,
+  dimensions: `--spacing: 0.25rem`, `--radius-*`, `--text-*` (+ `--text-*--line-height`, and `--text-*--letter-spacing` from `3xl` up), `--blur-*`,
   `--shadow-*`, `--inset-shadow-*`, `--font-sans/-mono`, `--font-weight-*`.
 - `:root { --neutral-50 … --neutral-950 }` plus one `:root[data-neutral="…"], [data-neutral="…"]`
   block per ramp — the **neutral tier**, see below.

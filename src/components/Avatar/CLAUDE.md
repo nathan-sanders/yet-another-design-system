@@ -36,10 +36,9 @@ the circle and shrink the photo. **164px at `base` is the number to check** when
 **Focus:** the shared ring, which is `box-shadow` — this is the component that decides that for
 the whole library. `outline` is already carrying the group ring here, and `border` would shrink
 the photo, so focus had nothing else left to use.
-**The one untokenized value in the library:** x-large initials get `tracking-[-0.02em]`. Figma's
-`text-5xl` style carries −2% letter-spacing, but letter-spacing is not exported by the token
-pipeline at all — no `--text-*--letter-spacing` in `theme.css`, no `letterSpacing` in
-`tokens/dimensions.json` — so there is no token to reach for.
+**x-large initials track −2%** because Figma's `text-5xl` style does, and `text-5xl` brings it:
+`generate.py` emits `--text-*--letter-spacing` from `3xl` up. It used to be the library's one
+untokenized value, `tracking-[-0.02em]`, until the token existed.
 Two things go past Figma, both gaps in the file rather than inventions: Figma gives Avatar no
 Focus state, but `href`/`onClick` make one interactive; and there is no "no data" variant, so
 the `User` glyph is borrowed from the end of Astryx's fallback chain. Astryx's built-in tooltip

@@ -99,12 +99,9 @@ export const avatar = tv({
       small: 'size-6 text-xs', // 24px, text 10/16
       base: 'size-9 text-sm', // 36px, text 12/20
       large: 'size-10 text-base', // 40px, text 14/24
-      // Figma's text-5xl style carries −2% letter-spacing. This is the one
-      // hardcoded value in the component: letter-spacing is not exported by the
-      // token pipeline at all — there is no --text-*--letter-spacing in
-      // theme.css and no letterSpacing key in tokens/dimensions.json — so there
-      // is no token to reach for.
-      'x-large': 'size-32 text-5xl tracking-[-0.02em]', // 128px, text 48/48
+      // Figma's text-5xl style carries −2% letter-spacing, which text-5xl
+      // brings with it (--text-5xl--letter-spacing).
+      'x-large': 'size-32 text-5xl', // 128px, text 48/48
     },
 
     interactive: {

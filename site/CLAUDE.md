@@ -128,8 +128,9 @@ and primary theme on `<html>` and cannot go stale against `theme.css`.
 
 `/docs/foundations/typography` is `Foundations / Typography` (`40006763:37732`). The scale's
 numbers live in `pages/foundations/typeScale.ts`, and `typeScale.test.ts` reads `theme.css` and
-fails if a size or line height stops matching. Specimens from `text-3xl` up add
-`tracking-[-0.02em]` for Figma's −2% (FINDINGS 21). The frame's Best practices header reads
+fails if a size, line height or letter spacing stops matching. Figma's −2% tracking from `3xl`
+up comes with the `text-*` class (`--text-*--letter-spacing`, FINDINGS 21), so specimens need no
+`tracking-*`; the mono Families line adds `tracking-normal` because its Figma style carries 0. The frame's Best practices header reads
 "Practice"; `BestPractices` keeps Color's "Practices" for every page.
 
 ## Spacing

@@ -20,9 +20,9 @@ const SHORTER = 'The quick brown fox'
 const SHORTEST = 'Quick fox'
 
 /*
- * From 3xl up, Figma's text styles carry −2% letter spacing, which theme.css
- * has no token for yet (FINDINGS 21), so the specimens add it as Avatar's
- * largest size does.
+ * From 3xl up, Figma's text styles carry −2% letter spacing. theme.css sets it
+ * as --text-*--letter-spacing beside the size, so the text-* class alone
+ * tracks the specimen.
  */
 export const TYPE_SCALE: readonly TypeStep[] = [
   { token: 'text-xs', size: 10, lineHeight: 16, specimen: SENTENCE, className: 'text-xs' },
@@ -36,27 +36,27 @@ export const TYPE_SCALE: readonly TypeStep[] = [
     size: 30,
     lineHeight: 36,
     specimen: SHORTER,
-    className: 'text-3xl tracking-[-0.02em]',
+    className: 'text-3xl',
   },
   {
     token: 'text-4xl',
     size: 36,
     lineHeight: 40,
     specimen: SHORTER,
-    className: 'text-4xl tracking-[-0.02em]',
+    className: 'text-4xl',
   },
   {
     token: 'text-5xl',
     size: 48,
     lineHeight: 48,
     specimen: SHORTEST,
-    className: 'text-5xl tracking-[-0.02em]',
+    className: 'text-5xl',
   },
   {
     token: 'text-6xl',
     size: 60,
     lineHeight: 60,
     specimen: SHORTEST,
-    className: 'text-6xl tracking-[-0.02em]',
+    className: 'text-6xl',
   },
 ]
