@@ -5,17 +5,13 @@ import type { ComponentType, SVGProps } from 'react'
 import { ClickableCard } from '../../src/components/Card'
 import { Icon } from '../../src/components/Icon'
 import { Text } from '../../src/components/Text'
+import { chartTypes, components } from '../../src/foundations/library'
 import { FIGMA_COMMUNITY, GITHUB, STORYBOOK } from '../paths'
 import { Bento } from '../home/Bento'
 import { Hero } from '../home/Hero'
 import { HowItWasBuilt } from '../home/HowItWasBuilt'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from '../shell/BrandIcons'
 
-/** Every folder under `src/components`, counted rather than written down. */
-const componentCount = Object.keys(import.meta.glob('../../src/components/*/index.ts')).length
-
-/** The chart components, as `src/components/Chart/CLAUDE.md` lists them. */
-const CHART_TYPES = 14
 /**
  * Yet Social, Yet Project and Yet Order, as the Home frame counts them and
  * the bento's "Three demo apps" says. Yet Order is designed in Figma but not
@@ -69,8 +65,8 @@ export function Home() {
 
       <HowItWasBuilt
         stats={[
-          { value: componentCount, label: 'components' },
-          { value: CHART_TYPES, label: 'chart types' },
+          { value: components.length, label: 'components' },
+          { value: chartTypes.length, label: 'chart types' },
           { value: DEMO_APPS, label: 'demo apps' },
         ]}
       />

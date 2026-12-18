@@ -126,7 +126,7 @@ export const Introduction: Story = {
           </>
         }
       >
-        <Panel className="flex flex-wrap gap-x-10 gap-y-6">
+        <Panel className="flex flex-wrap gap-x-8 gap-y-6">
           <Stat value={components.length} label="Components" />
           <Stat value={chartTypes.length} label="Chart types" />
           <Stat value={semanticTokenCount} label="Semantic tokens" />
