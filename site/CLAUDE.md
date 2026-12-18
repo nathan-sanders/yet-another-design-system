@@ -149,13 +149,22 @@ own Input and Button inside four cards that each set `data-radius`, so it shows 
 rather than a drawing of them. The frame's copy says the attribute works at the root only; it
 works on any element (FINDINGS 22).
 
+## Elevation
+
+`/docs/foundations/elevation` is `Foundations / Elevation` (`40006765:40431`). Shadows, inset
+shadows and blur steps live in `pages/foundations/elevationScale.ts`, and
+`elevationScale.test.ts` fails if any offset, blur or step stops matching `theme.css`. The demo
+tiles wear the real `shadow-*` and `inset-shadow-*` utilities on `bg-surface-canvas`, so they
+deepen in dark mode as the tokens do. The "Used in" lists are the frame's, checked against `src/`
+when written; no component uses the inset shadows yet (FINDINGS 23).
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the other four Foundations pages (All tokens, Elevation, Icons, Motion),
+Not written yet, each with a Figma frame in `↪ Doc site`: the other three Foundations pages (All tokens, Icons, Motion),
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
