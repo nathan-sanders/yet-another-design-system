@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Link } from './components/Link'
+import { chartTypes, components } from './foundations/library'
 import { Mono, Page, Panel, Section, ShowcaseTable, ShowcaseTd, ShowcaseTh } from './foundations/Showcase'
 import {
   chromaticRamps,
@@ -24,8 +25,8 @@ import hero from './yads-hero.png'
  * library is before explaining how any part of it works.
  *
  * The counts are read out of `theme.css` at load time, the same way every
- * Foundations page is, and the component count is a glob over
- * `src/components/*` — so nothing here is a second list to keep up to date.
+ * Foundations page is, and the component and chart counts come from
+ * `foundations/library.ts`, where a test keeps the one list honest.
  */
 const meta = {
   title: 'Introduction',
@@ -34,9 +35,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-/** Every folder under `src/components` — a live count rather than a written-down one. */
-const componentCount = Object.keys(import.meta.glob('./components/*/index.ts')).length
 
 const FIGMA = 'https://www.figma.com/community/file/1677462869180640981/yet-another-design-system'
 const FIGMA_WORKING = 'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
@@ -118,18 +116,19 @@ export const Introduction: Story = {
         title="What it is"
         hint={
           <>
-            Roughly {componentCount} components built on{' '}
+            {components.length} components built on{' '}
             <Link href="https://base-ui.com" size="base" external>
               Base UI
             </Link>{' '}
-            — headless, accessible primitives — and painted entirely with semantic tokens. React
-            19, TypeScript, Vite and Tailwind CSS v4, with the theme living in CSS rather than a{' '}
-            <Mono>tailwind.config.js</Mono>.
+            — headless, accessible primitives — and {chartTypes.length} chart types, all painted
+            entirely with semantic tokens. React 19, TypeScript, Vite and Tailwind CSS v4, with the
+            theme living in CSS rather than a <Mono>tailwind.config.js</Mono>.
           </>
         }
       >
-        <Panel className="flex flex-wrap gap-x-12 gap-y-6">
-          <Stat value={componentCount} label="Components" />
+        <Panel className="flex flex-wrap gap-x-8 gap-y-6">
+          <Stat value={components.length} label="Components" />
+          <Stat value={chartTypes.length} label="Chart types" />
           <Stat value={semanticTokenCount} label="Semantic tokens" />
           <Stat value={neutralRamps.length} label="Neutral ramps" />
           <Stat value={chromaticRamps.length} label="Color ramps" />
@@ -314,7 +313,7 @@ import { Plus } from 'lucide-react'
                 <strong className="font-semibold text-content-emphasized">Components</strong>
               </ShowcaseTd>
               <ShowcaseTd className="text-content-subtle">
-                All {componentCount} of them, every variant, in light and dark — controls, overlays
+                All {components.length} of them, every variant, in light and dark — controls, overlays
                 and the navigation set that carries its own theme. Each page shows the full state
                 matrix rather than a happy path, because each story is also a test.
               </ShowcaseTd>
@@ -324,8 +323,8 @@ import { Plus } from 'lucide-react'
                 <strong className="font-semibold text-content-emphasized">Data Viz</strong>
               </ShowcaseTd>
               <ShowcaseTd className="text-content-subtle">
-                Charts, on Recharts, sharing one container, legend, tooltip and categorical
-                palette.
+                {chartTypes.length} chart types, most of them on Recharts, sharing one container,
+                legend, tooltip and categorical palette.
               </ShowcaseTd>
             </tr>
           </tbody>
