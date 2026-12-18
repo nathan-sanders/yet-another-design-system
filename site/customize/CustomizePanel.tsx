@@ -244,7 +244,7 @@ function Option({
           </ClickableCard>
         }
       />
-      <Menu.Popup align="end" className="max-h-96 overflow-y-auto">
+      <Menu.Popup align="end" className="max-h-96 w-(--anchor-width) overflow-y-auto">
         <Menu.Group label={label}>
           <Menu.RadioGroup value={current} onValueChange={(next) => onPick(String(next))}>
             {choices.map((choice) => (
