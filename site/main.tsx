@@ -24,6 +24,7 @@ import { Radius } from './pages/foundations/Radius'
 import { Spacing } from './pages/foundations/Spacing'
 import { Typography } from './pages/foundations/Typography'
 import { ButtonPage } from './pages/components/Button'
+import { ChoosingAChart } from './pages/ChoosingAChart'
 import { RadialPage } from './pages/components/Radial'
 import { SiteShell } from './shell/SiteShell'
 
@@ -42,6 +43,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/docs/foundations/radius': Radius,
   '/docs/foundations/spacing': Spacing,
   '/docs/components/button': ButtonPage,
+  '/docs/data-viz/choosing-a-chart': ChoosingAChart,
   '/docs/data-viz/radial': RadialPage,
 }
 

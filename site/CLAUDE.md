@@ -241,14 +241,23 @@ draw them, not the recessed gray a control gets. The data is the frame's five te
 (`radialCode.ts`, the stories' `radialData(5)`); the playground's `rolloutAll` adds three for a
 long legend. Best practices are the frame's four, which Radial's record doesn't have (FINDINGS 25).
 
+## Choosing a chart
+
+`/docs/data-viz/choosing-a-chart` is `Data Viz / Choosing a chart` (`40006751:34590`): five
+questions, three chart cards each, then Common mix-ups (`BestPractices` with its own `id` and
+`title`). Each thumbnail is the real chart, with its Storybook Playground's data, drawn at a size it
+lays out well at and scaled into the 128px well (`Thumbnail`), as the frame's are the components at
+about 40%. The thumbnail is `aria-hidden` and `inert`, so a card reads as its name and description.
+A card links to the chart's page once it has one (Radial) and to its Playground story until then.
+The Outline uses the frame's shorter names, through `DocSection`'s `outlineLabel`.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`), Radial (`40006700:17763`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`), Radial (`40006700:17763`), Choosing a chart (`40006751:34590`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`:
-Choosing a chart (one frame, `40006751:34590`). The Home page has several rounds
+Every frame in `↪ Doc site` is written. The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
 on the Home frame itself, as Nathan asked on 2026-12-17, and so does the hero (the `Hero` frame

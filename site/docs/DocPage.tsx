@@ -1,4 +1,4 @@
-import { Fragment, useRef, type ReactNode } from 'react'
+import { Fragment, useMemo, useRef, type ReactNode } from 'react'
 
 import { Badge, type BadgeProps } from '../../src/components/Badge'
 import { Divider } from '../../src/components/Divider'
@@ -39,7 +39,19 @@ export function DocPage({
   children: ReactNode
 }) {
   const article = useRef<HTMLElement>(null)
-  const items = useOutlineFromDOM(article, { levels: [2] })
+  // A section may name itself more briefly in the Outline than in its heading
+  // (`outlineLabel`, as Choosing a chart's frame does).
+  const headings = useOutlineFromDOM(article, { levels: [2] })
+  const items = useMemo(
+    () =>
+      headings.map((item) => ({
+        ...item,
+        label:
+          article.current?.querySelector<HTMLElement>(`[id="${item.id}"]`)?.dataset.outlineLabel ??
+          item.label,
+      })),
+    [headings],
+  )
   const scroller = useShellScroll()
 
   return (
@@ -100,15 +112,25 @@ export function Sections({ children }: { children: ReactNode[] }) {
 export function DocSection({
   id,
   title,
+  outlineLabel,
   children,
 }: {
   id: string
   title: string
+  /** A shorter name for the Outline beside the page. Defaults to `title`. */
+  outlineLabel?: string
   children: ReactNode
 }) {
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <Heading id={id} level={2} size="lg" weight="bold" className="scroll-mt-4">
+      <Heading
+        id={id}
+        data-outline-label={outlineLabel}
+        level={2}
+        size="lg"
+        weight="bold"
+        className="scroll-mt-4"
+      >
         {title}
       </Heading>
       {children}
