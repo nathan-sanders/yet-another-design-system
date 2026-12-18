@@ -276,21 +276,29 @@ function AgentsCard(placed: Placed) {
         lead="Token names say what they are for, every component shares one prop vocabulary, and the registry installs with one command."
         onExplore={() => navigate('/docs/getting-started')}
       />
-      {/* The file's `Floating Yak`: the composer, as an agent's prompt box. */}
-      <div className="w-full max-w-175 rounded-full border border-input-border bg-input-background p-2 text-content-primary shadow-medium">
-        <InputGroup appearance="ghost">
-          <InputGroup.Addon>
-            <span aria-hidden className="inline-flex size-6 shrink-0">
-              <Mark className="size-full [stroke-width:var(--icon-stroke-weight)] [&_*]:[vector-effect:non-scaling-stroke]" />
-            </span>
-          </InputGroup.Addon>
-          <InputGroup.Input aria-label="Ask Yak" defaultValue="Add a verification card" />
-          <InputGroup.Addon align="inline-end">
-            <Button appearance="ghost" startIcon={Plus} aria-label="Attach" />
-            <Button appearance="ghost" startIcon={AudioLines} aria-label="Voice input" />
-            <Button appearance="primary" startIcon={ArrowRight} aria-label="Send" />
-          </InputGroup.Addon>
-        </InputGroup>
+      {/* The file's `Floating Yak`: the composer, as an agent's prompt box.
+          A picture of one, not a working one: `inert` keeps it out of the tab
+          order and off the pointer, and it reads as a single image. */}
+      <div
+        role="img"
+        aria-label="Yak's prompt box, reading: Add a verification card"
+        className="w-full max-w-175 rounded-full border border-input-border bg-input-background p-2 text-content-primary shadow-medium select-none"
+      >
+        <div inert>
+          <InputGroup appearance="ghost">
+            <InputGroup.Addon>
+              <span aria-hidden className="inline-flex size-6 shrink-0">
+                <Mark className="size-full [stroke-width:var(--icon-stroke-weight)] [&_*]:[vector-effect:non-scaling-stroke]" />
+              </span>
+            </InputGroup.Addon>
+            <InputGroup.Input aria-label="Ask Yak" defaultValue="Add a verification card" />
+            <InputGroup.Addon align="inline-end">
+              <Button appearance="ghost" startIcon={Plus} aria-label="Attach" />
+              <Button appearance="ghost" startIcon={AudioLines} aria-label="Voice input" />
+              <Button appearance="primary" startIcon={ArrowRight} aria-label="Send" />
+            </InputGroup.Addon>
+          </InputGroup>
+        </div>
       </div>
     </BentoCard>
   )
