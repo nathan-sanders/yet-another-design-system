@@ -29,6 +29,7 @@ import { CustomizeProvider, themeCss, useCustomize } from '../customize/state'
 import { APPS, FIGMA_COMMUNITY, GITHUB, pages, STORYBOOK, type SiteGroup } from '../paths'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from './BrandIcons'
 import { HomeLogo } from './Logo'
+import { useHashScroll } from './hashScroll'
 import { ShellScrollContext } from './scroll'
 import { SiteSearch } from './SiteSearch'
 
@@ -78,10 +79,8 @@ function Shell() {
   const copy = useCopy()
 
   // The page's `<main>` is the one scroller, so a new page starts at its top
-  // rather than wherever the last one was left; a `#heading` link still lands.
-  useEffect(() => {
-    if (!location.hash) content.current?.scrollTo({ top: 0 })
-  }, [location.pathname, location.hash])
+  // rather than wherever the last one was left, and a `#heading` lands on it.
+  useHashScroll(content, location)
 
   // Pages serves a page's folder as `/docs/theming/`, so drop a trailing slash.
   const pathname = location.pathname.replace(/(.)\/$/, '$1')
