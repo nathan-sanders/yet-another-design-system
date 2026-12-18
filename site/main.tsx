@@ -16,6 +16,7 @@ import { NotWritten } from './pages/NotWritten'
 import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
 import { Color } from './pages/foundations/Color'
+import { Radius } from './pages/foundations/Radius'
 import { Spacing } from './pages/foundations/Spacing'
 import { Typography } from './pages/foundations/Typography'
 import { SiteShell } from './shell/SiteShell'
@@ -28,6 +29,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/docs/theming': Theming,
   '/docs/foundations/color': Color,
   '/docs/foundations/typography': Typography,
+  '/docs/foundations/radius': Radius,
   '/docs/foundations/spacing': Spacing,
 }
 

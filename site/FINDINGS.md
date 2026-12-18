@@ -81,3 +81,9 @@ fixes go in their own PR.
     `text-5xl/mono bold` carried 0); they were set to −2% in Figma on 2026-12-18, so every style
     from 3xl up now tracks −2%, mono included, and the Families specimen's `tracking-normal` is
     gone.
+22. **The Radius frame says `data-radius` works at the root only.** Its Using radius tokens line
+    ends "The radius attribute is read at the root only", and Shape modes says each frame sets its
+    mode "the way `data-radius` does for the whole page". Both predate #432: `theme.css` declares
+    every mode as `:root[data-radius="…"], [data-radius="…"]`, so any element can set one. The
+    page says a section can set its own, and its Shape modes frames each do, live. Figma text to
+    update. Open.
