@@ -25,8 +25,13 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 - `shell/` — `SiteShell` (contained AppShell, the rail, the top bar's search and theme switch),
   `SiteSearch`, `Logo`, `BrandIcons` (GitHub, Figma, Storybook glyphs from the file's Brand Icons).
 - `docs/DocPage.tsx` — `DocPage` (article ≤ 800 + sticky 280 Outline, 40 apart, centered as one block), `DocSection`
-  (an `h2` the Outline lists), `Callout` (the file's `_Best Practice Guidance` box).
-- `pages/` — one file per page.
+  (an `h2` the Outline lists), `Callout` (the file's `_Best Practice Guidance` box). `DocPage`'s
+  `meta` is the Foundations frames' mono line under the title.
+- `docs/BestPractices.tsx` — the Foundations frames' last section: a Guidance / Practices table,
+  Do and Don't as green and red Badges.
+- `docs/tokens.tsx` + `docs/tokenValues.ts` + `docs/hex.ts` — the color token tables (see Color
+  below).
+- `pages/` — one file per page; the Foundations pages in `pages/foundations/`.
 
 ## Rules
 
@@ -97,13 +102,35 @@ Customize panel beside the page.
   on copy, redeclared on `:root` so no attribute is needed, plus notes for dark, page, frame and a
   floating rail. Defaults are left out.
 
+## Color
+
+`/docs/foundations/color` is `Foundations / Color` (`40006711:19384`). Its tables are not copied
+from the frame: every swatch and hex is read off the live tokens, so they follow the neutral ramp
+and primary theme on `<html>` and cannot go stale against `theme.css`.
+
+- **Both modes at once.** `theme.css` has no light scope (FINDINGS 19): under `html.dark`,
+  `.dark [data-neutral]` wins everywhere. So `tokenValues.ts` puts two probes,
+  `<div data-neutral>` and `<div class="dark" data-neutral>`, in a shadow root holding its own
+  copy of `theme.css` (`?raw`, loaded on first use). Document styles don't reach in; inheritance
+  does, which brings the primitives, the neutral tier and the primary theme from `<html>`. A
+  `MutationObserver` on `data-neutral` / `data-primary-theme` re-reads them.
+- **Tokens are named without `--color-`** (`surface-canvas`) because the probe reads
+  `var(--surface-canvas)`; the `--color-*` names are `@theme inline` aliases.
+- **Hex.** `hex.ts` converts the computed `rgb()` / `oklch()` / `oklab()` / `color(srgb)` by the
+  OKLab matrices rather than through a canvas, which premultiplies alpha and loses a transparent
+  color's hue. Values land within a unit of Figma's (`#F5F5F4` vs the frame's `#F5F5F5`).
+- `TokenTable` (Token / Light / Dark), `PairTable` (a family per row, a role per column, each cell
+  a Light/Dark pair or a dash) and `RampTable` (Data viz strips) are what the other Foundations
+  pages with colors can reuse. All three are the library `Table`, so they scroll inside their
+  frame on a phone.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the eight Foundations pages,
+Not written yet, each with a Figma frame in `↪ Doc site`: the other seven Foundations pages,
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames

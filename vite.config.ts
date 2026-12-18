@@ -27,7 +27,7 @@ export default defineConfig({
       test: {
         name: 'tokens',
         environment: 'node',
-        include: ['src/**/*.test.ts', 'apps/**/*.test.ts'],
+        include: ['src/**/*.test.ts', 'apps/**/*.test.ts', 'site/**/*.test.ts'],
       }
     }, {
       extends: true,
