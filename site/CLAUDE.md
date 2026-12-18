@@ -173,13 +173,22 @@ live in `pages/foundations/motionScale.ts`, and `motionScale.test.ts` fails if a
 `theme.css`. Bars are in proportion to `slow-max` at 360px, as the frame draws them; the
 `ease-standard` curve is an SVG drawn from the token's own control points, not the frame's export.
 
+## Icons
+
+`/docs/foundations/icons` is `Foundations / Icons` (`40006767:42575`). The Sizes table lives in
+`pages/foundations/iconSizes.ts`, and `iconSizes.test.ts` reads `Icon.tsx` and `theme.css`: it
+fails if a size's utility changes, a size is added, or the 1.5 stroke weight and
+`non-scaling-stroke` the Stroke section describes stop holding. Specimens and the Common glyphs grid
+render the real `Icon`, so they can't drift from it. The Best practices are `Icon`'s own, word for
+word, so change them in `src/components/Icon/CLAUDE.md` and Figma's `↪ Icon` too.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the other two Foundations pages (All tokens, Icons),
+Not written yet, each with a Figma frame in `↪ Doc site`: the last Foundations page (All tokens),
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames

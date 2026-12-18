@@ -17,6 +17,7 @@ import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
 import { Color } from './pages/foundations/Color'
 import { Elevation } from './pages/foundations/Elevation'
+import { Icons } from './pages/foundations/Icons'
 import { Motion } from './pages/foundations/Motion'
 import { Radius } from './pages/foundations/Radius'
 import { Spacing } from './pages/foundations/Spacing'
@@ -32,6 +33,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/docs/foundations/color': Color,
   '/docs/foundations/typography': Typography,
   '/docs/foundations/elevation': Elevation,
+  '/docs/foundations/icons': Icons,
   '/docs/foundations/motion': Motion,
   '/docs/foundations/radius': Radius,
   '/docs/foundations/spacing': Spacing,
