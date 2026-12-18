@@ -132,13 +132,20 @@ fails if a size or line height stops matching. Specimens from `text-3xl` up add
 `tracking-[-0.02em]` for Figma's −2% (FINDINGS 21). The frame's Best practices header reads
 "Practice"; `BestPractices` keeps Color's "Practices" for every page.
 
+## Spacing
+
+`/docs/foundations/spacing` is `Foundations / Spacing` (`40006762:44604`). Spacing is one token,
+so `pages/foundations/spacingScale.ts` lists the steps and works out each value and Figma
+variable name from the 4px base; `spacingScale.test.ts` fails if `--spacing` in `theme.css`
+stops being 4px. Each Size bar is `w-{step}`, the step itself, so it moves with the token.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the other six Foundations pages,
+Not written yet, each with a Figma frame in `↪ Doc site`: the other five Foundations pages,
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
