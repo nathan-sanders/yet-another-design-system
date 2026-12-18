@@ -40,12 +40,7 @@ export const pages: readonly SitePage[] = [
     group: 'Foundations',
     storybook: 'components-icon--playground',
   },
-  {
-    path: '/docs/foundations/motion',
-    title: 'Motion',
-    group: 'Foundations',
-    storybook: 'foundations-motion--durations',
-  },
+  { path: '/docs/foundations/motion', title: 'Motion', group: 'Foundations' },
   { path: '/docs/foundations/radius', title: 'Radius', group: 'Foundations' },
   { path: '/docs/foundations/spacing', title: 'Spacing', group: 'Foundations' },
   { path: '/docs/foundations/typography', title: 'Typography', group: 'Foundations' },
