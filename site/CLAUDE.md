@@ -35,7 +35,13 @@ Storybook's own files (`/iframe.html`, `/index.json`).
   Do and Don't as green and red Badges.
 - `docs/tokens.tsx` + `docs/tokenValues.ts` + `docs/hex.ts` — the color token tables (see Color
   below).
-- `pages/` — one file per page; the Foundations pages in `pages/foundations/`.
+- `docs/ComponentPage.tsx` — `ComponentPage` (the component frames' Overview / Properties /
+  Accessibility, as Tabs panels of one page) and `ComponentUsage` (the Overview's Usage section).
+  `docs/Example.tsx` — `ExampleCard` (the recessed preview, then Description / Code and Open in
+  Storybook) and `Example` (an `h3` and a line above one). `docs/install.tsx` — `ThemeSetup`, the
+  stylesheet, shadcn-init warning and fonts that Getting started and every Usage share.
+- `pages/` — one file per page; the Foundations pages in `pages/foundations/`, the component pages
+  in `pages/components/`.
 
 ## Rules
 
@@ -196,14 +202,39 @@ value, or a token the examples name stops matching; it also fails if anything st
 `--border-width-*` or `--opacity-*` directly, which the page says nothing does. The Foundations
 table links to the other seven pages. The frame's switch-scope line is stale (FINDINGS 24).
 
+## Component pages
+
+A component's page is the three frames in `Docs · Components` (`40006772:103787`), one page with
+three Tabs panels: Overview, Properties, Accessibility. **Panels, not routes**: they share one
+title, and Tabs' own Best practices say a tab strip never navigates. The tab is still in the
+address as `?tab=properties`, written with `replace` so Back leaves the page, and the Outline lists
+the mounted panel only (Base UI unmounts the rest). `DocPage`'s `nav` takes the strip; with it,
+children go in as they are, and each panel divides its own sections with `Sections`.
+
+- **Overview** — an `ExampleCard hero` (Code first, 40px around the preview), Usage, Examples,
+  Anatomy, Best practices. Figma's cards are a `Card` with padding `spacing/1` and corner
+  `container-outer`, so the 8px preview nests in a 12px card: `padding={0}` plus those classes.
+- **Properties** — a live preview, its code, and a Props table whose last column holds a control
+  per prop (`layout: 'fill'`, or the Selects hug their value). The code leaves defaults out and
+  breaks to one attribute a line past 72 characters (`buttonCode.ts`, tested).
+- **Accessibility** — Keyboard, Screen readers, Color contrast tables, copied from the frame.
+
+### Button
+
+`/docs/components/button` is `Components / Button` (`40006700:14559`), `· Properties`
+(`40006706:17330`) and `· Accessibility` (`40006706:19742`). States' hover and focus are drawn with
+the classes those states apply, so that preview is `inert`: a picture, not four buttons. Its
+contrast figures are Figma's. Measured live on 2026-12-18 they land within 0.1–0.3 of them (Figma
+rounds to hex, the code is oklch), and every claim in the Measured against column holds.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
 Not written yet, each with a Figma frame in `↪ Doc site`:
-Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
+Choosing a chart, and Radial (three frames, so a `ComponentPage`). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
 on the Home frame itself, as Nathan asked on 2026-12-17, and so does the hero (the `Hero` frame

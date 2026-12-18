@@ -20,6 +20,7 @@ export function DocPage({
   title,
   meta,
   lede,
+  nav,
   children,
 }: {
   title: string
@@ -28,7 +29,13 @@ export function DocPage({
    * in code and in Figma (`src/styles/theme.css · Figma: Semantic Theme`).
    */
   meta?: string
-  lede: ReactNode
+  lede?: ReactNode
+  /**
+   * What sits under the header in place of the first Divider: the component
+   * frames' Overview / Properties / Accessibility strip. With it, `children`
+   * go in as they are, and divide their own sections with `Sections`.
+   */
+  nav?: ReactNode
   children: ReactNode
 }) {
   const article = useRef<HTMLElement>(null)
@@ -47,16 +54,23 @@ export function DocPage({
               {meta}
             </Text>
           )}
-          <Text>{lede}</Text>
+          {lede && <Text>{lede}</Text>}
         </header>
-        {Array.isArray(children)
-          ? children.map((child, i) => (
-              <Fragment key={i}>
-                <Divider />
-                {child}
-              </Fragment>
-            ))
-          : [<Divider key="divider" />, children]}
+        {nav ? (
+          <>
+            {nav}
+            {children}
+          </>
+        ) : Array.isArray(children) ? (
+          children.map((child, i) => (
+            <Fragment key={i}>
+              <Divider />
+              {child}
+            </Fragment>
+          ))
+        ) : (
+          [<Divider key="divider" />, children]
+        )}
       </article>
       <Outline
         items={items}
@@ -64,6 +78,20 @@ export function DocPage({
         aria-label="On this page"
         className="sticky top-0 hidden w-70 shrink-0 lg:flex"
       />
+    </div>
+  )
+}
+
+/** Blocks of a page, 32 apart with a Divider between each, as the frames draw them. */
+export function Sections({ children }: { children: ReactNode[] }) {
+  return (
+    <div className="flex flex-col gap-8">
+      {children.map((child, i) => (
+        <Fragment key={i}>
+          {i > 0 && <Divider />}
+          {child}
+        </Fragment>
+      ))}
     </div>
   )
 }
