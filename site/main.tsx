@@ -23,6 +23,7 @@ import { Motion } from './pages/foundations/Motion'
 import { Radius } from './pages/foundations/Radius'
 import { Spacing } from './pages/foundations/Spacing'
 import { Typography } from './pages/foundations/Typography'
+import { ButtonPage } from './pages/components/Button'
 import { SiteShell } from './shell/SiteShell'
 
 /** The pages written so far; every other entry in `paths.ts` is `NotWritten`. */
@@ -39,6 +40,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/docs/foundations/motion': Motion,
   '/docs/foundations/radius': Radius,
   '/docs/foundations/spacing': Spacing,
+  '/docs/components/button': ButtonPage,
 }
 
 // Real paths (`/docs/theming`), not the apps' `#/` hashes: the build writes an
