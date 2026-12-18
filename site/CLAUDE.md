@@ -133,6 +133,13 @@ up comes with the `text-*` class (`--text-*--letter-spacing`, FINDINGS 21), so s
 `tracking-*`, mono included. The frame's Best practices header reads
 "Practice"; `BestPractices` keeps Color's "Practices" for every page.
 
+The Scale table is Figma's four columns only where they fit: Token, Size and Line height need
+310px and the specimen column its widest word ("Quick" at 60px, 182px), so 494px with the frame's
+borders. A `@container` swaps in a two-column table below that (Size and Line height fold under
+the token as `30 / 36px`), which is what a 1024px window with the contents rail open and every
+phone get. Specimens wrap between words instead of `whitespace-nowrap`. Measure a change with the
+scroller's `clientWidth` against its `scrollWidth`, at 1024, 1096/1095 (the switch) and 390.
+
 ## Spacing
 
 `/docs/foundations/spacing` is `Foundations / Spacing` (`40006762:44604`). Spacing is one token,
