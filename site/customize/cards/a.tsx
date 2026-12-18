@@ -323,6 +323,7 @@ export function BestTimeToPost() {
         label="Engagement by day of the week and hour of the day, last 90 days"
         rows={WEEKDAYS}
         columns={HOURS}
+        columnLabelEvery={4}
         values={ENGAGEMENT}
         min={40}
         max={400}
