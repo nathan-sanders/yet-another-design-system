@@ -241,7 +241,7 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
           <Heading id="how-it-was-built" level={2} size="2xl" weight="bold">
             How it was built
           </Heading>
-          <Text size="lg" color="subtle" className="max-w-[34em]">
+          <Text size="lg" color="subtle" className="max-w-265.5">
             I'm one designer. I created the foundations, visual language and rules. Every component
             starts in Figma, bound to variables. Claude Code writes the React, the stories and the
             tests against the rules I set, and I review and correct what comes back.
