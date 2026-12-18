@@ -18,10 +18,16 @@ import { useShellScroll } from '../shell/scroll'
  */
 export function DocPage({
   title,
+  meta,
   lede,
   children,
 }: {
   title: string
+  /**
+   * The Foundations frames' mono line under the title: where the tokens live
+   * in code and in Figma (`src/styles/theme.css · Figma: Semantic Theme`).
+   */
+  meta?: string
   lede: ReactNode
   children: ReactNode
 }) {
@@ -36,6 +42,11 @@ export function DocPage({
           <Heading level={1} size="2xl" weight="bold">
             {title}
           </Heading>
+          {meta && (
+            <Text mono color="subtle">
+              {meta}
+            </Text>
+          )}
           <Text>{lede}</Text>
         </header>
         {Array.isArray(children)

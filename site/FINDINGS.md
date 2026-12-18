@@ -60,3 +60,14 @@ fixes go in their own PR.
 18. **Ask Yak imports the Yak mark from a story helper.** `src/components/Chat/story-mark.tsx` is
     the only copy in `src` and isn't exported; `apps/` has two `YakMark` copies of its own. With
     the site's that is the fourth use, so it has earned a shared, exported mark. Open.
+19. **The theme has no light scope.** `.dark` on `<html>` makes `.dark [data-neutral]` win on
+    every descendant, and nothing opts a section back into light, so a page cannot show a light
+    sample inside a dark page. Color's token tables need both columns in either mode, so
+    `docs/tokenValues.ts` resolves them in a shadow root that carries its own copy of `theme.css`.
+    A `.light` (or `data-theme="light"`) block in `generate.py` would let the site, and the
+    Customize blocks, drop that. Open.
+20. **The Color frame's ramp patterns don't name the real tokens.** Diverging reads
+    `--color-data-viz-diverging-{-08…+08}`; the tokens are `…-neg-08` to `…-pos-08`, which is
+    what the page prints. The frame also prints `#F5F5F500` for `--color-surface-canvas-transparent`
+    where the browser computes a 0% `color-mix` as transparent black (`#00000000`); the page shows
+    the browser's value. Figma text to update. Open.
