@@ -71,3 +71,9 @@ fixes go in their own PR.
     what the page prints. The frame also prints `#F5F5F500` for `--color-surface-canvas-transparent`
     where the browser computes a 0% `color-mix` as transparent black (`#00000000`); the page shows
     the browser's value. Figma text to update. Open.
+21. **theme.css has no letter spacing.** Figma's text styles from `text-3xl` up carry −2%
+    tracking (`text-2xl` and below carry none), but `generate.py` emits no
+    `--text-*--letter-spacing`, so a `text-3xl` heading in code sets looser than its Figma node.
+    Tailwind v4 reads `--text-3xl--letter-spacing` beside the size and line height, so it is a
+    `generate.py` change. Until then the Typography page's specimens add `tracking-[-0.02em]`, as
+    Avatar's largest size does. Open.

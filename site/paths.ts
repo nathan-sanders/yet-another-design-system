@@ -63,12 +63,7 @@ export const pages: readonly SitePage[] = [
     group: 'Foundations',
     storybook: 'foundations-space--spacing',
   },
-  {
-    path: '/docs/foundations/typography',
-    title: 'Typography',
-    group: 'Foundations',
-    storybook: 'foundations-typography--typography',
-  },
+  { path: '/docs/foundations/typography', title: 'Typography', group: 'Foundations' },
 
   // `Docs · Components` (40006772:103787)
   {
