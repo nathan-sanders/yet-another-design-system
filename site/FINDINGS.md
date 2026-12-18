@@ -99,3 +99,11 @@ fixes go in their own PR.
     as `:root[…], […]`, so any element can set them too; only `data-nav-theme` is `:root` only.
     The page says "all but `data-nav-theme`", and `tokenCollections.test.ts` checks each switch's scope.
     _Fixed in Figma 2026-12-18._
+
+25. **Radial's record has no Best practices of its own, but its doc page does.** The Figma page
+    `Data Viz / Radial` (`40006700:17763`) ends in four: keep the full-sweep track, write `label` as
+    a sentence, don't use it for parts of a whole, don't leave `max` out when there is a target.
+    `src/components/Radial/CLAUDE.md` has no `## Best practices` section, so its story's docs block
+    (and the Storybook MCP) carries the data-viz family's rules from Chart instead. The doc site
+    shows the frame's four. Either those four go into the record (and the component index is
+    rebuilt), or the frame takes the family's. Nathan's call. Open.

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Download, Ellipsis, Plus, Settings } from 'lucide-react'
 
 import { Button } from '../../../src/components/Button'
@@ -9,6 +8,7 @@ import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
+import { TwoColumns } from '../../docs/TwoColumns'
 import { ButtonPlayground } from './ButtonPlayground'
 
 const heroCode = `<Button>Primary</Button>
@@ -32,31 +32,6 @@ const sizesCode = `<Button size="small">Small</Button>
 const statesCode = `{/* Hover and focus are the browser's: there is no prop for them. */}
 <Button>Default</Button>
 <Button disabled>Disabled</Button>`
-
-/** Two columns, the first a name and the second what it means, wrapping as it needs. */
-function TwoColumns({
-  label,
-  head,
-  rows,
-  first = 120,
-}: {
-  label: string
-  head: [string, string]
-  rows: readonly [string, ReactNode][]
-  first?: number
-}) {
-  const columns: TableColumn<{ id: string; detail: ReactNode }>[] = [
-    { key: 'id', header: head[0], width: pixel(first), renderCell: ({ id }) => id },
-    {
-      key: 'detail',
-      header: head[1],
-      width: proportional(1, 240),
-      renderCell: ({ detail }) => detail,
-    },
-  ]
-  const data = rows.map(([id, detail]) => ({ id, detail }))
-  return <Table label={label} columns={columns} data={data} idKey="id" textOverflow="wrap" />
-}
 
 interface Contrast {
   appearance: string

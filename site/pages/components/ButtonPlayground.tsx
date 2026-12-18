@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import {
   ArrowRight,
   ChevronDown,
@@ -11,25 +11,17 @@ import {
 } from 'lucide-react'
 
 import { Button, type ButtonProps } from '../../../src/components/Button'
-import { Card } from '../../../src/components/Card'
 import { Code } from '../../../src/components/Code'
-import { CodeBlock } from '../../../src/components/CodeBlock'
-import { Input } from '../../../src/components/Input'
-import { Select } from '../../../src/components/Select'
-import { Switch } from '../../../src/components/Switch'
-import { Table, pixel, proportional, type TableColumn } from '../../../src/components/Table'
-import { Text } from '../../../src/components/Text'
-import { DocSection } from '../../docs/DocPage'
 import {
-  APPEARANCES,
-  DEFAULTS,
-  NONE,
-  SIZES,
-  TYPES,
-  buttonCode,
+  ChoiceControl,
+  Playground,
+  TextControl,
+  ToggleControl,
   capitalize,
-  type Values,
-} from './buttonCode'
+  union,
+  type PropRow,
+} from '../../docs/Playground'
+import { APPEARANCES, DEFAULTS, NONE, SIZES, TYPES, buttonCode, type Values } from './buttonCode'
 
 /** The glyphs the icon controls offer: a few a button really reaches for. */
 const ICONS: Record<string, LucideIcon> = {
@@ -42,81 +34,12 @@ const ICONS: Record<string, LucideIcon> = {
   ExternalLink,
 }
 
-interface Prop {
-  name: string
-  type: string
-  description: ReactNode
-  control: ReactNode
-}
-
-const COLUMNS: TableColumn<Prop>[] = [
-  {
-    key: 'name',
-    header: 'Property',
-    width: pixel(124),
-    renderCell: ({ name }) => <Text mono>{name}</Text>,
-  },
-  {
-    key: 'type',
-    header: 'Type',
-    width: pixel(190),
-    renderCell: ({ type }) => <Text mono>{type}</Text>,
-  },
-  {
-    key: 'description',
-    header: 'Description',
-    width: proportional(1, 200),
-    renderCell: ({ description }) => description,
-  },
-  {
-    key: 'control',
-    header: 'Control',
-    width: pixel(160),
-    layout: 'fill',
-    renderCell: ({ control }) => control,
-  },
-]
-
-const union = (values: readonly string[]) => values.map((value) => `'${value}'`).join(' | ')
-
-function Choice<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  none,
-  capitalized = false,
-}: {
-  label: string
-  value: T
-  options: readonly T[]
-  onChange: (value: T) => void
-  /** Offer `None` first, for an optional prop. */
-  none?: boolean
-  /** Show values as names (`Primary`) rather than as the code writes them (`button`). */
-  capitalized?: boolean
-}) {
-  return (
-    <Select
-      aria-label={label}
-      value={value}
-      onValueChange={(next) => onChange(next as T)}
-      className="w-full"
-    >
-      {none && <Select.Item value={NONE}>{NONE}</Select.Item>}
-      {options.map((option) => (
-        <Select.Item key={option} value={option}>
-          {capitalized ? capitalize(option) : option}
-        </Select.Item>
-      ))}
-    </Select>
-  )
-}
+const ICON_CHOICES = [NONE, ...Object.keys(ICONS)]
 
 /**
  * The Properties tab: a live Button, the code for it, and a table of every
- * prop with a control that sets it. Figma's `Live preview`, `Live code` and
- * `Props` table (`Components / Button · Properties`, `40006706:17330`).
+ * prop with a control that sets it (`Components / Button · Properties`,
+ * `40006706:17330`).
  */
 export function ButtonPlayground() {
   const [values, setValues] = useState(DEFAULTS)
@@ -125,7 +48,6 @@ export function ButtonPlayground() {
     (value: Values[K]) =>
       setValues((current) => ({ ...current, [key]: value }))
 
-  const iconNames = Object.keys(ICONS)
   // The preview renders whatever the controls say, including the one shape
   // the types refuse (no label, no icon); the code shows it as written.
   const props = {
@@ -139,31 +61,25 @@ export function ButtonPlayground() {
     children: values.children || undefined,
   } as ButtonProps
 
-  const rows: Prop[] = [
+  const rows: PropRow[] = [
     {
       name: 'children',
       type: 'ReactNode',
       description:
         'The label, and the button’s accessible name. Leave it out for an icon-only button.',
-      control: (
-        <Input
-          aria-label="children"
-          value={values.children}
-          onChange={(event) => set('children')(event.target.value)}
-        />
-      ),
+      control: <TextControl label="children" value={values.children} onChange={set('children')} />,
     },
     {
       name: 'appearance',
       type: union(APPEARANCES),
       description: 'Visual style. Defaults to primary.',
       control: (
-        <Choice
+        <ChoiceControl
           label="appearance"
           value={values.appearance}
           options={APPEARANCES}
           onChange={set('appearance')}
-          capitalized
+          labelOf={capitalize}
         />
       ),
     },
@@ -173,12 +89,12 @@ export function ButtonPlayground() {
       description:
         'Defaults to default. Small fits inside something, large is a page’s main action.',
       control: (
-        <Choice
+        <ChoiceControl
           label="size"
           value={values.size}
           options={SIZES}
           onChange={set('size')}
-          capitalized
+          labelOf={capitalize}
         />
       ),
     },
@@ -191,12 +107,11 @@ export function ButtonPlayground() {
         </>
       ),
       control: (
-        <Choice
+        <ChoiceControl
           label="startIcon"
           value={values.startIcon}
-          options={iconNames}
+          options={ICON_CHOICES}
           onChange={set('startIcon')}
-          none
         />
       ),
     },
@@ -205,12 +120,11 @@ export function ButtonPlayground() {
       type: 'LucideIcon',
       description: 'An icon after the label, such as an arrow or chevron.',
       control: (
-        <Choice
+        <ChoiceControl
           label="endIcon"
           value={values.endIcon}
-          options={iconNames}
+          options={ICON_CHOICES}
           onChange={set('endIcon')}
-          none
         />
       ),
     },
@@ -219,57 +133,38 @@ export function ButtonPlayground() {
       type: 'string',
       description: 'Required when there are no children. The props won’t compile without it.',
       control: (
-        <Input
-          aria-label="aria-label"
-          value={values.ariaLabel}
-          onChange={(event) => set('ariaLabel')(event.target.value)}
-        />
+        <TextControl label="aria-label" value={values.ariaLabel} onChange={set('ariaLabel')} />
       ),
     },
     {
       name: 'type',
       type: union(TYPES),
       description: 'Defaults to button, so it never submits a form by accident.',
-      control: <Choice label="type" value={values.type} options={TYPES} onChange={set('type')} />,
+      control: (
+        <ChoiceControl label="type" value={values.type} options={TYPES} onChange={set('type')} />
+      ),
     },
     {
       name: 'disabled',
       type: 'boolean',
       description: 'The native attribute. Takes it out of the tab order and fades it to 40%.',
       control: (
-        <Switch
-          aria-label="disabled"
-          checked={values.disabled}
-          onCheckedChange={(checked) => set('disabled')(checked)}
-        />
+        <ToggleControl label="disabled" checked={values.disabled} onChange={set('disabled')} />
       ),
     },
   ]
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-6">
-        <Card padding={0} className="rounded-container-outer p-1">
-          <div className="flex items-center justify-center rounded-container-inner bg-surface-background-subtle p-3">
-            <div className="flex items-center justify-center py-10">
-              <Button {...props} />
-            </div>
-          </div>
-        </Card>
-        <CodeBlock code={buttonCode(values)} language="tsx" languageLabel={false} />
-      </div>
-      <DocSection id="props" title="Props">
-        <Text>Change a value to update the preview and the code above.</Text>
-        <Table label="Props" columns={COLUMNS} data={rows} idKey="name" textOverflow="wrap" />
-        <Text>
-          Every other native{' '}
-          <Text mono render={<span />}>
-            {'<button>'}
-          </Text>{' '}
-          attribute passes through, including <Code>onClick</Code>, <Code>className</Code> and{' '}
-          <Code>ref</Code>.
-        </Text>
-      </DocSection>
-    </div>
+    <Playground
+      preview={<Button {...props} />}
+      code={buttonCode(values)}
+      rows={rows}
+      note={
+        <>
+          Every other native <Code>{'<button>'}</Code> attribute passes through, including{' '}
+          <Code>onClick</Code>, <Code>className</Code> and <Code>ref</Code>.
+        </>
+      }
+    />
   )
 }

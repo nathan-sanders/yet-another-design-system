@@ -14,8 +14,9 @@ import { storybookStory } from '../paths'
  * its end. Figma draws it as a `Card` with its padding at `spacing/1` and its
  * corner at `container-outer`, so the 8px preview nests inside a 12px card.
  *
- * `hero` is the Overview's top card: a taller preview (40 above and below
- * rather than 32) and Code as the first tab, since the reader came to see it.
+ * `hero` is the Overview's top card: Code as the first tab, since the reader
+ * came to see it, and by default a taller preview (40 above and below rather
+ * than 32).
  */
 export function ExampleCard({
   preview,
@@ -24,6 +25,8 @@ export function ExampleCard({
   storybook,
   hero = false,
   previewInert = false,
+  surface = 'subtle',
+  previewPadding = hero ? 10 : 8,
 }: {
   preview: ReactNode
   code: string
@@ -36,17 +39,30 @@ export function ExampleCard({
    * row that fakes a state with classes, such as States' hover and focus.
    */
   previewInert?: boolean
+  /**
+   * The preview's fill. `subtle`, the recessed gray, for controls; `primary`
+   * for charts, whose tracks and gridlines are drawn for that surface (the
+   * Data Viz frames' previews are white, as the chart stories' are).
+   */
+  surface?: 'subtle' | 'primary'
+  /** Space above and below the preview, as a spacing step: 40 or 32. */
+  previewPadding?: 8 | 10
 }) {
   const tabs = hero ? (['code', 'description'] as const) : (['description', 'code'] as const)
 
   return (
     <Card padding={0} className="gap-0 rounded-container-outer p-1">
-      <div className="rounded-container-inner bg-surface-background-subtle p-3">
+      <div
+        className={cn(
+          'rounded-container-inner border border-surface-background-subtle p-3',
+          surface === 'subtle' ? 'bg-surface-background-subtle' : 'bg-surface-background-primary',
+        )}
+      >
         <div
           inert={previewInert || undefined}
           className={cn(
             'flex flex-wrap items-center justify-center gap-3',
-            hero ? 'py-10' : 'py-8',
+            previewPadding === 10 ? 'py-10' : 'py-8',
           )}
         >
           {preview}
@@ -98,5 +114,30 @@ export function Example({
       </div>
       {children}
     </section>
+  )
+}
+
+/**
+ * The Properties tab's preview: the example card's recessed box with nothing
+ * under it, since the code sits below as its own block (Figma's `Live preview`).
+ */
+export function LivePreview({
+  children,
+  surface = 'subtle',
+}: {
+  children: ReactNode
+  surface?: 'subtle' | 'primary'
+}) {
+  return (
+    <Card padding={0} className="rounded-container-outer p-1">
+      <div
+        className={cn(
+          'rounded-container-inner border border-surface-background-subtle p-3',
+          surface === 'subtle' ? 'bg-surface-background-subtle' : 'bg-surface-background-primary',
+        )}
+      >
+        <div className="flex items-center justify-center py-10">{children}</div>
+      </div>
+    </Card>
   )
 }
