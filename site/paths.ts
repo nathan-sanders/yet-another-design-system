@@ -39,12 +39,7 @@ export const pages: readonly SitePage[] = [
   { path: '/docs/components/button', title: 'Button', group: 'Components' },
 
   // `Docs · Data Viz` (40006772:103788)
-  {
-    path: '/docs/data-viz/choosing-a-chart',
-    title: 'Choosing a chart',
-    group: 'Data Viz',
-    storybook: 'data-viz-chart--swatches',
-  },
+  { path: '/docs/data-viz/choosing-a-chart', title: 'Choosing a chart', group: 'Data Viz' },
   { path: '/docs/data-viz/radial', title: 'Radial', group: 'Data Viz' },
 ]
 

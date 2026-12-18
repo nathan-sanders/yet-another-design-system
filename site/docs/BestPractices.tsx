@@ -27,11 +27,20 @@ const COLUMNS: TableColumn<Row>[] = [
  * Do in a green Badge and Don't in a red one, each practice wrapping to as
  * many lines as it needs.
  */
-export function BestPractices({ practices }: { practices: readonly Practice[] }) {
+export function BestPractices({
+  practices,
+  id = 'best-practices',
+  title = 'Best practices',
+}: {
+  practices: readonly Practice[]
+  /** Choosing a chart calls its table Common mix-ups. */
+  id?: string
+  title?: string
+}) {
   const data = practices.map((practice, i) => ({ ...practice, id: String(i) }))
   return (
-    <DocSection id="best-practices" title="Best practices">
-      <Table label="Best practices" columns={COLUMNS} data={data} idKey="id" textOverflow="wrap" />
+    <DocSection id={id} title={title}>
+      <Table label={title} columns={COLUMNS} data={data} idKey="id" textOverflow="wrap" />
     </DocSection>
   )
 }
