@@ -31,8 +31,12 @@ import {
 /** The Figma `Bento` frame (`40006910:108186`), which the canvas is drawn at. */
 const CANVAS = { w: 1158, h: 1072 }
 const CENTER = { x: CANVAS.w / 2, y: CANVAS.h / 2 }
-/** The deck: how small it starts, how tightly packed, and how far below center. */
-const DECK = { scale: 0.62, squeeze: 0.38, lift: 60 }
+/**
+ * The deck: how small it starts, how tightly packed, and how far below center
+ * it sits. Above center, at -120, so the deck sits close under How it was
+ * built rather than with half a canvas of empty space above it.
+ */
+const DECK = { scale: 0.62, squeeze: 0.38, lift: -120 }
 /** How far below the top of `<main>` the bento pins while it plays. */
 const PIN = 32
 
