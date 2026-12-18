@@ -40,6 +40,9 @@ Storybook's own files (`/iframe.html`, `/index.json`).
   `docs/Example.tsx` — `ExampleCard` (the recessed preview, then Description / Code and Open in
   Storybook) and `Example` (an `h3` and a line above one). `docs/install.tsx` — `ThemeSetup`, the
   stylesheet, shadcn-init warning and fonts that Getting started and every Usage share.
+  `docs/Playground.tsx` — the Properties tab (`Playground`, `PropRow`, and `ChoiceControl` /
+  `TextControl` / `ToggleControl`); `docs/jsxCode.ts` — `jsxElement`, which writes its code;
+  `docs/TwoColumns.tsx` — the Anatomy and Accessibility tables.
 - `pages/` — one file per page; the Foundations pages in `pages/foundations/`, the component pages
   in `pages/components/`.
 
@@ -214,9 +217,11 @@ children go in as they are, and each panel divides its own sections with `Sectio
 - **Overview** — an `ExampleCard hero` (Code first, 40px around the preview), Usage, Examples,
   Anatomy, Best practices. Figma's cards are a `Card` with padding `spacing/1` and corner
   `container-outer`, so the 8px preview nests in a 12px card: `padding={0}` plus those classes.
-- **Properties** — a live preview, its code, and a Props table whose last column holds a control
-  per prop (`layout: 'fill'`, or the Selects hug their value). The code leaves defaults out and
-  breaks to one attribute a line past 72 characters (`buttonCode.ts`, tested).
+- **Properties** — `Playground`: a live preview, its code, and a Props table whose last column
+  holds a control per prop (`layout: 'fill'`, or the Selects hug their value). Each page's
+  `<name>Code.ts` writes the code through `jsxElement`, defaults left out, one attribute a line
+  past 72 characters, and is tested in node. The Property column is as wide as the longest prop
+  name in mono, which can't wrap: 124 for Button, 168 for Radial (`interactiveLegend`).
 - **Accessibility** — Keyboard, Screen readers, Color contrast tables, copied from the frame.
 
 ### Button
@@ -227,14 +232,23 @@ the classes those states apply, so that preview is `inert`: a picture, not four 
 contrast figures are Figma's. Measured live on 2026-12-18 they land within 0.1–0.3 of them (Figma
 rounds to hex, the code is oklch), and every claim in the Measured against column holds.
 
+### Radial
+
+`/docs/data-viz/radial` is `Data Viz / Radial` (`40006700:17763`), `· Properties`
+(`40006732:14525`) and `· Accessibility` (`40006732:16299`). Its Overview adds a Data section
+after Usage. Chart previews sit on `surface="primary"`, white as the frames and the chart stories
+draw them, not the recessed gray a control gets. The data is the frame's five teams
+(`radialCode.ts`, the stories' `radialData(5)`); the playground's `rolloutAll` adds three for a
+long legend. Best practices are the frame's four, which Radial's record doesn't have (FINDINGS 25).
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`), Radial (`40006700:17763`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
 Not written yet, each with a Figma frame in `↪ Doc site`:
-Choosing a chart, and Radial (three frames, so a `ComponentPage`). The Home page has several rounds
+Choosing a chart (one frame, `40006751:34590`). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames
 on the Home frame itself, as Nathan asked on 2026-12-17, and so does the hero (the `Hero` frame

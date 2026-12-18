@@ -45,12 +45,7 @@ export const pages: readonly SitePage[] = [
     group: 'Data Viz',
     storybook: 'data-viz-chart--swatches',
   },
-  {
-    path: '/docs/data-viz/radial',
-    title: 'Radial',
-    group: 'Data Viz',
-    storybook: 'data-viz-radial--playground',
-  },
+  { path: '/docs/data-viz/radial', title: 'Radial', group: 'Data Viz' },
 ]
 
 export const pagePaths = pages.map((page) => page.path)
