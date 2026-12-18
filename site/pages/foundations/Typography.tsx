@@ -77,6 +77,24 @@ const WEIGHT_COLUMNS: TableColumn<Weight>[] = [
   },
 ]
 
+/*
+ * Figma's four columns need 492px: Token, Size and Line height at their
+ * content plus padding (120 + 80 + 110), and a specimen column as wide as its
+ * widest word, "Quick" at 60px (158 + 24), inside the frame's 1px borders, so
+ * the Scale section switches at `@min-[494px]`. Narrower than that, which is a
+ * 1024px window with the contents rail open or any phone, it shows
+ * FOLDED_SCALE_COLUMNS, so the specimen keeps the room instead of the table
+ * scrolling sideways.
+ */
+const SPECIMEN_MIN = 182
+
+/** Wraps between words, so a narrow column shows the step's line height too. */
+const specimen = (s: TypeStep) => (
+  <Text render={<span />} color="emphasized" className={s.className}>
+    {s.specimen}
+  </Text>
+)
+
 const SCALE_COLUMNS: TableColumn<TypeStep>[] = [
   { key: 'token', header: 'Token', width: pixel(120), renderCell: (s) => mono(s.token) },
   {
@@ -94,12 +112,28 @@ const SCALE_COLUMNS: TableColumn<TypeStep>[] = [
   {
     key: 'specimen',
     header: 'Specimen',
-    width: proportional(1, 440),
+    width: proportional(1, SPECIMEN_MIN),
+    renderCell: (s) => specimen(s),
+  },
+]
+
+const FOLDED_SCALE_COLUMNS: TableColumn<TypeStep>[] = [
+  {
+    key: 'token',
+    header: 'Token',
+    width: pixel(120),
     renderCell: (s) => (
-      <Text render={<span />} color="emphasized" className={`whitespace-nowrap ${s.className}`}>
-        {s.specimen}
-      </Text>
+      <span className="flex flex-col gap-1">
+        {mono(s.token)}
+        {mono(`${s.size} / ${s.lineHeight}px`, 'subtle')}
+      </span>
     ),
+  },
+  {
+    key: 'specimen',
+    header: 'Specimen',
+    width: proportional(1, SPECIMEN_MIN),
+    renderCell: (s) => specimen(s),
   },
 ]
 
@@ -229,13 +263,27 @@ export function Typography() {
           <Code>xs</Code> through <Code>6xl</Code>; code adds <Code>7xl</Code>, <Code>8xl</Code> and{' '}
           <Code>9xl</Code> (72, 96 and 128px) for display sizes, tracked like <Code>6xl</Code>.
         </Text>
-        <Table
-          label="Type scale"
-          columns={SCALE_COLUMNS}
-          data={TYPE_SCALE}
-          idKey="token"
-          verticalAlign="top"
-        />
+        {/* The article's width picks the table, so it is right on first paint. */}
+        <div className="@container">
+          <div className="hidden @min-[494px]:block">
+            <Table
+              label="Type scale"
+              columns={SCALE_COLUMNS}
+              data={TYPE_SCALE}
+              idKey="token"
+              verticalAlign="top"
+            />
+          </div>
+          <div className="@min-[494px]:hidden">
+            <Table
+              label="Type scale"
+              columns={FOLDED_SCALE_COLUMNS}
+              data={TYPE_SCALE}
+              idKey="token"
+              verticalAlign="top"
+            />
+          </div>
+        </div>
       </DocSection>
 
       <DocSection id="text-styles" title="Text styles">
