@@ -180,8 +180,9 @@ export function Elevation() {
 
       <DocSection id="inset-shadows" title="Inset shadows">
         <Text>
-          The scroll-edge fades that tell you a list continues past the fold. They paint with{' '}
-          <Code>--surface-inner-shadow</Code>, the inner counterpart of the drop shadow color.
+          For the scroll-edge fades that tell you a list continues past the fold; no component uses
+          them yet. They paint with <Code>--surface-inner-shadow</Code>, the inner counterpart of
+          the drop shadow color.
         </Text>
         <div className="flex flex-wrap gap-6 rounded-lg border border-surface-border bg-surface-canvas p-6">
           {INSET_SHADOWS.map((inset) => (

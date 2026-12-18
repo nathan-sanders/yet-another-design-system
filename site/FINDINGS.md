@@ -70,7 +70,7 @@ fixes go in their own PR.
     `--color-data-viz-diverging-{-08…+08}`; the tokens are `…-neg-08` to `…-pos-08`, which is
     what the page prints. The frame also prints `#F5F5F500` for `--color-surface-canvas-transparent`
     where the browser computes a 0% `color-mix` as transparent black (`#00000000`); the page shows
-    the browser's value. Figma text to update. Open.
+    the browser's value. _Fixed in Figma 2026-12-18:_ the Diverging pattern now reads `{neg-08…pos-08}`. The `#F5F5F500` stays: it is Figma's real value, and `site/docs/hex.ts` explains why the browser prints `#00000000`.
 21. **theme.css has no letter spacing.** _Fixed in #456._ Figma's text styles from `text-3xl` up carry −2%
     tracking (`text-2xl` and below carry none), but `generate.py` emitted no
     `--text-*--letter-spacing`, so a `text-3xl` heading in code set looser than its Figma node.
@@ -85,18 +85,17 @@ fixes go in their own PR.
     ends "The radius attribute is read at the root only", and Shape modes says each frame sets its
     mode "the way `data-radius` does for the whole page". Both predate #432: `theme.css` declares
     every mode as `:root[data-radius="…"], [data-radius="…"]`, so any element can set one. The
-    page says a section can set its own, and its Shape modes frames each do, live. Figma text to
-    update. Open.
+    page says a section can set its own, and its Shape modes frames each do, live. _Fixed in Figma 2026-12-18:_ both lines now say a section can set its own, in the page's words.
 23. **No component paints the inset shadows.** The Elevation frame calls `inset-shadow-top`,
     `-bottom`, `-left` and `-right` "the scroll-edge fades that tell you a list continues past the
     fold", and they are in `theme.css` with their own color (`--surface-inner-shadow`). But
     nothing in `src/` uses them: no list, Menu, Select or Table fades at its scroll edge. The page
     shows them as tokens, as the frame does. Either a scroll-fade pattern adopts them, or the copy
-    should call them available rather than in use. Open.
+    should call them available rather than in use. _Copy fixed 2026-12-18:_ page and frame now say no component uses them yet. A scroll-fade pattern adopting them is still open.
 
 24. **The All tokens frame says only `.dark` and `data-primary-theme` work on a section.** Its
     Theme switches line reads "Every one works on `<html>`; `.dark` and `data-primary-theme` also
     work on any section of the page." `theme.css` also declares `data-neutral` and `data-radius`
     as `:root[…], […]`, so any element can set them too; only `data-nav-theme` is `:root` only.
     The page says "all but `data-nav-theme`", and `tokenCollections.test.ts` checks each switch's scope.
-    Figma text to update. Open.
+    _Fixed in Figma 2026-12-18._
