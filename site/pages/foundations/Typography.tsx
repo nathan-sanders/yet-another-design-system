@@ -22,13 +22,8 @@ function Family({ token, name, mono }: { token: string; name: string; mono?: boo
           {name}
         </Text>
       </div>
-      {/* text-3xl brings Figma's −2% tracking, which text-3xl/normal carries;
-          text-3xl/mono regular carries none, so mono sets it back to 0. */}
-      <Text
-        mono={mono}
-        color="emphasized"
-        className={mono ? 'text-3xl tracking-normal' : 'text-3xl'}
-      >
+      {/* text-3xl brings Figma's −2% tracking, as text-3xl/normal and /mono regular carry. */}
+      <Text mono={mono} color="emphasized" className="text-3xl">
         The quick brown fox jumps
       </Text>
       <Text mono={mono} color="subtle">

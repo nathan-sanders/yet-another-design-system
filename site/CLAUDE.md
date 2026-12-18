@@ -130,7 +130,7 @@ and primary theme on `<html>` and cannot go stale against `theme.css`.
 numbers live in `pages/foundations/typeScale.ts`, and `typeScale.test.ts` reads `theme.css` and
 fails if a size, line height or letter spacing stops matching. Figma's −2% tracking from `3xl`
 up comes with the `text-*` class (`--text-*--letter-spacing`, FINDINGS 21), so specimens need no
-`tracking-*`; the mono Families line adds `tracking-normal` because its Figma style carries 0. The frame's Best practices header reads
+`tracking-*`, mono included. The frame's Best practices header reads
 "Practice"; `BestPractices` keeps Color's "Practices" for every page.
 
 ## Spacing
