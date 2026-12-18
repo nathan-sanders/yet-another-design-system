@@ -52,7 +52,7 @@ export interface ResponsiveNavProps
   logo?: ReactNode
   /** The icon buttons at the end. Shared by both bars. */
   utilities?: ReactNode
-  /** The wide bar's page list — `NavItem`s, centred between the ends. */
+  /** The wide bar's page list — `NavItem`s, centered between the ends. */
   pages: ReactNode
   /**
    * The phone sheet's contents — `SideNav.Section`s and `NavItem`s, the same

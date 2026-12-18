@@ -38,6 +38,37 @@ const themeDiff = `@@ -1,5 +1,6 @@
  }
 `
 
+/**
+ * **CodeBlock**: read-only code that stands on its own, diffs included.
+ *
+ * Import it as the examples below do, `import { CodeBlock } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../CodeBlock`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/code-block` and
+ * import it from `@/components/CodeBlock`.
+ *
+ * **Do**
+ *
+ * - Give the block a title when the code is a file. The name tells readers where it lives, and it
+ *   sits in the header next to Copy.
+ * - Turn Header off for a one-line command. The copy button moves into its own column beside the
+ *   line, so the block reads as one row. (In code: no `title` and `languageLabel={false}`.)
+ * - Color tokens with the Syntax variables, never raw hex, so dark mode and any re-themed palette
+ *   follow along.
+ *
+ * **Don't**
+ *
+ * - Do not number the lines of a short snippet. Under five lines, numbers add noise without helping
+ *   anyone find their place.
+ * - Do not lay a button or badge over the code. Extra actions go in the header beside Copy, where
+ *   they never cover a line. (In code: `actions`.)
+ * - Do not use it for a name or flag inside a sentence. That is what Code is for.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/CodeBlock/CLAUDE.md`.
+ *
+ * @summary read-only code that stands on its own, diffs included
+ */
 const meta = {
   title: 'Components/CodeBlock',
   component: CodeBlock,
@@ -358,7 +389,7 @@ npm run storybook -- --port 6006 && open "http://localhost:$PORT"`}
         raise ValueError(f"bad color {hex}")
     return None`}
       />
-      <CodeBlock language="plaintext" code={'Plain text, no colour at all.\nTwo lines of it.'} />
+      <CodeBlock language="plaintext" code={'Plain text, no color at all.\nTwo lines of it.'} />
     </div>
   ),
 }

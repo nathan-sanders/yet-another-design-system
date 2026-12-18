@@ -8,6 +8,34 @@ import { Text } from '../Text'
 
 const types = ['info', 'success', 'warning', 'danger'] as const
 
+/**
+ * **Banner**: a persistent page message.
+ *
+ * Import it as the examples below do, `import { Banner } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Banner`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/banner` and import it from
+ * `@/components/Banner`.
+ *
+ * **Do**
+ *
+ * - Use it for a message about the page or the section it sits in, and leave it there while the
+ *   message is true.
+ * - Let the type set the tone. Info and success announce politely; warning and danger interrupt
+ *   what is being read.
+ * - Pass onDismiss only when the caller really owns the dismissal. The banner never hides itself.
+ *
+ * **Don't**
+ *
+ * - Do not use a banner to confirm something that has already finished. That is a Toast.
+ * - Do not stack banners. Two competing messages at the top of a page means neither one gets read.
+ * - Do not spend danger on something that is merely important. Keep it for what is actually wrong.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Banner/CLAUDE.md`.
+ *
+ * @summary a persistent page message
+ */
 const meta = {
   title: 'Components/Banner',
   component: Banner,

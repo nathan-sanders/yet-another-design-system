@@ -17,6 +17,36 @@ const states = [
   { name: 'Disabled', props: { disabled: true } },
 ] as const
 
+/**
+ * **NumberInput**: an exact number, nudged by one.
+ *
+ * Import it as the examples below do, `import { NumberInput } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../NumberInput`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/number-input` and
+ * import it from `@/components/NumberInput`.
+ *
+ * **Do**
+ *
+ * - Use it for an exact number somebody may want to nudge: a quantity, a percentage, a headcount.
+ * - Show the unit inside the field. A % or a GB belongs beside the number, not in the sub label.
+ * - Set a min and a max. The steppers disable themselves at the bounds, which says where the limits
+ *   are before anybody reaches one.
+ *
+ * **Don't**
+ *
+ * - Do not use it for a number that is really a code. A phone number, a card number or a year wants
+ *   Input, and a code somebody was sent wants OTP Input.
+ * - Do not switch the steppers off and leave nothing in their place. Without them this is an Input
+ *   with a numeric keyboard, and Input is the component for that.
+ * - Do not reach for it when the value is approximate. Slider is the control for a number chosen by
+ *   feel.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/NumberInput/CLAUDE.md`.
+ *
+ * @summary an exact number, nudged by one
+ */
 const meta = {
   title: 'Components/NumberInput',
   component: NumberInput,

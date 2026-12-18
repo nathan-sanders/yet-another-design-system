@@ -104,7 +104,7 @@ mean to a screen-reader user, and the `Sized after` story asserts it.
 
 Dashboard handle **16 × row height**, `cursor: col-resize`; row handle **16 tall**, `row-resize`.
 Rail handle **8 wide**, `left` equal to the rail's `right` and `right` equal to the page's `left`
-in a framed shell; centred on the rail's edge docked. Panel handle the same 8, mirrored:
+in a framed shell; centered on the rail's edge docked. Panel handle the same 8, mirrored:
 `right` equal to the panel's `left`, and ArrowLeft grows it. `role="separator"` with all three value
 attributes. Pill `4 × 40`, `--pill-offset` set on hover and cleared on leave. `onResizeStart` once
 per press, `onResizeEnd` once per release, neither on a keystroke.

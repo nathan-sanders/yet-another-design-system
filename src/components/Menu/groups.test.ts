@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest'
  * stories, then two Chat stories, then the calendar's + menu in Yet Social —
  * the rule was written down in Menu's record each time, which only loads for
  * someone working inside this folder. So it is a test now, over `src` and
- * `apps` both.
+ * `apps` and the doc site in `site`.
  *
  * `Menu.RadioGroup` does not count: it is Base UI's raw part and carries no
  * padding, so it goes inside a `Menu.Group` like any other row.
@@ -46,7 +46,7 @@ function popupFirstChildren(source: string): { line: number; first: string }[] {
 }
 
 describe('menus', () => {
-  const files = [...sources(join(REPO, 'src')), ...sources(join(REPO, 'apps'))]
+  const files = ['src', 'apps', 'site'].flatMap((dir) => sources(join(REPO, dir)))
 
   it('finds menus to check', () => {
     expect(files.some((file) => popupFirstChildren(readFileSync(file, 'utf8')).length > 0)).toBe(

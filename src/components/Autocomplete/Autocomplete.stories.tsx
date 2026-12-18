@@ -81,6 +81,37 @@ const grouped = [
   },
 ]
 
+/**
+ * **Autocomplete**: free text that suggests without constraining.
+ *
+ * Import it as the examples below do, `import { Autocomplete } from 'yet-another-design-system'`.
+ * In this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`.
+ * Inside `src/`, import from the folder (`../Autocomplete`) instead, because the index imports
+ * every component. In another project, install it with `npx shadcn@latest add @yads/autocomplete`
+ * and import it from `@/components/Autocomplete`.
+ *
+ * **Do**
+ *
+ * - Reach for it when what somebody types is the answer and the suggestions only save keystrokes. A
+ *   search box, a city, a tag they may be inventing.
+ * - Always render the empty state. A filter that empties the list without saying so looks broken,
+ *   and what they typed is still a good answer.
+ * - Give it a name: a Field label, or an aria-label when it stands alone in a toolbar.
+ *
+ * **Don't**
+ *
+ * - Do not use it when the value has to come from the list. That is Combobox, and it is the only
+ *   difference between the two.
+ * - Do not auto-highlight the first suggestion. It nudges towards an on-list answer, which is the
+ *   one thing this control is not for.
+ * - Do not open the menu when somebody clicks an empty field. Suggestions are for working from, not
+ *   an ambush.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Autocomplete/CLAUDE.md`.
+ *
+ * @summary free text that suggests without constraining
+ */
 const meta = {
   title: 'Components/Autocomplete',
   component: Autocomplete,

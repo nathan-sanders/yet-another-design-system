@@ -16,6 +16,35 @@ const states = [
   { name: 'Disabled', props: { disabled: true } },
 ] as const
 
+/**
+ * **Input**: a line of free text.
+ *
+ * Import it as the examples below do, `import { Input } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Input`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/input` and import it from
+ * `@/components/Input`.
+ *
+ * **Do**
+ *
+ * - Use it for free text with nothing to pick from: a name, an email, a URL.
+ * - Give it a name. A Field around it, or an aria-label for the toolbar search shape.
+ * - Keep Ghost for a search entry that has something beside it doing the identifying, like a
+ *   magnifier or a label.
+ *
+ * **Don't**
+ *
+ * - Do not use an input where the value has to come from a known set. Select, Combobox and Radio
+ *   all exist for that.
+ * - Do not explain the field in the placeholder. It disappears exactly when somebody needs to check
+ *   what was asked.
+ * - Do not disable a field to make it read-only. A disabled field drops out of reach and reads at
+ *   40% opacity.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Input/CLAUDE.md`.
+ *
+ * @summary a line of free text
+ */
 const meta = {
   title: 'Components/Input',
   component: Input,

@@ -10,6 +10,37 @@ import { Menu } from '../Menu'
 import { Popover } from './Popover'
 import { Text } from '../Text'
 
+/**
+ * **Popover**: a panel of content, on click.
+ *
+ * Import it as the examples below do, `import { Popover } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Popover`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/popover` and import it from
+ * `@/components/Popover`.
+ *
+ * **Do**
+ *
+ * - Give every popover a title. It is a dialog, and a dialog with no name has nothing to announce
+ *   itself as.
+ * - Use it for a small amount of content anchored to what was clicked: a filter, a detail, a short
+ *   confirm.
+ * - Compose the header at the call site. A title beside a close button is a row, not a part of the
+ *   component.
+ *
+ * **Don't**
+ *
+ * - Do not put a form of any weight in a popover. If it is heavy, it wants a Dialog.
+ * - Do not design for content that scrolls. The scroll is a floor that keeps a panel on screen, not
+ *   a feature; anything longer should have been a Dialog.
+ * - Do not open one on hover, and do not nest one inside another. A dialog you get to by pointing
+ *   is a bad contract.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Popover/CLAUDE.md`.
+ *
+ * @summary a panel of content, on click
+ */
 const meta = {
   title: 'Components/Popover',
   component: Popover,

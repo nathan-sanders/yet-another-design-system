@@ -21,6 +21,33 @@ import { Text } from '../Text'
 const sizes = ['default', 'small'] as const
 const radii = ['md', 'sm'] as const
 
+/**
+ * **Token**: one chosen value as a pill.
+ *
+ * Import it as the examples below do, `import { Token } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Token`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/token` and import it from
+ * `@/components/Token`.
+ *
+ * **Do**
+ *
+ * - Use it for one piece of data somebody chose: a tag, an active filter, a recipient.
+ * - Give it a remove button when the choice can be taken back. That is what most tokens are for.
+ * - Keep the label short. The pill is 20 or 24px tall and it does not grow to hold a sentence.
+ *
+ * **Don't**
+ *
+ * - Do not use a Token for status. Something colored that you read is a Badge; a value you chose
+ *   and can take back is this.
+ * - Do not color tokens individually to mean something. They are all the card color on purpose.
+ * - Do not put a Badge in a small token's end slot. It is taller than the pill, and it makes the
+ *   field around it grow.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Token/CLAUDE.md`.
+ *
+ * @summary one chosen value as a pill
+ */
 const meta = {
   title: 'Components/Token',
   component: Token,

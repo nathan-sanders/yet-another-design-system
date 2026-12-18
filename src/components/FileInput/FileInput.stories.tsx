@@ -59,6 +59,39 @@ const states = [
   { name: 'Disabled', files: [] as File[], props: { disabled: true } },
 ] as const
 
+/**
+ * **FileInput**: choose a file, by browsing or dropping.
+ *
+ * Import it as the examples below do, `import { FileInput } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../FileInput`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/file-input` and
+ * import it from `@/components/FileInput`.
+ *
+ * **Do**
+ *
+ * - Set the accepted file types, so the picker only offers files that can be used.
+ * - State the limits in the sub label (formats, size, how many) before anyone picks a file.
+ * - Use the dropzone when files are the main task, and the compact field when a file is one answer
+ *   among many.
+ * - When a file is turned away, say which one and which limit it broke in the validation message.
+ * - Let each chosen file be removed on its own.
+ *
+ * **Don't**
+ *
+ * - Don't hide the label. A file button with no name doesn't tell a screen reader user what to
+ *   choose.
+ * - Don't drop a rejected file silently. A file that vanishes without a message reads as a broken
+ *   control.
+ * - Don't use it to choose a folder; only files are supported.
+ * - Don't wrap a disabled File Input in a Tooltip to explain why. Disabled controls never get the
+ *   hover, so say it in the sub label.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/FileInput/CLAUDE.md`.
+ *
+ * @summary choose a file, by browsing or dropping
+ */
 const meta = {
   title: 'Components/FileInput',
   component: FileInput,

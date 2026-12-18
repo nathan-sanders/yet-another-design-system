@@ -8,7 +8,7 @@ import { focusRing } from '../../lib/focus'
  *
  * Figma draws it as a 1px `surface/border-emphasized` line at `right-0`
  * (`40005049:39107`), which is a 1px *target*. So the drawn line stays 1px and
- * the element around it is 12px wide, centred on the edge with
+ * the element around it is 12px wide, centered on the edge with
  * `translate-x-1/2` — the same split every resize grip in every app makes, and
  * the reason the handle is not simply the divider with a cursor on it.
  *

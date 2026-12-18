@@ -1,0 +1,99 @@
+import { Fragment, useRef, type ReactNode } from 'react'
+
+import { Badge, type BadgeProps } from '../../src/components/Badge'
+import { Divider } from '../../src/components/Divider'
+import { Outline, useOutlineFromDOM } from '../../src/components/Outline'
+import { Heading, Text } from '../../src/components/Text'
+import { useShellScroll } from '../shell/scroll'
+
+/**
+ * A docs page as the Doc site frames draw it: the article, at most 800 wide,
+ * and the Outline beside it, 280 wide and sticky, 40 between them. The
+ * article is a page header, then sections with a Divider before each.
+ *
+ * The Outline is read off the article's own `h2`s by `useOutlineFromDOM`, so
+ * it cannot disagree with the page, and follows the shell's `<main>`, which
+ * is what scrolls. It goes below `lg`, where the article needs the room.
+ */
+export function DocPage({
+  title,
+  lede,
+  children,
+}: {
+  title: string
+  lede: ReactNode
+  children: ReactNode
+}) {
+  const article = useRef<HTMLElement>(null)
+  const items = useOutlineFromDOM(article, { levels: [2] })
+  const scroller = useShellScroll()
+
+  return (
+    <div className="flex items-start gap-10">
+      <article ref={article} className="flex max-w-200 min-w-0 flex-1 flex-col gap-8">
+        <header className="flex flex-col gap-2">
+          <Heading level={1} size="2xl" weight="bold">
+            {title}
+          </Heading>
+          <Text>{lede}</Text>
+        </header>
+        {Array.isArray(children)
+          ? children.map((child, i) => (
+              <Fragment key={i}>
+                <Divider />
+                {child}
+              </Fragment>
+            ))
+          : [<Divider key="divider" />, children]}
+      </article>
+      <Outline
+        items={items}
+        scrollContainerRef={scroller ?? undefined}
+        aria-label="On this page"
+        className="sticky top-0 hidden w-70 shrink-0 lg:flex"
+      />
+    </div>
+  )
+}
+
+/** One section of a docs page: an `h2` the Outline lists, then its body, 12 apart. */
+export function DocSection({
+  id,
+  title,
+  children,
+}: {
+  id: string
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3">
+      <Heading id={id} level={2} size="lg" weight="bold" className="scroll-mt-4">
+        {title}
+      </Heading>
+      {children}
+    </section>
+  )
+}
+
+/**
+ * A boxed aside with a label: the file's `_Best Practice Guidance` block,
+ * which the Getting started and Theming frames use for a rule of thumb (a
+ * neutral badge) and for a warning (an amber one).
+ */
+export function Callout({
+  label,
+  color = 'neutral',
+  children,
+}: {
+  label: string
+  color?: BadgeProps['color']
+  children: ReactNode
+}) {
+  return (
+    <aside className="flex flex-col items-start gap-2 rounded-lg border border-surface-border bg-surface-background-subtle p-4">
+      <Badge color={color}>{label}</Badge>
+      <Text>{children}</Text>
+    </aside>
+  )
+}

@@ -86,7 +86,7 @@ const block = tv({
       },
       small: {
         lines: 'text-sm [--code-block-number:max(--spacing(4),calc(var(--code-block-digits)*1ch))]',
-        // 10px: a 24px button centred on a 20px first line that starts at 12.
+        // 10px: a 24px button centered on a 20px first line that starts at 12.
         controls: 'pt-2.5',
       },
     },

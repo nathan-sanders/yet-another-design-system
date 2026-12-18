@@ -8,6 +8,30 @@ const ratios = ['1/1', '5/4', '4/5', '16/9', '9/16'] as const
 const fits = ['cover', 'contain', 'center'] as const
 const shapes = ['rectangle', 'ellipse'] as const
 
+/**
+ * **AspectRatio**: a box that keeps its shape.
+ *
+ * Import it as the examples below do, `import { AspectRatio } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../AspectRatio`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/aspect-ratio` and
+ * import it from `@/components/AspectRatio`.
+ *
+ * **Do**
+ *
+ * - Use it for media that has to keep its proportions — thumbnails, video, cover art — and let the
+ *   grid set the width.
+ *
+ * **Don't**
+ *
+ * - Don't reach for it as a general layout container, don't nest one inside another, and don't
+ *   constrain its height on its own.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/AspectRatio/CLAUDE.md`.
+ *
+ * @summary a box that keeps its shape
+ */
 const meta = {
   title: 'Components/AspectRatio',
   component: AspectRatio,
@@ -95,7 +119,7 @@ export const Ratios: Story = {
  *
  * Left off, the child is rendered exactly as it was passed, with no wrapper and no
  * stretch — it sits at its natural size in the top-left and styles itself, which
- * is the shadcn behaviour the Figma set is documented against.
+ * is the shadcn behavior the Figma set is documented against.
  */
 export const Fit: Story = {
   parameters: { controls: { disable: true } },

@@ -6,6 +6,49 @@ import { ToolCall } from './ToolCall'
 
 const statuses = ['pending', 'running', 'done', 'error'] as const
 
+/**
+ * **ToolCall**: one thing an assistant did on the way.
+ *
+ * Import it as the examples below do, `import { ToolCall } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Chat`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/chat` and import it from
+ * `@/components/Chat`.
+ *
+ * **Do**
+ *
+ * - Put a chat log on `surface-background-primary`. The default bubble is the canvas color and
+ *   disappears anywhere else.
+ * - Set `direction` on the message and let the bubbles and the row follow. One place decides which
+ *   side a turn is on.
+ * - Stack a sender's consecutive bubbles in one message, with one metadata row under the last of
+ *   them.
+ * - Wrap the messages in `role="log"` with a name, and give each message a `sender`. That is what a
+ *   screen reader hears arrive.
+ * - Reach for a ghost bubble for a long assistant reply, and let the message fill the column.
+ *   Together they read as page text.
+ * - Give the composer an `aria-label`. There is no Field here to name it, and a placeholder is not
+ *   a name.
+ * - Let `streaming` swap the send button for stop. There is no `type` to set, and Enter is held
+ *   back for you.
+ *
+ * **Don't**
+ *
+ * - Do not put both a delivery status and an actions row under one message. A sent message reports;
+ *   a received one offers.
+ * - Do not natively `disable` a button inside the composer. The box fades on any disabled
+ *   descendant; use `aria-disabled` as the send button does.
+ * - Do not build a reaction picker on the pills. They report what was said back; picking is a
+ *   different component.
+ * - Do not ship the Yet mark from a component. It comes in through `avatar` and `icon` slots
+ *   because it is the application's.
+ * - Do not make a tool call collapsible with a prop. Give it a `detail` and it opens; without one
+ *   there is nothing to open.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Chat/CLAUDE.md`.
+ *
+ * @summary one thing an assistant did on the way
+ */
 const meta = {
   title: 'Components/ToolCall',
   component: ToolCall,

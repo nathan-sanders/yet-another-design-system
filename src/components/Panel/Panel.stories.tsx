@@ -192,7 +192,7 @@ function Details({ children }: { children?: React.ReactNode }) {
   )
 }
 
-/**
+/*
  * A region beside the page that **pushes** the page over to make room, where
  * a `Drawer` slides over it. Non-modal: it is an `<aside>` — a landmark next
  * to the `<main>` — with no scrim and no focus trap, so the user works in
@@ -201,6 +201,38 @@ function Details({ children }: { children?: React.ReactNode }) {
  *
  * Every story fills the viewport, the AppShell stories' way: the shell is
  * `h-dvh` and the global decorator's padding is off.
+ */
+/**
+ * **Panel**: a region beside the page that pushes it over.
+ *
+ * Import it as the examples below do, `import { Panel } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Panel`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/panel` and import it from
+ * `@/components/Panel`.
+ *
+ * **Do**
+ *
+ * - Reach for a Panel when the user works in it *and* the page at the same time — details beside a
+ *   list, a chat beside a document. If the page should wait, it is a Drawer.
+ * - Write it after the Page for `side="right"`, before it for `side="left"`: where it is in the DOM
+ *   is where it lands, on a desktop and on a phone.
+ * - Give the shell a `MobileNav` when the app has a phone layout; the panel stacks under the page
+ *   and above the bar on its own.
+ * - Give it an `aria-label` that says what it holds — it names the landmark and the resize handle.
+ * - Open a follow-up step as a Panel written inside the first one; it stacks over its parent, 12px
+ *   in, and the page moves over by the same 12. The edge that peeks out is a way back.
+ *
+ * **Don't**
+ *
+ * - Do not put a second scrolling region inside `Panel.Body`; the body is the scroll region.
+ * - Do not open it with `defaultOpen` and expect focus to move; a panel that starts open takes
+ *   nothing from the page.
+ * - Do not write your own breakpoint around it; the shell owns the one line.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Panel/CLAUDE.md`.
+ *
+ * @summary a region beside the page that pushes it over
  */
 const meta = {
   title: 'Components/Panel',
@@ -242,7 +274,7 @@ function Shell({
   defaultOpen = false,
   resizable = false,
   side = 'right',
-  mode,
+  page,
   frame,
   floating,
   phone = false,
@@ -251,7 +283,7 @@ function Shell({
   defaultOpen?: boolean
   resizable?: boolean
   side?: 'right' | 'left'
-  mode?: 'floating' | 'contained'
+  page?: 'floating' | 'contained'
   frame?: boolean
   floating?: boolean
   phone?: boolean
@@ -272,7 +304,7 @@ function Shell({
     </Panel>
   )
   return (
-    <AppShell id="shell" mode={mode} frame={frame}>
+    <AppShell id="shell" page={page} frame={frame}>
       <Rail />
       {side === 'left' && panel}
       <Page open={open} onOpenChange={setOpen} />
@@ -456,12 +488,12 @@ export const LeftKeyboard: Story = {
 
 /**
  * The floating shell: the panel takes its shadow from the shell the way the
- * rail does, so a caller who wrote `mode="floating"` gets a lifted card
+ * rail does, so a caller who wrote `page="floating"` gets a lifted card
  * without saying so twice. An explicit `floating={false}` still wins.
  */
 export const Floating: Story = {
   globals: { navTheme: 'neutral-inverse' },
-  render: () => <Shell defaultOpen mode="floating" />,
+  render: () => <Shell defaultOpen page="floating" />,
   play: async ({ canvasElement }) => {
     const { card } = measure(canvasElement)
     const style = getComputedStyle(card()!)
@@ -478,7 +510,7 @@ export const Floating: Story = {
 export const FloatingOverridden: Story = {
   name: 'Floating, overridden',
   globals: { navTheme: 'neutral-inverse' },
-  render: () => <Shell defaultOpen mode="floating" floating={false} />,
+  render: () => <Shell defaultOpen page="floating" floating={false} />,
   play: async ({ canvasElement }) => {
     const { card } = measure(canvasElement)
     await expect(getComputedStyle(card()!).boxShadow).toBe('none')
@@ -496,7 +528,7 @@ function ContainedShell() {
   const [open, setOpen] = useState(false)
   const moreRef = useRef<HTMLButtonElement>(null)
   return (
-    <AppShell id="shell" mode="contained">
+    <AppShell id="shell" page="contained">
       <Rail />
       <AppShell.Page>
         <TopBar

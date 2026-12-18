@@ -6,6 +6,35 @@ import { Heading, Text } from '../Text'
 
 const separators = ['slash', 'chevron', 'arrow', 'dot'] as const
 
+/**
+ * **Breadcrumbs**: a trail to the current page.
+ *
+ * Import it as the examples below do, `import { Breadcrumbs } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Breadcrumbs`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/breadcrumbs` and
+ * import it from `@/components/Breadcrumbs`.
+ *
+ * **Do**
+ *
+ * - Show the real path to where somebody is, with the page they are on as the last crumb.
+ * - Label each crumb with the same words as the page it leads to.
+ * - Pick one separator and keep it across the product. The four are a choice made once, not per
+ *   screen.
+ *
+ * **Don't**
+ *
+ * - Do not use breadcrumbs as the only navigation. They say where you are, not where you can go.
+ * - Do not link the last crumb. It is the page you are already on, and it is marked as the current
+ *   page.
+ * - Do not color a trail like a link. Breadcrumbs are chrome: subtle text that underlines on hover,
+ *   never the blue.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Breadcrumbs/CLAUDE.md`.
+ *
+ * @summary a trail to the current page
+ */
 const meta = {
   title: 'Components/Breadcrumbs',
   component: Breadcrumbs,

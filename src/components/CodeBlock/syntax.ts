@@ -7,8 +7,8 @@ import { Prism, normalizeTokens } from 'prism-react-renderer'
  * `prism-react-renderer` is the engine — MIT, synchronous, and it ships its own
  * Prism build with tsx, ts, js, jsx, json, css, html, yaml, markdown, python,
  * go, rust, sql, swift, kotlin, c and cpp already registered. It also ships
- * colour themes, and **none of them are used**: a theme is a palette of hex
- * values, a second source of truth Figma cannot reach. The colour comes from
+ * color themes, and **none of them are used**: a theme is a palette of hex
+ * values, a second source of truth Figma cannot reach. The color comes from
  * `text-syntax-*` classes instead, so dark mode and a swapped neutral follow
  * the tokens with nothing injected. Same reasoning as shadcn's `ChartStyle`
  * having no counterpart in the Chart record.
@@ -53,19 +53,19 @@ export const SYNTAX_CLASS: Record<SyntaxRole, string> = {
 
 /**
  * Prism's token names, by the role they wear. Anything not listed paints in
- * the block's own colour, `Syntax/Variable` — the same token an identifier
+ * the block's own color, `Syntax/Variable` — the same token an identifier
  * gets, which is what plain code text is.
  *
  * Three choices in here are deliberate rather than Prism's defaults:
  *
  * - `template-punctuation` (a backtick) is a **string**, not punctuation — it
- *   is the quote mark of a template literal, and painting it grey splits the
+ *   is the quote mark of a template literal, and painting it gray splits the
  *   string from its own delimiters.
  * - `unit` is a **number**: `0.75rem` reads as one value, and Figma's preview
- *   colours the whole of it.
+ *   colors the whole of it.
  * - `maybe-class-name` is left out. Prism's JSX grammar tags capitalised words
  *   in JSX *text* with it — "Clicked {count} times" would paint "Clicked" as a
- *   type — and the cost of a missed `React.` colour is lower than that.
+ *   type — and the cost of a missed `React.` color is lower than that.
  */
 const ROLE_OF: Record<string, SyntaxRole> = {
   keyword: 'keyword',
@@ -140,7 +140,7 @@ export function roleOf(types: string[], language: string): SyntaxRole | undefine
  * is the common case (`npm install …`, a `$` prompt, a pipe), not a script — so
  * it knows comments, strings, `$variables`, the keywords of a shell script, and
  * that the **first word of each command is the command**. That last rule is
- * what colours `npm` in `npm install`, which is the whole of what a reader
+ * what colors `npm` in `npm install`, which is the whole of what a reader
  * wants from highlighting a one-line snippet.
  *
  * Order matters: Prism tokenizes key by key, so comments and strings are
@@ -158,7 +158,7 @@ const bash = {
     /\b(?:if|then|else|elif|fi|for|while|until|in|do|done|case|esac|function|return|export|local|sudo)\b/,
   // Greedy, so `^` means the start of a real line: Prism matches a non-greedy
   // pattern against each leftover fragment, where `^` would also match right
-  // after `npm` and colour `install` as a second command.
+  // after `npm` and color `install` as a second command.
   function: {
     pattern: /(^[ \t]*(?:\$[ \t]+)?|[;&|][ \t]*)[A-Za-z_./][\w./-]*/m,
     lookbehind: true,
@@ -185,14 +185,14 @@ const PLAIN = new Set(['plaintext', 'plain', 'text', 'txt'])
 
 export interface SyntaxToken {
   content: string
-  /** Undefined for plain text, which wears the block's own colour. */
+  /** Undefined for plain text, which wears the block's own color. */
   role?: SyntaxRole
 }
 
 /**
  * Splits `code` into lines of coloured tokens. An unknown language, or
  * `plaintext`, comes back as one plain token per line — a language Prism does
- * not know is not an error, it is a block with no colour.
+ * not know is not an error, it is a block with no color.
  */
 export function tokenizeLines(code: string, language: string): SyntaxToken[][] {
   const grammar = PLAIN.has(language) ? undefined : Prism.languages[language]

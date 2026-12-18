@@ -164,7 +164,7 @@ function Bar() {
  */
 function PageTitle() {
   const shell = useContext(AppShellContext)
-  const inset = shell?.mode === 'floating' && shell.frame
+  const inset = shell?.page === 'floating' && shell.frame
   return (
     <div
       className={
@@ -290,7 +290,7 @@ function Page() {
   )
 }
 
-/**
+/*
  * The frame an application sits in — a nav, and the page beside or below it.
  *
  * Two modes, and they are about the page rather than the nav. **Contained**, the
@@ -305,12 +305,51 @@ function Page() {
  * decorator's 24px is switched off (`canvasPadding: false`) so the only padding
  * on screen is the shell's own 8px frame.
  */
+/**
+ * **AppShell**: the frame an app sits in.
+ *
+ * Import it as the examples below do, `import { AppShell } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../AppShell`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/app-shell` and import
+ * it from `@/components/AppShell`.
+ *
+ * **Do**
+ *
+ * - Pick `page` for the page, not the nav. `contained`, the default, puts the blocks in a panel and
+ *   reads best with the `canvas` nav theme, so the panel is the only surface on screen; `floating`
+ *   puts them on the canvas and works with every nav theme.
+ * - Let the shell decide whether the nav floats. Write `page` once; the rail and the bar take their
+ *   shadow from it. Reach for `floating` on the nav only to disagree on purpose.
+ * - Put a `TopBar` beside a `SideNav` and the actions in a `TopNav`'s `utilities`. The shell does
+ *   not stop you stacking a bar under a bar; Nav's rule does.
+ * - Keep one `<h1>` in `AppShell.Content` and start blocks at `headingLevel={2}`.
+ * - Let the rail be resized from the seam when the app has room to give — `resizable` on the
+ *   `SideNav`. The shell's gap is the handle; collapsed, the first pull opens the rail.
+ * - Give the shell a Mobile Navigation after the page and it swaps to it below 768 on its own — the
+ *   rail or top bar hides, the bar sits in the frame. Hand the sheet the rail's own sections so the
+ *   navigation is written once.
+ *
+ * **Don't**
+ *
+ * - Do not give `AppShell.Content` a height or make something inside it scroll. It is the shell's
+ *   one scrolling region, and a second one nests scrollbars.
+ * - Do not pin a Mobile Navigation over the shell's page. Inside the frame it is placed by the
+ *   shell; a second, fixed one covers content the shell already made room for.
+ * - Do not paint a surface on `AppShell.Page` in `floating`. If the page wants a panel, that is
+ *   `contained`.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/AppShell/CLAUDE.md`.
+ *
+ * @summary the frame an app sits in
+ */
 const meta = {
   title: 'Components/AppShell',
   component: AppShell,
   parameters: { layout: 'fullscreen', canvasPadding: false },
   args: {
-    mode: 'contained',
+    page: 'contained',
     navigation: 'side',
     frame: true,
     children: (
@@ -359,7 +398,7 @@ function measure(canvasElement: HTMLElement) {
  */
 export const Contained: Story = {
   // Nothing passed: this is also what proves the default.
-  args: { mode: undefined, navigation: undefined, frame: undefined },
+  args: { page: undefined, navigation: undefined, frame: undefined },
   play: async ({ canvasElement }) => {
     const { root, nav, page, main } = measure(canvasElement)
     await expect(root.flexDirection).toBe('row')
@@ -384,7 +423,7 @@ export const Contained: Story = {
  * not set it: the application writes `data-nav-theme` on `<html>`.
  */
 export const Floating: Story = {
-  args: { mode: 'floating' },
+  args: { page: 'floating' },
   globals: { navTheme: 'neutral-inverse' },
   play: async ({ canvasElement }) => {
     const { root, nav, page, main } = measure(canvasElement)
@@ -463,7 +502,7 @@ export const Docked: Story = {
  */
 export const FloatingDocked: Story = {
   name: 'Floating, docked',
-  args: { mode: 'floating', frame: false },
+  args: { page: 'floating', frame: false },
   globals: { navTheme: 'neutral-inverse' },
   play: async ({ canvasElement }) => {
     const { root, nav, main } = measure(canvasElement)
@@ -638,7 +677,7 @@ export const ResizableRailKeyboard: Story = {
 
 /**
  * Docked, there is no gap for the handle to be, so it straddles the seam —
- * still 8px, centred on the rail's edge, 4px over the rail's own padding and
+ * still 8px, centered on the rail's edge, 4px over the rail's own padding and
  * 4px over the page's. `Table`'s arrangement.
  */
 export const ResizableRailDocked: Story = {
@@ -758,7 +797,7 @@ export const Responsive: Story = {
 /** The floating shell lifts its phone bar, as it does the rail. Nothing else moves. */
 export const ResponsiveFloating: Story = {
   name: 'Responsive, floating',
-  args: { ...Responsive.args, mode: 'floating' },
+  args: { ...Responsive.args, page: 'floating' },
   parameters: { ...phone, controls: { disable: true } },
   globals: { viewport: { value: 'phone' }, navTheme: 'neutral-inverse' },
   play: async ({ canvasElement }) => {

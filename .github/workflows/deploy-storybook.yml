@@ -1,9 +1,14 @@
-name: Deploy Storybook
+name: Deploy site
 
-# Publishes the built Storybook to GitHub Pages at
-# https://nathan-sanders.github.io/yet-another-design-system/ so the library can
-# be shared with a link. Only main deploys; pull requests are covered by ci.yml,
-# which already builds and runs every story.
+# Publishes the site to GitHub Pages at https://yet-ds.com, the custom domain set
+# under the repo's Settings → Pages:
+#
+#   /            the doc site, `site/` (npm run site:build)
+#   /storybook/  Storybook
+#   /apps/       the mock apps
+#
+# Only main deploys; pull requests are covered by ci.yml, which already builds
+# and runs every story.
 on:
   push:
     branches: [main]
@@ -43,28 +48,50 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # No `base` config anywhere: Storybook's static build already references
-      # every asset relatively, so it works unchanged under the /repo-name/ path
-      # a project Pages site is served from.
+      # No `base` config anywhere: Storybook's static build references every
+      # asset relatively, so it works unchanged under /storybook/.
       - name: Build Storybook
         run: npm run build-storybook
 
-      # The mock apps ride along in the same Pages site, under /apps/. Unlike
-      # Storybook, a Vite app references its assets from an absolute base, so
-      # the base is the real path the site is served from.
+      # Unlike Storybook, a Vite app references its assets from an absolute
+      # base, so the base is the real path the apps are served from.
       - name: Build the apps
         run: npm run apps:build
         env:
-          APPS_BASE: /yet-another-design-system/apps/
+          APPS_BASE: /apps/
 
-      - name: Put the apps beside Storybook
-        run: cp -R dist-apps storybook-static/apps
+      # The doc site is the root. The build writes an index.html into each
+      # page's folder (site/vite.config.ts), so every path is a real file.
+      - name: Build the doc site
+        run: npm run site:build
+
+      - name: Assemble the site
+        run: |
+          cp -R dist-site _site
+          cp -R storybook-static _site/storybook
+          cp -R dist-apps _site/apps
+
+      # The shadcn registry — the files `npx shadcn add @yads/<name>` downloads —
+      # at https://yet-ds.com/r/. A repo has one Pages site, so the registry
+      # cannot be a workflow of its own: a second Pages deploy would replace the
+      # site rather than sit beside it.
+      #
+      # Off until the repository variable PUBLISH_REGISTRY is `true` (Settings →
+      # Secrets and variables → Actions → Variables). Set it and re-run this
+      # workflow to publish /r/; delete it to take /r/ down on the next deploy.
+      - name: Build the shadcn registry
+        if: vars.PUBLISH_REGISTRY == 'true'
+        run: npm run registry
+
+      - name: Put the registry in the site
+        if: vars.PUBLISH_REGISTRY == 'true'
+        run: cp -R dist-registry/r _site/r
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: storybook-static
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4

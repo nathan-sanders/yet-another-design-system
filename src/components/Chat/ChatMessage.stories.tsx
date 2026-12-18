@@ -35,6 +35,52 @@ const directions = ['sent', 'received'] as const
 const appearances = ['default', 'emphasized', 'ghost'] as const
 const sizes = ['default', 'small'] as const
 
+/**
+ * **ChatMessage**: one turn of a conversation.
+ *
+ * Import it as the examples below do, `import { ChatMessage } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Chat`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/chat` and import it from
+ * `@/components/Chat`.
+ *
+ * `Mark` in the examples is a placeholder from the story file, not part of the library; pass your
+ * own.
+ *
+ * **Do**
+ *
+ * - Put a chat log on `surface-background-primary`. The default bubble is the canvas color and
+ *   disappears anywhere else.
+ * - Set `direction` on the message and let the bubbles and the row follow. One place decides which
+ *   side a turn is on.
+ * - Stack a sender's consecutive bubbles in one message, with one metadata row under the last of
+ *   them.
+ * - Wrap the messages in `role="log"` with a name, and give each message a `sender`. That is what a
+ *   screen reader hears arrive.
+ * - Reach for a ghost bubble for a long assistant reply, and let the message fill the column.
+ *   Together they read as page text.
+ * - Give the composer an `aria-label`. There is no Field here to name it, and a placeholder is not
+ *   a name.
+ * - Let `streaming` swap the send button for stop. There is no `type` to set, and Enter is held
+ *   back for you.
+ *
+ * **Don't**
+ *
+ * - Do not put both a delivery status and an actions row under one message. A sent message reports;
+ *   a received one offers.
+ * - Do not natively `disable` a button inside the composer. The box fades on any disabled
+ *   descendant; use `aria-disabled` as the send button does.
+ * - Do not build a reaction picker on the pills. They report what was said back; picking is a
+ *   different component.
+ * - Do not ship the Yet mark from a component. It comes in through `avatar` and `icon` slots
+ *   because it is the application's.
+ * - Do not make a tool call collapsible with a prop. Give it a `detail` and it opens; without one
+ *   there is nothing to open.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Chat/CLAUDE.md`.
+ *
+ * @summary one turn of a conversation
+ */
 const meta = {
   title: 'Components/ChatMessage',
   component: ChatMessage,
@@ -482,7 +528,7 @@ export const InContext: Story = {
           end={<Button appearance="ghost" startIcon={Ellipsis} aria-label="More" />}
         />
         {/* The log scrolls at full width; the thread inside it, like the
-            composer under it, is capped at Figma's 700 and centred. */}
+            composer under it, is capped at Figma's 700 and centered. */}
         <div role="log" aria-label="Conversation" className="min-h-0 flex-1 overflow-y-auto p-4">
           <div className="mx-auto flex w-full max-w-175 flex-col gap-2">
             <ChatMessage
@@ -549,7 +595,7 @@ export const InContext: Story = {
     await expect(within(log).getAllByRole('article')).toHaveLength(2)
     await expect(within(log).getByText('Nathan:')).toBeInTheDocument()
 
-    // The thread and the composer are both capped at Figma's 700 and centred
+    // The thread and the composer are both capped at Figma's 700 and centered
     // in the page, edge to edge with each other.
     const thread = log.firstElementChild!.getBoundingClientRect()
     const composer = canvas.getByRole('textbox', { name: 'Reply' }).closest('form')!.getBoundingClientRect()

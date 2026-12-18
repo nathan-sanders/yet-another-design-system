@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { HeatMap } from './HeatMap'
 import { heatMapData } from '../Chart/sample-data'
@@ -6,12 +7,55 @@ import { onSurface } from '../Chart/story-surface'
 
 const DATA = heatMapData()
 
+/**
+ * **HeatMap**: how much, across two dimensions.
+ *
+ * Import it as the examples below do, `import { HeatMap } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../HeatMap`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/heat-map` and import it from
+ * `@/components/HeatMap`.
+ *
+ * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ *
+ * **Do**
+ *
+ * - Pick the chart by the question. Change over time is a line or an area, amounts per category a
+ *   bar — on its side when the category names need the room — parts of one whole a donut, two
+ *   measures against each other a scatter.
+ * - Keep the legend on, even for one series. The swatch is what says which color and shape mean the
+ *   thing the title names.
+ * - Keep every series in the order the data was given. Color and marker come from position, which
+ *   is what lets two charts on one dashboard agree.
+ * - Put a chart inside a Content Block. The block owns the title and the overflow menu; the chart
+ *   owns the plot.
+ * - Give every chart a label that says what it shows, as a sentence. It is the accessible name and
+ *   the hidden table's caption.
+ *
+ * **Don't**
+ *
+ * - Don't put more than twelve series on one chart. Past twelve the scale returns gray on purpose;
+ *   group, facet or filter instead.
+ * - Don't color text in the series color. Identity comes from the swatch beside it, and three of
+ *   the twelve hues are illegible as text.
+ * - Don't add a target as a series. A benchmark takes the neutral gray and a dashed line, and no
+ *   categorical slot.
+ * - Don't dash a gridline. A dashed line means a projection or a benchmark, and it has to stay the
+ *   only dashed thing on the plot.
+ * - Don't animate a chart. Motion comes from the tokens, not from the chart library.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/HeatMap/CLAUDE.md`.
+ *
+ * @summary how much, across two dimensions
+ */
 const meta = {
   title: 'Data Viz/HeatMap',
   component: HeatMap,
   argTypes: {
     scale: { control: 'inline-radio', options: ['a', 'b', 'c'] },
     cellHeight: { control: { type: 'range', min: 16, max: 56, step: 4 } },
+    columnLabelEvery: { control: { type: 'number', min: 1, max: 12, step: 1 } },
   },
   args: {
     rows: DATA.rows,
@@ -84,5 +128,77 @@ export const SmallGrid: Story = {
     valueLabel: 'Revenue',
     cellHeight: 48,
     legend: { start: 'Quiet', end: 'Busy' },
+  },
+}
+
+/**
+ * Twenty-four hours in a card, labeled every fourth hour.
+ *
+ * At this width a column is about 12px, so labeling all 24 cut each one to its
+ * cell and the axis read "1, 1, 1, 2…". `columnLabelEvery={4}` draws 12AM, 4, 8,
+ * 12PM, 4, 8, as Figma's narrow card does, each centered on its own column and
+ * free to run past it into the unlabeled ones beside it.
+ *
+ * The other 18 names are not gone: hover the 1am column and the tooltip still
+ * says "1", and the hidden table keeps every column. The rule under the grid is
+ * Figma's baseline, drawn at every width.
+ */
+export const EveryFourthHour: Story = {
+  args: {
+    label: 'Engagement by day of the week and hour of the day',
+    valueLabel: 'Engagements',
+    cellHeight: 34,
+    columnLabelEvery: 4,
+    legend: { start: 'Fewer', end: 'More' },
+  },
+  parameters: { surfaceWidth: 'w-96' },
+  play: async ({ canvasElement, step }) => {
+    const grid = canvasElement.querySelector<HTMLElement>('[data-testid="heat-map-grid"]')!
+    const strip = canvasElement.querySelector<HTMLElement>(
+      '[data-testid="heat-map-column-labels"]',
+    )!
+
+    await step('every fourth column is labeled, in full', async () => {
+      const drawn = [...strip.querySelectorAll<HTMLElement>(':scope > span > span')]
+      await expect(drawn.map((label) => label.textContent)).toEqual([
+        '12AM',
+        '4',
+        '8',
+        '12PM',
+        '4',
+        '8',
+      ])
+      // Untruncated: the label is wider than its ~12px column and not clipped to it.
+      const twelve = drawn[0]!
+      await expect(twelve.getBoundingClientRect().width).toBeGreaterThan(
+        twelve.parentElement!.getBoundingClientRect().width,
+      )
+      await expect(getComputedStyle(twelve).textOverflow).not.toBe('ellipsis')
+    })
+
+    await step('each label is centered on its column', async () => {
+      const cells = [...strip.children] as HTMLElement[]
+      for (const c of [0, 4, 8, 12, 16, 20]) {
+        const cell = cells[c]!.getBoundingClientRect()
+        const label = cells[c]!.firstElementChild!.getBoundingClientRect()
+        await expect(
+          Math.abs(label.left + label.width / 2 - (cell.left + cell.width / 2)),
+        ).toBeLessThan(1)
+      }
+    })
+
+    await step("the tooltip keeps an unlabeled column's name", async () => {
+      // Row 2 (Tue), hour 10: the sample data's busiest stretch, never empty.
+      const cell = grid.children[2 * 24 + 10] as HTMLElement
+      await userEvent.hover(cell)
+      await waitFor(() => expect(grid).toHaveTextContent('Tue · 10'))
+    })
+
+    await step('a baseline rule sits under the grid', async () => {
+      const style = getComputedStyle(grid)
+      await expect(style.borderBottomWidth).toBe('1px')
+      await expect(style.borderBottomStyle).toBe('solid')
+      await expect(style.paddingBottom).toBe('1px')
+    })
   },
 }

@@ -7,6 +7,36 @@ const orientations = ['horizontal', 'vertical'] as const
 const lineStyles = ['solid', 'dashed'] as const
 const emphases = ['default', 'emphasized'] as const
 
+/**
+ * **Divider**: a line separating content.
+ *
+ * Import it as the examples below do, `import { Divider } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Divider`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/divider` and import it from
+ * `@/components/Divider`.
+ *
+ * **Do**
+ *
+ * - Reach for one when whitespace has stopped doing the work and two groups still read as one.
+ * - Keep a vertical divider inside a flex row so it stretches to the height of the row beside it.
+ * - Save Emphasized for a seam that is a real structural break, and leave everything else on the
+ *   default.
+ *
+ * **Don't**
+ *
+ * - Do not put a divider between every item in a list. Spacing separates; a line is for the
+ *   boundary that matters.
+ * - Do not put one inside a tab strip or anywhere the parent role forbids a separator. It is a real
+ *   separator in the markup, not a drawn line.
+ * - Do not add a divider to make a layout look finished. If nothing is being separated, take it
+ *   out.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Divider/CLAUDE.md`.
+ *
+ * @summary a line separating content
+ */
 const meta = {
   title: 'Components/Divider',
   component: Divider,

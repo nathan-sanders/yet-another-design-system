@@ -5,8 +5,11 @@ A short label describing the thing you are pointing at. Mirrors Figma node
 so there is not a single `tv()` variant. Everything interesting is behavior.
 Third Base UI component and the **first that portals**, so it sets the pattern every later overlay
 (Popover, Dialog, Select, Menu) will copy. Base UI supplies the lifecycle: hover/focus delays,
-`role="tooltip"`, `aria-describedby`, Escape, collision flipping, and holding the node in the DOM
-until the closing transition ends.
+Escape, collision flipping, and holding the node in the DOM until the closing transition ends.
+**It does not supply the ARIA.** As of `@base-ui/react` 1.7.0 the popup has no `role="tooltip"` and
+the trigger gets no `aria-describedby`: there is no `useRole` anywhere in the package. `Tooltip`
+sets the role on the popup and points the trigger at it by id while it is open. Recheck after a
+Base UI upgrade; if they add it, ours becomes a duplicate id reference.
 **API:** a wrapper, not a compound — `<Tooltip label="Copy link"><Button …/></Tooltip>`. `children`
 goes to Base UI's `render`, so the caller's own element becomes the trigger instead of being
 wrapped in a Base UI `<button>`; Button, Avatar and Badge all work unchanged. `Tooltip.Provider`

@@ -14,6 +14,35 @@ function tokenColor(token: string) {
   return color
 }
 
+/**
+ * **Code**: a short technical reference inside a sentence.
+ *
+ * Import it as the examples below do, `import { Code } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Code`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/code` and import it from
+ * `@/components/Code`.
+ *
+ * **Do**
+ *
+ * - Use it for short technical terms that sit inside a sentence: a function, a prop, a file path or
+ *   a flag.
+ * - Match Size to the text around it, so the code shares the line height of the sentence it sits
+ *   in.
+ * - Switch to Secondary when the sentence around it is set in subtle text, such as helper or
+ *   caption copy.
+ *
+ * **Don't**
+ *
+ * - Do not use it for a snippet that stands on its own or runs past one line. That is what Code
+ *   Block is for.
+ * - Do not make it the click target for a copy or a link. Put a Button or Link next to it instead.
+ * - Do not use it for keyboard shortcuts. A shortcut is not code; use Kbd.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Code/CLAUDE.md`.
+ *
+ * @summary a short technical reference inside a sentence
+ */
 const meta = {
   title: 'Components/Code',
   component: Code,

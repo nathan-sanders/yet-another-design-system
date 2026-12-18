@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Yet Another Design System: React components you copy into your project with the shadcn CLI, every token from Figma."
+    />
+    <title>Yet Another Design System</title>
+    <script>
+      // Before the custom domain, Storybook was the root of the site, so an old
+      // story link (…github.io/yet-another-design-system/?path=/docs/…) now
+      // lands here. Storybook's own query params mean it was one: send it on.
+      if (/[?&](path|id)=/.test(location.search)) {
+        location.replace('/storybook/' + location.search + location.hash)
+      }
+      // Paint the remembered theme before React does, so a dark visit never
+      // flashes light. `useDocumentTheme` keeps it from here.
+      try {
+        var saved = localStorage.getItem('yads-site-theme')
+        var dark = saved
+          ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

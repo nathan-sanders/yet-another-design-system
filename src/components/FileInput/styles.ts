@@ -63,7 +63,7 @@ export const fileList = tv({ base: 'flex flex-col gap-2' })
 /**
  * One chosen file. A 32px row — the box height — on Card's primary surface, so
  * a file reads as a thing you have rather than a field you can type in.
- * `pr-1` puts the 24px remove Button 4px from the edge, centred in the 30px
+ * `pr-1` puts the 24px remove Button 4px from the edge, centered in the 30px
  * the borders leave.
  */
 export const fileRow = tv({

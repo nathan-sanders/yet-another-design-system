@@ -204,7 +204,7 @@ Against the Figma export and again in the Browser pane on the `Playground` story
 | row padding | 0 / 8 / 0 / 0, gap 8, radius 8 | same |
 | chevron x, level 1 / 2 / 3 | 8 / 24 / 40 | 8 / 24 / 40 |
 | rail | 16 wide, 1px `Surface/Border` right edge, stretch | 16, `border-r border-surface-border`, `self-stretch` |
-| guide line x, level 2 / 3 | 16 / 32 | 16 / 32 — under the centre of the parent's chevron |
+| guide line x, level 2 / 3 | 16 / 32 | 16 / 32 — under the center of the parent's chevron |
 | leaf | 16px `Chevron Spacer` | `size-4` span |
 | disabled | `opacity/opacity-40` | `opacity-40 pointer-events-none` |
 

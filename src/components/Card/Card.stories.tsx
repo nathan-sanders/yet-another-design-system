@@ -12,6 +12,40 @@ import { Text } from '../Text'
 const emphases = ['default', 'subtle', 'accent'] as const
 const paddings = [0, 2, 3, 4] as const
 
+/**
+ * **Card**: the plain container.
+ *
+ * Import it as the examples below do, `import { Card } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Card`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/card` and import it from
+ * `@/components/Card`.
+ *
+ * **Do**
+ *
+ * - Pair a Card with Content Block when you need a structured header, scrollable content, and
+ *   footer with actions.
+ * - Ask "could I reorder or remove this independently?" If yes, it's a card. If no, it's just a
+ *   section of the page: use a Content Block.
+ * - Use cards for discrete items: a single user profile, a single notification, a single metric, a
+ *   product in a grid. Each card represents one "thing" with clear interaction boundaries.
+ * - Spacing and alignment alone create visual grouping. Not everything needs a container; try
+ *   removing the card and see if the grouping is still clear from whitespace and typography.
+ * - Keep padding consistent across sibling cards so they align visually in a grid or list.
+ *
+ * **Don't**
+ *
+ * - If you need a more structured container element reach for Content Block.
+ * - Wrap page sections in cards. "General Settings", "Notification Preferences", form groups: these
+ *   are page regions, use Content Block.
+ * - Create identical card grids (icon + heading + text, repeated). Vary the layout or question
+ *   whether cards are needed at all.
+ * - Nest cards inside other cards; flatten the hierarchy or use spacing and dividers instead.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Card/CLAUDE.md`.
+ *
+ * @summary the plain container
+ */
 const meta = {
   title: 'Components/Card',
   component: Card,

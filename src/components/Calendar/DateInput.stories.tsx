@@ -15,6 +15,38 @@ import { formatDateInput } from './month'
  */
 const OCT_19 = new Date(2026, 9, 19)
 
+/**
+ * **DateInput**: one date, typed or picked from a month under the field.
+ *
+ * Import it as the examples below do, `import { DateInput } from 'yet-another-design-system'`. In
+ * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Calendar`) instead, because the index imports every
+ * component. In another project, install it with `npx shadcn@latest add @yads/calendar` and import
+ * it from `@/components/Calendar`.
+ *
+ * **Do**
+ *
+ * - Set `min` and `max` to the window that is actually valid — future dates only for a booking, the
+ *   current quarter for a report.
+ * - Pass a pair to `value` when the user needs a start and an end. Range mode is the value's shape,
+ *   not a prop.
+ * - Use `dateConstraints` for rules a range cannot express — weekends, holidays — and say somewhere
+ *   why those days are unavailable.
+ * - Use `numberOfMonths={2}` when the two ends usually fall in different months, which is most
+ *   booking and travel flows.
+ *
+ * **Don't**
+ *
+ * - Reach for a calendar for a date far from today, like a birth date. A text field is faster for
+ *   open-ended entry; `monthHeader="picker"` only narrows the gap.
+ * - Disable large blocks of dates with no explanation. A user who cannot tell why half the month is
+ *   grey assumes the picker is broken.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Calendar/CLAUDE.md`.
+ *
+ * @summary one date, typed or picked from a month under the field
+ */
 const meta = {
   title: 'Components/DateInput',
   component: DateInput,

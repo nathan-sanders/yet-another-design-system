@@ -20,11 +20,14 @@ describe('timelineRange', () => {
   })
 
   it('labels months with the year on the first and on January', () => {
+    // `day()` moves every file date onto this week, so the first column is
+    // whatever month 2026-11-02 lands in this week. Once that was December,
+    // January became the second column and a check on `labels[1]` went red.
+    // So assert the rule on every column instead of on a position.
     const range = timelineRange('2026-11-02', 'months')
-    const labels = range.columns.map((c) => c.label)
-    expect(labels[0]).toMatch(/\d{4}$/)
-    expect(labels[1]).not.toMatch(/\d{4}$/)
-    expect(labels.filter((l) => l.startsWith('Jan')).every((l) => /\d{4}$/.test(l))).toBe(true)
+    for (const [i, c] of range.columns.entries()) {
+      expect(/\d{4}$/.test(c.label), c.label).toBe(i === 0 || c.start.getMonth() === 0)
+    }
   })
 
   it('starts Quarters on the quarter’s first month', () => {

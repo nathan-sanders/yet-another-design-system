@@ -10,6 +10,34 @@ import { Text } from '../Text'
 
 const sizes = ['small', 'default', 'large'] as const
 
+/**
+ * **Tabs**: switch between panels.
+ *
+ * Import it as the examples below do, `import { Tabs } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Tabs`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/tabs` and import it from
+ * `@/components/Tabs`.
+ *
+ * **Do**
+ *
+ * - Use tabs for panels of related content somebody moves between and comes back to.
+ * - Keep the labels short and at one level. Every panel a tab strip switches between belongs to the
+ *   same page.
+ * - Put a count or a status in the end slot rather than crowding the label with it.
+ *
+ * **Don't**
+ *
+ * - Do not use tabs to navigate between pages. This is a tab strip; a set of page links is a nav,
+ *   and it announces differently.
+ * - Do not put so many tabs in a strip that it has to scroll. That is a Select, or a page that
+ *   wants splitting.
+ * - Do not hide something essential behind a tab nobody has a reason to open.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Tabs/CLAUDE.md`.
+ *
+ * @summary switch between panels
+ */
 const meta = {
   title: 'Components/Tabs',
   component: Tabs,

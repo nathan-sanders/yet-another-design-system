@@ -13,6 +13,12 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The library's own package name points at its public index, so
+  // `import { Button } from 'yet-another-design-system'` works here as it does in
+  // apps/. It is the import line Storybook writes on every example the MCP
+  // serves, since it names imports after package.json. Never import it from
+  // inside src/: the index imports every component, so that would be a cycle.
+  resolve: { alias: { 'yet-another-design-system': path.join(dirname, 'src/index.ts') } },
   test: {
     projects: [{
       // A plain node project for checks that are about the source text rather

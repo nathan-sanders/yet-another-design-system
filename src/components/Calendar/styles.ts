@@ -37,7 +37,7 @@ export const dayButton = tv({
     'cursor-pointer select-none',
     // **Only the border transitions.** `transition-colors` also animates the
     // background, and a selection change moves the background *and* the radius
-    // — the radius instantly, the colour over 130ms. Clicking a range showed
+    // — the radius instantly, the color over 130ms. Clicking a range showed
     // every cell snapping to `rounded-md` while still painted dark, which read
     // as a flash of fully-rounded selected days. Hover is the only thing here
     // that wants easing; selection is a state, not an animation.
@@ -153,7 +153,7 @@ export const monthBlock = 'flex w-78 shrink-0 flex-col gap-4 p-4'
 /** The row holding the nav buttons and the caption. */
 export const monthHeaderRow = 'flex w-full items-center'
 
-/** "January 2025", centred between the two nav buttons. */
+/** "January 2025", centered between the two nav buttons. */
 export const monthCaption = 'min-w-px flex-1 text-center text-base font-semibold text-content-emphasized'
 
 /**

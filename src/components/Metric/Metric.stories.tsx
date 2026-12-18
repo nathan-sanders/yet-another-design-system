@@ -9,6 +9,22 @@ import { Spark } from "../Spark";
 import { dailyData } from "../Chart/sample-data";
 import { sentiment } from "../Chart";
 
+/**
+ * **Metric**: a labeled number and what it did.
+ *
+ * Import it as the examples below do, `import { Metric } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Metric`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/metric` and import it from
+ * `@/components/Metric`.
+ *
+ * No Best practices section in its record yet.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Metric/CLAUDE.md`.
+ *
+ * @summary a labeled number and what it did
+ */
 const meta = {
   title: "Data Viz/Metric",
   component: Metric,

@@ -1,8 +1,8 @@
 # Yet Another Design System
 
-![A collage of the library's components around the YET wordmark: a context menu, success and info
-banners, a text-formatting toolbar, a card with a slider and a token input, a profile card, and a
-pair of radio options.](src/yads-hero.png)
+![A collage of the library's components around the YET wordmark and a "Built with" row of four tool
+logos: a context menu, success and info banners, a text-formatting toolbar, a card with a slider and
+a token input, a profile card, a pair of radio options, and a warning banner.](src/yads-hero.png)
 
 A themeable React component library whose entire look is driven by design tokens exported from
 Figma — so the code and the design file stay in sync, and dark mode costs nothing to support.
@@ -10,7 +10,7 @@ Figma — so the code and the design file stay in sync, and dark mode costs noth
 Built with React 19, TypeScript, Vite, Tailwind CSS v4, and [Base UI](https://base-ui.com), with
 [Recharts](https://recharts.org) behind the charts. Previewed in Storybook.
 
-**[Browse the components →](https://nathan-sanders.github.io/yet-another-design-system/)** ·
+**[Browse the components →](https://yet-ds.com/storybook/)** ·
 **[Open the Figma file →](https://www.figma.com/community/file/1677462869180640981/yet-another-design-system)**
 
 ## Quick start
@@ -26,14 +26,81 @@ npm run storybook    # component library at localhost:6006
 | `npm run dev` | Playground showing every token, with a dark-mode toggle |
 | `npm run storybook` | Every component, every variant, light and dark |
 | `npm run build` | Type-check and build |
+| `npm run typecheck` | Type-check only, without building |
 | `npm run lint` | Lint with oxlint |
 | `npm test` | Run every story in real Chromium, checked with axe |
 | `python3 generate.py` | Rebuild `theme.css` from `tokens/*.json` |
+| `npm run site:dev` | The doc site, [yet-ds.com](https://yet-ds.com), at localhost:5175 |
+| `npm run registry` | Rebuild `registry.json` and the shadcn registry in `dist-registry/r` |
 
 Lint, build and the story suite all run on every pull request — see
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Every push to `main` also
 publishes Storybook to GitHub Pages — see
 [`.github/workflows/deploy-storybook.yml`](.github/workflows/deploy-storybook.yml).
+
+## Use it in your app
+
+YADS is not an npm package. Like shadcn/ui, it is **copied into your project** with the
+[shadcn CLI](https://ui.shadcn.com/docs/cli), so the components are yours to read and change.
+It needs React 19, Tailwind CSS v4 and TypeScript, and a `components.json` (from `npx shadcn init`,
+or written by hand).
+
+1. Register the YADS registry in `components.json`:
+
+   ```json
+   "registries": {
+     "@yads": "https://yet-ds.com/r/{name}.json"
+   }
+   ```
+
+2. Add the theme — every token, light and dark — and make it your stylesheet's only line:
+
+   ```bash
+   npx shadcn@latest add @yads/theme
+   ```
+
+   ```css
+   /* src/index.css — the whole file, in place of @import "tailwindcss" */
+   @import "./styles/theme.css";
+   ```
+
+   **If you ran `shadcn init`,** it also wrote shadcn's own theme into this file: Geist as
+   `--font-sans`, its own radius scale (`--radius-sm` … `--radius-4xl`) and body colors. They come
+   after the import, so they win, and YADS renders in the wrong font with the wrong corners. Delete
+   them, so the import is all that's left.
+
+   The theme also installs the two fonts. Import them once, in your entry file:
+
+   ```ts
+   import '@fontsource/inter/400.css'
+   import '@fontsource/inter/600.css'
+   import '@fontsource/inter/700.css'
+   import '@fontsource-variable/geist-mono'
+   ```
+
+   Re-run with `--overwrite` to pick up token changes.
+
+3. Add components. Each lands in its own folder and brings the YADS parts it uses:
+
+   ```bash
+   npx shadcn@latest add @yads/button @yads/radial
+   ```
+
+   ```tsx
+   import { Button } from "@/components/Button"
+   ```
+
+   Radial brings the shared chart parts in `components/Chart/`; Button brings `Icon`,
+   `lib/cn.ts` and `lib/focus.ts`. Item names are the folder names in kebab case:
+   `@yads/alert-dialog`, `@yads/otp-input`.
+
+**How the registry is made.** `registry.json` is generated, never hand-edited:
+`scripts/build-registry.ts` follows every component's imports from its `index.ts`, so a file only
+a story uses never ships, and each item's YADS and npm dependencies are read off the code.
+`src/registry.test.ts` fails when the committed file falls behind the source — run
+`npm run registry` and commit the result. Files are copied byte for byte and keep their relative
+imports (`../Icon`, `../../lib/cn`), which is why `components/` and `lib/` have to be siblings, as
+they are in every layout `shadcn init` makes.
 
 ## How it works
 
@@ -143,9 +210,9 @@ in favor of Tailwind's value — `generate.py` reports any such disagreement rat
 it silently. Colors that aren't Tailwind values belong in the semantic layer, which is entirely
 Figma-driven.
 
-The four custom neutral ramps — **Taupe, Mauve, Mist and Olive** — are the exception: they have no
-Tailwind counterpart, so their 44 values are converted from the Figma hex. `generate.py` lists them
-on every run under "scale-shaped names with no Tailwind counterpart", which is expected, not a fault.
+All nine neutral ramps, Taupe, Mauve, Mist and Olive included, are Tailwind's (the last four arrived
+in Tailwind 4.2). So `generate.py` listing a name under "scale-shaped names with no Tailwind
+counterpart" means a misspelling in Figma.
 
 ## Components
 
@@ -207,8 +274,8 @@ on every run under "scale-shaped names with no Tailwind counterpart", which is e
 | **ThemeControl** | The light/dark switch; a ghost icon-only Button whose glyph is the theme you would *get* (a moon while light). Reports the intent through `onThemeChange` and never touches the document — the theme has to survive a reload and sync with a user setting, and both are the app's call |
 | **Toast** | 3 types (default, success, danger) with description, action and dismiss slots; fired from a `useToast()` hook into a stack that collapses into one card and expands on hover, in pure CSS |
 | **Token** | One chosen value as a pill; view-only or interactive × 2 sizes (24/20) × default/hover/focus/disabled, with icon, avatar and remove slots |
-| **TopBar** | The page header that sits above the content beside a `SideNav`; breadcrumbs, a search field and an actions slot. The search fills the centre up to 600px and takes a `surface-overlay-subtle` wash when a trail is present, so its boundary is visible where it is centred. A `<header>`, so one per page — semantic tokens, not the navigation theme |
-| **TopNav** | The horizontal bar, for an app or a marketing site; logo, a centred page list and end utilities, with `floating` toggling the drop shadow. No collapse — Figma draws none, and which breakpoint and what it collapses into are decisions the file does not make |
+| **TopBar** | The page header that sits above the content beside a `SideNav`; breadcrumbs, a search field and an actions slot. The search fills the center up to 600px and takes a `surface-overlay-subtle` wash when a trail is present, so its boundary is visible where it is centered. A `<header>`, so one per page — semantic tokens, not the navigation theme |
+| **TopNav** | The horizontal bar, for an app or a marketing site; logo, a centered page list and end utilities, with `floating` toggling the drop shadow. No collapse — Figma draws none, and which breakpoint and what it collapses into are decisions the file does not make |
 | **Tooltip** | One look, as in Figma; 4 sides × 3 alignments, with collision flipping |
 
 ```tsx
@@ -420,6 +487,7 @@ Still to build: List Item, Indicator, Chart Legend Buttons.
 │  ├─ primitives.json  semantic.json  dimensions.json
 │  └─ motion.json           # hand-seeded until Figma has motion variables
 ├─ generate.py              # tokens/*.json -> src/styles/theme.css
+├─ registry.json            # GENERATED by scripts/build-registry.ts — the shadcn registry
 ├─ .storybook/              # loads theme.css, adds the light/dark toolbar switch
 └─ src/
    ├─ styles/theme.css      # GENERATED — do not hand-edit

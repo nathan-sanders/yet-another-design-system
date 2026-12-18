@@ -9,6 +9,36 @@ import { Text } from '../Text'
 const appearances = ['secondary', 'ghost'] as const
 const sizes = ['small', 'default', 'large'] as const
 
+/**
+ * **SegmentedControl**: one of a few, all visible.
+ *
+ * Import it as the examples below do, `import { SegmentedControl } from
+ * 'yet-another-design-system'`. In this repo that name is `src/index.ts`, so it works in `apps/`
+ * and anywhere outside `src/`. Inside `src/`, import from the folder (`../SegmentedControl`)
+ * instead, because the index imports every component. In another project, install it with `npx
+ * shadcn@latest add @yads/segmented-control` and import it from `@/components/SegmentedControl`.
+ *
+ * **Do**
+ *
+ * - Use it for a few mutually exclusive options that all fit, sitting beside the content they
+ *   change.
+ * - Keep the labels to a word or two, and about the same length as each other.
+ * - Reach for Fill when the strip sits in a fixed-width panel, and let it hug everywhere else.
+ *
+ * **Don't**
+ *
+ * - Do not use it to switch between panels of content. Tabs navigate; this is an input, and
+ *   arrowing through it selects as you go.
+ * - Do not put more than about five segments in one strip. Past that the labels shrink and it
+ *   becomes a Select.
+ * - Do not leave it with nothing selected. A segmented control always has exactly one, which is why
+ *   it is not a group of toggles.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/SegmentedControl/CLAUDE.md`.
+ *
+ * @summary one of a few, all visible
+ */
 const meta = {
   title: 'Components/SegmentedControl',
   component: SegmentedControl,

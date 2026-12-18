@@ -15,13 +15,21 @@ import { fileURLToPath } from 'node:url'
 // up in every app on the next reload — there is no package to publish in between.
 //
 // `APPS_BASE` is set by the Pages workflow, which serves the build under
-// /yet-another-design-system/apps/. Locally it is the root.
+// https://yet-ds.com/apps/. Locally it is the root.
 const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
   root,
   base: process.env.APPS_BASE ?? '/',
   plugins: [react(), tailwindcss()],
+  // `yet-another-design-system` is the library's public index, `src/index.ts`:
+  // the same modules as a relative import, under the name the Storybook MCP's
+  // examples use. The root config and tsconfig.app.json say the same.
+  resolve: {
+    alias: {
+      'yet-another-design-system': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
+    },
+  },
   server: { port: 5174 },
   build: {
     outDir: fileURLToPath(new URL('../dist-apps', import.meta.url)),

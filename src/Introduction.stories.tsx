@@ -39,8 +39,8 @@ type Story = StoryObj<typeof meta>
 const FIGMA = 'https://www.figma.com/community/file/1677462869180640981/yet-another-design-system'
 const FIGMA_WORKING = 'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
 const GITHUB = 'https://github.com/nathan-sanders/yet-another-design-system'
-const STORYBOOK = 'https://nathan-sanders.github.io/yet-another-design-system/'
-const APPS = 'https://nathan-sanders.github.io/yet-another-design-system/apps/'
+const STORYBOOK = 'https://yet-ds.com/storybook/'
+const APPS = 'https://yet-ds.com/apps/'
 
 /**
  * A code sample.
@@ -106,7 +106,7 @@ export const Introduction: Story = {
     >
       <img
         src={hero}
-        alt="A collage of the library's components around the YET wordmark: a context menu, success and info banners, a text-formatting toolbar, a card with a slider and a token input, a profile card, and a pair of radio options."
+        alt="A collage of the library's components around the YET wordmark and a “Built with” row of four tool logos: a context menu, success and info banners, a text-formatting toolbar, a card with a slider and a token input, a profile card, a pair of radio options, and a warning banner."
         width={2048}
         height={1152}
         className="w-full rounded-lg border border-surface-border"

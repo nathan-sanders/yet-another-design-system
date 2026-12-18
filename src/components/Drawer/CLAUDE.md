@@ -32,7 +32,7 @@ directional variants the elevation family already had. Header and Content are Pa
 **What the preview draws that the set does not.** The scrim — a `Surface/Drop Shadow` rectangle
 over a `Surface/Canvas` stage with the right drawer flush to its edge — sits in the Docs
 preview, not in the component, Dialog's arrangement for Dialog's reason: it is behind the
-drawer, not in it. `modal`, the swipe and the phone rule are behaviour; the record carries them.
+drawer, not in it. `modal`, the swipe and the phone rule are behavior; the record carries them.
 
 ## Decisions
 

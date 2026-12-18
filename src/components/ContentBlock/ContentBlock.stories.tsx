@@ -10,6 +10,35 @@ import { Heading, Text } from '../Text'
 
 const emphases = ['default', 'subtle', 'accent'] as const
 
+/**
+ * **ContentBlock**: a card that owns one region of a page.
+ *
+ * Import it as the examples below do, `import { ContentBlock } from 'yet-another-design-system'`.
+ * In this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`.
+ * Inside `src/`, import from the folder (`../ContentBlock`) instead, because the index imports
+ * every component. In another project, install it with `npx shadcn@latest add @yads/content-block`
+ * and import it from `@/components/ContentBlock`.
+ *
+ * **Do**
+ *
+ * - Use Content Block for page-level grouping: settings panels, form groups. These are sections of
+ *   a page, not discrete items.
+ * - Content Block and cards make up the majority of page layouts, but not everything needs to be
+ *   contained in a content block.
+ * - Start with the default variant. Use subtle and accent only to call attention to a specific
+ *   region.
+ * - Add dividers between same-background sections that need separation.
+ *
+ * **Don't**
+ *
+ * - Use Card when you mean Content Block. Cards are for discrete items (one notification, one
+ *   profile). Content Blocks are for page regions.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/ContentBlock/CLAUDE.md`.
+ *
+ * @summary a card that owns one region of a page
+ */
 const meta = {
   title: 'Components/ContentBlock',
   component: ContentBlock,

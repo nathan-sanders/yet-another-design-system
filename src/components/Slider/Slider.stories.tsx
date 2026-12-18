@@ -5,6 +5,35 @@ import { expect } from 'storybook/test'
 import { Slider } from './Slider'
 import { Heading, Text } from '../Text'
 
+/**
+ * **Slider**: an approximate number.
+ *
+ * Import it as the examples below do, `import { Slider } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Slider`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/slider` and import it from
+ * `@/components/Slider`.
+ *
+ * **Do**
+ *
+ * - Reach for it when the number is approximate: a volume, an opacity, a price filter.
+ * - Give it a label, or an aria-label. An unnamed slider will not compile, and a range would
+ *   otherwise carry two unnamed thumbs.
+ * - Pass an array value when two ends are being picked. The range follows from the value rather
+ *   than from a prop.
+ *
+ * **Don't**
+ *
+ * - Do not use a slider for a number somebody has to be exact about. Pair it with an input, or use
+ *   the input alone.
+ * - Do not put the chosen value in the bounds labels. They label where the track starts and ends.
+ * - Do not use a slider for a handful of steps. That is a Segmented Control or a Radio Group.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Slider/CLAUDE.md`.
+ *
+ * @summary an approximate number
+ */
 const meta = {
   title: 'Components/Slider',
   component: Slider,
@@ -174,7 +203,7 @@ export const Bounds: Story = {
  * The field is `NumberInput` with `steppers={false}`, which is Input's own box at
  * exactly the height Figma draws — no new chrome, which is why this waited for
  * those two components rather than being invented here. It also means the number
- * behaviour comes free: **type past a bound and it clamps on blur, and the arrow
+ * behavior comes free: **type past a bound and it clamps on blur, and the arrow
  * keys step it.**
  *
  * **Dragging pushes, typing clamps** — the one deliberate divergence, on the range

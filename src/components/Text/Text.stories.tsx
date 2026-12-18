@@ -35,6 +35,35 @@ function tokenColor(token: string) {
   return color
 }
 
+/**
+ * **Text**: body copy on a Figma text style.
+ *
+ * Import it as the examples below do, `import { Text } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Text`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/text` and import it from
+ * `@/components/Text`.
+ *
+ * **Do**
+ *
+ * - Reach for `Text` and `Heading` instead of a `<p>` or `<h2>` with type classes on it.
+ * - Choose a heading's `level` from the page outline, then its `size` from the design. They are
+ *   separate on purpose.
+ * - Use `color="subtle"` for supporting text — captions, metadata, a line under a title.
+ * - Use `color="inherit"` on anything that already set its own color.
+ * - Use `mono` for what a person could type or copy: an id, a key, a path.
+ *
+ * **Don't**
+ *
+ * - Do not skip heading levels to get a size. Use `size`.
+ * - Do not reach for `font-medium` in a `className`. There is no medium weight; it renders at 400.
+ * - Do not truncate text a reader needs and give them no way to see the rest.
+ * - Do not underline text that is not a link. Use `Link`.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Text/CLAUDE.md`.
+ *
+ * @summary body copy on a Figma text style
+ */
 const meta = {
   title: 'Components/Text',
   component: Text,

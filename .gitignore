@@ -26,7 +26,12 @@ dist-ssr
 # build output
 dist
 dist-apps
+dist-site
+dist-registry
 *.tsbuildinfo
 
 *storybook.log
 storybook-static
+
+# Claude Code: settings.json is shared, settings.local.json is personal
+.claude/settings.local.json

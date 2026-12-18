@@ -15,6 +15,34 @@ const positions = [
   'top-center',
 ] as const satisfies readonly ToastPosition[]
 
+/**
+ * **Toast**: a notification that leaves.
+ *
+ * Import it as the examples below do, `import { Toast } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Toast`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/toast` and import it from
+ * `@/components/Toast`.
+ *
+ * **Do**
+ *
+ * - Use it to confirm that something happened, then let it leave.
+ * - Keep the title to one line and put anything more in the description. The title is what names
+ *   the toast.
+ * - Give a toast that reports a failure no timeout, so it stays until somebody dismisses it.
+ *
+ * **Don't**
+ *
+ * - Do not put the only route to an action in a toast. It goes away, and it takes the action with
+ *   it.
+ * - Do not use toasts as a log. The stack collapses past three, and a queue of messages is a Banner
+ *   or a page.
+ * - Do not use a toast for a message about the page. A banner stays; a toast interrupts and goes.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Toast/CLAUDE.md`.
+ *
+ * @summary a notification that leaves
+ */
 const meta = {
   title: 'Components/Toast',
   component: Toast,

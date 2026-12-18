@@ -223,7 +223,7 @@ export function NavItem({
           {resolvedIndent ? <span aria-hidden className="size-6 shrink-0" /> : null}
           {hasStart ? (
             // Figma's Icon and Avatar slots are both a 24px box with the glyph
-            // centred in it — a 16px icon lands at 4,4 and a 20px avatar at 2,2,
+            // centered in it — a 16px icon lands at 4,4 and a 20px avatar at 2,2,
             // which is what centring gives for free. The indicator is pinned to
             // the top-right corner (16,0 in a 24 box), not laid out beside it.
             <span className="relative flex size-6 shrink-0 items-center justify-center">

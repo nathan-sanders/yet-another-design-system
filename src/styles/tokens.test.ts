@@ -96,6 +96,34 @@ describe('radius utilities', () => {
     expect(RADIUS_ROLES).toEqual(generated)
   })
 
+  it("cn's other merge lists are exactly the generated names", async () => {
+    const { SHADOWS, INSET_SHADOWS, DURATIONS, EASES } = await import('../lib/cn')
+    const names = (prefix: string) =>
+      [...theme.matchAll(new RegExp(`^\\s*--${prefix}-([a-z0-9-]+):`, 'gm'))].map((m) => m[1])
+    expect(SHADOWS).toEqual(names('shadow'))
+    expect(INSET_SHADOWS).toEqual(names('inset-shadow'))
+    expect(DURATIONS).toEqual(names('transition-duration'))
+    expect(EASES).toEqual(names('ease'))
+  })
+
+  it('a custom name and a built-in one are one merge group, in cn and in tv', async () => {
+    const { cn } = await import('../lib/cn')
+    const { tv } = await import('tailwind-variants')
+    const pairs = [
+      ['shadow-low', 'shadow-none'],
+      ['shadow-none', 'shadow-medium'],
+      ['inset-shadow-top', 'inset-shadow-none'],
+      ['duration-fast', 'duration-0'],
+      ['duration-medium', 'duration-slow-max'],
+      ['ease-standard', 'ease-linear'],
+    ]
+    for (const [base, override] of pairs) {
+      expect(cn(base, override), `${base} then ${override}`).toBe(override)
+      const recipe = tv({ base, variants: { on: { true: override } } })
+      expect(recipe({ on: true }), `tv: ${base} then ${override}`).toBe(override)
+    }
+  })
+
   it('a role and a step are one merge group, in cn and in tv', async () => {
     const { cn } = await import('../lib/cn')
     const { tv } = await import('tailwind-variants')

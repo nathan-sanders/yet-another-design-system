@@ -58,11 +58,11 @@ drawn are worth knowing before touching them:
   and also worth not "fixing".
 
 - **`fit` is optional on purpose.** Left off, the children are rendered as passed and style
-  themselves — the shadcn behaviour the Figma description links to, and the right default for
+  themselves — the shadcn behavior the Figma description links to, and the right default for
   a chart or a video player that already fills its box. Set, an inner slot fills the box and
   stretches every direct child. Pass one child in that case; two are two overlapping layers,
   so an overlay or caption goes inside a single wrapper.
-- **`fit="center"` is a flex centre, not an object-fit.** There is nothing to fit — the child
+- **`fit="center"` is a flex center, not an object-fit.** There is nothing to fit — the child
   keeps its natural size and the clip does the rest.
 - **`shape="ellipse"` overlaps `Avatar` and does not replace it.** Avatar owns the initials
   fallback, the status dot and the group ring. This is the oval on a 16:9 and the circle that

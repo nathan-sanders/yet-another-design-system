@@ -57,7 +57,7 @@ import { focusRing } from '../../lib/focus'
  *
  * A keyboard has no cursor to follow, so on focus the pill sits in the
  * middle: the property is cleared when the pointer leaves, and the utility's
- * fallback is the centre. That is the one place this departs from the
+ * fallback is the center. That is the one place this departs from the
  * prototype, which showed nothing to a keyboard at all.
  */
 

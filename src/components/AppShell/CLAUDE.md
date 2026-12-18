@@ -19,7 +19,7 @@ BentoGrid still carries is closed here.
 
 | Thing | Node | Became |
 |---|---|---|
-| App Shell (`Mode` × `Navigation` × `Frame`, 12 variants) | `40005265:10346` | `AppShell` — defaults Contained / Side / True, the code's (Floating until 2026-11-24); `Navigation=Mobile` is the shell with a `MobileNav` child, below 768 |
+| App Shell (`Page` × `Navigation` × `Frame`, 12 variants) | `40005265:10346` | `AppShell` — defaults Contained / Side / True, the code's (Floating until 2026-11-24); `Navigation=Mobile` is the shell with a `MobileNav` child, below 768 |
 | `Content` slot | `Content#40005268:9` | `AppShell.Content` |
 | `Panel` boolean (off by default) | `Panel#40005385:0` | a `Panel` child after the Page — 384 beside it in a `Side` shell, full width and 320 tall under it in `Top` and `Mobile`; floating only in a floating framed shell, corners squared when docked. Added 2026-09-19 |
 | Docs frame (header, Light + Dark preview, 4 Do / 3 Don't) | `40005266:487` | this record's Best practices |
@@ -29,10 +29,17 @@ cloned, with the page surface, the content padding and the nav's `Floating` set 
 `styles.ts`; the Top variants gained a `Page` wrapper so all eight share one layer structure. `Content` is a
 real SLOT (`Content#40005268:9`, one property on the set, bound to the frame in each variant with
 `stretchChildOnInsert` on so a dropped grid fills it) — the Plugin API grew slot support since the
-Dialog page found it could not make one, and the root record's note on that is stale. One thing the
+Dialog page found it could not make one (the root record's Figma section now says so). One thing the
 canvas says differently from the code: the contained Page's stroke is `INSIDE` with
 `strokesIncludedInLayout` on, which is CSS's border-box (the content sits 1px in). The Docs preview's `Contained` instances carry an explicit `Navigation
-Theme = Canvas` mode, which is the pairing the mode is drawn for.
+Theme = Canvas` mode, which is the pairing a contained page is drawn for.
+
+**The prop is `page`, not `mode`, since 2026-12-17.** Nathan renamed the set's `Mode` property to
+`Page` in Figma, and the code followed: the `page` prop, the context field and the `tv` variant key,
+with the type `AppShellPageStyle` (`AppShellPage` is already the compound part). It reads as what it
+is — the property sets how `AppShell.Page` is drawn — and `<AppShell page=…>` beside
+`<AppShell.Page>` is that same fact said twice on purpose. No `mode` alias: the package is private and
+every caller is in this repo.
 
 **`Navigation=Mobile` was added on 2026-09-18, the day after the swap shipped in code** — four
 393 × 852 variants (`40005300:6252` floating framed, `40005300:6364` contained framed,
@@ -58,8 +65,8 @@ The four source frames stayed on the page as they were.
 | Side Navigation, docked | `40004484:26870` | `frame={false}` — rail at x=0, no padding, no gap, no shadow |
 | Top Navigation, framed | `40004484:26784` | `navigation="top"` — a column, bar floating, Content Slot below |
 | Top Navigation, docked | `40004484:26872` | `navigation="top" frame={false}` — bar at x=0 full width, content straight under it at y=56 |
-| Example 1 | `40005257:45475` | `mode="floating"` — Page paints nothing; content `px-0 py-4` |
-| Example 2 | `40005257:47448` | `mode="contained"` — Page is `Surface/Background Primary` in `Surface/Border` at `rounded-lg`; content `p-4`; rail on the `canvas` nav theme, no shadow |
+| Example 1 | `40005257:45475` | `page="floating"` — Page paints nothing; content `px-0 py-4` |
+| Example 2 | `40005257:47448` | `page="contained"` — Page is `Surface/Background Primary` in `Surface/Border` at `rounded-lg`; content `p-4`; rail on the `canvas` nav theme, no shadow |
 
 ## Decisions
 
@@ -91,11 +98,11 @@ attribute, once, where it writes `.dark`, only to have something else.
 
 **The nav's `floating` default comes from the shell.** Confirmed with Nathan before building. A
 shadow under a rail that is meant to sit flush is the mistake `contained` invites, and a caller who
-has already picked a mode should not have to write `floating` as well — that is
+has already picked a page style should not have to write `floating` as well — that is
 the same fact twice, and MobileNav's record already explains why a duplicated fact is a bug waiting
-to happen. So `AppShell` publishes `{ mode, frame }` through `AppShellContext` (in `context.ts`, not
+to happen. So `AppShell` publishes `{ page, frame }` through `AppShellContext` (in `context.ts`, not
 barrel-exported) and `SideNav` / `TopNav` read it:
-`floating = floatingProp ?? (shell ? shell.mode === 'floating' && shell.frame : false)`. An explicit
+`floating = floatingProp ?? (shell ? shell.page === 'floating' && shell.frame : false)`. An explicit
 prop wins — the `Contained, rail overridden` story asserts it. The fallback outside a shell was `true`
 until 2026-11-24, and still is on `MobileNav`. This is the exception the root record draws for Avatar's `surface`: derive what the
 element itself knows, declare what only its **ancestors** know; here the ancestor is the shell, and
@@ -118,7 +125,7 @@ docked to anything. The padding: with no frame to hold the blocks off the window
 does it — `px-4`, the same `spacing/4` the contained page uses, with the `-mx-1 px-1` clip trick
 dropped because 16px is room enough for a ring.
 
-**The page title row is inset 16 in floating mode, and the grid under it is not.** Read off Example 1
+**The page title row is inset 16 in a floating page, and the grid under it is not.** Read off Example 1
 by measurement: the title at x=16 of the Content Slot, the grid at x=0. The reason is alignment — a
 `ContentBlock` header is `px-4`, so a title inset 16 lines up with the block titles inside the grid,
 while the blocks themselves line up with the TopBar's edges. Measured in the `Floating` story: `h1`
@@ -137,7 +144,7 @@ TopBar's `<header>` a screen reader gets three named regions and a skip target. 
 what an app shell is for. Measured in `TopNavigation`: `main.scrollTop` 148 of a 1020 `scrollHeight`
 in an 872 `clientHeight`, `document.scrollTop` 0, nav at rest.
 
-**Content padding differs by mode, and Figma's examples say so where its templates do not.** The
+**Content padding differs by `page`, and Figma's examples say so where its templates do not.** The
 framed template frame's Content Slot is `p-4`; Example 1's is `px-0 py-4` (Page Title at x=0, full
 width) and Example 2's is `p-4` (Page Title at x=16). The examples are the design — in `floating` the
 blocks line up with the TopBar's edges; in `contained` they sit inside the surface — so the code
@@ -228,7 +235,7 @@ phone, so it goes under it, and because DOM order is layout order a right panel 
 the Page lands between the page and a bottom bar; a left panel written before the Page lands
 above it, which is the price of DOM order being tab order. The rule hides no nav: a phone shell
 with a rail and no `MobileNav` was already the case not to build. The shell reads nothing else
-from the panel; the panel reads `frame` and `mode` from the shell, for its handle and its
+from the panel; the panel reads `frame` and `page` from the shell, for its handle and its
 shadow, the rail's way.
 
 ## Measured
@@ -284,10 +291,10 @@ to point here.
 
 **Do**
 
-- Pick the mode for the page, not the nav. `contained`, the default, puts the blocks in a panel and
+- Pick `page` for the page, not the nav. `contained`, the default, puts the blocks in a panel and
   reads best with the `canvas` nav theme, so the panel is the only surface on screen; `floating` puts
   them on the canvas and works with every nav theme.
-- Let the shell decide whether the nav floats. Write `mode` once; the rail and the bar take their
+- Let the shell decide whether the nav floats. Write `page` once; the rail and the bar take their
   shadow from it. Reach for `floating` on the nav only to disagree on purpose.
 - Put a `TopBar` beside a `SideNav` and the actions in a `TopNav`'s `utilities`. The shell does not
   stop you stacking a bar under a bar; Nav's rule does.

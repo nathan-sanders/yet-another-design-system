@@ -8,7 +8,7 @@ const colored = (line: SyntaxToken[]) =>
   line.filter((t) => t.role).map((t) => `${t.role}:${t.content}`)
 
 describe('tokenizeLines', () => {
-  it('colours only the first word of each bash command', () => {
+  it('colors only the first word of each bash command', () => {
     const [line] = tokenizeLines('npm install @base-ui/react lucide-react', 'bash')
     expect(colored(line)).toEqual(['function:npm'])
   })

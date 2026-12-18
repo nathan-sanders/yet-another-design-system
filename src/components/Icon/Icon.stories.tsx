@@ -13,6 +13,33 @@ const sizeLabels: Record<(typeof sizes)[number], string> = {
   'x-large': 'X-Large · 24px',
 }
 
+/**
+ * **Icon**: any Lucide glyph.
+ *
+ * Import it as the examples below do, `import { Icon } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Icon`) instead, because the index imports every component. In
+ * another project, install it with `npx shadcn@latest add @yads/icon` and import it from
+ * `@/components/Icon`.
+ *
+ * **Do**
+ *
+ * - Pair icons with text labels for accessibility; icon-only elements need an accessible label.
+ * - For a meaningful standalone icon (no adjacent text), give it an accessible name via the label
+ *   prop: it sets role="img" + aria-label and unhides the icon.
+ * - Use color tokens for icon colors, not hardcoded hex values.
+ * - Be mindful of context; decorative icons in compact components can distract rather than help.
+ *
+ * **Don't**
+ *
+ * - Use icons as the sole means of conveying meaning; always provide a text alternative.
+ * - Resize icons with arbitrary pixel values; use the provided size props.
+ * - Render raw SVG elements; always wrap in Icon for consistent sizing and color.
+ *
+ * Why each rule holds, and the decisions behind the props, are in `src/components/Icon/CLAUDE.md`.
+ *
+ * @summary any Lucide glyph
+ */
 const meta = {
   title: 'Components/Icon',
   component: Icon,

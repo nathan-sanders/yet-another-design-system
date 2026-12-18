@@ -65,7 +65,7 @@ export const row = tv({
 /**
  * Figma's `_Tree Rail`: 16 wide, the row's full height, with a 1px
  * `Surface/Border` line on its right edge. One per ancestor level, packed with
- * no gap, so the line for level *n* lands at `16n − 1` — under the centre of
+ * no gap, so the line for level *n* lands at `16n − 1` — under the center of
  * the parent's chevron. `guides={false}` keeps the width and drops the line:
  * the indent never moves.
  *

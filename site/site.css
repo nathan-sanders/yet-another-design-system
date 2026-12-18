@@ -1,0 +1,10 @@
+/*
+ * The doc site's one stylesheet: the generated token layer (which imports
+ * Tailwind), plus the library added back to Tailwind's scan. Vite's root is
+ * `site/`, so without `@source` the library's own classes would never be
+ * generated and every component would render unstyled — the same trap
+ * `apps/shared/app.css` documents.
+ */
+@import '../src/styles/theme.css';
+
+@source '../src';

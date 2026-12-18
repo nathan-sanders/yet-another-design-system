@@ -14,10 +14,10 @@ import { overlayLayer } from '../../lib/layers'
  * as `tv()` variants. Everything interesting is behavior.
  *
  * Third Base UI component in the library after Divider and Avatar, and the first
- * that portals. Base UI supplies the whole popup lifecycle: hover and focus
- * delays, `role="tooltip"`, `aria-describedby` on the trigger, Escape to close,
- * collision detection, and holding the element in the DOM until the closing
- * transition finishes. All the styling is ours.
+ * that portals. Base UI supplies the popup lifecycle: hover and focus delays,
+ * Escape to close, collision detection, and holding the element in the DOM until
+ * the closing transition finishes. The styling is ours, and so is the ARIA (see
+ * below).
  *
  * The common case is one prop:
  *

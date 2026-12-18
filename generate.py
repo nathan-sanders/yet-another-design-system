@@ -47,7 +47,7 @@ NEUTRAL_ROLE = "Stone"
 # --surface-* / --content-* and .dark redefines those on the same <html> element.
 #
 # "canvas" was called "transparent" and its Background was Surface/Canvas at
-# alpha 0, so the bar dissolved into the page. It is the canvas colour itself
+# alpha 0, so the bar dissolved into the page. It is the canvas color itself
 # now: the nav sits flush with the page rather than disappearing into it, which
 # is what the new name says. Renamed in Figma 2026-09-02.
 #
@@ -58,7 +58,9 @@ NAV_MODES = ["canvas", "neutral-inverse", "neutral", "blue-inverse", "blue",
 
 # The ramps Figma has no room for. A variable collection can only hold so many
 # modes, and Navigation Theme is full at nine -- so the rest of the palette is
-# built here instead. These are NOT in navigation.json, which stays exactly what
+# built here instead. The cap is the file's Figma plan (Professional), not a
+# design decision: on a plan that allows more modes per collection, every ramp
+# could live in Figma and this derivation would go. These are NOT in navigation.json, which stays exactly what
 # it says it is: the Figma export, and nothing else. A re-export overwrites that
 # file wholesale, and anything hand-added to it would go with it.
 #
@@ -114,7 +116,9 @@ PRIMARY_MODES = ["neutral", "neutral-inverse", "red", "red-inverse",
                  "green", "green-inverse", "blue", "blue-inverse",
                  "purple", "purple-inverse"]
 
-# Figma is full at ten modes, so the other thirteen ramps are derived here, as
+# Figma is full at ten modes -- the Professional plan's cap per collection, so
+# the account type sets this number, not the design -- and the other thirteen
+# ramps are derived here, as
 # the navigation theme's are -- but from TWO recipes, and the split is contrast.
 # White on step 600 clears 4.5:1 on eight ramps out of seventeen (worst rose,
 # 4.51:1) and fails on nine (worst yellow, 2.93:1). The nine take 700 with an
@@ -516,7 +520,7 @@ for k in ["xs","sm","md","lg","xl","2xl","3xl"]:
     if k in blur: theme.append(f"  --blur-{k}: {blur[k]};")
 theme.append("")
 theme.append("  /* elevation — color flips automatically via the semantic shadow token */")
-drop_order = ["extra low","low","low top","medium","medium top 2","high","high top","high right","high left"]
+drop_order = ["extra low","low","low top","medium","medium top","high","high top","high right","high left"]
 for g in drop_order:
     if g in shadows_drop:
         theme.append(f"  --shadow-{slug(g)}: {build_shadow(shadows_drop[g])};")
@@ -554,7 +558,7 @@ def neutral_block(selector, scale):
 neutral_lines = neutral_block(":root", NEUTRAL_SCALES[0])
 for scale in NEUTRAL_SCALES:
     neutral_lines.append("")
-    neutral_lines += neutral_block(f':root[data-neutral="{scale}"]', scale)
+    neutral_lines += neutral_block(f':root[data-neutral="{scale}"],\n[data-neutral="{scale}"]', scale)
 
 # ---- 1c. the primary theme tier ----
 def primary_block(selector, mode):
@@ -639,7 +643,7 @@ def radius_block(selector, mode):
 radius_lines = radius_block(":root", RADIUS_MODES[0])
 for mode in RADIUS_MODES:
     radius_lines.append("")
-    radius_lines += radius_block(f':root[data-radius="{mode}"]', mode)
+    radius_lines += radius_block(f':root[data-radius="{mode}"],\n[data-radius="{mode}"]', mode)
 
 radius_theme_lines = [f"  --radius-{slug(r['n'])}: var(--shape-{slug(r['n'])});" for r in radii]
 
@@ -672,7 +676,9 @@ out.append("/*    Deliberately NOT in @theme: there it would generate bg-neutral
 out.append("/*    shadow the real Neutral primitive scale's utilities. The tier is an       */")
 out.append("/*    indirection for the semantic layer, not a palette anyone paints with.     */")
 out.append("/*    :root[data-neutral=…] is (0,2,0) so it beats bare :root whatever the      */")
-out.append("/*    source order — both land on the same <html> element.                      */")
+out.append("/*    source order — both land on the same <html> element. The bare          */")
+out.append("/*    [data-neutral=…] lets one section carry its own ramp, as a Figma frame   */")
+out.append("/*    can carry its own mode; section 2 is declared again there to follow it.  */")
 out += neutral_lines
 out.append("")
 out.append("/* ---- 1c. The primary theme. Ten values across %d modes, switched by ---- */" % len(PRIMARY_MODES))
@@ -687,15 +693,24 @@ out.append("/*                                                                  
 out.append("/*    Not in @theme, for the neutral ramp's reason: nobody paints with it.      */")
 out.append("/*                                                                             */")
 out.append("/*    The first ten modes are Figma's. The rest are derived in generate.py      */")
-out.append("/*    from Red's steps or Green's, because the collection is full.             */")
+out.append("/*    from Red's steps or Green's, because the collection is full: the file's   */")
+out.append("/*    Figma plan (Professional) caps a collection at ten modes.                 */")
 out += primary_lines
 out.append("")
 out.append("/* ---- 2. Semantic tokens (theme-aware). Light is default; .dark overrides. ---- */")
-out.append(":root {")
+out.append("/*    Declared again on any element with data-neutral, because a custom       */")
+out.append("/*    property resolves on the element that declares it: without this, a     */")
+out.append("/*    section's ramp would move --neutral-* and nothing painted with it.      */")
+out.append("/*    .dark [data-neutral] is (0,2,0), so a ramp inside a dark page stays     */")
+out.append("/*    dark; .dark[data-neutral] covers both on one element.                   */")
+out.append(":root,")
+out.append("[data-neutral] {")
 out += light_lines
 out.append("}")
 out.append("")
-out.append(".dark {")
+out.append(".dark,")
+out.append(".dark[data-neutral],")
+out.append(".dark [data-neutral] {")
 out += dark_lines
 out.append("}")
 out.append("")
@@ -720,7 +735,8 @@ out.append("/*     --neutral-* tier, so a nav on one still follows data-neutral 
 out.append("/*                                                                              */")
 out.append("/*     The first nine modes are Figma's, in Figma's order. The other twenty-     */")
 out.append("/*     eight are derived in generate.py from Blue's own steps, because a Figma   */")
-out.append("/*     variable collection cannot hold any more modes than this one already has. */")
+out.append("/*     variable collection cannot hold any more modes than this one already has  */")
+out.append("/*     on the file's plan (Figma Professional caps modes per collection).        */")
 out.append("/*     So they are not in navigation.json, and retuning Blue in Figma retunes    */")
 out.append("/*     every one of them -- bar one correction, which is contrast and not      */")
 out.append("/*     taste. Nav Content/Subtle is step 700 in the light variant, not Blue's    */")
@@ -731,7 +747,9 @@ out += nav_lines
 out.append("")
 out.append("/* ---- 2c. The radius roles. Eight corner radii across %d modes, switched by ---- */" % len(RADIUS_MODES))
 out.append("/*     one attribute: <html data-radius=\"soft\">. Default is the default, and   */")
-out.append("/*     also has its own block so the attribute is never a lie.                 */")
+out.append("/*     also has its own block so the attribute is never a lie. It works on a   */")
+out.append("/*     section too: the roles are declared right here and the utilities read   */")
+out.append("/*     them inline, so the element that carries the attribute re-rounds.       */")
 out.append("/*                                                                              */")
 out.append("/*     A component rounds with a role (rounded-button, rounded-container-outer) */")
 out.append("/*     wherever Figma binds one, and with a primitive step only where Figma     */")

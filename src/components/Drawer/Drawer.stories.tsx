@@ -11,13 +11,42 @@ import { Menu } from '../Menu'
 import { Drawer } from './Drawer'
 import { Text } from '../Text'
 
-/**
+/*
  * A surface that slides in from an edge of the screen, **over** the page —
  * where a `Panel` pushes the page aside. Modal by default: a scrim, a focus
  * trap, and the page inert until it is dismissed. Swipe it toward its edge
  * to dismiss on a touch screen; Escape, the scrim and the × do it everywhere.
  *
  * Below 768 a side drawer becomes a bottom sheet.
+ */
+/**
+ * **Drawer**: a surface that slides over the page.
+ *
+ * Import it as the examples below do, `import { Drawer } from 'yet-another-design-system'`. In this
+ * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
+ * `src/`, import from the folder (`../Drawer`) instead, because the index imports every component.
+ * In another project, install it with `npx shadcn@latest add @yads/drawer` and import it from
+ * `@/components/Drawer`.
+ *
+ * **Do**
+ *
+ * - Reach for a Drawer when the page should wait — filters, a form, a preview — and for a Panel
+ *   when the user works in both at once.
+ * - Give it a `Drawer.Header`; the title is what names it for a screen reader.
+ * - Put the long part in a `Drawer.Body` so the title and the × stay put while it scrolls.
+ * - Let it become a bottom sheet on a phone; that is the default, and it is the better gesture.
+ * - Open a follow-up step as a Drawer written inside the first one; it stacks over its parent, 12px
+ *   in, and keep a stack to two or three — each level hides the one behind it.
+ *
+ * **Don't**
+ *
+ * - Do not inset it from the edge; a card floating on a scrim is a Dialog.
+ * - Do not use `modal={false}` as the usual case; that is a Panel wearing a portal.
+ *
+ * Why each rule holds, and the decisions behind the props, are in
+ * `src/components/Drawer/CLAUDE.md`.
+ *
+ * @summary a surface that slides over the page
  */
 const meta = {
   title: 'Components/Drawer',
