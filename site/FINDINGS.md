@@ -76,11 +76,11 @@ fixes go in their own PR.
     `--text-*--letter-spacing`, so a `text-3xl` heading in code set looser than its Figma node.
     `generate.py` now emits `--text-3xl--letter-spacing: -0.02em` through `9xl` (7xl–9xl have no
     Figma style and continue the run), and the `text-*` class applies it. The patches on the
-    Typography specimens, Avatar's x-large and the Home hero are gone. Still Figma's to settle:
-    four mono styles break the run, `text-3xl/mono regular`, `text-3xl/mono bold`,
-    `text-4xl/mono bold` and `text-5xl/mono bold` carry 0 while every other mono style from 3xl up
-    carries −2%. In code a mono `text-3xl` now tracks −2%; the Families specimen adds
-    `tracking-normal` to match its 0% node.
+    Typography specimens, Avatar's x-large and the Home hero are gone. Four mono styles broke the
+    run (`text-3xl/mono regular`, `text-3xl/mono bold`, `text-4xl/mono bold` and
+    `text-5xl/mono bold` carried 0); they were set to −2% in Figma on 2026-12-18, so every style
+    from 3xl up now tracks −2%, mono included, and the Families specimen's `tracking-normal` is
+    gone.
 22. **The Radius frame says `data-radius` works at the root only.** Its Using radius tokens line
     ends "The radius attribute is read at the root only", and Shape modes says each frame sets its
     mode "the way `data-radius` does for the whole page". Both predate #432: `theme.css` declares

@@ -435,15 +435,15 @@ scrolls programmatically owes a `motion-reduce:scroll-auto` of its own.
 
 Figma keeps letter spacing on its **text styles**, not on variables, so the export never carries
 it and `tokens/*.json` has no key for it. `generate.py` holds it instead (`TRACKED_FROM`): every
-sans style from `text-3xl` up (3xl–6xl, the largest Figma has) sets −2%, and `text-2xl` and below
+style from `text-3xl` up, mono included, (3xl–6xl, the largest Figma has) sets −2%, and `text-2xl` and below
 set 0. Figma's percent is of the font size, which is what `em` means, so the generator emits
 `--text-3xl--letter-spacing: -0.02em` and the same through `9xl`; 7xl–9xl have no Figma style and
 continue the run so the biggest headings never set looser than 6xl. Tailwind v4 applies the
 property with the `text-*` utility, so a component never writes `tracking-*` to match Figma, and
 an explicit `tracking-*` class still wins. Check it against Figma with `getLocalTextStylesAsync()`
-in `use_figma`: `get_variable_defs` cannot see it. Four mono styles break the run
-(`text-3xl/mono regular` and `/mono bold`, `text-4xl/mono bold`, `text-5xl/mono bold` carry 0),
-which is Figma's to settle (site FINDINGS 21); in code a mono `text-3xl` tracks −2%.
+in `use_figma`: `get_variable_defs` cannot see it. Four mono styles used to carry 0
+(`text-3xl/mono regular` and `/mono bold`, `text-4xl/mono bold`, `text-5xl/mono bold`) until
+they were set to −2% on 2026-12-18 (site FINDINGS 21).
 
 ## Font smoothing
 

@@ -511,8 +511,8 @@ theme.append("")
 theme.append("  /* type scale */")
 size_order = ["xs","sm","base","lg","xl","2xl","3xl","4xl","5xl","6xl","7xl","8xl","9xl"]
 # Letter spacing lives on Figma's text styles, not on variables, so the export
-# never carries it. The sans styles from text-3xl up (3xl–6xl, the largest Figma
-# has) set -2%; text-2xl and below set 0. Figma's percent is of the font size,
+# never carries it. Every style from text-3xl up (3xl–6xl, the largest Figma
+# has) sets -2%; text-2xl and below set 0. Figma's percent is of the font size,
 # which is exactly what em means, so -2% is -0.02em. 7xl–9xl have no Figma style
 # and continue the run, or the biggest headings would set looser than 6xl.
 # Tailwind v4 applies --text-*--letter-spacing with the text-* utility.
