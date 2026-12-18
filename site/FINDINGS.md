@@ -11,8 +11,9 @@ fixes go in their own PR.
    only sign of the pick is the code sample under the row and the page itself. Figma draws no
    selected Token either. Open.
 3. **A clickable Token puts extra props on the pill, not the button.** `aria-pressed` passed to
-   `Token` landed on the outer `<span>`, where no screen reader reads it. `action={<Token.Action
-aria-pressed … />}` is the way to reach the button; worth a line in Token's record. Open.
+   `Token` landed on the outer `<span>`, where no screen reader reads it.
+   `action={<Token.Action aria-pressed … />}` is the way to reach the button; worth a line in
+   Token's record. Open.
 4. **The Doc site frames draw a Segment Control for light/dark, not ThemeControl.** The shell
    follows the frames (`SegmentedControl`, sun and moon). Either the frames move to the library's
    one-icon ThemeControl, or ThemeControl grows a segmented form. Nathan's call. Open.
