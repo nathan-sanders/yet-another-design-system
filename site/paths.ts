@@ -34,12 +34,7 @@ export const pages: readonly SitePage[] = [
   },
   { path: '/docs/foundations/color', title: 'Color', group: 'Foundations' },
   { path: '/docs/foundations/elevation', title: 'Elevation', group: 'Foundations' },
-  {
-    path: '/docs/foundations/icons',
-    title: 'Icons',
-    group: 'Foundations',
-    storybook: 'components-icon--playground',
-  },
+  { path: '/docs/foundations/icons', title: 'Icons', group: 'Foundations' },
   { path: '/docs/foundations/motion', title: 'Motion', group: 'Foundations' },
   { path: '/docs/foundations/radius', title: 'Radius', group: 'Foundations' },
   { path: '/docs/foundations/spacing', title: 'Spacing', group: 'Foundations' },
