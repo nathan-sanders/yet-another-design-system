@@ -235,7 +235,7 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
 
       <div
         ref={story}
-        className="relative z-1 mx-auto flex w-full max-w-265.5 flex-wrap items-end gap-x-16 gap-y-8 pt-2 pb-16 md:px-12"
+        className="relative z-1 mx-auto flex w-full max-w-265.5 flex-wrap items-end gap-x-16 gap-y-8 pt-11 pb-16 md:px-12"
       >
         <div className={cn('flex flex-[1_1_420px] flex-col gap-4', rise)}>
           <Heading id="how-it-was-built" level={2} size="2xl" weight="bold">
