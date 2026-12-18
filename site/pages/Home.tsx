@@ -64,7 +64,7 @@ const destinations: {
  */
 export function Home() {
   return (
-    <div className="mx-auto flex w-full max-w-290 flex-col gap-12 pb-8">
+    <div className="flex w-full flex-col gap-12 pb-8">
       <Hero />
 
       <HowItWasBuilt
