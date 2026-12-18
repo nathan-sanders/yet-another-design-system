@@ -12,7 +12,7 @@ fixes go in their own PR.
    selected Token either. Open.
 3. **A clickable Token puts extra props on the pill, not the button.** `aria-pressed` passed to
    `Token` landed on the outer `<span>`, where no screen reader reads it. `action={<Token.Action
-   aria-pressed … />}` is the way to reach the button; worth a line in Token's record. Open.
+aria-pressed … />}` is the way to reach the button; worth a line in Token's record. Open.
 4. **The Doc site frames draw a Segment Control for light/dark, not ThemeControl.** The shell
    follows the frames (`SegmentedControl`, sun and moon). Either the frames move to the library's
    one-icon ThemeControl, or ThemeControl grows a segmented form. Nathan's call. Open.
@@ -36,11 +36,11 @@ fixes go in their own PR.
     children instead. They render the same, since Button's gap spaces children, but the icon-only
     form and the icon sizing don't apply to them. Same gap as NavItem's (the rail's `start` slot).
     Open.
-11. **HeatMap labels every column, and can't skip any.** Best time to post has 24 hour columns;
-    Figma labels every fourth (12AM, 4, 8, 12PM…) under a baseline rule. Each label sits in its
-    own cell and truncates, so at the 340–408px showcase width they read "1,1,1,2…". Blank
-    labels would also blank the cell tooltip ("Tue · "), so the card keeps all 24. Wants a
-    label interval or formatter (and the baseline). Library PR. Open.
+11. **HeatMap labels every column, and can't skip any.** _Fixed in #439._ Best time to post has
+    24 hour columns; Figma labels every fourth (12AM, 4, 8, 12PM…) under a baseline rule. Each
+    label sat in its own cell and truncated, so at the 340–408px showcase width they read
+    "1,1,1,2…". HeatMap now takes `columnLabelEvery` and draws the baseline; the card passes 4,
+    and every cell's tooltip still names its own hour.
 12. **A Menu or Combobox can't be drawn open in place.** Figma's Export report and Assign
     reviewers cards show their menus open; the library opens them only as portalled popups that
     take focus (and Menu locks scroll), so on a page they render closed and open on click. The
