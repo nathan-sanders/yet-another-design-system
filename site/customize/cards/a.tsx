@@ -327,6 +327,7 @@ export function BestTimeToPost() {
         min={40}
         max={400}
         cellHeight={34}
+        columnLabelEvery={4}
         legend={{ start: 'Fewer', end: 'More' }}
         valueLabel="Engagements"
       />

@@ -36,11 +36,13 @@ fixes go in their own PR.
     children instead. They render the same, since Button's gap spaces children, but the icon-only
     form and the icon sizing don't apply to them. Same gap as NavItem's (the rail's `start` slot).
     Open.
-11. **HeatMap labels every column, and can't skip any.** Best time to post has 24 hour columns;
-    Figma labels every fourth (12AM, 4, 8, 12PM…) under a baseline rule. Each label sits in its
-    own cell and truncates, so at the 340–408px showcase width they read "1,1,1,2…". Blank
-    labels would also blank the cell tooltip ("Tue · "), so the card keeps all 24. Wants a
-    label interval or formatter (and the baseline). Library PR. Open.
+11. **HeatMap labels every column, and can't skip any.** *Fixed in #439.* Best time to post has
+    24 hour columns; Figma labels every fourth (12AM, 4, 8, 12PM…) under a baseline rule. Each
+    label sat in its own cell and truncated, so at the 340–408px showcase width they read
+    "1,1,1,2…", and blank labels would also have blanked the cell tooltip ("Tue · "). HeatMap now
+    takes `columnLabelEvery`, which draws every *n*th label centered on its column and free to
+    run past it, keeps every name in the tooltip and table, and draws Figma's baseline. The card
+    passes `columnLabelEvery={4}` and reads 12AM, 4, 8, 12PM, 4, 8.
 12. **A Menu or Combobox can't be drawn open in place.** Figma's Export report and Assign
     reviewers cards show their menus open; the library opens them only as portalled popups that
     take focus (and Menu locks scroll), so on a page they render closed and open on click. The
