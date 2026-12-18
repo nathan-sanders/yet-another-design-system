@@ -71,7 +71,7 @@ fixes go in their own PR.
     what the page prints. The frame also prints `#F5F5F500` for `--color-surface-canvas-transparent`
     where the browser computes a 0% `color-mix` as transparent black (`#00000000`); the page shows
     the browser's value. Figma text to update. Open.
-21. **theme.css has no letter spacing.** _Fixed in #PR._ Figma's text styles from `text-3xl` up carry −2%
+21. **theme.css has no letter spacing.** _Fixed in #456._ Figma's text styles from `text-3xl` up carry −2%
     tracking (`text-2xl` and below carry none), but `generate.py` emitted no
     `--text-*--letter-spacing`, so a `text-3xl` heading in code set looser than its Figma node.
     `generate.py` now emits `--text-3xl--letter-spacing: -0.02em` through `9xl` (7xl–9xl have no
