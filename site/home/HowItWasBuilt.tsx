@@ -235,13 +235,13 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
 
       <div
         ref={story}
-        className="relative z-1 flex flex-wrap items-end gap-x-16 gap-y-8 pt-2 pb-16 md:px-12"
+        className="relative z-1 flex max-w-265.5 flex-wrap items-end gap-x-16 gap-y-8 pt-2 pb-16 md:px-12"
       >
         <div className={cn('flex flex-[1_1_420px] flex-col gap-4', rise)}>
           <Heading id="how-it-was-built" level={2} size="2xl" weight="bold">
             How it was built
           </Heading>
-          <Text size="lg" color="subtle" className="max-w-265.5">
+          <Text size="lg" color="subtle">
             I'm one designer. I created the foundations, visual language and rules. Every component
             starts in Figma, bound to variables. Claude Code writes the React, the stories and the
             tests against the rules I set, and I review and correct what comes back.
