@@ -5,11 +5,12 @@ import { storybookStory, type SitePage } from '../paths'
 /**
  * A page that is designed in Figma but not written here yet. It says so, and
  * points at the same subject in Storybook, so the nav can be the whole site
- * from the start without a link that goes nowhere.
+ * from the start without a link that goes nowhere. It is centered at the
+ * width of a `DocPage`, so its title sits where a written page's does.
  */
 export function NotWritten({ page }: { page: SitePage }) {
   return (
-    <div className="flex max-w-200 flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-200 flex-col gap-3 lg:max-w-280">
       <Heading level={1} size="2xl" weight="bold">
         {page.title}
       </Heading>

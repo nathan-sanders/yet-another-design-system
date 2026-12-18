@@ -24,7 +24,7 @@ Storybook's own files (`/iframe.html`, `/index.json`).
   renders `pages/NotWritten.tsx`, which says so and links to Storybook.
 - `shell/` — `SiteShell` (contained AppShell, the rail, the top bar's search and theme switch),
   `SiteSearch`, `Logo`, `BrandIcons` (GitHub, Figma, Storybook glyphs from the file's Brand Icons).
-- `docs/DocPage.tsx` — `DocPage` (article ≤ 800 + sticky 280 Outline, 40 apart), `DocSection`
+- `docs/DocPage.tsx` — `DocPage` (article ≤ 800 + sticky 280 Outline, 40 apart, centered as one block), `DocSection`
   (an `h2` the Outline lists), `Callout` (the file's `_Best Practice Guidance` box).
 - `pages/` — one file per page.
 
