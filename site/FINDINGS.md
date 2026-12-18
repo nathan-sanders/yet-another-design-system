@@ -93,3 +93,10 @@ fixes go in their own PR.
     nothing in `src/` uses them: no list, Menu, Select or Table fades at its scroll edge. The page
     shows them as tokens, as the frame does. Either a scroll-fade pattern adopts them, or the copy
     should call them available rather than in use. Open.
+
+24. **The All tokens frame says only `.dark` and `data-primary-theme` work on a section.** Its
+    Theme switches line reads "Every one works on `<html>`; `.dark` and `data-primary-theme` also
+    work on any section of the page." `theme.css` also declares `data-neutral` and `data-radius`
+    as `:root[…], […]`, so any element can set them too; only `data-nav-theme` is `:root` only.
+    The page says "all but `data-nav-theme`", and `tokenCollections.test.ts` checks each switch's scope.
+    Figma text to update. Open.
