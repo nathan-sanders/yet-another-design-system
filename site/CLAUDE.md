@@ -124,13 +124,21 @@ and primary theme on `<html>` and cannot go stale against `theme.css`.
   pages with colors can reuse. All three are the library `Table`, so they scroll inside their
   frame on a phone.
 
+## Typography
+
+`/docs/foundations/typography` is `Foundations / Typography` (`40006763:37732`). The scale's
+numbers live in `pages/foundations/typeScale.ts`, and `typeScale.test.ts` reads `theme.css` and
+fails if a size or line height stops matching. Specimens from `text-3xl` up add
+`tracking-[-0.02em]` for Figma's −2% (FINDINGS 21). The frame's Best practices header reads
+"Practice"; `BestPractices` keeps Color's "Practices" for every page.
+
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
-Not written yet, each with a Figma frame in `↪ Doc site`: the other seven Foundations pages,
+Not written yet, each with a Figma frame in `↪ Doc site`: the other six Foundations pages,
 Button (three frames), Choosing a chart and Radial (three frames). The Home page has several rounds
 of options on the canvas (`Home · Options`, `Home · Hero and footer options`, `Home · Round 2`,
 `Home · Motion options`). How it was built and the bento follow the end state and Bento frames

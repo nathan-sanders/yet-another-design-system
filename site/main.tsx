@@ -16,6 +16,7 @@ import { NotWritten } from './pages/NotWritten'
 import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
 import { Color } from './pages/foundations/Color'
+import { Typography } from './pages/foundations/Typography'
 import { SiteShell } from './shell/SiteShell'
 
 /** The pages written so far; every other entry in `paths.ts` is `NotWritten`. */
@@ -25,6 +26,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/customize': Customize,
   '/docs/theming': Theming,
   '/docs/foundations/color': Color,
+  '/docs/foundations/typography': Typography,
 }
 
 // Real paths (`/docs/theming`), not the apps' `#/` hashes: the build writes an
