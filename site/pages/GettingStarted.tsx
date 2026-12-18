@@ -5,6 +5,7 @@ import { Code } from '../../src/components/Code'
 import { CodeBlock } from '../../src/components/CodeBlock'
 import { Text } from '../../src/components/Text'
 import { Callout, DocPage, DocSection } from '../docs/DocPage'
+import { ThemeSetup } from '../docs/install'
 import { GITHUB, STORYBOOK } from '../paths'
 
 const componentsJson = `{
@@ -15,14 +16,6 @@ const componentsJson = `{
 
 const add = `npx shadcn@latest add @yads/theme           # theme.css: every token, light and dark
 npx shadcn@latest add @yads/button @yads/radial`
-
-const indexCss = `/* the whole file, in place of @import "tailwindcss" */
-@import "./styles/theme.css";`
-
-const fonts = `import "@fontsource/inter/400.css"
-import "@fontsource/inter/600.css"
-import "@fontsource/inter/700.css"
-import "@fontsource-variable/geist-mono"`
 
 const usage = `import { Button } from "@/components/Button"`
 
@@ -59,17 +52,7 @@ export function GettingStarted() {
         <Text>
           The theme brings its own Tailwind import, so it is the only line your stylesheet needs.
         </Text>
-        <CodeBlock code={indexCss} language="css" title="src/index.css" />
-        <Callout label="If you ran shadcn init" color="amber">
-          init also wrote shadcn's own theme into this file: Geist as the sans font, its own radius
-          scale, and body colors. They come after the import, so they win, and YADS renders in the
-          wrong font with the wrong corners. Delete them, so the import above is all that's left.
-        </Callout>
-        <Text>
-          The theme also installs Inter and Geist Mono, the two fonts the tokens name. Import them
-          once, in your entry file.
-        </Text>
-        <CodeBlock code={fonts} language="tsx" title="src/main.tsx" />
+        <ThemeSetup />
         <Text>
           Each component lands in its own folder under <Code>components/</Code>, and the code is now
           yours.

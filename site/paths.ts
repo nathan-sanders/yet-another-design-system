@@ -21,7 +21,7 @@ export type SiteGroup = 'Foundations' | 'Components' | 'Data Viz'
 
 export const pages: readonly SitePage[] = [
   { path: '/', title: 'Home' },
-  { path: '/customize', title: 'Customize', storybook: 'foundations-overview--overview' },
+  { path: '/customize', title: 'Customize' },
   { path: '/docs/getting-started', title: 'Getting started' },
   { path: '/docs/theming', title: 'Theming' },
 
@@ -36,12 +36,7 @@ export const pages: readonly SitePage[] = [
   { path: '/docs/foundations/typography', title: 'Typography', group: 'Foundations' },
 
   // `Docs · Components` (40006772:103787)
-  {
-    path: '/docs/components/button',
-    title: 'Button',
-    group: 'Components',
-    storybook: 'components-button--playground',
-  },
+  { path: '/docs/components/button', title: 'Button', group: 'Components' },
 
   // `Docs · Data Viz` (40006772:103788)
   {
