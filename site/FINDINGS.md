@@ -176,17 +176,22 @@ the records and comments that have drifted from the code. All open.
     options after it, so an explicit `undefined` makes a danger toast leave after 5s. _Fixed 2026-12-21 (#485)_: only
     a number overrides danger's `0`.
 41. **Kbd can't draw a plus key**: `parseKeys` splits on `+`, so `ctrl++` drops to Control alone.
+    _Fixed 2026-12-21 (#488)_: a `+` where a key should be is the Plus key.
 42. **Avatar: an offline dot on `surface="nav"` has no fill**, so the photo shows through the
     ring. Its Best practice says the overflow indicator "grows into a pill for wider counts"; the
-    Overflow is a fixed `size-9` circle.
+    Overflow is a fixed `size-9` circle. _Fixed 2026-12-21 (#488)_: the nav fill is there, and the count grows
+    into a pill.
 43. **ThemeControl sets `aria-label` before `{...props}`**, so a caller's label silently replaces
     "Switch to … theme". Possibly intended; not written down. _Fixed 2026-12-21 (#485)_: intended, for a
     translation, and now written down in the code and the record.
 44. **Icon takes no `ref`**: `IconProps` omits it and the function doesn't forward one, unlike every
-    other primitive.
+    other primitive. _Fixed 2026-12-21 (#488)_: the type allows it, and it reaches the `<svg>`.
 45. **ResizeHandle passes through only `className`** (no `id`, `data-*`, `aria-describedby`).
+    _Fixed 2026-12-21 (#488)_: the rest of a `<span>`'s props pass through; what it owns stays fixed.
 46. **Select's `collectItems` finds only `Select.Item`s written directly in the children**; rows
     rendered by a wrapper component are missed, so the trigger shows the raw value (`gala +2 more`).
+    _Fixed 2026-12-21 (#488)_: each `Select.Item` registers its label as it renders. A value selected before the
+    list first opens, in a wrapper, still needs `items`.
 
 ### Layout traps the previews hit
 

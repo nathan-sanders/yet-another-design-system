@@ -22,6 +22,7 @@ export function KbdPlayground() {
           Required. The shortcut as one string, split on <Code>+</Code>, one key per keystroke.
           Named keys such as <Code>mod</Code>, <Code>shift</Code>, <Code>enter</Code> and{' '}
           <Code>up</Code> draw a glyph; anything else is drawn as typed, a single letter uppercased.
+          A <Code>+</Code> where a key should be is the plus key: <Code>ctrl++</Code>.
         </>
       ),
       control: <TextControl label="keys" value={values.keys} onChange={set('keys')} />,
