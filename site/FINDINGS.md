@@ -124,8 +124,10 @@ the records and comments that have drifted from the code. All open.
     page now measures those and explains the track; the reason is in Slider's record. Still open:
     `thumbLabels` replaces a labeled slider's handle name outright (Base UI's thumb `aria-label`
     beats `aria-labelledby`), so a handle reads "Minimum", not "Volume, Minimum".
-27. **Stepper's upcoming number fails 1.4.3 in dark**: `content-subtle` on `surface-border`,
-    3.9:1 (6.0:1 light). Also, `status` draws nothing when `indicator="none"`; the record is silent.
+27. **Stepper's upcoming number failed 1.4.3 in dark**: `content-subtle` on `surface-border`,
+    3.9:1 (6.0:1 light). Fixed 2026-12-21: the number is `content-primary` now, in code and in
+    Figma's `_Step Indicator`, and `src/components/Stepper/contrast.test.ts` holds it.
+    Still open: `status` draws nothing when `indicator="none"`; the record is silent.
 28. **SegmentedControl's selected segment** (`surface-background-primary` on
     `action-secondary-background`) is far under 3:1 against the track; weight and text color carry
     the selection. The track border (`action-secondary-border` on canvas) is likely under 3:1 too.

@@ -542,9 +542,15 @@ function Accessibility() {
               },
               {
                 part: 'Upcoming number',
-                foreground: 'content-subtle',
+                foreground: 'content-primary',
                 background: 'surface-border',
                 against: 'An upcoming step’s number in its gray badge.',
+              },
+              {
+                part: 'Upcoming number, hovered',
+                foreground: 'content-primary',
+                background: 'action-secondary-border',
+                against: 'The same number when the badge steps up under the hover wash.',
               },
               {
                 part: 'Hover',
