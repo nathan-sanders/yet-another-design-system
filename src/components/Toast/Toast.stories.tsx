@@ -1,5 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
 
 import { Toast } from './Toast'
 import type { ToastPosition, ToastType } from './styles'
@@ -438,4 +439,43 @@ export const UndoInContext: Story = {
       <GuidanceDemo />
     </Toast.Provider>
   ),
+}
+
+function DangerTimeoutDemo() {
+  const toast = Toast.useToast()
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <Button
+        appearance="secondary"
+        onClick={() =>
+          // What a wrapper passing its own optional `timeout` through writes.
+          toast.add({ type: 'danger', title: 'Payment failed', timeout: undefined })
+        }
+      >
+        Fail a payment
+      </Button>
+      <output aria-label="Timeouts">{toast.toasts.map((t) => String(t.timeout)).join(',')}</output>
+    </div>
+  )
+}
+
+/**
+ * A danger toast stays until it is dismissed, and an explicit
+ * `timeout: undefined` doesn't undo that: only a number the caller sets does.
+ * Before, the spread put `undefined` back over danger's `0`, and the toast left
+ * after the default 5s.
+ */
+export const DangerTimeout: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Toast.Provider>
+      <DangerTimeoutDemo />
+      <Toast.Viewport />
+    </Toast.Provider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Fail a payment' }))
+    await expect(canvas.getByLabelText('Timeouts')).toHaveTextContent('0')
+  },
 }

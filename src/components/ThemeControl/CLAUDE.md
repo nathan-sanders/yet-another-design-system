@@ -62,6 +62,12 @@ corroboration rather than just tidier: `Theme=Light` now reads `"Dark"` and `The
 takes for its icon and its accessible name. Two sides agreeing on the confusing half of the design is
 worth more than either saying it alone.
 
+## A label you pass replaces "Switch to … theme" (2026-12-21)
+
+`aria-label` is set before `{...props}`, on purpose: a caller can replace it, for a translation.
+The replacement should name the destination and change with the theme, as the built-in one does.
+A fixed "Theme" would hide which way the button goes. Site FINDINGS 43.
+
 ## Best practices
 
 **No Figma counterpart.** The `Theme Control` set (`40004486:27878`) sits on the `↪ Navigation`

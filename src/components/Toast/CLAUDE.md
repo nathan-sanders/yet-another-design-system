@@ -58,6 +58,14 @@ Left out of Astryx: `collisionBehavior: 'ignore'` (Base UI's ids always overwrit
 `onHide(reason)`, and anchored toasts — `Toast.Positioner` and `Toast.Arrow` are attached but the
 managed viewport does not use them, and anchored toasts want their own provider.
 
+## An undefined timeout doesn't undo danger's (2026-12-21)
+
+`useToast().add` takes `timeout` out of the options and sets it only when it is a number: the
+caller's, or `0` for danger. Spreading the options after danger's `0` let an explicit
+`timeout: undefined`, which is what a wrapper passing its own optional prop writes, restore the 5s
+default, so a danger toast left before it could be read (WCAG 2.2.1). The `DangerTimeout` story
+asserts it. Site FINDINGS 40.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Toast` (`40004242:15139`) in Figma.

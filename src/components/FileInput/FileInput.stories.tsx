@@ -375,3 +375,32 @@ export const AnyRegion: Story = {
     await expect(canvas.getByText(`${resume.name} isn't an accepted file type.`)).toBeVisible()
   },
 }
+
+/**
+ * A disabled `Field` disables the remove buttons too, not just the box: they
+ * read the Field's state, so they leave the tab order with everything else.
+ */
+export const DisabledByField: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex w-96 flex-col gap-6">
+      <Field label="Resume" disabled>
+        <FileInput value={[makeFile('resume.pdf', 120_000, 'application/pdf')]} />
+      </Field>
+      <Field label="Photos" disabled>
+        <FileInput
+          mode="dropzone"
+          multiple
+          value={[makeFile('beach.jpg', 2_400_000, 'image/jpeg')]}
+        />
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getAllByRole('button', { name: /Remove/ })).toHaveLength(2)
+    for (const button of canvas.getAllByRole('button', { name: /Remove/ })) {
+      await expect(button).toBeDisabled()
+    }
+  },
+}

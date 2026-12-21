@@ -152,6 +152,13 @@ named "Blocked", `aria-haspopup="menu"`, Tab then Enter opens the menu, a pick r
 focus comes back, and the disabled one is `disabled`. No Figma change: the file's Interactive token
 is the drawing.
 
+## A disabled link is not a link (2026-12-21)
+
+A disabled token with an `href` drops its overlay `<a>`, and is a dimmed label: `pointer-events-none`
+stopped the mouse, but Tab and Enter still followed the link. This is NavItem's, ClickableCard's and
+Link's rule. A disabled `onClick` token keeps its `<button disabled>`, which already leaves the tab
+order. The `DisabledLink` story asserts it. Site FINDINGS 35.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Token` (`40004242:15158`) in Figma.

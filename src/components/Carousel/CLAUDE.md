@@ -134,6 +134,13 @@ the screenshot came back with four dots and no slides: `--surface-background-sub
 - **Vertical orientation.** Neither source draws one, so it is absent from the props rather
   than left to break quietly — the same call `Tabs` made about `orientation`.
 
+## Reduced motion reaches the buttons (2026-12-21)
+
+`scrollTo` passes no `behavior`, so it takes the track's own `scroll-behavior`: smooth, and instant
+under reduced motion through `motion-reduce:scroll-auto`. Passing `behavior: 'smooth'`, as it did,
+overrides the CSS (CSSOM's rule), so the arrows and dots glided for people who had asked them not
+to. The `ScrollBehavior` story asserts no behavior is passed. Site FINDINGS 39.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Carousel (In Progress)` (`40004617:43173`) in

@@ -705,6 +705,14 @@ Three of the six first listed here were fixed in Figma on 2026-09-01 and are str
 - All seven `Navigation Theme` variables are scoped `ALL_SCOPES`, so they appear in the spacing and
   radius pickers as well as the color ones.
 
+## "New" is said, not only drawn (2026-12-21)
+
+`newIndicator`'s dot stays `aria-hidden`, and the item's name gains the word: visually hidden ", new"
+after an expanded label, and `aria-label="Inbox, new"` on a collapsed item, whose tooltip keeps the
+bare label. An explicit `aria-label` gains it too. Name computation may put a space before the comma
+in the expanded case ("Inbox , new"), harmless when read aloud; `NewIndicatorName` matches either.
+Site FINDINGS 34.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Navigation` (`40004487:28041`) in Figma.

@@ -6,6 +6,7 @@ import {
   type MouseEvent,
 } from 'react'
 import { Input as InputPrimitive } from '@base-ui/react/input'
+import { useFieldRootContext } from '@base-ui/react/internals/field-root-context'
 import { File as FileIcon, Upload, X } from 'lucide-react'
 
 import { cn } from '../../lib/cn'
@@ -204,6 +205,13 @@ export function FileInput({
     inputRef.current?.click()
   }
 
+  // A disabled Field (or Fieldset) disables the control through Base UI, but
+  // the remove and clear buttons are ours and read only the prop. Without the
+  // Field's state they stayed enabled and in the tab order while the box was
+  // dimmed and blocked clicks.
+  const fieldDisabled = useFieldRootContext().disabled
+  const inert = disabled || Boolean(fieldDisabled)
+
   const isDropzone = mode === 'dropzone'
   const plural = multiple ? 'files' : 'file'
   const prompt =
@@ -215,7 +223,7 @@ export function FileInput({
   // The drop half is `useFileDrop`, shared with any zone that is not a form
   // control; it screens with the same rules the picker does.
   const { dragging, dropProps: dropHandlers } = useFileDrop({
-    disabled: !isDropzone || disabled,
+    disabled: !isDropzone || inert,
     accept,
     maxSize,
     maxFiles,
@@ -280,7 +288,7 @@ export function FileInput({
               size="small"
               startIcon={X}
               aria-label={multiple ? 'Clear files' : `Remove ${files[0].name}`}
-              disabled={disabled}
+              disabled={inert}
               onClick={() => {
                 commit([])
                 inputRef.current?.focus()
@@ -318,7 +326,7 @@ export function FileInput({
                 size="small"
                 startIcon={X}
                 aria-label={`Remove ${file.name}`}
-                disabled={disabled}
+                disabled={inert}
                 onClick={() => remove(file)}
               />
             </li>

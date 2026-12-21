@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { Bell, CircleHelp, House, Inbox, Settings } from 'lucide-react'
 
 import { Avatar } from '../Avatar'
 import { Badge } from '../Badge'
 import { NavItem } from './NavItem'
+import { SideNav } from './SideNav'
 import { Text } from '../Text'
 
 const sizes = ['default', 'small'] as const
@@ -174,4 +176,32 @@ export const Elements: Story = {
       </NavItem>
     </div>
   ),
+}
+
+/**
+ * The new-indicator dot is drawn, so the item also says "new" in its name:
+ * "Inbox, new", expanded or collapsed. Collapsed, the label is the item's
+ * `aria-label` and the tooltip, and only the name gains the word.
+ */
+export const NewIndicatorName: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex w-56 flex-col gap-2">
+      <NavItem startIcon={Inbox} newIndicator>
+        Inbox
+      </NavItem>
+      <SideNav aria-label="Collapsed" collapsed>
+        <NavItem startIcon={Bell} newIndicator>
+          Notifications
+        </NavItem>
+      </SideNav>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    // Expanded, the word is visually hidden text after the label, and name
+    // computation may put a space before its comma ("Inbox , new").
+    await expect(canvas.getByRole('button', { name: /^Inbox\s?, new$/ })).toBeTruthy()
+    await expect(canvas.getByRole('button', { name: 'Notifications, new' })).toBeTruthy()
+  },
 }

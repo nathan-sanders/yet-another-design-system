@@ -368,3 +368,31 @@ export const InContext: Story = {
     )
   },
 }
+
+/**
+ * The arrows and dots scroll with the track's own `scroll-behavior`, which is
+ * smooth and drops to instant under reduced motion. A `behavior: 'smooth'`
+ * passed to `scrollTo` would override that, so none is passed.
+ */
+export const ScrollBehavior: Story = {
+  render: (args) => (
+    <div className="w-100">
+      <Carousel {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const calls: ScrollToOptions[] = []
+    const original = Element.prototype.scrollTo
+    Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {
+      if (typeof args[0] === 'object' && args[0]) calls.push(args[0] as ScrollToOptions)
+      return Reflect.apply(original, this, args)
+    } as typeof Element.prototype.scrollTo
+    try {
+      await userEvent.click(within(canvasElement).getByRole('button', { name: 'Next slide' }))
+      await expect(calls.length).toBeGreaterThan(0)
+      await expect(calls.every((options) => options.behavior === undefined)).toBe(true)
+    } finally {
+      Element.prototype.scrollTo = original
+    }
+  },
+}
