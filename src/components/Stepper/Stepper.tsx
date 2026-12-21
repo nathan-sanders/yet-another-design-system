@@ -228,13 +228,18 @@ const descriptionText = tv({
  * The number badge: 16px, `text-xs` semibold. Filled in `Content/Primary` for
  * a done or current step in `number` mode, otherwise `Surface/Border` — with
  * the same hover step-up the track takes.
+ *
+ * **An upcoming number is `Content/Primary`, not `Content/Subtle`.** Subtle on
+ * the gray badge was 6.0:1 in light but 3.9:1 in dark, under 1.4.3's 4.5. The
+ * badge's gray fill, against a done step's dark one, is what says "not yet";
+ * the label beside it stays subtle. `contrast.test.ts` holds it in both themes.
  */
 const badge = tv({
   base: 'flex size-4 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums',
   variants: {
     filled: {
       true: 'bg-content-primary text-content-inverse',
-      false: 'bg-surface-border text-content-subtle group-hover/step:bg-action-secondary-border',
+      false: 'bg-surface-border text-content-primary group-hover/step:bg-action-secondary-border',
     },
   },
 })

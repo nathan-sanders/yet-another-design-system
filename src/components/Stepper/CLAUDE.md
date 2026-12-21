@@ -70,6 +70,15 @@ into it. Stone 300 in light and 700 in dark reads on the wash in both themes; a 
 the first idea and disappears in dark. Done with `group-hover/step:` off the button, so a read-only
 stepper never changes. Figma carries the same override in its Hover variants.
 
+**An upcoming badge's number is `Content/Primary` (2026-12-21).** It was `Content/Subtle`, 6.0:1 on
+`Surface/Border` in light and 3.9:1 in dark, under 1.4.3's 4.5:1 for 12px text; the doc site's live
+contrast table caught it, since axe renders light only. Primary is 8.5:1 or more on the badge and
+on its hover step-up, on every neutral ramp, in both themes. A lighter badge to keep the number
+subtle was the other route, but every gray that clears 4.5 with Subtle sits within 1.4:1 of the
+canvas and stops matching the track. The gray fill against a done step's dark one still says "not
+yet", and the label stays subtle. `contrast.test.ts` holds the pair in both themes, through
+`src/styles/themeContrast.ts`, which it shares with ProgressBar's.
+
 **Connectors are square; separated bars are pills.** Two connectors meet at every step boundary, and
 rounded ends notched the line there — it rendered as a dotted rail. Figma's connector `Line` has no
 radius for that reason.
