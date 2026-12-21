@@ -232,7 +232,7 @@ function Overview() {
               subtitle="Options you look at rather than read"
             >
               <ExampleCard
-                storybook="components-radiocard--playground"
+                storybook="components-radio-card--playground"
                 code={cardCode}
                 description="Cards take free content and draw no dial. The selected card is Clickable Card’s selected surface. The layout is yours: pass a grid as the group’s className."
                 preview={<VisualizationCards />}

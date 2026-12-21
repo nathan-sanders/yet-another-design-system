@@ -186,11 +186,11 @@ function Overview() {
             },
             {
               kind: 'do',
-              text: 'Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the search a centre to sit in, so the arrangement follows from passing it.',
+              text: 'Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the search a center to sit in, so the arrangement follows from passing it.',
             },
             {
               kind: 'do',
-              text: 'Keep it to one per page. It is the page’s banner, and a page that genuinely needs a second wants each one inside its own labelled section.',
+              text: 'Keep it to one per page. It is the page’s banner, and a page that genuinely needs a second wants each one inside its own labeled section.',
             },
             {
               kind: 'dont',

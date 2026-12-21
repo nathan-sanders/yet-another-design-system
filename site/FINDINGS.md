@@ -220,10 +220,13 @@ the records and comments that have drifted from the code. All open.
     `textarea`; Figma `40004252:16306` too); Calendar's last Don't says "grey"; TopBar's say "centre"
     and "labelled". Each page copies them word for word, so fix record, Figma and
     `npm run component-index` together. Pagination keeps two rules as a paragraph after the list.
+    _Fixed 2026-12-21 (#490)_: record, page, index and Figma changed together; Pagination's two
+    rules are Dos now, in Figma too.
 53. **NumberInput** record and docblock say Base UI exposes the formatted value via
     `aria-valuetext` and shows the raw number on focus. Neither holds: the input is `type="text"`
     with `aria-roledescription="Number field"`, and `onFocus` only moves the caret. The stepper
     comment says `rounded-md`; the classes are `rounded-l-input` / `rounded-r-input`.
+    _Fixed 2026-12-21 (#490)_: both corrected.
 54. **Stale size and radius comments**: Input `ICON_SIZE` and Tabs `ICON_SIZE` say small is 12px,
     Badge's record says its icons are 12px (Icon's small is 14); ProgressBar's record and Marks
     story say the tick pokes 2px out (it's 4px, a 16px tick on an 8px track); Card's record and
@@ -233,6 +236,7 @@ the records and comments that have drifted from the code. All open.
     docblock says 400ms (the record says 410); TreeMap and Sankey say the overlay is 56% (theme.css
     mixes 55%); Calendar's `monthBlock` says 5 or 6 rows (`GRID_ROWS` is always 6) and
     `weekdayLabels` says `<th abbr>` (it's `aria-label` on a `role="columnheader"` span).
+    _Fixed 2026-12-21 (#490)_: each comment now says what the code does.
 55. **Stale "not in Figma yet" lines**: AlertDialog (`40004406:491`), Drawer (`40005378:46033`) and
     AppShell docblocks say there's no Figma node; Panel cites `↪ Panel (In Progress)`; ToolCall and
     Chat's `TOOL_CALL_ICON` say three statuses are owed (Figma's Toolcall has a Status axis);
@@ -241,16 +245,22 @@ the records and comments that have drifted from the code. All open.
     out (built as `onCreate`); Popover's record says a Dialog doesn't exist; ContentBlock's
     Emphasis story says Figma draws only the default row (it draws three); Accordion's panel comment
     describes a ring clip fixed on 2026-09-14.
+    _Fixed 2026-12-21 (#490)_: each now names what Figma has.
 56. **Other docblock drift**: AlertDialog's says the phone footer is `max-sm:` (it's
     `flex-col-reverse … sm:flex-row`); its record says `modal={false}` is ignored (TypeScript
     refuses it); Dialog's says everything outside goes inert (it's `aria-hidden` plus a scroll lock);
     Menu's Submenu story says the flyout overlaps by `p-2` (it anchors with `alignOffset={-9}`).
+    _Fixed 2026-12-21 (#490)_: all four corrected.
 57. **Stories against their own rules**: Menu and ContextMenu Submenu stories nest two levels
     ("Do not go past one level of submenu"); ContextMenu's Groups and Submenu popups have no
     `label`; TopBar's search has no `aria-label`; Icon's InheritsColor and FileInput's AnyRegion
     hand-style text where Text's Best practice says to use `Text`; Dialog's Scrollable story spells
     "licence" and "anonymised"; Resize's record says "centres"; DateInput and DatePicker stories
     repeat Calendar's Best practices about props DateInput doesn't take.
+    _Fixed 2026-12-21 (#490)_: all but DatePicker, which does take every prop those rules name, so
+    it keeps them.
 58. **Naming and exports**: Radio.Card's stories are titled `Components/RadioCard`
     (`components-radiocard--*`), and Combobox's `countries.ts` is story data the package doesn't
     export, which the Combobox page imports by path.
+    _Fixed 2026-12-21 (#490)_: titled `Components/Radio.Card`; the data is `story-countries.ts`, the `story-*` name the site
+    already imports Chart's and Nav's story data by.
