@@ -44,6 +44,13 @@ contains the whole open subtree, so a ring on it would ring the parent and every
 is the only user, and the bar for a second one is the same — an element that must be focused for
 ARIA's sake while the thing that should *look* focused is inside it.
 
+A fifth, `focusRingOnPlot` (2026-12-21), is `focusRing` reached by a descendant selector
+(`[&_.recharts-surface:focus-visible]`), for the one focused element the library does not render:
+Recharts' `<svg>`, a tab stop through its `accessibilityLayer` with no class of ours on it.
+`ChartContainer` sets it on its `role="img"` box, so every chart's plot wears the ring, not Chrome's
+outline. The ring is still on the thing that has focus; only the selector is indirect. A
+box-shadow paints on an outer `<svg>` like any box, which was measured before relying on it.
+
 Two rings on one control is the thing to watch for. A Checkbox or Radio `inContainer` hands the ring
 to the card and draws none on the box — the box is inside the card, so both would fire at once.
 

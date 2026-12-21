@@ -417,7 +417,7 @@ row only because `categoryYAxisProps` sets `interval: 0`.
 
 **A third shape has no keyboard at all: a treemap (`keyboard="tiles"`, 2026-12-21).** Recharts'
 `Treemap` has no `accessibilityLayer`, so the container makes its own `role="img"` plot the tab
-stop (with `focusRing`, which closes "Left open" below for this one chart), shows the first tile on
+stop (with `focusRing`, since there is no `<svg>` tab stop to ring), shows the first tile on
 keyboard focus (`enterMarks`), and walks the tiles as it walks slices. HeatMap, which draws no
 Recharts at all, does its own roving tabindex instead; see its record.
 
@@ -445,8 +445,14 @@ Hover, wait a frame, then click; measured in Yet Social, that opened the slice e
 first reading blamed focus moving onto the sector; a fix for that changed nothing and was taken
 back out.
 
-**Left open:** the focused plot shows Chrome's default focus outline, not `focusRing`. The surface is
-Recharts' `<svg>`, so the ring needs a selector rather than a class, and nothing asked for it yet.
+**The focused plot wears `focusRing` (2026-12-21).** It showed Chrome's default focus outline,
+because the surface is Recharts' `<svg>` and carries no class of ours. `focusRingOnPlot` in
+`src/lib/focus.ts` is the same ring reached by a descendant selector, set on the container's
+`role="img"` box, so every chart in a `ChartContainer` gets it; TreeMap, whose plot is the box
+itself, wears `focusRing` directly. A box-shadow paints on an outer `<svg>` (measured), and a real
+pointer click shows no ring. LineSeries' `FocusRing` story stands for every chart. A scripted
+`userEvent.click` cannot test the no-ring-on-click half: Chrome reads a scripted focus as keyboard
+(see `focusRingUnhovered`), so that half was checked with a real pointer.
 
 ## Left for later, deliberately
 

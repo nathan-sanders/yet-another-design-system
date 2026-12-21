@@ -191,7 +191,8 @@ Each is a swappable collection with one attribute as its switch, and each has a 
 
 One ring for the whole library, from `src/lib/focus.ts`: `focusRing` on the focused element,
 `focusRingUnhovered` in lists whose rows take focus because you pointed at them,
-`focusRingWithin` on a card around a control, and `focusRingFromParent` for TreeList's one case.
+`focusRingWithin` on a card around a control, `focusRingFromParent` for TreeList's one case, and
+`focusRingOnPlot` for a chart's Recharts `<svg>`, set from `ChartContainer`.
 **Never write focus classes by hand**, and keep one ring at a time, on the thing that has focus.
 The full rules are in `src/components/CLAUDE.md`.
 

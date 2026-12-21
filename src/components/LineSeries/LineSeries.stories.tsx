@@ -432,3 +432,31 @@ export const AcrossMonths: Story = {
     }
   },
 }
+
+/**
+ * The plot wears the library's focus ring when the keyboard reaches it, not the
+ * browser's own outline. The plot is Recharts' `<svg>`, which takes focus
+ * through its `accessibilityLayer` and carries no class of ours, so
+ * `ChartContainer` rings it with a descendant selector (`focusRingOnPlot`).
+ * Every chart in a `ChartContainer` gets the same ring; this one stands for
+ * them.
+ */
+export const FocusRing: Story = {
+  play: async ({ canvasElement, step }) => {
+    const surface = canvasElement.querySelector<SVGElement>('.recharts-surface')!
+
+    await step('Tab focuses the plot, which wears the ring and no outline', async () => {
+      await userEvent.tab()
+      await expect(document.activeElement).toBe(surface)
+      const style = getComputedStyle(surface)
+      await expect(style.outlineStyle).toBe('none')
+      // `focusRing`'s two strokes: the 2px gap, then the ring out to 4px.
+      await expect(style.boxShadow).toContain('0px 0px 0px 2px')
+      await expect(style.boxShadow).toContain('0px 0px 0px 4px')
+    })
+
+    // Not asserted here: a scripted click reads as keyboard focus to Chrome
+    // (see `focusRingUnhovered`), so "a click shows no ring" is checked in the
+    // browser with a real pointer instead.
+  },
+}
