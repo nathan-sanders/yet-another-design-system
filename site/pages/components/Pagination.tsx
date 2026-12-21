@@ -286,6 +286,14 @@ function Overview() {
               text: 'Turn off the parts you cannot serve. A set whose total nobody has counted has no range and no page count, and the arrows still work.',
             },
             {
+              kind: 'do',
+              text: 'Wire it to Table with rowCount and rowIndexStart. Without them a screen reader announces “row 3” on page 4, true of the page and false of the data.',
+            },
+            {
+              kind: 'do',
+              text: 'Give every bar on a page its own aria-label. Two landmarks called “Pagination” can’t be told apart in a landmark list.',
+            },
+            {
               kind: 'dont',
               text: 'Do not use it for a set somebody would rather scroll. Under a screenful of rows, paging adds a decision without removing any work.',
             },

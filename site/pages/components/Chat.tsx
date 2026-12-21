@@ -750,7 +750,7 @@ function Overview() {
             },
             {
               kind: 'dont',
-              text: 'Do not natively disable a button inside the composer. The box fades on any disabled descendant; use aria-disabled as the send button does.',
+              text: 'Do not natively disable a button in the composer that is only waiting for input. Use aria-disabled as the send button does, so it stays in the tab order.',
             },
             {
               kind: 'dont',

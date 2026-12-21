@@ -334,7 +334,7 @@ function Overview() {
             },
             {
               kind: 'dont',
-              text: 'Disable large blocks of dates with no explanation. A user who cannot tell why half the month is grey assumes the picker is broken.',
+              text: 'Disable large blocks of dates with no explanation. A user who cannot tell why half the month is gray assumes the picker is broken.',
             },
           ]}
         />,
