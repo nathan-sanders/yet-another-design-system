@@ -15,6 +15,7 @@ import { NotFound } from './pages/NotFound'
 import { NotWritten } from './pages/NotWritten'
 import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
+import { YetOrder } from './pages/YetOrder'
 import { AllTokens } from './pages/foundations/AllTokens'
 import { Color } from './pages/foundations/Color'
 import { Elevation } from './pages/foundations/Elevation'
@@ -32,6 +33,7 @@ const written: Record<string, () => React.JSX.Element> = {
   '/docs/getting-started': GettingStarted,
   '/customize': Customize,
   '/docs/theming': Theming,
+  '/yet-order': YetOrder,
   '/docs/foundations/all-tokens': AllTokens,
   '/docs/foundations/color': Color,
   '/docs/foundations/typography': Typography,
