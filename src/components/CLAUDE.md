@@ -454,6 +454,13 @@ code renders, the story passes, and the number on screen is wrong.
   token color probe that appends and removes a node retriggers itself and loops instead of failing.
   It held a CI run until the 15-minute job timeout. Read probe values into constants first, and run a
   new play test locally under a timeout before pushing.
+- **Wait for motion with `settled`, never a bare `waitFor`.** A transition runs on the renderer's
+  frames and `waitFor`'s 1000ms is wall time, so on a starved CI runner a 410ms slide was still
+  short of its end after a full second (Drawer's record has the numbers). `settled(() =>
+  expect(…))` in `src/components/story-motion.ts` awaits each running animation's `finished`
+  before every attempt. Any wait on geometry, a fade, a resize or an unmount after an exit goes
+  through it — Drawer, Panel, DateInput, AppShell and MobileNav's stories do. A wait on layout
+  with no transition (ChatComposer's `field-sizing` growth) or on focus stays on `waitFor`.
 - **A spacing change is one class and every place the number is written down.** Records quote
   gutters in prose ("the same 12px"), and `GRID_GAP` is mirrored for span arithmetic in both
   `DragAndDrop.stories.tsx` and `Chart/Dashboard.stories.tsx`. Grep sibling records and `GRID_GAP`

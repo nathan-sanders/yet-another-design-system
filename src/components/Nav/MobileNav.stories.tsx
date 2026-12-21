@@ -10,6 +10,7 @@ import { MobileNav } from './MobileNav'
 import { NavItem } from './NavItem'
 import { SideNav } from './SideNav'
 import { Logo } from './story-logo'
+import { settled } from '../story-motion'
 
 /**
  * A phone frame that a `fixed` child actually stays inside.
@@ -20,7 +21,13 @@ import { Logo } from './story-logo'
  * stop being a phone mockup. The same transform is what makes the sheet's
  * backdrop scope to the frame once it is portalled here.
  */
-function Phone({ label, children }: { label: string; children: (el: HTMLElement | null) => ReactNode }) {
+function Phone({
+  label,
+  children,
+}: {
+  label: string
+  children: (el: HTMLElement | null) => ReactNode
+}) {
   const [frame, setFrame] = useState<HTMLElement | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   return (
@@ -48,7 +55,7 @@ function Phone({ label, children }: { label: string; children: (el: HTMLElement 
  * phone frame here, `window.innerHeight` where it goes to `<body>`. Drawer's
  * own stories wait the same way.
  */
-async function settled(sheet: HTMLElement) {
+async function settleSheet(sheet: HTMLElement) {
   // The sheet is portalled into the frame, so the frame is an ancestor; the
   // `fixed` viewport resolves against its padding box, inside the 1px border.
   const frame = sheet.closest<HTMLElement>('[data-phone]')!
@@ -60,7 +67,7 @@ async function settled(sheet: HTMLElement) {
       bottom: r.bottom - (r.height - frame.clientTop - frame.clientHeight),
     }
   }
-  await waitFor(() => expect(sheet.getBoundingClientRect().bottom).toBe(inside().bottom))
+  await settled(() => expect(sheet.getBoundingClientRect().bottom).toBe(inside().bottom))
   return inside()
 }
 
@@ -188,9 +195,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Playground: Story = {
   render: (args) => (
-    <Phone label="placement=&quot;bottom&quot;">
-      {(frame) => <MobileNav {...args} container={frame} />}
-    </Phone>
+    <Phone label='placement="bottom"'>{(frame) => <MobileNav {...args} container={frame} />}</Phone>
   ),
 }
 
@@ -209,12 +214,12 @@ export const Placements: Story = {
         landmark twice over as far as `landmark-unique` is concerned, and this
         story failed on exactly that the first time it ran.
       */}
-      <Phone label="placement=&quot;bottom&quot; · the default">
+      <Phone label='placement="bottom" · the default'>
         {(frame) => (
           <MobileNav {...args} aria-label="Bottom placement" placement="bottom" container={frame} />
         )}
       </Phone>
-      <Phone label="placement=&quot;top&quot;">
+      <Phone label='placement="top"'>
         {(frame) => (
           <MobileNav {...args} aria-label="Top placement" placement="top" container={frame} />
         )}
@@ -264,12 +269,7 @@ export const LiveSelection: Story = {
     return (
       <Phone label="pick a row — the pill follows it">
         {(frame) => (
-          <MobileNav
-            {...args}
-            container={frame}
-            section={undefined}
-            sectionIcon={undefined}
-          >
+          <MobileNav {...args} container={frame} section={undefined} sectionIcon={undefined}>
             <SideNav.Section header="Workspace">
               {pages.map((p) => (
                 <NavItem
@@ -309,7 +309,7 @@ export const LiveSelection: Story = {
     const sheet = await within(canvasElement).findByRole('dialog')
     // Settle before clicking inside: a click into a still-sliding popup is
     // Drawer's focus-scroll trap, in test form.
-    await settled(sheet)
+    await settleSheet(sheet)
 
     // Collapsing a group must fold it, not dismiss the sheet.
     const group = within(sheet).getByRole('button', { name: 'Atlas' })
@@ -319,7 +319,7 @@ export const LiveSelection: Story = {
 
     // Picking a row does dismiss it, and the trigger takes that row's name.
     await userEvent.click(within(sheet).getByRole('button', { name: 'Inbox' }))
-    await waitFor(() => expect(within(canvasElement).queryByRole('dialog')).toBeNull())
+    await settled(() => expect(within(canvasElement).queryByRole('dialog')).toBeNull())
     await expect(await canvas.findByRole('button', { name: /Inbox/ })).toBeVisible()
   },
 }
@@ -340,9 +340,7 @@ export const LiveSelection: Story = {
 export const SheetOpen: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
-    <Phone label="the sheet, open">
-      {(frame) => <MobileNav {...args} container={frame} />}
-    </Phone>
+    <Phone label="the sheet, open">{(frame) => <MobileNav {...args} container={frame} />}</Phone>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -351,7 +349,7 @@ export const SheetOpen: Story = {
     // Portalled — into the phone frame here rather than <body>, but either way
     // it is not where the trigger is.
     const sheet = await within(canvasElement).findByRole('dialog')
-    const box = await settled(sheet)
+    const box = await settleSheet(sheet)
 
     // A Drawer's bottom sheet: flush with the frame's bottom and both sides,
     // and it swipes down. The same numbers the Drawer's `Phone` story reads.
@@ -379,7 +377,7 @@ export const SheetOpen: Story = {
 
     // Escape closes it, and focus goes back to the pill.
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(within(canvasElement).queryByRole('dialog')).toBeNull())
+    await settled(() => expect(within(canvasElement).queryByRole('dialog')).toBeNull())
     await expect(document.activeElement).toBe(canvas.getByRole('button', { name: /Home/ }))
   },
 }

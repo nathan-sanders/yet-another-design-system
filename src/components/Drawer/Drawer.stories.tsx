@@ -9,7 +9,7 @@ import { Field } from '../Field'
 import { Input } from '../Input'
 import { Menu } from '../Menu'
 import { Drawer } from './Drawer'
-import { settled } from './story-motion'
+import { settled } from '../story-motion'
 import { Text } from '../Text'
 
 /*
