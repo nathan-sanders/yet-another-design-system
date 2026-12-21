@@ -92,16 +92,19 @@ export const avatar = tv({
 
   variants: {
     // Box size and the type scale for initials, straight off the Figma table.
+    // Height and width separately rather than `size-*`, so the overflow
+    // count's `w-auto` replaces the width through tailwind-merge: `size-9`
+    // outranks `w-auto` in the stylesheet, and merge leaves both.
     // Names follow Icon's scale rather than Figma's XS/S/M/L/XL so the library
     // reads consistently.
     size: {
-      'x-small': 'size-5 text-xs', // 20px, text 10/16
-      small: 'size-6 text-xs', // 24px, text 10/16
-      base: 'size-9 text-sm', // 36px, text 12/20
-      large: 'size-10 text-base', // 40px, text 14/24
+      'x-small': 'h-5 w-5 text-xs', // 20px, text 10/16
+      small: 'h-6 w-6 text-xs', // 24px, text 10/16
+      base: 'h-9 w-9 text-sm', // 36px, text 12/20
+      large: 'h-10 w-10 text-base', // 40px, text 14/24
       // Figma's text-5xl style carries −2% letter-spacing, which text-5xl
       // brings with it (--text-5xl--letter-spacing).
-      'x-large': 'size-32 text-5xl', // 128px, text 48/48
+      'x-large': 'h-32 w-32 text-5xl', // 128px, text 48/48
     },
 
     interactive: {
@@ -153,9 +156,38 @@ export const avatar = tv({
  * gives the Image variants no background of their own, so this lives on the
  * fallback rather than on the root.
  */
+/**
+ * The overflow count's box: the avatar's height, and at least its width, so a
+ * short count is the same circle and a wider one (`99+`, `+128`) grows into a
+ * pill rather than spilling out of it. `w-auto` replaces the avatar's `w-*`
+ * through tailwind-merge, which is why the avatar sizes are `h-*` and `w-*`
+ * rather than `size-*`. The `OverflowPill` story measures it.
+ */
+export const overflowPill = tv({
+  slots: {
+    // The outer box, which carries the group ring.
+    box: 'w-auto',
+    // The filled shape inside it, which carries the color and so the padding.
+    // Sized by its text (`w-auto`) and stretched to at least the box's
+    // min-width (`flex-1`), so a short count still fills the circle.
+    fill: 'w-auto flex-1',
+  },
+  variants: {
+    size: {
+      'x-small': { box: 'min-w-5', fill: 'px-1' },
+      small: { box: 'min-w-6', fill: 'px-1' },
+      base: { box: 'min-w-9', fill: 'px-1.5' },
+      large: { box: 'min-w-10', fill: 'px-2' },
+      'x-large': { box: 'min-w-32', fill: 'px-6' },
+    },
+  },
+})
+
 export const avatarSurface = tv({
   base: [
-    'flex size-full items-center justify-center overflow-hidden rounded-full',
+    // `h-full w-full`, not `size-full`, so the overflow pill's `w-auto` can
+    // replace the width through tailwind-merge (see `overflowPill`).
+    'flex h-full w-full items-center justify-center overflow-hidden rounded-full',
     'bg-decorative-neutral-background text-decorative-neutral-foreground',
   ],
 })
@@ -208,6 +240,9 @@ export const statusDot = tv({
     { status: 'offline', surface: 'card-primary', class: statusSurfaceFill['card-primary'] },
     { status: 'offline', surface: 'card-subtle', class: statusSurfaceFill['card-subtle'] },
     { status: 'offline', surface: 'card-emphasized', class: statusSurfaceFill['card-emphasized'] },
+    // The fifth surface was missing, so on the nav the ring had nothing in its
+    // middle and the photo showed through.
+    { status: 'offline', surface: 'nav', class: statusSurfaceFill.nav },
   ],
 
   defaultVariants: {

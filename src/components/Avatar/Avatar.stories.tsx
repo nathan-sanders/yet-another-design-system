@@ -330,3 +330,22 @@ export const InContext: Story = {
     </div>
   ),
 }
+
+/**
+ * The offline dot is a ring with the surface showing through its middle, so on
+ * `surface="nav"` its middle is the nav's color, as it is the canvas's or a
+ * card's elsewhere. It had no fill there, and the photo showed through.
+ */
+export const OfflineOnNav: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex gap-3 rounded-container-outer bg-nav-background p-3">
+      <Avatar src={samplePhoto} alt="Ada Lovelace" status="offline" surface="nav" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const dot = canvasElement.querySelector<HTMLElement>('[data-status="offline"]')!
+    const nav = getComputedStyle(canvasElement.querySelector('div')!).backgroundColor
+    await expect(getComputedStyle(dot).backgroundColor).toBe(nav)
+  },
+}

@@ -158,6 +158,19 @@ Figma variant will encode coincidences as rules, and they are invisible until th
 When the file has one variant, say so in the comment — "this is the only size drawn" — rather than
 writing the inferred relationship as though it were the design.
 
+## Offline on the nav, and the overflow pill (2026-12-21)
+
+The offline dot is a ring with the surface showing through, and its fill had a compound variant for
+four surfaces but not `nav`, so on the rail the photo showed through. All five have one now
+(`OfflineOnNav`).
+
+The overflow count now does what its Best practice said it did: a circle for a short count, a pill
+for a wider one (`+128`, `999+`), same height. The avatar sizes are written `h-* w-*` rather than
+`size-*`, and `avatarSurface` `h-full w-full`, so the count's `w-auto` replaces the width through
+tailwind-merge: `size-9` outranks `w-auto` in the stylesheet and merge keeps both, which the first
+attempt measured. `overflowPill` adds a min-width on the box and padding on the fill
+(`OverflowPill`). Site FINDINGS 42.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Avatar` (`40004242:14645`) in Figma.

@@ -77,6 +77,13 @@ The same day, `Menu Item` gained an `End Slot` property (`40004278:7481`, and `4
 `endSlot`, not a mocked-up card list. `Type=Nested` deliberately has no slot: a submenu trigger
 already spends its trailing edge on a chevron.
 
+## The plus key (2026-12-21)
+
+`+` separates keys, so `parseKeys` reads a `+` that stands where a key should as the Plus key:
+`ctrl++` is Control then Plus, `+` alone is Plus, `ctrl+++a` is Control, Plus, A. `plus` spells it
+out too. A plain `split('+')` dropped it, so `ctrl++` drew Control alone. The `PlusKey` story holds
+the cases. Site FINDINGS 41.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Kbd` (`40004242:14968`) in Figma.

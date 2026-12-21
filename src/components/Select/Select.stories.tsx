@@ -414,3 +414,36 @@ export const Swatches: Story = {
     expect(trigger.querySelector('[data-swatch]')!.parentElement).toHaveAttribute('aria-hidden', 'true')
   },
 }
+
+/** A row component that renders a `Select.Item`, the shape that hides it. */
+function FruitOption({ value, label }: { value: string; label: string }) {
+  return <Select.Item value={value}>{label}</Select.Item>
+}
+
+/**
+ * Rows rendered by a wrapper component still name the value in the trigger.
+ * Select can't see inside a component it hasn't rendered, so each `Select.Item`
+ * tells the Select its label when the list first renders it. A value chosen
+ * from the list therefore reads "Gala", not "gala". A value selected *before*
+ * the list has ever opened needs `items`, as it always did.
+ */
+export const WrappedItems: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Select multiple aria-label="Fruit" defaultValue={[]}>
+      <FruitOption value="gala" label="Gala" />
+      <FruitOption value="fuji" label="Fuji" />
+      <FruitOption value="honeycrisp" label="Honeycrisp" />
+    </Select>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole('combobox', { name: 'Fruit' })
+    await userEvent.click(trigger)
+    const page = within(document.body)
+    await userEvent.click(await page.findByRole('option', { name: 'Gala' }))
+    await userEvent.click(page.getByRole('option', { name: 'Fuji' }))
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(trigger).toHaveTextContent('Gala+1 more'))
+  },
+}
