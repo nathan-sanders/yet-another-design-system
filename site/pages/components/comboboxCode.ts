@@ -1,4 +1,4 @@
-import { countries } from '../../../src/components/Combobox/countries'
+import { countries } from '../../../src/components/Combobox/story-countries'
 import type { ComboboxItemData, ComboboxItemGroup } from '../../../src/components/Combobox'
 import { jsxElement, stringAttribute } from '../../docs/jsxCode'
 
