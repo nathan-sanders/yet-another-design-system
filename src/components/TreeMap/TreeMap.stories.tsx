@@ -141,8 +141,8 @@ export const Keyboard: Story = {
   play: async ({ canvasElement, step }) => {
     const plot = canvasElement.querySelector<HTMLElement>('[role="img"]')!
     const tooltip = () => canvasElement.querySelector('.recharts-tooltip-wrapper')
-    const tiles = [...canvasElement.querySelectorAll<SVGElement>('[data-tree-map-tile]')]
-    const names = tiles.map((tile) => tile.dataset.treeMapTile)
+    const tiles = [...canvasElement.querySelectorAll<SVGElement>('[data-chart-mark]')]
+    const names = tiles.map((tile) => tile.dataset.chartMark)
 
     await step('the chart is a tab stop, and focus shows the first tile', async () => {
       await userEvent.tab()

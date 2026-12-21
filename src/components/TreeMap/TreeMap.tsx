@@ -195,7 +195,7 @@ function makeTile({ showValues, formatValue }: TileOptions) {
     return (
       // Tagged for the keyboard walk (`keyboard="tiles"`), which reaches the
       // tiles in the order Recharts draws them.
-      <g data-tree-map-tile={label}>
+      <g data-chart-mark={label}>
         <rect
           x={x + inset}
           y={y + inset}

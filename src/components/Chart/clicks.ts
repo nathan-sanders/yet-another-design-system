@@ -107,10 +107,21 @@ export function indexOfRow(
  * the tiles exactly as it walks slices: a treemap's tooltip is per tile, on
  * enter, like a pie's.
  *
+ * And two have a tab stop whose arrows go nowhere useful (`'marks'`): **a
+ * sankey**, where Recharts' arrows step an axis it does not have, so the tab
+ * stop shows the first flow and stops; and **a scatter**, where they step the
+ * first series' points and go blank, so every other series is out of reach.
+ * Recharts' tab stop and first tooltip stay; the walk is the slices' walk.
+ *
+ * `'tiles'` and `'marks'` find their marks by `data-chart-mark` (the name the
+ * tooltip shows), which the chart puts on each one, in `data-chart-mark-order`
+ * order. Not DOM order: Recharts moves a hovered scatter point into another
+ * layer, so the DOM reorders under the walk.
+ *
  * Right and Down go forward, Left and Up back, Home and End to either end, and
  * it wraps. Returns whether it took the key.
  */
-export type ChartWalk = 'slices' | 'rows' | 'tiles'
+export type ChartWalk = 'slices' | 'rows' | 'tiles' | 'marks'
 
 const STEPS: Record<string, number | 'first' | 'last'> = {
   ArrowRight: 1,
@@ -128,14 +139,19 @@ const STEPS: Record<string, number | 'first' | 'last'> = {
  * `interval: 0` — every row of a horizontal bar is labeled, which is that
  * chart's own rule.
  */
-function marksOf(root: Element, walk: ChartWalk) {
-  return root.querySelectorAll<SVGElement>(
-    walk === 'slices'
-      ? '.recharts-pie-sector'
-      : walk === 'tiles'
-        ? '[data-tree-map-tile]'
+function marksOf(root: Element, walk: ChartWalk): SVGElement[] {
+  if (walk === 'tiles' || walk === 'marks') {
+    return [...root.querySelectorAll<SVGElement>('[data-chart-mark]')].sort(
+      (a, b) => Number(a.dataset.chartMarkOrder ?? 0) - Number(b.dataset.chartMarkOrder ?? 0),
+    )
+  }
+  return [
+    ...root.querySelectorAll<SVGElement>(
+      walk === 'slices'
+        ? '.recharts-pie-sector'
         : '.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-label',
-  )
+    ),
+  ]
 }
 
 export function walkMarks(
@@ -185,12 +201,20 @@ export function walkMarks(
 }
 
 /**
- * Show the first mark when the keyboard focuses the plot, as Recharts' own
- * focus does on the charts that have one. Keyboard focus only: a click that
- * focuses the plot is already pointing at a mark of its own.
+ * Show the first mark when the keyboard focuses the plot. For `'tiles'` the
+ * plot is the container itself; for `'marks'` it is Recharts' `<svg>`, whose
+ * own focus tooltip cannot be counted on (it did not show under a scripted
+ * Tab), so the walk shows the first mark the same way it shows every other.
+ * Keyboard focus only: a click that focuses the plot is already pointing at a
+ * mark of its own.
  */
-export function enterMarks(root: HTMLElement, walk: ChartWalk, current: RefObject<number>) {
-  if (current.current >= 0 || !root.matches(':focus-visible')) return
+export function enterMarks(
+  root: HTMLElement,
+  focused: Element,
+  walk: ChartWalk,
+  current: RefObject<number>,
+) {
+  if (current.current >= 0 || !focused.matches(':focus-visible')) return
   const first = marksOf(root, walk)[0]
   if (!first) return
   first.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))

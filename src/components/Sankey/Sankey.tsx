@@ -127,7 +127,7 @@ interface LinkRenderProps {
   targetControlX?: number
   linkWidth?: number
   index?: number
-  payload?: { groupColor?: string }
+  payload?: { groupColor?: string; source?: { name?: string }; target?: { name?: string } }
 }
 
 /**
@@ -195,7 +195,8 @@ function makeNode({
     const plateY = y + height / 2 - plateHeight / 2
 
     return (
-      <g>
+      // Tagged for the keyboard walk, after every flow.
+      <g data-chart-mark={name} data-chart-mark-order={NODE_ORDER + (props.index ?? 0)}>
         <rect
           x={x}
           y={y}
@@ -256,6 +257,9 @@ function makeNode({
  * to gain from it when the only things being changed are the color and the
  * opacity.
  */
+/** Nodes come after every flow on the keyboard walk; no diagram has a million flows. */
+const NODE_ORDER = 1_000_000
+
 function renderLink(rawProps: unknown) {
   const props = rawProps as LinkRenderProps
   const {
@@ -270,6 +274,10 @@ function renderLink(rawProps: unknown) {
 
   return (
     <path
+      // Tagged for the keyboard walk (`keyboard="marks"`): the flows first, in
+      // Recharts' order, then the nodes. The name is the one its tooltip shows.
+      data-chart-mark={`${props.payload?.source?.name ?? ''} - ${props.payload?.target?.name ?? ''}`}
+      data-chart-mark-order={props.index ?? 0}
       d={`M${sourceX},${sourceY} C${sourceControlX},${sourceY} ${targetControlX},${targetY} ${targetX},${targetY}`}
       fill="none"
       stroke={props.payload?.groupColor ?? surface}
@@ -333,6 +341,7 @@ export function Sankey({
       className={className}
       swatch="colorSwatch"
       table={table}
+      keyboard="marks"
       header={legend === false ? undefined : <ChartLegend type={legend} />}
     >
       <SankeyPlot graph={graph} formatValue={formatValue} />

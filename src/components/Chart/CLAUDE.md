@@ -421,6 +421,16 @@ stop (with `focusRing`, which closes "Left open" below for this one chart), show
 keyboard focus (`enterMarks`), and walks the tiles as it walks slices. HeatMap, which draws no
 Recharts at all, does its own roving tabindex instead; see its record.
 
+**And two have a tab stop whose arrows go nowhere (`keyboard="marks"`, 2026-12-21).** On a
+sankey, Recharts' arrows step an axis it does not have: the tab stop showed the first flow and
+stopped. On a scatter they stepped the first series' points and went blank past its last, so every
+other series was out of reach. Both keep Recharts' tab stop; the container shows the first mark on
+keyboard focus itself (Recharts' own focus tooltip did not show under a scripted Tab) and walks the
+marks as it walks slices. `'tiles'` and `'marks'` find their marks by **`data-chart-mark`** (the
+name the tooltip shows), which each chart puts on its own shapes, sorted by
+`data-chart-mark-order`. **Not DOM order**: Recharts moves a hovered scatter point into the
+active-dot layer, so the DOM reorders under the walk.
+
 **Testing it.** `userEvent.click` on a Recharts group dispatches on the `<g>`, and Recharts' handler
 is often on the shape inside it (`.recharts-active-dot`'s circle). Hover and wait for the tooltip
 before clicking a line or an area: the chart's `onClick` reads the hovered index, and a press with

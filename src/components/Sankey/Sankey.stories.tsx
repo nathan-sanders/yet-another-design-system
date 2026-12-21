@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { Sankey } from './Sankey'
 import { sankeyData } from '../Chart/sample-data'
@@ -147,5 +148,51 @@ export const TooManyNodes: Story = {
       { source: 'archived', target: 'purged', value: 200 },
     ],
     height: 440,
+  },
+}
+
+/**
+ * Every flow and every node, by keyboard. Tab to the diagram and the first
+ * flow's tooltip shows; the arrows walk the flows, then the nodes, Home and End
+ * go to either end, and it wraps — the same keys a donut's slices take.
+ *
+ * Recharts makes the diagram a tab stop on its own, but its arrows step through
+ * an axis a sankey does not have, so before this the tab stop showed one flow
+ * and went no further.
+ */
+export const Keyboard: Story = {
+  play: async ({ canvasElement, step }) => {
+    const surface = canvasElement.querySelector<SVGElement>('.recharts-surface')!
+    const tooltip = () => canvasElement.querySelector('.recharts-tooltip-wrapper')
+    const marks = () =>
+      [...canvasElement.querySelectorAll<SVGElement>('[data-chart-mark]')].sort(
+        (a, b) => Number(a.dataset.chartMarkOrder) - Number(b.dataset.chartMarkOrder),
+      )
+    const names = marks().map((mark) => mark.dataset.chartMark!)
+    const { nodes, flows } = sankeyData()
+
+    await step('every flow and every node is on the walk', async () => {
+      await expect(names).toHaveLength(flows.length + nodes.length)
+    })
+
+    await step('the diagram is a tab stop, and focus shows the first flow', async () => {
+      await userEvent.tab()
+      await expect(document.activeElement).toBe(surface)
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[0]!))
+    })
+
+    await step('the arrows walk the marks, and wrap', async () => {
+      await userEvent.keyboard('{ArrowRight}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[1]!))
+      await userEvent.keyboard('{End}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names.at(-1)!))
+      await userEvent.keyboard('{ArrowDown}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[0]!))
+    })
+
+    await step('the tooltip goes when focus leaves', async () => {
+      await userEvent.tab()
+      await waitFor(() => expect(tooltip()?.textContent ?? '').toBe(''))
+    })
   },
 }

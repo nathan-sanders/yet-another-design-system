@@ -160,3 +160,15 @@ A few stages, a modest number of nodes. Past twelve nodes the categorical scale 
 `categorical()` returns the placeholder gray by design — which `TooManyNodes` shows with thirteen,
 twelve distinct hues and one gray. Past a few stages the ribbons cross into a knot whatever the
 opacity. Group the small paths into an "Other" node before reaching for more color.
+
+## Every flow and node by keyboard (2026-12-21)
+
+Recharts makes the diagram a tab stop (`tabIndex=0`, `role="application"` on its `<svg>`), but its
+arrows step through a tooltip axis a sankey does not have: focus showed the first flow's tooltip,
+and no key went further (site FINDINGS 30, measured on the doc site). The tab stop stays, and
+`keyboard="marks"` makes the arrows walk the marks: **every flow, in Recharts' order, then every
+node**, the same keys as a donut's slices (Right and Down forward, Left and Up back, Home and End,
+wrapping). Each flow's `<path>` carries `data-chart-mark="Source - Target"`, the name its tooltip
+shows, and each node's `<g>` its name, ordered after every flow (`NODE_ORDER`). The `Keyboard`
+story drives it. The focused `<svg>` still shows Chrome's own outline, not `focusRing` (Chart's
+record, "Left open").

@@ -118,6 +118,21 @@ series on one plot is where the shapes are doing the separating.
 - **The points sit above the grid.** `Line Series` stacks its plot *under* `_Chart Grid`; here the
   points instance comes after the grid, so a mark is never crossed by a gridline.
 
+## Every point by keyboard (2026-12-21)
+
+`accessibilityLayer` made the plot a tab stop, and its arrows stepped through the **first series'**
+points by index, then went blank past its last: Social and Email in the sample could not be reached
+at all, and Up and Down did nothing (site FINDINGS 30, measured on the doc site). `keyboard="marks"`
+replaces Recharts' arrows with the container's walk: **every point of every visible series, series
+by series in data order**, Right and Down forward, Left and Up back, Home and End, wrapping. The
+active marker and crosshair follow, as they follow a pointer.
+
+Each point's shape is wrapped in a `<g data-chart-mark={series label} data-chart-mark-order>`,
+both in `shape` and `activeShape`. **The order is the data's, not the DOM's**: Recharts moves the
+hovered point into the active-dot layer, so walking by DOM position skipped and repeated points.
+`order` is computed when the points are built (`SERIES_ORDER` apart per series). The `Keyboard`
+story checks every point is on the walk and that the arrows cross from one series into the next.
+
 ## When not to use it
 
 Two measures. A third belongs on the size of the mark, which this chart does not do — a bubble is a
