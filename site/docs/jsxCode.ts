@@ -34,3 +34,29 @@ export function jsxElement(
   const lines = kept.map((a) => `  ${a.replace(/\n/g, '\n  ')}`).join('\n')
   return children ? `<${name}\n${lines}\n>\n  ${children}\n</${name}>` : `<${name}\n${lines}\n/>`
 }
+
+/**
+ * An element that holds other elements: `jsxElement`'s opening tag, then the
+ * children indented under it, then the closing tag. `children` is the JSX
+ * inside, as one string or one entry a line.
+ */
+export function jsxBlock(
+  name: string,
+  attributes: Parameters<typeof jsxElement>[1],
+  children: string | readonly string[],
+) {
+  const open = jsxElement(name, attributes)
+    .replace(/ \/>$/, '>')
+    .replace(/\n\/>$/, '\n>')
+  const inner = typeof children === 'string' ? children : children.join('\n')
+  return `${open}\n  ${inner.replace(/\n/g, '\n  ')}\n</${name}>`
+}
+
+/**
+ * A playground's text field read as a number, or `undefined` while it is
+ * empty or not a number yet, so the preview and the code leave the prop out.
+ */
+export const typedNumber = (value: string) => {
+  const number = Number(value)
+  return value.trim() !== '' && Number.isFinite(number) ? number : undefined
+}

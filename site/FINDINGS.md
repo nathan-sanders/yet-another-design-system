@@ -107,3 +107,128 @@ fixes go in their own PR.
     (and the Storybook MCP) carries the data-viz family's rules from Chart instead. The doc site
     shows the frame's four. Either those four go into the record (and the component index is
     rebuilt), or the frame takes the family's. Nathan's call. Open.
+
+## Component pages (2026-12-21)
+
+Found writing the 74 component and chart pages from each record, source and story. Every item
+was read from the code; none was checked against Figma. Accessibility and contrast first, then
+the records and comments that have drifted from the code. All open.
+
+### Accessibility
+
+26. **Slider's track fails 1.4.11.** The unfilled track and ticks are `surface-border` on
+    `surface-canvas`: 1.1:1 light, 1.9:1 dark, against 3:1. The page's live table marks it.
+    `thumbLabels` also replaces a labeled slider's handle name outright (Base UI's thumb
+    `aria-label` beats `aria-labelledby`), so a handle reads "Minimum", not "Volume, Minimum".
+27. **Stepper's upcoming number fails 1.4.3 in dark**: `content-subtle` on `surface-border`,
+    3.9:1 (6.0:1 light). Also, `status` draws nothing when `indicator="none"`; the record is silent.
+28. **SegmentedControl's selected segment** (`surface-background-primary` on
+    `action-secondary-background`) is far under 3:1 against the track; weight and text color carry
+    the selection. The track border (`action-secondary-border` on canvas) is likely under 3:1 too.
+    The record calls the group's `aria-label` required, but the props type it optional.
+29. **OTPInput's `invalid`**: it sets only `aria-invalid`, while the slots style on `data-invalid`,
+    which only a Field supplies, so `<OTPInput invalid>` alone never turns red (the AllVariants
+    story's Invalid column does exactly that). And every slot gets
+    `aria-invalid={invalid || undefined}`, which Base UI's merge copies, erasing Field's own: inside
+    an invalid Field the slots look red but aren't announced invalid. `Root` / `Slot` / `Separator`
+    ship unstyled, and no story shows a split code.
+30. **Charts without a keyboard route to a value.** HeatMap's cells take no focus and TreeMap has
+    no keyboard layer; both tooltips are mouse-only, so a sighted keyboard user can't read a
+    value (the hidden table helps screen readers only). Sankey has the opposite fault: Recharts
+    turns its own keyboard layer on (`tabIndex=0`, `role="application"`) inside the `role="img"`
+    wrapper, a tab stop that likely does nothing (read from source, not run). Scatter has
+    `accessibilityLayer` on, but nothing says what its arrows do. A focused chart plot shows the
+    browser's outline, not `focusRing` (Chart's record, "Left open").
+31. **TrendBadge announces no direction.** The arrow is `aria-hidden` and the default format is
+    `${Math.abs(trend)}%`, so +8 and −8 both read "8%". The Metric page recommends `formatTrend`.
+32. **Calendar doesn't mark today for a screen reader**: no `aria-current="date"` on the day cell.
+33. **Badge icon-only has no name**: the icon is `aria-hidden` and an `aria-label` on a role-less
+    `<span>` isn't reliably read. The AllColors and WithIcons stories show one.
+34. **NavItem's `newIndicator` dot is `aria-hidden`**, so "new" never reaches a screen reader.
+35. **Token: a disabled token with `href` still renders a working `<a>`.** `pointer-events-none`
+    stops the mouse; Tab and Enter still follow it.
+36. **FileInput's remove and clear buttons ignore a disabled Field**: they read `disabled` from the
+    prop only, so they stay enabled and tabbable while the box blocks clicks.
+37. **Form.Actions `align="stretch"`** draws the primary button on top while Tab reaches Cancel
+    first: drawn order and focus order differ (2.4.3). The Form record also leaves out that Base UI
+    refocuses (and selects) the first invalid field when server `errors` arrive.
+38. **Landmarks inside previews.** `AppShell.Content` is always `<main>` and Panel always `<aside>`,
+    with no `render`, so a shell or panel shown inside a page nests landmarks (axe flags
+    `landmark-complementary-is-top-level`). AppShell's previews are drawn `inert` for this.
+39. **Carousel smooth-scrolls under reduced motion**: `scrollTo` passes `behavior: 'smooth'`, which
+    overrides the track's `motion-reduce:scroll-auto` (CSSOM). Not measured.
+40. **Toast: `timeout: undefined` defeats danger's `timeout: 0`.** `useToast` spreads the caller's
+    options after it, so an explicit `undefined` makes a danger toast leave after 5s.
+41. **Kbd can't draw a plus key**: `parseKeys` splits on `+`, so `ctrl++` drops to Control alone.
+42. **Avatar: an offline dot on `surface="nav"` has no fill**, so the photo shows through the
+    ring. Its Best practice says the overflow indicator "grows into a pill for wider counts"; the
+    Overflow is a fixed `size-9` circle.
+43. **ThemeControl sets `aria-label` before `{...props}`**, so a caller's label silently replaces
+    "Switch to … theme". Possibly intended; not written down.
+44. **Icon takes no `ref`**: `IconProps` omits it and the function doesn't forward one, unlike every
+    other primitive.
+45. **ResizeHandle passes through only `className`** (no `id`, `data-*`, `aria-describedby`).
+46. **Select's `collectItems` finds only `Select.Item`s written directly in the children**; rows
+    rendered by a wrapper component are missed, so the trigger shows the raw value (`gala +2 more`).
+
+### Layout traps the previews hit
+
+47. **AppShell's `has-*` selectors match at any depth.** `max-md:has-data-panel:flex-col` turns the
+    outer shell into a column when a Panel sits anywhere in the page, and
+    `max-md:has-data-mobile-nav:[&_[data-wide-nav]]:hidden` hides wide navs inside a preview. The
+    site already has a MobileNav, which is the only reason it doesn't show.
+48. **A Nav bar previewed inside another AppShell reads that shell's context**, and there is no
+    public way out: the Nav and TopBar pages import the unexported `AppShellContext` to reset it.
+49. **The color probe can't read `--nav-*` tokens**: `:root[data-nav-theme]` doesn't match inside
+    the shadow root, so Light and Dark read the same. Nav measures the semantic tokens `canvas`
+    aliases instead.
+50. **`ContrastTable` lays a translucent color over the canvas only.** A wash that sits on another
+    surface (Table and TreeList's selected and hover rows, Banner and Toast's overlay button,
+    CodeBlock's highlighted rows) would read wrong, so those pages leave the pair out and say so.
+    A per-pair `base` token would let them in.
+
+### Records, comments and stories behind the code
+
+51. **Best practices missing from records**: ProgressBar, and every chart but HorizontalBar and
+    Radial (Donut, Gauge, HeatMap, Metric, Radar, Sankey, Spark, TreeMap, LineSeries, AreaSeries,
+    VerticalBar, StackedBar, Scatter). Their pages leave the section out; the Chart page carries the
+    family's rules. Same question as 25.
+52. **Best practices that no longer hold or break the spelling rule**: Chat's "Do not natively
+    `disable` a button inside the composer" (Input/styles.ts now fades only on a disabled `input` or
+    `textarea`; Figma `40004252:16306` too); Calendar's last Don't says "grey"; TopBar's say "centre"
+    and "labelled". Each page copies them word for word, so fix record, Figma and
+    `npm run component-index` together. Pagination keeps two rules as a paragraph after the list.
+53. **NumberInput** record and docblock say Base UI exposes the formatted value via
+    `aria-valuetext` and shows the raw number on focus. Neither holds: the input is `type="text"`
+    with `aria-roledescription="Number field"`, and `onFocus` only moves the caret. The stepper
+    comment says `rounded-md`; the classes are `rounded-l-input` / `rounded-r-input`.
+54. **Stale size and radius comments**: Input `ICON_SIZE` and Tabs `ICON_SIZE` say small is 12px,
+    Badge's record says its icons are 12px (Icon's small is 14); ProgressBar's record and Marks
+    story say the tick pokes 2px out (it's 4px, a 16px tick on an 8px track); Card's record and
+    comments say `rounded-md` (it's `rounded-container-inner`); Questionnaire's row says
+    `rounded-md` (it's `rounded-input`); ContentBlock's header padding is given as 8/8/8/16 (it's
+    `px-4`); Resize's record and the components index say 16px handles (they're 12); ResizeHandle's
+    docblock says 400ms (the record says 410); TreeMap and Sankey say the overlay is 56% (theme.css
+    mixes 55%); Calendar's `monthBlock` says 5 or 6 rows (`GRID_ROWS` is always 6) and
+    `weekdayLabels` says `<th abbr>` (it's `aria-label` on a `role="columnheader"` span).
+55. **Stale "not in Figma yet" lines**: AlertDialog (`40004406:491`), Drawer (`40005378:46033`) and
+    AppShell docblocks say there's no Figma node; Panel cites `↪ Panel (In Progress)`; ToolCall and
+    Chat's `TOOL_CALL_ICON` say three statuses are owed (Figma's Toolcall has a Status axis);
+    Popover's gap comment says it's owed to the file (Figma binds `spacing/2`); Divider's
+    `lineStyle` maps to Figma `Style` (now `Line Style`); Combobox still lists `hasCreate` as left
+    out (built as `onCreate`); Popover's record says a Dialog doesn't exist; ContentBlock's
+    Emphasis story says Figma draws only the default row (it draws three); Accordion's panel comment
+    describes a ring clip fixed on 2026-09-14.
+56. **Other docblock drift**: AlertDialog's says the phone footer is `max-sm:` (it's
+    `flex-col-reverse … sm:flex-row`); its record says `modal={false}` is ignored (TypeScript
+    refuses it); Dialog's says everything outside goes inert (it's `aria-hidden` plus a scroll lock);
+    Menu's Submenu story says the flyout overlaps by `p-2` (it anchors with `alignOffset={-9}`).
+57. **Stories against their own rules**: Menu and ContextMenu Submenu stories nest two levels
+    ("Do not go past one level of submenu"); ContextMenu's Groups and Submenu popups have no
+    `label`; TopBar's search has no `aria-label`; Icon's InheritsColor and FileInput's AnyRegion
+    hand-style text where Text's Best practice says to use `Text`; Dialog's Scrollable story spells
+    "licence" and "anonymised"; Resize's record says "centres"; DateInput and DatePicker stories
+    repeat Calendar's Best practices about props DateInput doesn't take.
+58. **Naming and exports**: Radio.Card's stories are titled `Components/RadioCard`
+    (`components-radiocard--*`), and Combobox's `countries.ts` is story data the package doesn't
+    export, which the Combobox page imports by path.

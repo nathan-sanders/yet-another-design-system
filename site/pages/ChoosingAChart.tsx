@@ -31,7 +31,6 @@ import { TreeMap } from '../../src/components/TreeMap'
 import { VerticalBar } from '../../src/components/VerticalBar'
 import { BestPractices } from '../docs/BestPractices'
 import { DocPage, DocSection } from '../docs/DocPage'
-import { storybookStory } from '../paths'
 
 /**
  * A chart drawn at a size it is happy at, then scaled down to fit its box,
@@ -82,9 +81,8 @@ function Thumbnail({
 interface ChartChoice {
   title: string
   description: string
-  /** A Storybook story id, or a path on this site once the chart has a page. */
-  storybook?: string
-  to?: string
+  /** The chart's page on this site. */
+  to: string
   thumbnail: ReactNode
   /** The size the thumbnail is drawn at before it is scaled. */
   size?: [number, number]
@@ -99,8 +97,7 @@ function ChoiceCard({ choice }: { choice: ChartChoice }) {
   const [width, height] = choice.size ?? [480, 240]
   return (
     <ClickableCard
-      href={choice.to ? undefined : storybookStory(choice.storybook!)}
-      render={choice.to ? <RouterLink to={choice.to} /> : undefined}
+      render={<RouterLink to={choice.to} />}
       padding={0}
       className="flex flex-col gap-2 rounded-container-outer p-1"
     >
@@ -160,7 +157,7 @@ const COMPARE: ChartChoice[] = [
     title: 'Vertical Bar',
     description:
       'A value per category, as columns. The default for a handful of categories or a short run of dates.',
-    storybook: 'data-viz-verticalbar--playground',
+    to: '/docs/data-viz/vertical-bar',
     thumbnail: (
       <VerticalBar
         data={DAILY}
@@ -176,7 +173,7 @@ const COMPARE: ChartChoice[] = [
     title: 'Radar',
     description:
       'A few series across the same five or six measures. Past four series it turns into a knot.',
-    storybook: 'data-viz-radar--playground',
+    to: '/docs/data-viz/radar',
     size: [400, 300],
     thumbnail: (
       <Radar
@@ -196,7 +193,7 @@ const COMPARE: ChartChoice[] = [
     title: 'Horizontal Bar',
     description:
       'The same chart on its side. Use it for long names or many rows, since every row gets a label.',
-    storybook: 'data-viz-horizontalbar--playground',
+    to: '/docs/data-viz/horizontal-bar',
     size: [480, 280],
     thumbnail: (
       <HorizontalBar
@@ -214,7 +211,7 @@ const OVER_TIME: ChartChoice[] = [
   {
     title: 'Line Series',
     description: 'How a level moves over time, for up to twelve series.',
-    storybook: 'data-viz-lineseries--playground',
+    to: '/docs/data-viz/line-series',
     thumbnail: (
       <LineSeries
         data={DAILY}
@@ -229,7 +226,7 @@ const OVER_TIME: ChartChoice[] = [
   {
     title: 'Area Series',
     description: 'An amount over time. The fill shows how much, where a line shows what level.',
-    storybook: 'data-viz-areaseries--playground',
+    to: '/docs/data-viz/area-series',
     thumbnail: (
       <AreaSeries
         data={DAILY}
@@ -247,7 +244,7 @@ const OVER_TIME: ChartChoice[] = [
   {
     title: 'Spark',
     description: 'A trend the size of a word, set beside a number. No axes, legend or tooltip.',
-    storybook: 'data-viz-spark--playground',
+    to: '/docs/data-viz/spark',
     size: [320, 160],
     thumbnail: (
       <Spark
@@ -265,7 +262,7 @@ const PARTS: ChartChoice[] = [
   {
     title: 'Donut',
     description: 'Shares of one total, for up to about six slices.',
-    storybook: 'data-viz-donut--playground',
+    to: '/docs/data-viz/donut',
     size: [400, 300],
     thumbnail: (
       <Donut
@@ -281,7 +278,7 @@ const PARTS: ChartChoice[] = [
     title: 'Stacked Bar',
     description:
       'One bar split into its parts, with no axes. It fits inside a table row or a card.',
-    storybook: 'data-viz-stacked-bar--playground',
+    to: '/docs/data-viz/stacked-bar',
     size: [320, 120],
     thumbnail: (
       <div className="flex h-full items-center">
@@ -299,7 +296,7 @@ const PARTS: ChartChoice[] = [
   {
     title: 'Tree Map',
     description: 'Shares when there are too many for a donut. Best when a few parts dominate.',
-    storybook: 'data-viz-treemap--playground',
+    to: '/docs/data-viz/tree-map',
     size: [480, 300],
     thumbnail: <TreeMap groups={treeMapData()} label="Sessions by channel" height={300} />,
   },
@@ -309,7 +306,7 @@ const RELATIONSHIPS: ChartChoice[] = [
   {
     title: 'Scatter',
     description: 'Two measures against each other, one dot per observation.',
-    storybook: 'data-viz-scatter--playground',
+    to: '/docs/data-viz/scatter',
     thumbnail: (
       <Scatter
         series={scatterData()}
@@ -323,7 +320,7 @@ const RELATIONSHIPS: ChartChoice[] = [
   {
     title: 'Heat Map',
     description: 'How much across two dimensions at once, such as day by hour.',
-    storybook: 'data-viz-heatmap--playground',
+    to: '/docs/data-viz/heat-map',
     size: [720, 320],
     thumbnail: (
       <HeatMap
@@ -339,7 +336,7 @@ const RELATIONSHIPS: ChartChoice[] = [
   {
     title: 'Sankey',
     description: 'Where a quantity went from one stage to the next, such as a signup funnel.',
-    storybook: 'data-viz-sankey--playground',
+    to: '/docs/data-viz/sankey',
     size: [480, 300],
     thumbnail: (
       <Sankey nodes={nodes} flows={flows} label="Signups by acquisition path" height={300} />
@@ -351,7 +348,7 @@ const NUMBERS: ChartChoice[] = [
   {
     title: 'Metric Grid',
     description: 'Labeled numbers with a trend badge. The top row of a dashboard.',
-    storybook: 'data-viz-metric--grid',
+    to: '/docs/data-viz/metric',
     size: [480, 200],
     thumbnail: (
       <MetricGrid columns={2}>
@@ -365,7 +362,7 @@ const NUMBERS: ChartChoice[] = [
   {
     title: 'Gauge',
     description: 'How far along, folded into a half circle.',
-    storybook: 'data-viz-gauge--playground',
+    to: '/docs/data-viz/gauge',
     size: [400, 240],
     thumbnail: (
       <Gauge

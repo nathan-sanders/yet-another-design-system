@@ -153,7 +153,8 @@ function Accessibility() {
               [
                 'Tab',
                 <>
-                  Focuses the chart, then each legend key when <Code>interactiveLegend</Code> is on.
+                  Reaches each legend key first when <Code>interactiveLegend</Code> is on, since the
+                  legend sits above the plot, then the chart.
                 </>,
               ],
               ['Left and right arrows', 'Move the tooltip from ring to ring.'],

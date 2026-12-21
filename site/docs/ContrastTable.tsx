@@ -61,9 +61,8 @@ export function ContrastTable({
     const [light, dark] = MODES.map((mode) => {
       const foreground = values?.[pair.foreground]?.[mode]
       const background = values?.[pair.background]?.[mode]
-      const canvas =
-        values?.['surface-canvas']?.[mode] ?? (mode === 'light' ? '#FFFFFF' : '#000000')
-      if (!foreground || !background) return '…'
+      const canvas = values?.['surface-canvas']?.[mode]
+      if (!foreground || !background || !canvas) return '…'
       const ratio = contrastRatio(foreground, background, canvas)
       const pass = ratio >= (pair.minimum ?? 4.5)
       return pass ? formatRatio(ratio) : `${formatRatio(ratio)} (below ${pair.minimum ?? 4.5}:1)`

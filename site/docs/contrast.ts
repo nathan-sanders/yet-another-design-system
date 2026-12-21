@@ -2,9 +2,10 @@
  * WCAG 2.2 contrast between two colors as `toHex` prints them (`#RRGGBB` or
  * `#RRGGBBAA`). A translucent color is laid over what is under it first: the
  * foreground over the background, and a translucent background over `base`
- * (the canvas a component sits on), which is how the screen mixes them.
+ * (the canvas a component sits on), which is how the screen mixes them. An
+ * opaque background ignores `base`.
  */
-export function contrastRatio(foreground: string, background: string, base = '#FFFFFF'): number {
+export function contrastRatio(foreground: string, background: string, base: string): number {
   const under = over(parse(background), parse(base))
   const top = over(parse(foreground), under)
   const [lighter, darker] = [luminance(top), luminance(under)].sort((a, b) => b - a)

@@ -74,22 +74,38 @@ export function ComponentPage({
 /**
  * The Overview's Usage section: what the component is for, then how to add
  * it from the registry, set up the theme once, and import it.
+ *
+ * The import line names `name` from a folder of the same name, which fits
+ * most components. A folder that exports something else (`ResizeHandle` from
+ * `Resize`) or several parts (`Chat`, `Nav`, `Chart`) passes `folder` and the
+ * `imports` a reader starts with.
  */
 export function ComponentUsage({
   name,
   registry,
+  folder = name,
+  imports = [name],
+  note,
   children,
 }: {
-  /** The component's name as it is imported: `Button`. */
+  /** The component's name as the page calls it: `Button`. */
   name: string
   /** Its registry item: `button`, for `@yads/button`. */
   registry: string
+  /** The folder it is imported from, under `@/components/`. Defaults to `name`. */
+  folder?: string
+  /** What the import line names. Defaults to `name` alone. */
+  imports?: readonly string[]
+  /** A second paragraph after the first, for what the reader needs before installing. */
+  note?: ReactNode
   /** What it is for, and when to reach for something else. */
   children: ReactNode
 }) {
+  const one = imports.length === 1
   return (
     <DocSection id="usage" title="Usage">
       <Text>{children}</Text>
+      {note ? <Text>{note}</Text> : null}
       <CodeBlock
         code={`npx shadcn@latest add @yads/${registry}`}
         language="bash"
@@ -100,9 +116,13 @@ export function ComponentUsage({
         It brings its own Tailwind, so its import is the only line your stylesheet needs.
       </Text>
       <ThemeSetup />
-      <Text>Then import {name} wherever you use it.</Text>
+      <Text>
+        {one
+          ? `Then import ${imports[0]} wherever you use it.`
+          : 'Then import the parts you use, all from the one folder.'}
+      </Text>
       <CodeBlock
-        code={`import { ${name} } from "@/components/${name}"`}
+        code={`import { ${imports.join(', ')} } from "@/components/${folder}"`}
         language="tsx"
         languageLabel={false}
       />
