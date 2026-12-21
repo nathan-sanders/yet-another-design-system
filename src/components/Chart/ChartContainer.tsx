@@ -12,7 +12,7 @@ import {
 import { ResponsiveContainer } from 'recharts'
 
 import { cn } from '../../lib/cn'
-import { focusRing } from '../../lib/focus'
+import { focusRing, focusRingOnPlot } from '../../lib/focus'
 import { CHART_BREAKPOINT } from './axes'
 import { ChartRowHeader } from './ChartClickParts'
 import { enterMarks, indexOfRow, leaveMarks, walkMarks, type ChartWalk } from './clicks'
@@ -321,9 +321,10 @@ export function ChartContainer({
             role="img"
             aria-label={label}
             // Only a chart with no keyboard layer of its own is made a tab stop
-            // here; the others' `<svg>` already is one.
+            // here, and wears the ring itself; the others' `<svg>` already is
+            // one, and is ringed from here because it carries no class of ours.
             tabIndex={keyboard === 'tiles' ? 0 : undefined}
-            className={cn('h-full w-full', keyboard === 'tiles' && focusRing)}
+            className={cn('h-full w-full', keyboard === 'tiles' ? focusRing : focusRingOnPlot)}
             onKeyDownCapture={onRowActivate || keyboard !== 'axis' ? onPlotKeyDown : undefined}
             onFocus={keyboard === 'tiles' || keyboard === 'marks' ? onPlotFocus : undefined}
             onBlur={keyboard !== 'axis' ? onPlotBlur : undefined}

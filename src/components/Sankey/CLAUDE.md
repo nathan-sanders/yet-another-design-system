@@ -170,5 +170,5 @@ and no key went further (site FINDINGS 30, measured on the doc site). The tab st
 node**, the same keys as a donut's slices (Right and Down forward, Left and Up back, Home and End,
 wrapping). Each flow's `<path>` carries `data-chart-mark="Source - Target"`, the name its tooltip
 shows, and each node's `<g>` its name, ordered after every flow (`NODE_ORDER`). The `Keyboard`
-story drives it. The focused `<svg>` still shows Chrome's own outline, not `focusRing` (Chart's
-record, "Left open").
+story drives it. The focused `<svg>` wears the library's ring through `ChartContainer`'s
+`focusRingOnPlot`, as every chart's plot does.
