@@ -193,7 +193,9 @@ function makeTile({ showValues, formatValue }: TileOptions) {
     const textX = plateX + PLATE_PAD_X
 
     return (
-      <g>
+      // Tagged for the keyboard walk (`keyboard="tiles"`), which reaches the
+      // tiles in the order Recharts draws them.
+      <g data-tree-map-tile={label}>
         <rect
           x={x + inset}
           y={y + inset}
@@ -305,6 +307,7 @@ export function TreeMap({
       className={className}
       swatch="colorSwatch"
       table={table}
+      keyboard="tiles"
       header={legend === false ? undefined : <ChartLegend type={legend} />}
     >
       <Treemap

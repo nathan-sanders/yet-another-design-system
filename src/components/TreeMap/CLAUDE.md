@@ -93,3 +93,25 @@ The heat map's real number was derived from its own geometry; this one was taken
 Same trap, caught once and missed once — so the rule is worth stating plainly: **an `itemSpacing` on
 a Figma GRID frame is not a gap.** Derive it from the frame's own arithmetic, as
 `_Heat Map / Heat Map` was.
+
+## Every tile by keyboard (2026-12-21)
+
+Recharts' `Treemap` takes no `accessibilityLayer`, so the chart was not even a tab stop and the
+tooltip was pointer-only (site FINDINGS 30). `ChartContainer` now takes `keyboard="tiles"`, a third
+shape for its mark walk beside Donut's `'slices'` and HorizontalBar's `'rows'`:
+
+- the `role="img"` plot becomes the tab stop (`tabIndex={0}`, the library's `focusRing`), since
+  there is no `<svg>` tab stop to lean on;
+- keyboard focus shows the first tile's tooltip (`enterMarks`, `:focus-visible` only, so a click
+  that focuses the plot keeps the tile it is pointing at);
+- the arrows walk the tiles by synthetic pointer, exactly as slices are walked: a treemap's tooltip
+  is per tile, on enter, like a pie's. Right and Down forward, Left and Up back, Home and End to the
+  ends, and it wraps; blur takes the pointer back off.
+
+The walk finds tiles by `data-tree-map-tile` (the tile's name) on each leaf's `<g>`, so it goes in
+the order Recharts draws them: group by group, largest first. That is not a spatial order, and a
+treemap has none to offer: the arrows mean next and previous, as on a donut. The `Keyboard` story
+drives it and checks every tile is on the walk.
+
+**A page scroll under a resting pointer hides the tooltip** (measured on the doc site). That is
+Recharts answering a real pointer event, and Donut does the same; the next arrow brings it back.

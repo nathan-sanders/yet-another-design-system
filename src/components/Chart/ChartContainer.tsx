@@ -12,9 +12,10 @@ import {
 import { ResponsiveContainer } from 'recharts'
 
 import { cn } from '../../lib/cn'
+import { focusRing } from '../../lib/focus'
 import { CHART_BREAKPOINT } from './axes'
 import { ChartRowHeader } from './ChartClickParts'
-import { indexOfRow, leaveMarks, walkMarks, type ChartWalk } from './clicks'
+import { enterMarks, indexOfRow, leaveMarks, walkMarks, type ChartWalk } from './clicks'
 import { ChartContext, resolveSeries, type ChartSeries } from './context'
 import type { ChartSwatchShape } from './Swatch'
 
@@ -167,8 +168,9 @@ export interface ChartContainerProps {
    * How the arrow keys walk the plot. `'axis'`, the default, is Recharts' own
    * `accessibilityLayer`, which steps along the x axis. `'slices'` (`Donut`,
    * `Gauge`) and `'rows'` (`HorizontalBar`) are the two shapes where Recharts'
-   * arrows do nothing at all, so the container walks the marks itself. See
-   * `walkMarks` in `clicks.ts`.
+   * arrows do nothing at all, so the container walks the marks itself.
+   * `'tiles'` (`TreeMap`) is a chart with no keyboard layer at all, so the
+   * container also makes the plot a tab stop. See `walkMarks` in `clicks.ts`.
    */
   keyboard?: 'axis' | ChartWalk
   className?: string
@@ -263,6 +265,15 @@ export function ChartContainer({
     [keyboard, onRowActivate, data, xKey],
   )
 
+  const onPlotFocus = useCallback(
+    (event: FocusEvent<HTMLDivElement>) => {
+      if (event.target === event.currentTarget && keyboard === 'tiles') {
+        enterMarks(event.currentTarget, keyboard, walked)
+      }
+    },
+    [keyboard],
+  )
+
   const onPlotBlur = useCallback(
     (event: FocusEvent<HTMLDivElement>) => {
       if (keyboard !== 'axis') leaveMarks(event.currentTarget, keyboard, walked)
@@ -304,8 +315,12 @@ export function ChartContainer({
           <div
             role="img"
             aria-label={label}
-            className="h-full w-full"
+            // Only a chart with no keyboard layer of its own is made a tab stop
+            // here; the others' `<svg>` already is one.
+            tabIndex={keyboard === 'tiles' ? 0 : undefined}
+            className={cn('h-full w-full', keyboard === 'tiles' && focusRing)}
             onKeyDownCapture={onRowActivate || keyboard !== 'axis' ? onPlotKeyDown : undefined}
+            onFocus={keyboard === 'tiles' ? onPlotFocus : undefined}
             onBlur={keyboard !== 'axis' ? onPlotBlur : undefined}
           >
             {responsive ? (
@@ -335,33 +350,35 @@ export function ChartContainer({
           them carries the class.
         */}
         <div className="sr-only">
-        {table ?? (
-        <table>
-          <caption>{label}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{xKey}</th>
-              {resolved.map((s) => (
-                <th key={s.key} scope="col">
-                  {s.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((row, index) => (
-              <tr key={index}>
-                <ChartRowHeader onActivate={onRowActivate ? () => onRowActivate(index) : undefined}>
-                  {formatX(row[xKey])}
-                </ChartRowHeader>
-                {resolved.map((s) => (
-                  <td key={s.key}>{formatY(row[s.key])}</td>
+          {table ?? (
+            <table>
+              <caption>{label}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{xKey}</th>
+                  {resolved.map((s) => (
+                    <th key={s.key} scope="col">
+                      {s.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((row, index) => (
+                  <tr key={index}>
+                    <ChartRowHeader
+                      onActivate={onRowActivate ? () => onRowActivate(index) : undefined}
+                    >
+                      {formatX(row[xKey])}
+                    </ChartRowHeader>
+                    {resolved.map((s) => (
+                      <td key={s.key}>{formatY(row[s.key])}</td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        )}
+              </tbody>
+            </table>
+          )}
         </div>
       </div>
     </ChartContext.Provider>
