@@ -200,13 +200,25 @@ function Accessibility() {
             label="Screen readers"
             head={['Behavior', 'Detail']}
             rows={[
-              ['Role', 'None. A plain span, read inline with whatever comes before and after it.'],
-              ['Name', 'The label text. The color says nothing to a screen reader.'],
+              [
+                'Role',
+                <>
+                  None: a plain span, read inline with whatever comes before and after it. An
+                  icon-only badge is <Code>role="img"</Code>.
+                </>,
+              ],
+              [
+                'Name',
+                <>
+                  The label text. An icon-only badge is named by its <Code>aria-label</Code>. The
+                  color says nothing to a screen reader.
+                </>,
+              ],
               [
                 'Icons',
                 <>
-                  Hidden with <Code>aria-hidden</Code>, so only the label is read. A badge with an
-                  icon and no label is announced as nothing at all.
+                  Hidden with <Code>aria-hidden</Code>, so only the label is read. Give an icon-only
+                  badge an <Code>aria-label</Code>: without one it is an image with no name.
                 </>,
               ],
             ]}

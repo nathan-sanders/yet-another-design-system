@@ -534,8 +534,8 @@ function Accessibility() {
                 'Tab',
                 <>
                   Moves through the fields and buttons in the order they are written. With{' '}
-                  <Code>align="stretch"</Code>, the primary is drawn on top but still comes after
-                  Cancel in that order.
+                  <Code>align="stretch"</Code>, the buttons are reversed in the page as well as on
+                  screen, so Tab reaches the primary first, where it is drawn.
                 </>,
               ],
             ]}

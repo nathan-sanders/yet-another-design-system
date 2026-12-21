@@ -149,30 +149,39 @@ the records and comments that have drifted from the code. All open.
     `ChartContainer`. Nothing in this entry is open.
 31. **TrendBadge announces no direction.** The arrow is `aria-hidden` and the default format is
     `${Math.abs(trend)}%`, so +8 and −8 both read "8%". The Metric page recommends `formatTrend`.
+    _Fixed 2026-12-21 (#485)_: a visually hidden "Up", "Down" or "No change" leads the number.
 32. **Calendar doesn't mark today for a screen reader**: no `aria-current="date"` on the day cell.
+    _Fixed 2026-12-21 (#485)_: today's day button has it.
 33. **Badge icon-only has no name**: the icon is `aria-hidden` and an `aria-label` on a role-less
     `<span>` isn't reliably read. The AllColors and WithIcons stories show one.
+    _Fixed 2026-12-21 (#485)_: an icon-only badge is `role="img"`, named by its `aria-label`.
 34. **NavItem's `newIndicator` dot is `aria-hidden`**, so "new" never reaches a screen reader.
+    _Fixed 2026-12-21 (#485)_: the name gains it, "Inbox, new", expanded or collapsed.
 35. **Token: a disabled token with `href` still renders a working `<a>`.** `pointer-events-none`
-    stops the mouse; Tab and Enter still follow it.
+    stops the mouse; Tab and Enter still follow it. _Fixed 2026-12-21 (#485)_: the link goes when disabled.
 36. **FileInput's remove and clear buttons ignore a disabled Field**: they read `disabled` from the
-    prop only, so they stay enabled and tabbable while the box blocks clicks.
+    prop only, so they stay enabled and tabbable while the box blocks clicks. _Fixed 2026-12-21 (#485)_: they read
+    the Field's state too.
 37. **Form.Actions `align="stretch"`** draws the primary button on top while Tab reaches Cancel
     first: drawn order and focus order differ (2.4.3). The Form record also leaves out that Base UI
-    refocuses (and selects) the first invalid field when server `errors` arrive.
+    refocuses (and selects) the first invalid field when server `errors` arrive. _Fixed 2026-12-21 (#485)_: the
+    children are reversed in the DOM, and the record has the refocus.
 38. **Landmarks inside previews.** `AppShell.Content` is always `<main>` and Panel always `<aside>`,
     with no `render`, so a shell or panel shown inside a page nests landmarks (axe flags
     `landmark-complementary-is-top-level`). AppShell's previews are drawn `inert` for this.
 39. **Carousel smooth-scrolls under reduced motion**: `scrollTo` passes `behavior: 'smooth'`, which
-    overrides the track's `motion-reduce:scroll-auto` (CSSOM). Not measured.
+    overrides the track's `motion-reduce:scroll-auto` (CSSOM). Not measured. _Fixed 2026-12-21 (#485)_: no
+    `behavior` is passed, so the track's own applies.
 40. **Toast: `timeout: undefined` defeats danger's `timeout: 0`.** `useToast` spreads the caller's
-    options after it, so an explicit `undefined` makes a danger toast leave after 5s.
+    options after it, so an explicit `undefined` makes a danger toast leave after 5s. _Fixed 2026-12-21 (#485)_: only
+    a number overrides danger's `0`.
 41. **Kbd can't draw a plus key**: `parseKeys` splits on `+`, so `ctrl++` drops to Control alone.
 42. **Avatar: an offline dot on `surface="nav"` has no fill**, so the photo shows through the
     ring. Its Best practice says the overflow indicator "grows into a pill for wider counts"; the
     Overflow is a fixed `size-9` circle.
 43. **ThemeControl sets `aria-label` before `{...props}`**, so a caller's label silently replaces
-    "Switch to … theme". Possibly intended; not written down.
+    "Switch to … theme". Possibly intended; not written down. _Fixed 2026-12-21 (#485)_: intended, for a
+    translation, and now written down in the code and the record.
 44. **Icon takes no `ref`**: `IconProps` omits it and the function doesn't forward one, unlike every
     other primitive.
 45. **ResizeHandle passes through only `className`** (no `id`, `data-*`, `aria-describedby`).

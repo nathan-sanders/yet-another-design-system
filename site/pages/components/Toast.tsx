@@ -233,7 +233,8 @@ function Overview() {
                 description={
                   <>
                     <Code>useToast</Code> gives danger a <Code>timeout</Code> of 0, so a failure
-                    never scrolls past unread. Pass a timeout to override it.
+                    never scrolls past unread. Pass a number of milliseconds to override it; an
+                    undefined <Code>timeout</Code> leaves it at 0.
                   </>
                 }
                 preview={
