@@ -212,7 +212,9 @@ export function NavItem({
         merges its props into this element, and an explicit undefined wins over
         what it put there.
       */
-      ...(accessibleName ? { 'aria-label': accessibleName } : {}),
+      ...(accessibleName
+        ? { 'aria-label': newIndicator ? `${accessibleName}, new` : accessibleName }
+        : {}),
       children: (
         <>
           {/*
@@ -240,7 +242,15 @@ export function NavItem({
             // truncate rather than wrap: the rail is a fixed 224px and a
             // two-line row breaks the rhythm of the stack. px-1 is Figma's
             // spacing/1, which it sets on both sides of the label frame.
-            <span className="min-w-0 flex-1 truncate px-1">{children}</span>
+            <span className="min-w-0 flex-1 truncate px-1">
+              {children}
+              {/*
+                The dot is drawn and `aria-hidden`, so "new" is said in words:
+                "Inbox, new". Collapsed, the label is the `aria-label`, which
+                gains the word above, while the tooltip keeps the bare label.
+              */}
+              {newIndicator && !accessibleName ? <span className="sr-only">, new</span> : null}
+            </span>
           ) : null}
           {end !== undefined && !ctx.collapsed ? (
             <span className="flex shrink-0 items-center gap-1">{end}</span>

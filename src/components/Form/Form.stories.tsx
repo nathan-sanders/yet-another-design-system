@@ -568,7 +568,8 @@ export const RowsPhone: Story = {
  * stories had drawn by hand. `start` is for a form that reads left to right
  * with nothing to its right. `stretch` is the sign-in shape: every button the
  * width of the form, stacked, and the submit on **top** — the children stay in
- * the Cancel-then-Submit order the other two use, and the row reverses them.
+ * the Cancel-then-Submit order the other two use, and the row reverses them in
+ * the DOM, not just on screen, so Tab reaches Save first, where it is drawn.
  */
 export const ActionsAlignment: Story = {
   render: (args) => (
@@ -608,7 +609,11 @@ export const ActionsAlignment: Story = {
 
     const stretch = actionsOf('Actions stretch')
     style = getComputedStyle(stretch.row)
-    await expect(style.flexDirection).toBe('column-reverse')
+    await expect(style.flexDirection).toBe('column')
+    // Focus order is drawn order (2.4.3): Save comes first in the DOM too.
+    await expect(
+      stretch.save.compareDocumentPosition(stretch.cancel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     await expect(style.rowGap).toBe('8px')
     const rowWidth = stretch.row.getBoundingClientRect().width
     await expect(stretch.save.getBoundingClientRect().width).toBe(rowWidth)

@@ -129,6 +129,14 @@ upload, which is Astryx's own "don't". No new tokens.
 - **Figma: `strokesIncludedInLayout` defaulted on for the new frames**, which made a 4 + 24 + 4 box
   measure 34. Text Area's box has it off; set it off on any frame whose stroke is inside.
 
+## A disabled Field disables the buttons too (2026-12-21)
+
+The remove and clear buttons, and the drop target, read the surrounding Field's disabled state
+through Base UI's `useFieldRootContext` (`@base-ui/react/internals/field-root-context`, a published
+subpath, as Slider uses `internals/createBaseUIEventDetails`), as well as the `disabled` prop.
+Before, a disabled Field dimmed the box and blocked clicks, while the buttons stayed enabled and in
+the tab order. The `DisabledByField` story asserts both modes. Site FINDINGS 36.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ File Input` (Docs frame `40005777:34857`, columns

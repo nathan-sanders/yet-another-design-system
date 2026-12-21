@@ -142,11 +142,17 @@ export const WeekStartsMonday: Story = {
 /**
  * Today gets the file's raised white card and a 2px rule above the number.
  * This story opens on the real current month, because today is the one thing a
- * story cannot pin.
+ * story cannot pin. It is marked for a screen reader too: its day button carries
+ * `aria-current="date"`, the value ARIA has for exactly this.
  */
 export const Today: Story = {
   args: { defaultFocusMonth: new Date(), 'aria-label': 'Today' },
   parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const current = canvasElement.querySelectorAll('[aria-current="date"]')
+    await expect(current).toHaveLength(1)
+    await expect(current[0].textContent).toBe(String(new Date().getDate()))
+  },
 }
 
 /**

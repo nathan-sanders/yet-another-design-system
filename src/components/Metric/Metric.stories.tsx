@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
 
 import { Metric } from "./Metric";
 import { MetricCard } from "./MetricCard";
@@ -205,4 +206,28 @@ export const WithSpark: Story = {
       </MetricGrid>
     </div>
   ),
+};
+
+/**
+ * The arrow is drawn, not spoken, so the badge says the direction in words a
+ * screen reader reads: "up 8%", "down 3%", "no change 0%". Without it +8 and
+ * −3 both read as a bare number.
+ */
+export const TrendDirection: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      <TrendBadge trend={8} />
+      <TrendBadge trend={-3} />
+      <TrendBadge trend={0} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const text = [...canvasElement.querySelectorAll("span")]
+      .filter((span) => span.parentElement?.tagName === "DIV")
+      .map((badge) => badge.textContent);
+    await expect(text).toEqual(["Up 8%", "Down 3%", "No change 0%"]);
+    // Only the number shows; the word is for the screen reader.
+    const words = within(canvasElement).getByText("Up");
+    await expect(getComputedStyle(words).position).toBe("absolute");
+  },
 };

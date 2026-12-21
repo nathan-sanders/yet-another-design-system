@@ -524,3 +524,26 @@ export const MenuTrigger: Story = {
     expect(trigger).toHaveFocus()
   },
 }
+
+/**
+ * A disabled token with an `href` is not a link: the overlay `<a>` goes, as a
+ * disabled NavItem or Link drops theirs, so Tab and Enter can't follow it. The
+ * mouse was already stopped by `pointer-events-none`; the keyboard was not.
+ */
+export const DisabledLink: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex gap-2">
+      <Token href="#design">Design</Token>
+      <Token href="#research" disabled>
+        Research
+      </Token>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('link', { name: 'Design' })).toBeTruthy()
+    await expect(canvas.queryByRole('link', { name: 'Research' })).toBeNull()
+    await expect(canvasElement.querySelectorAll('a')).toHaveLength(1)
+  },
+}

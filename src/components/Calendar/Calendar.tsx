@@ -173,6 +173,9 @@ function DayCell({
         data-day={dayKey(date)}
         aria-disabled={disabled || undefined}
         aria-label={formatDayLabel(date, locale)}
+        // The dot and card say "today" to the eye; this says it to a screen
+        // reader. `date` is the value ARIA defines for the current day.
+        aria-current={isToday ? 'date' : undefined}
         className={dayButton({ outside, selection, today: isToday })}
         onClick={() => {
           if (!disabled) onDayClick(date)

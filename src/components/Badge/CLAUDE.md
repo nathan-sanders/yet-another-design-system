@@ -9,6 +9,14 @@ height falls out of the type rather than being set. Not interactive: Figma gives
 focus or disabled state, so it renders as a `<span>`. Uses the ramp's `Background` + `Foreground`;
 the `Highlight` is unused because Figma's Badge has no border.
 
+## Icon only is an image with a name (2026-12-21)
+
+A badge with an icon and no children renders `role="img"`, so its `aria-label` is its name. An
+`aria-label` on a role-less `<span>` is not reliably read, and axe rejects it outright
+(`aria-prohibited-attr`), which is how the AllColors and WithIcons stories caught it once they were
+given labels. An icon-only badge with no `aria-label` now fails axe instead of passing silently
+as nothing: give it one. The `IconOnly` story asserts the name. Site FINDINGS 33.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Badge` (`40004242:14683`) in Figma.

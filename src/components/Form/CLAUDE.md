@@ -197,6 +197,17 @@ still passes, and the full suite with axe at `error`.
 - **`useActionState` / server functions.** Base UI supports `action`, and so does this, untouched.
   There is no story for it because the library has no server to submit to.
 
+## Focus order in `stretch`, and focus after server errors (2026-12-21)
+
+`Form.Actions align="stretch"` puts the primary (the last child) on top by reversing the children in
+the DOM, not with `flex-col-reverse`. The CSS reversal moved them only on screen, so Tab reached
+Cancel first while Save was drawn first, against WCAG 2.4.3. The reversal goes through
+`Children.toArray`, so a Fragment of buttons counts as one child: pass the buttons directly.
+
+When `errors` change after a submit, Base UI's `Form` focuses the first invalid field and, if it is
+an `<input>`, selects its text (`focusFirstInvalid` in `form/Form.js`). So a server error lands the
+cursor in the field with its value ready to retype; nothing here has to do it. Site FINDINGS 37.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Form` in Figma.

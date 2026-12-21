@@ -289,6 +289,12 @@ what the raw part is for: a panel whose surface is somebody else's.
   Pass `monthHeader="picker"` to reproduce the file's Single exactly; the
   `Single` story does.
 
+## Today is announced (2026-12-21)
+
+Today's day button carries `aria-current="date"`, ARIA's value for the current day, alongside the
+drawn card and rule. Before, only sighted users knew which day was today. The `Today` story asserts
+it on the real current month. Site FINDINGS 32.
+
 ## Best practices
 
 **Source: the Docs frame `40004972:33825`, Guidance block `40004972:33832`.**

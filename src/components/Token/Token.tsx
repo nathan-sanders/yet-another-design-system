@@ -250,7 +250,15 @@ export function Token({
   return (
     <TokenContext.Provider value={{ size, radius, labelId, disabled }}>
       <span className={cn(token({ size, radius, interactive, disabled }), className)} {...props}>
+        {/*
+          A disabled link is not a link: `pointer-events-none` stops the mouse,
+          but Tab and Enter would still follow an `<a href>`. So it goes, as a
+          disabled NavItem, ClickableCard or Link drops theirs, and the token is
+          a dimmed label. A disabled button stays, because `disabled` takes it
+          out of the tab order on its own.
+        */}
         {clickable &&
+          !(href && disabled) &&
           (href ? (
             <a
               href={href}

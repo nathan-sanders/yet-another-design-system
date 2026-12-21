@@ -371,10 +371,12 @@ export function Carousel({
     // `scrollIntoView` walks up and scrolls every ancestor that can scroll, so a
     // carousel inside a scrolling page drags the whole page sideways and often
     // vertically too. This moves exactly one element.
-    node.scrollTo({
-      left: (target as HTMLElement).offsetLeft - node.offsetLeft,
-      behavior: 'smooth',
-    })
+    //
+    // No `behavior`: the default, `auto`, takes the track's own
+    // `scroll-behavior`, which is `smooth` and drops to `auto` under reduced
+    // motion. Passing `'smooth'` here overrode that, so the track glided for
+    // people who had asked it not to.
+    node.scrollTo({ left: (target as HTMLElement).offsetLeft - node.offsetLeft })
   }, [])
 
   const canPrev = hasLoop ? count > 1 : current > 0

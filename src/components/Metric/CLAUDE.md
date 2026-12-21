@@ -96,3 +96,11 @@ collapses to **two** columns and stops.
 That is the whole of its reason to exist. **If it stops being true, delete this component and use
 `BentoGrid`** — from the outside the two look like duplicates, and without this note someone would be
 right to remove it.
+
+## TrendBadge says its direction (2026-12-21)
+
+The arrow is an `aria-hidden` Icon, and the default format is the bare magnitude (`8%`), so +8 and
+−8 read the same. The badge now leads with visually hidden "Up", "Down" or "No change", so it reads
+"Up 8%". A custom `formatTrend` that writes its own sign reads "Up +8%", redundant but never wrong.
+The `TrendDirection` story asserts the text. Site FINDINGS 31.
+

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { Check, Circle, X } from 'lucide-react'
 
 import { Badge } from './Badge'
@@ -102,7 +103,7 @@ export const AllColors: Story = {
               <Badge {...args} color={color} endIcon={X} />
             </td>
             <td>
-              <Badge color={color} startIcon={Circle} />
+              <Badge color={color} startIcon={Circle} aria-label="Scheduled" />
             </td>
           </tr>
         ))}
@@ -129,7 +130,7 @@ export const WithIcons: Story = {
       <Badge {...args} color="amber" endIcon={Circle}>
         Pending
       </Badge>
-      <Badge color="blue" startIcon={Circle} />
+      <Badge color="blue" startIcon={Circle} aria-label="Scheduled" />
     </div>
   ),
 }
@@ -162,4 +163,18 @@ export const InContext: Story = {
       </div>
     </div>
   ),
+}
+
+/**
+ * An icon-only badge has no text to read, so its `aria-label` is its name, and
+ * Badge gives it `role="img"` to carry one: an `aria-label` on a role-less
+ * `<span>` is not reliably read. Without a label, axe fails the story, which
+ * is the point.
+ */
+export const IconOnly: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => <Badge color="blue" startIcon={Circle} aria-label="Scheduled" />,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('img', { name: 'Scheduled' })).toBeTruthy()
+  },
 }
