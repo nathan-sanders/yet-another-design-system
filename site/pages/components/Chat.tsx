@@ -1,12 +1,12 @@
-import { Copy, Plus, RefreshCw, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Copy, Plus, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'
 
 import { Avatar } from '../../../src/components/Avatar'
 import { Badge } from '../../../src/components/Badge'
 import { Button } from '../../../src/components/Button'
 import { Card } from '../../../src/components/Card'
 import { ChatComposer, ChatMessage, ThoughtProcess, ToolCall } from '../../../src/components/Chat'
+import { Mark } from '../../../src/components/Chat/story-mark'
 import { Code } from '../../../src/components/Code'
-import { Icon } from '../../../src/components/Icon'
 import { Text } from '../../../src/components/Text'
 import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
@@ -143,7 +143,7 @@ const teamCode = `<div role="log" aria-label="Team notes">
 </div>`
 
 const thoughtCode = `{/* The mark is your application's: pass it through icon. */}
-<ThoughtProcess thinking elapsed={1} icon={<Mark />}>
+<ThoughtProcess thinking elapsed={1} icon={<Mark animate />}>
   <ToolCall status="done">Read the design system</ToolCall>
   <ToolCall status="running">Checking the token layer</ToolCall>
   <ToolCall>Drafting a reply</ToolCall>
@@ -199,11 +199,6 @@ function Actions({ rate = false }: { rate?: boolean }) {
       )}
     </>
   )
-}
-
-/** A stand-in for the application's mark: the `icon` slot is the app's, at 24px. */
-function Mark() {
-  return <Icon icon={Sparkles} size="x-large" className="text-content-emphasized" />
 }
 
 /** The examples' column: as wide as the card allows, up to a chat column's measure. */
@@ -514,12 +509,13 @@ function Overview() {
                   <>
                     While <Code>thinking</Code>, a timer counts up and the label rotates through its
                     phrases under a shimmer. Once it stops, the row reads “Thought summary” and
-                    opens onto a Card of tool calls. The mark here is a placeholder for your own.
+                    opens onto a Card of tool calls. The mark is the Yet scribble, drawing while it
+                    thinks; pass your own through <Code>icon</Code>.
                   </>
                 }
                 preview={
                   <div className={column}>
-                    <ThoughtProcess thinking elapsed={1} icon={<Mark />}>
+                    <ThoughtProcess thinking elapsed={1} icon={<Mark animate />}>
                       <ToolCall status="done">Read the design system</ToolCall>
                       <ToolCall status="running">Checking the token layer</ToolCall>
                       <ToolCall>Drafting a reply</ToolCall>
