@@ -9,6 +9,7 @@ import { Field } from '../Field'
 import { Input } from '../Input'
 import { Menu } from '../Menu'
 import { Drawer } from './Drawer'
+import { settled } from './story-motion'
 import { Text } from '../Text'
 
 /*
@@ -138,7 +139,7 @@ export const Playground: Story = {
     await step('flush to the right edge, 384 wide, the full height', async () => {
       const dialog = within(document.body).getByRole('dialog')
       // It slides in over `duration-medium`; the numbers are at the end of it.
-      await waitFor(() => expect(dialog.getBoundingClientRect().right).toBe(window.innerWidth))
+      await settled(() => expect(dialog.getBoundingClientRect().right).toBe(window.innerWidth))
       const rect = dialog.getBoundingClientRect()
       await expect(rect.width).toBe(384)
       await expect(rect.top).toBe(0)
@@ -176,7 +177,7 @@ export const PlaygroundDriven: Story = {
     const dialog = await within(document.body).findByRole('dialog')
     await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true))
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
+    await settled(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
     await expect(document.activeElement).toBe(trigger)
   },
 }
@@ -194,7 +195,7 @@ export const Left: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open from the left' }))
     const dialog = await within(document.body).findByRole('dialog')
-    await waitFor(() => expect(dialog.getBoundingClientRect().left).toBe(0))
+    await settled(() => expect(dialog.getBoundingClientRect().left).toBe(0))
     await expect(dialog.getBoundingClientRect().width).toBe(384)
     await expect(dialog).toHaveAttribute('data-swipe-direction', 'left')
     const style = getComputedStyle(dialog)
@@ -224,7 +225,7 @@ export const Bottom: Story = {
       }),
     )
     const dialog = await within(document.body).findByRole('dialog')
-    await waitFor(() => expect(dialog.getBoundingClientRect().bottom).toBe(window.innerHeight))
+    await settled(() => expect(dialog.getBoundingClientRect().bottom).toBe(window.innerHeight))
     const rect = dialog.getBoundingClientRect()
     await expect(rect.left).toBe(0)
     await expect(rect.width).toBe(window.innerWidth)
@@ -291,7 +292,9 @@ function InContextScreen() {
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 flex-col">
           <span className="font-semibold">Q3 engagement report</span>
-          <Text render={<span />} size="sm" color="subtle">Edited 2 hours ago</Text>
+          <Text render={<span />} size="sm" color="subtle">
+            Edited 2 hours ago
+          </Text>
         </div>
 
         <Menu>
@@ -367,7 +370,7 @@ export const InContextDriven: Story = {
     })
     await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true))
     await userEvent.click(within(dialog).getByRole('button', { name: 'Apply' }))
-    await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
+    await settled(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
     await expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'More' }))
   },
 }
@@ -399,7 +402,7 @@ export const Phone: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Filters' }))
     const dialog = await within(document.body).findByRole('dialog')
-    await waitFor(() => expect(dialog.getBoundingClientRect().bottom).toBe(window.innerHeight))
+    await settled(() => expect(dialog.getBoundingClientRect().bottom).toBe(window.innerHeight))
     const rect = dialog.getBoundingClientRect()
     await expect(window.innerWidth).toBe(393)
     await expect(rect.left).toBe(0)
@@ -524,19 +527,19 @@ export const StackedDriven: Story = {
       const account = await within(document.body).findByRole('dialog', {
         name: 'Account',
       })
-      await waitFor(() => expect(rect(account).right).toBe(window.innerWidth))
+      await settled(() => expect(rect(account).right).toBe(window.innerWidth))
       await userEvent.click(within(account).getByRole('button', { name: 'Security settings' }))
       const security = await within(document.body).findByRole('dialog', {
         name: 'Security',
       })
       await waitFor(() => expect(security.contains(document.activeElement)).toBe(true))
-      await waitFor(() => expect(rect(security).right).toBe(window.innerWidth))
+      await settled(() => expect(rect(security).right).toBe(window.innerWidth))
       await userEvent.click(within(security).getByRole('button', { name: 'Advanced options' }))
       const advanced = await within(document.body).findByRole('dialog', {
         name: 'Advanced',
       })
       await waitFor(() => expect(advanced.contains(document.activeElement)).toBe(true))
-      await waitFor(() => expect(rect(advanced).right).toBe(window.innerWidth))
+      await settled(() => expect(rect(advanced).right).toBe(window.innerWidth))
     })
 
     await step(
@@ -551,7 +554,7 @@ export const StackedDriven: Story = {
         await expect(popup('Advanced')).toHaveAttribute('data-nested')
         await expect(popup('Account')).not.toHaveAttribute('data-nested')
 
-        await waitFor(() => expect(rect(popup('Account')).right).toBe(window.innerWidth - 24))
+        await settled(() => expect(rect(popup('Account')).right).toBe(window.innerWidth - 24))
         const front = rect(popup('Advanced'))
         await expect(front.right).toBe(window.innerWidth)
         await expect(front.top).toBe(0)
@@ -578,7 +581,7 @@ export const StackedDriven: Story = {
         // Base UI draws no Backdrop for a nested drawer, so there is exactly one.
         await expect(document.querySelectorAll('.bg-surface-drop-shadow')).toHaveLength(1)
         const content = (name: string) => popup(name)!.firstElementChild as HTMLElement
-        await waitFor(() => expect(getComputedStyle(content('Account')).opacity).toBe('0'))
+        await settled(() => expect(getComputedStyle(content('Account')).opacity).toBe('0'))
         await expect(getComputedStyle(content('Security')).opacity).toBe('0')
         await expect(getComputedStyle(content('Advanced')).opacity).toBe('1')
         await expect(getComputedStyle(popup('Account')!).boxShadow).not.toBe('none')
@@ -601,19 +604,19 @@ export const StackedDriven: Story = {
       await expect(getComputedStyle(hit).cursor).toBe('pointer')
       await expect(getComputedStyle(popup('Advanced')!).cursor).toBe('auto')
       await userEvent.pointer({ keys: '[MouseLeft]', target: hit, coords: point })
-      await waitFor(() => expect(popup('Advanced')).toBeNull())
+      await settled(() => expect(popup('Advanced')).toBeNull())
       await expect(popup('Security')).not.toBeNull()
       await userEvent.click(
         within(popup('Security')!).getByRole('button', { name: 'Advanced options' }),
       )
-      await waitFor(() => expect(rect(popup('Advanced')).right).toBe(window.innerWidth))
+      await settled(() => expect(rect(popup('Advanced')).right).toBe(window.innerWidth))
     })
 
     await step(
       'Escape closes only the front drawer, and focus returns to what opened it',
       async () => {
         await userEvent.keyboard('{Escape}')
-        await waitFor(() => expect(popup('Advanced')).toBeNull())
+        await settled(() => expect(popup('Advanced')).toBeNull())
         await expect(popup('Security')).not.toBeNull()
         await expect(popup('Account')).not.toBeNull()
         await expect(document.activeElement).toBe(
@@ -621,20 +624,20 @@ export const StackedDriven: Story = {
             name: 'Advanced options',
           }),
         )
-        await waitFor(() => expect(rect(popup('Security')).right).toBe(window.innerWidth))
+        await settled(() => expect(rect(popup('Security')).right).toBe(window.innerWidth))
         await expect(rect(popup('Account')).right).toBe(window.innerWidth - 12)
       },
     )
 
     await step('the × on the second closes it, and the root is whole again', async () => {
       await userEvent.click(within(popup('Security')!).getByRole('button', { name: 'Close' }))
-      await waitFor(() => expect(popup('Security')).toBeNull())
+      await settled(() => expect(popup('Security')).toBeNull())
       await expect(document.activeElement).toBe(
         within(popup('Account')!).getByRole('button', {
           name: 'Security settings',
         }),
       )
-      await waitFor(() => expect(rect(popup('Account')).right).toBe(window.innerWidth))
+      await settled(() => expect(rect(popup('Account')).right).toBe(window.innerWidth))
       await expect(rect(popup('Account')).height).toBe(window.innerHeight)
       await expect(popup('Account')).not.toHaveAttribute('data-nested-drawer-open')
     })
@@ -658,12 +661,12 @@ export const StackedPhone: Story = {
     const account = await within(document.body).findByRole('dialog', {
       name: 'Account',
     })
-    await waitFor(() => expect(rect(account).bottom).toBe(window.innerHeight))
+    await settled(() => expect(rect(account).bottom).toBe(window.innerHeight))
     await userEvent.click(within(account).getByRole('button', { name: 'Security settings' }))
     const security = await within(document.body).findByRole('dialog', {
       name: 'Security',
     })
-    await waitFor(() => expect(rect(security).bottom).toBe(window.innerHeight))
+    await settled(() => expect(rect(security).bottom).toBe(window.innerHeight))
 
     await expect(window.innerWidth).toBe(393)
     for (const dialog of [account, security]) {
@@ -673,7 +676,7 @@ export const StackedPhone: Story = {
     await expect(front.left).toBe(0)
     await expect(front.width).toBe(393)
 
-    await waitFor(() => expect(rect(account).bottom).toBe(window.innerHeight - 12))
+    await settled(() => expect(rect(account).bottom).toBe(window.innerHeight - 12))
     const behind = rect(account)
     await expect(behind.left).toBe(12)
     await expect(behind.width).toBe(393 - 24)

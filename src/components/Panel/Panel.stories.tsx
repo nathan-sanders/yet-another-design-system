@@ -27,6 +27,7 @@ import { Input } from '../Input'
 import { Menu } from '../Menu'
 import { MobileNav, NavItem, SideNav, TopNav } from '../Nav'
 import { Logo } from '../Nav/story-logo'
+import { settled } from '../Drawer/story-motion'
 import { TextArea } from '../TextArea'
 import { TopBar } from '../TopBar'
 import { Panel } from './Panel'
@@ -343,7 +344,7 @@ export const PlaygroundDriven: Story = {
         name: 'Details',
       })
       // It slides in over `duration-medium`; the number is at the end of it.
-      await waitFor(() => expect(panel.getBoundingClientRect().width).toBe(384))
+      await settled(() => expect(panel.getBoundingClientRect().width).toBe(384))
       await expect(panel.getBoundingClientRect().left).toBe(page.getBoundingClientRect().right + 8)
       await expect(panel.getBoundingClientRect().height).toBe(page.getBoundingClientRect().height)
       // Focus moved in — to the landmark itself, so a screen reader says its name.
@@ -356,12 +357,12 @@ export const PlaygroundDriven: Story = {
       'settled, nothing clips: the transition marker is gone and the overflow shows',
       async () => {
         const panel = aside()!
-        await waitFor(() => expect(panel.hasAttribute('data-transitioning')).toBe(false))
+        await settled(() => expect(panel.hasAttribute('data-transitioning')).toBe(false))
         await expect(getComputedStyle(panel.firstElementChild!).overflow).toBe('visible')
         // The contained shell is the default, so the card is flat like the rail.
-        await expect(
-          getComputedStyle(panel.firstElementChild!.firstElementChild!).boxShadow,
-        ).toBe('none')
+        await expect(getComputedStyle(panel.firstElementChild!.firstElementChild!).boxShadow).toBe(
+          'none',
+        )
       },
     )
 
@@ -379,7 +380,7 @@ export const PlaygroundDriven: Story = {
 
     await step('Escape closes it from inside, and focus returns to the toggle', async () => {
       await userEvent.keyboard('{Escape}')
-      await waitFor(() => expect(aside()).toBeNull())
+      await settled(() => expect(aside()).toBeNull())
       await expect(document.activeElement).toBe(toggle)
       await expect(page.getBoundingClientRect().right).toBe(shell.getBoundingClientRect().right - 8)
     })
@@ -390,7 +391,7 @@ export const PlaygroundDriven: Story = {
         name: 'Details',
       })
       await userEvent.click(within(panel).getByRole('button', { name: 'Close' }))
-      await waitFor(() => expect(aside()).toBeNull())
+      await settled(() => expect(aside()).toBeNull())
       await expect(document.activeElement).toBe(toggle)
     })
   },
@@ -432,17 +433,17 @@ export const ResizableKeyboard: Story = {
       separator.focus()
       await userEvent.keyboard('{ArrowLeft}')
       await expect(separator).toHaveAttribute('aria-valuenow', '392')
-      await waitFor(() => expect(width()).toBe(392))
+      await settled(() => expect(width()).toBe(392))
       await userEvent.keyboard('{Shift>}{ArrowLeft}{/Shift}')
       await expect(separator).toHaveAttribute('aria-valuenow', '432')
       await userEvent.keyboard('{ArrowRight}')
       await expect(separator).toHaveAttribute('aria-valuenow', '424')
       await userEvent.keyboard('{End}')
       await expect(separator).toHaveAttribute('aria-valuenow', '640')
-      await waitFor(() => expect(width()).toBe(640))
+      await settled(() => expect(width()).toBe(640))
       await userEvent.keyboard('{Home}')
       await expect(separator).toHaveAttribute('aria-valuenow', '320')
-      await waitFor(() => expect(width()).toBe(320))
+      await settled(() => expect(width()).toBe(320))
       // Still exactly the gap.
       const rect = separator.getBoundingClientRect()
       await expect(rect.left).toBe(page.getBoundingClientRect().right)
@@ -482,7 +483,7 @@ export const LeftKeyboard: Story = {
     separator.focus()
     await userEvent.keyboard('{ArrowRight}')
     await expect(separator).toHaveAttribute('aria-valuenow', '392')
-    await waitFor(() => expect(panel.getBoundingClientRect().width).toBe(392))
+    await settled(() => expect(panel.getBoundingClientRect().width).toBe(392))
   },
 }
 
@@ -594,7 +595,7 @@ export const InContextDriven: Story = {
         name: 'Details',
       })
       await waitFor(() => expect(panel.contains(document.activeElement)).toBe(true))
-      await waitFor(() =>
+      await settled(() =>
         expect(panel.getBoundingClientRect().left).toBe(page.getBoundingClientRect().right + 8),
       )
     })
@@ -610,7 +611,7 @@ export const InContextDriven: Story = {
     await step('closing from the × puts focus on the More button', async () => {
       const panel = aside()!
       await userEvent.click(within(panel).getByRole('button', { name: 'Close' }))
-      await waitFor(() => expect(aside()).toBeNull())
+      await settled(() => expect(aside()).toBeNull())
       await expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'More' }))
     })
   },
@@ -694,7 +695,7 @@ export const TopNavigationKeyboard: Story = {
       separator.focus()
       await userEvent.keyboard('{ArrowUp}')
       await expect(separator).toHaveAttribute('aria-valuenow', '328')
-      await waitFor(() => expect(panel.getBoundingClientRect().height).toBe(328))
+      await settled(() => expect(panel.getBoundingClientRect().height).toBe(328))
     })
   },
 }
@@ -775,10 +776,10 @@ export const PhoneKeyboard: Story = {
       separator.focus()
       await userEvent.keyboard('{ArrowUp}')
       await expect(separator).toHaveAttribute('aria-valuenow', '328')
-      await waitFor(() => expect(height()).toBe(328))
+      await settled(() => expect(height()).toBe(328))
       await userEvent.keyboard('{ArrowDown}')
       await expect(separator).toHaveAttribute('aria-valuenow', '320')
-      await waitFor(() => expect(height()).toBe(320))
+      await settled(() => expect(height()).toBe(320))
       await expect(bar.getBoundingClientRect().top).toBe(panel.getBoundingClientRect().bottom + 8)
     })
   },
@@ -882,15 +883,6 @@ export const WithFooter: Story = {
 
 // ---------------------------------------------------------------------------
 // Stacking: a panel written inside a panel.
-
-/**
- * Waits until no transition is running. The root aside reaching its size is
- * not the stack settling: each nested aside's inset and the root clip's
- * padding ease on the same clock and can land a frame later, which read as a
- * card 0.03px off (`768.03125`, `1192.015625`) one run in a few. Measure the
- * stack's geometry only once nothing is moving.
- */
-const settled = () => waitFor(() => expect(document.getAnimations()).toHaveLength(0))
 
 /**
  * A three-level stack: Details, an Edit owner panel opened from its body, and
@@ -1012,14 +1004,14 @@ export const StackedDriven: Story = {
       await expect(aside).toHaveAttribute('data-nested')
       // Portalled into the root's aside, not into the row.
       await expect(root().aside!.contains(aside)).toBe(true)
-      await waitFor(() => expect(rect(aside).width).toBe(384))
+      await settled(() => expect(rect(aside).width).toBe(384))
       await expect(aside.contains(document.activeElement)).toBe(true)
     })
 
     await step('and a third from the second', async () => {
       await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
       await canvas.findByRole('complementary', { name: 'Confirm change' })
-      await waitFor(() => expect(rect(root().aside).width).toBe(384 + 24))
+      await settled(() => expect(rect(root().aside).width).toBe(384 + 24))
       await settled()
     })
 
@@ -1061,7 +1053,7 @@ export const StackedDriven: Story = {
       await expect(root().content).toHaveProperty('inert', true)
       await expect(middle().content).toHaveProperty('inert', true)
       await expect(front().content).toHaveProperty('inert', false)
-      await waitFor(() => expect(getComputedStyle(root().content!).opacity).toBe('0'))
+      await settled(() => expect(getComputedStyle(root().content!).opacity).toBe('0'))
       await expect(getComputedStyle(root().card!).borderTopWidth).toBe('1px')
       await expect(getComputedStyle(root().card!).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
       await expect(getComputedStyle(front().content!).opacity).toBe('1')
@@ -1071,11 +1063,11 @@ export const StackedDriven: Story = {
       'Escape closes only the front panel, and focus returns to what opened it',
       async () => {
         await userEvent.keyboard('{Escape}')
-        await waitFor(() => expect(front().aside).toBeNull())
+        await settled(() => expect(front().aside).toBeNull())
         await expect(middle().aside).not.toBeNull()
         await expect(root().aside).not.toBeNull()
         await expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'Save' }))
-        await waitFor(() => expect(rect(root().aside).width).toBe(384 + 12))
+        await settled(() => expect(rect(root().aside).width).toBe(384 + 12))
         await expect(root().content).toHaveProperty('inert', true)
         await expect(middle().content).toHaveProperty('inert', false)
       },
@@ -1083,12 +1075,12 @@ export const StackedDriven: Story = {
 
     await step('the × on the second closes it, and the root is whole again', async () => {
       await userEvent.click(within(middle().aside!).getByRole('button', { name: 'Close' }))
-      await waitFor(() => expect(middle().aside).toBeNull())
+      await settled(() => expect(middle().aside).toBeNull())
       await expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'Edit owner' }))
-      await waitFor(() => expect(rect(root().aside).width).toBe(384))
+      await settled(() => expect(rect(root().aside).width).toBe(384))
       await expect(root().aside).not.toHaveAttribute('data-nested-panel-open')
       await expect(root().content).toHaveProperty('inert', false)
-      await waitFor(() => expect(getComputedStyle(root().content!).opacity).toBe('1'))
+      await settled(() => expect(getComputedStyle(root().content!).opacity).toBe('1'))
       await expect(rect(root().card).height).toBe(rect(root().aside).height)
     })
 
@@ -1097,13 +1089,13 @@ export const StackedDriven: Story = {
       await canvas.findByRole('complementary', { name: 'Edit owner' })
       await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
       await canvas.findByRole('complementary', { name: 'Confirm change' })
-      await waitFor(() => expect(rect(root().aside).width).toBe(384 + 24))
+      await settled(() => expect(rect(root().aside).width).toBe(384 + 24))
       await expect(getComputedStyle(middle().card!).cursor).toBe('pointer')
       await expect(getComputedStyle(front().card!).cursor).not.toBe('pointer')
 
       // One level: a click on the middle card's edge closes the front panel only.
       await userEvent.click(middle().card!)
-      await waitFor(() => expect(front().aside).toBeNull())
+      await settled(() => expect(front().aside).toBeNull())
       await expect(middle().aside).not.toBeNull()
       // Focus went where the click went — the middle panel's landmark.
       await expect(document.activeElement).toBe(middle().aside)
@@ -1112,17 +1104,17 @@ export const StackedDriven: Story = {
       await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
       await canvas.findByRole('complementary', { name: 'Confirm change' })
       await userEvent.click(within(front().aside!).getByRole('button', { name: 'Back' }))
-      await waitFor(() => expect(front().aside).toBeNull())
+      await settled(() => expect(front().aside).toBeNull())
       await expect(middle().aside).not.toBeNull()
 
       // Two levels: a click on the root card's edge closes everything in front of it.
       await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
       await canvas.findByRole('complementary', { name: 'Confirm change' })
       await userEvent.click(root().card!)
-      await waitFor(() => expect(front().aside).toBeNull())
-      await waitFor(() => expect(middle().aside).toBeNull())
+      await settled(() => expect(front().aside).toBeNull())
+      await settled(() => expect(middle().aside).toBeNull())
       await expect(document.activeElement).toBe(root().aside)
-      await waitFor(() => expect(rect(root().aside).width).toBe(384))
+      await settled(() => expect(rect(root().aside).width).toBe(384))
       await expect(getComputedStyle(root().card!).cursor).not.toBe('pointer')
     })
   },
@@ -1148,7 +1140,7 @@ export const StackedPhone: Story = {
 
     await expect(getComputedStyle(shell).flexDirection).toBe('column')
     // The chain reports up after it mounts, and the height eases to the count.
-    await waitFor(() => expect(rect(root.aside).height).toBe(320 + 24))
+    await settled(() => expect(rect(root.aside).height).toBe(320 + 24))
     await settled()
     const region = rect(root.aside)
     await expect(region.width).toBe(393 - 16)

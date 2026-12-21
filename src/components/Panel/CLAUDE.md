@@ -267,6 +267,9 @@ regions — and it names the handle ("Resize Details"), SideNav's reason.
   settling; the nested insets and the clip's padding ease on the same clock and can land a
   frame later, so a card read `768.03125` or `1192.015625` one run in a few. The stacked stories
   wait for `document.getAnimations()` to be empty (`settled()`) before reading geometry.
+  `settled` lives in `Drawer/story-motion.ts` and awaits each animation's `finished` rather
+  than giving it 1000ms of wall time, which a CI runner with stalled frames ran past; every
+  wait on a slide, a resize, a fade or an exit goes through it — Drawer's record has the case.
 - **A `Panel.Body` that scrolls with nothing focusable in it** trips axe's
   `scrollable-region-focusable`. The stories keep a control inside, as Dialog's `Scrollable` does.
 - **The animation clock in the Browser pane is slow, and stops when the pane is hidden.** A
