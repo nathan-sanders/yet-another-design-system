@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type ReactElement } from 'react'
 import { CartesianGrid, ReferenceLine, Scatter as RechartsScatter, ScatterChart, Tooltip, XAxis, YAxis } from 'recharts'
 
 import {
@@ -114,8 +114,13 @@ const ACTIVE_STROKE = 2
 const X_TICKS_WIDE = 5
 
 /** A point as it is handed to Recharts: the datum plus which series it came from. */
+/** Series after series on the keyboard walk; no series has a million points. */
+const SERIES_ORDER = 1_000_000
+
 interface PlotPoint extends ScatterPoint {
   seriesKey: string
+  /** Where the keyboard walk reaches it: series by series, in data order. */
+  order: number
 }
 
 /**
@@ -365,12 +370,23 @@ function ScatterPlot({
         content={<ScatterTooltip series={series} xLabel={xLabel} yLabel={yLabel} />}
       />
 
-      {series.map((s) => {
+      {series.map((s, seriesIndex) => {
         const marker = s.marker === false ? 'circle' : s.marker
-        const points: PlotPoint[] = (s as ResolvedChartSeries & ScatterSeries).points.map((p) => ({
-          ...p,
-          seriesKey: s.key,
-        }))
+        const points: PlotPoint[] = (s as ResolvedChartSeries & ScatterSeries).points.map(
+          (p, i) => ({
+            ...p,
+            seriesKey: s.key,
+            order: seriesIndex * SERIES_ORDER + i,
+          }),
+        )
+        // Tagged for the keyboard walk (`keyboard="marks"`), which goes by
+        // `order`: a hovered point is moved into another layer, so the DOM
+        // order changes under the walk.
+        const tagged = (props: { payload?: PlotPoint }, shape: ReactElement) => (
+          <g data-chart-mark={s.label} data-chart-mark-order={props.payload?.order ?? 0}>
+            {shape}
+          </g>
+        )
 
         return (
           <RechartsScatter
@@ -379,27 +395,33 @@ function ScatterPlot({
             data={points}
             fill={s.color}
             isAnimationActive={false}
-            shape={(props: { cx?: number; cy?: number }) =>
-              markerShape({
-                marker,
-                color: s.color,
-                surface,
-                size: POINT_SIZE,
-                strokeWidth: POINT_STROKE,
-                cx: props.cx ?? 0,
-                cy: props.cy ?? 0,
-              })
+            shape={(props: { cx?: number; cy?: number; payload?: PlotPoint }) =>
+              tagged(
+                props,
+                markerShape({
+                  marker,
+                  color: s.color,
+                  surface,
+                  size: POINT_SIZE,
+                  strokeWidth: POINT_STROKE,
+                  cx: props.cx ?? 0,
+                  cy: props.cy ?? 0,
+                }),
+              )
             }
-            activeShape={(props: { cx?: number; cy?: number }) =>
-              markerShape({
-                marker,
-                color: s.color,
-                surface,
-                size: ACTIVE_SIZE,
-                strokeWidth: ACTIVE_STROKE,
-                cx: props.cx ?? 0,
-                cy: props.cy ?? 0,
-              })
+            activeShape={(props: { cx?: number; cy?: number; payload?: PlotPoint }) =>
+              tagged(
+                props,
+                markerShape({
+                  marker,
+                  color: s.color,
+                  surface,
+                  size: ACTIVE_SIZE,
+                  strokeWidth: ACTIVE_STROKE,
+                  cx: props.cx ?? 0,
+                  cy: props.cy ?? 0,
+                }),
+              )
             }
           />
         )
@@ -472,6 +494,7 @@ export function Scatter({
       swatchLine={false}
       interactiveLegend={interactiveLegend}
       table={table}
+      keyboard="marks"
       header={legend === false ? undefined : <ChartLegend type={legend} />}
     >
       <ScatterPlot

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, waitFor, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { Scatter, type ScatterSeries } from './Scatter'
 import { scatterData } from '../Chart/sample-data'
@@ -256,4 +256,40 @@ export const WithoutLegend: Story = {
       <Scatter {...args} />
     </figure>
   ),
+}
+
+/**
+ * Every point, by keyboard. Tab to the plot and the first point's tooltip
+ * shows; the arrows walk every point of every series, one series after the
+ * next, Home and End go to either end, and it wraps.
+ *
+ * Recharts' own arrows stepped through the first series only and then went
+ * blank, so Social and Email could not be reached at all.
+ */
+export const Keyboard: Story = {
+  play: async ({ canvasElement, step }) => {
+    const surface = canvasElement.querySelector<SVGElement>('.recharts-surface')!
+    const tooltip = () => canvasElement.querySelector('.recharts-tooltip-wrapper')
+    const data = scatterData()
+    const total = data.reduce((sum, series) => sum + series.points.length, 0)
+
+    await step('every point of every series is on the walk', async () => {
+      await expect(canvasElement.querySelectorAll('[data-chart-mark]')).toHaveLength(total)
+    })
+
+    await step('focus shows the first point', async () => {
+      surface.focus()
+      await waitFor(() => expect(tooltip()).toHaveTextContent('Search'))
+    })
+
+    await step('the arrows cross from one series into the next', async () => {
+      const first = data[0]!.points.length
+      for (let i = 0; i < first; i++) await userEvent.keyboard('{ArrowRight}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent('Social'))
+      await userEvent.keyboard('{End}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent('Email'))
+      await userEvent.keyboard('{ArrowRight}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent('Search'))
+    })
+  },
 }

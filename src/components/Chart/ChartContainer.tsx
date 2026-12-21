@@ -170,7 +170,9 @@ export interface ChartContainerProps {
    * `Gauge`) and `'rows'` (`HorizontalBar`) are the two shapes where Recharts'
    * arrows do nothing at all, so the container walks the marks itself.
    * `'tiles'` (`TreeMap`) is a chart with no keyboard layer at all, so the
-   * container also makes the plot a tab stop. See `walkMarks` in `clicks.ts`.
+   * container also makes the plot a tab stop. `'marks'` (`Sankey`, `Scatter`)
+   * keeps Recharts' tab stop and walks the marks the chart tagged with
+   * `data-chart-mark`. See `walkMarks` in `clicks.ts`.
    */
   keyboard?: 'axis' | ChartWalk
   className?: string
@@ -267,9 +269,12 @@ export function ChartContainer({
 
   const onPlotFocus = useCallback(
     (event: FocusEvent<HTMLDivElement>) => {
-      if (event.target === event.currentTarget && keyboard === 'tiles') {
-        enterMarks(event.currentTarget, keyboard, walked)
-      }
+      const plot =
+        keyboard === 'tiles'
+          ? event.target === event.currentTarget
+          : keyboard === 'marks' && event.target instanceof SVGSVGElement
+      if (plot && keyboard !== 'axis')
+        enterMarks(event.currentTarget, event.target, keyboard, walked)
     },
     [keyboard],
   )
@@ -320,7 +325,7 @@ export function ChartContainer({
             tabIndex={keyboard === 'tiles' ? 0 : undefined}
             className={cn('h-full w-full', keyboard === 'tiles' && focusRing)}
             onKeyDownCapture={onRowActivate || keyboard !== 'axis' ? onPlotKeyDown : undefined}
-            onFocus={keyboard === 'tiles' ? onPlotFocus : undefined}
+            onFocus={keyboard === 'tiles' || keyboard === 'marks' ? onPlotFocus : undefined}
             onBlur={keyboard !== 'axis' ? onPlotBlur : undefined}
           >
             {responsive ? (

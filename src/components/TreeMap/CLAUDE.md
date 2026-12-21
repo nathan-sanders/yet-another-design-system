@@ -108,7 +108,7 @@ shape for its mark walk beside Donut's `'slices'` and HorizontalBar's `'rows'`:
   is per tile, on enter, like a pie's. Right and Down forward, Left and Up back, Home and End to the
   ends, and it wraps; blur takes the pointer back off.
 
-The walk finds tiles by `data-tree-map-tile` (the tile's name) on each leaf's `<g>`, so it goes in
+The walk finds tiles by `data-chart-mark` (the tile's name) on each leaf's `<g>`, so it goes in
 the order Recharts draws them: group by group, largest first. That is not a spatial order, and a
 treemap has none to offer: the arrows mean next and previous, as on a donut. The `Keyboard` story
 drives it and checks every tile is on the walk.
