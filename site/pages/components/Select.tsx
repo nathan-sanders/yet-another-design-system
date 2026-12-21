@@ -72,8 +72,9 @@ const standaloneCode = `<Select hug aria-label="Sort by" defaultValue="newest">
 
 /**
  * The rows as an array, not a component of their own: Select finds its rows'
- * labels by walking its children for `Select.Item`, and a wrapper would hide
- * them, leaving the trigger to show the raw value.
+ * labels by walking its children for `Select.Item`. A wrapper's rows register
+ * their labels only once the list has opened, and the hero starts with a value
+ * selected, so a wrapper would show the raw value until then.
  */
 const appleItems = APPLES.map(({ value, label }) => (
   <Select.Item key={value} value={value}>
