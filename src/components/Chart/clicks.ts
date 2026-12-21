@@ -100,10 +100,17 @@ export function indexOfRow(
  * keyboard exactly as they follow the mouse, and `ChartActiveRow` sees the mark
  * the way it sees a hovered one, so Enter opens it through the same path.
  *
+ * A third shape has no keyboard at all: **a treemap** (`'tiles'`). Recharts'
+ * `Treemap` takes no `accessibilityLayer`, so the plot is not even a tab stop.
+ * There the container makes itself one (`tabIndex`, the library's focus ring),
+ * shows the first tile when the keyboard focuses it (`enterMarks`), and walks
+ * the tiles exactly as it walks slices: a treemap's tooltip is per tile, on
+ * enter, like a pie's.
+ *
  * Right and Down go forward, Left and Up back, Home and End to either end, and
  * it wraps. Returns whether it took the key.
  */
-export type ChartWalk = 'slices' | 'rows'
+export type ChartWalk = 'slices' | 'rows' | 'tiles'
 
 const STEPS: Record<string, number | 'first' | 'last'> = {
   ArrowRight: 1,
@@ -115,14 +122,19 @@ const STEPS: Record<string, number | 'first' | 'last'> = {
 }
 
 /**
- * One element per mark, in order: the sectors, or the category axis's labels.
+ * One element per mark, in order: the sectors, the tiles TreeMap tags, or the
+ * category axis's labels.
  * The labels are one per row only because `categoryYAxisProps` sets
  * `interval: 0` — every row of a horizontal bar is labeled, which is that
  * chart's own rule.
  */
 function marksOf(root: Element, walk: ChartWalk) {
   return root.querySelectorAll<SVGElement>(
-    walk === 'slices' ? '.recharts-pie-sector' : '.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-label',
+    walk === 'slices'
+      ? '.recharts-pie-sector'
+      : walk === 'tiles'
+        ? '[data-tree-map-tile]'
+        : '.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-label',
   )
 }
 
@@ -140,15 +152,21 @@ export function walkMarks(
   event.preventDefault()
   event.stopPropagation()
 
-  // Recharts' own focus shows the first mark, so the first arrow moves on from there.
+  // Recharts' own focus shows the first mark (and `enterMarks` does for tiles),
+  // so the first arrow moves on from there.
   const from = current.current < 0 ? 0 : current.current
   const next =
-    step === 'first' ? 0 : step === 'last' ? marks.length - 1 : (from + step + marks.length) % marks.length
+    step === 'first'
+      ? 0
+      : step === 'last'
+        ? marks.length - 1
+        : (from + step + marks.length) % marks.length
   const target = marks[next]!
 
-  if (walk === 'slices') {
+  if (walk !== 'rows') {
     const previous = marks[current.current]
-    if (previous) previous.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: target }))
+    if (previous)
+      previous.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: target }))
     else target.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
   } else {
     const plot = root.querySelector('.recharts-cartesian-grid') ?? root
@@ -166,10 +184,24 @@ export function walkMarks(
   return true
 }
 
+/**
+ * Show the first mark when the keyboard focuses the plot, as Recharts' own
+ * focus does on the charts that have one. Keyboard focus only: a click that
+ * focuses the plot is already pointing at a mark of its own.
+ */
+export function enterMarks(root: HTMLElement, walk: ChartWalk, current: RefObject<number>) {
+  if (current.current >= 0 || !root.matches(':focus-visible')) return
+  const first = marksOf(root, walk)[0]
+  if (!first) return
+  first.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+  current.current = 0
+}
+
 /** Take the synthetic pointer back off the plot, when focus leaves it. */
 export function leaveMarks(root: HTMLElement, walk: ChartWalk, current: RefObject<number>) {
   if (current.current < 0) return
-  const from = walk === 'slices' ? marksOf(root, walk)[current.current] : root.querySelector('.recharts-surface')
+  const from =
+    walk === 'rows' ? root.querySelector('.recharts-surface') : marksOf(root, walk)[current.current]
   from?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: null }))
   current.current = -1
 }

@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
 import { cn } from '../../lib/cn'
+import { focusRing } from '../../lib/focus'
 import {
   ChartContainer,
   ChartLegend,
@@ -116,6 +117,39 @@ interface HoverState {
   y: number
 }
 
+/**
+ * Where a key moves focus in the grid, or `null` for a key the grid does not
+ * take. Arrows move one cell and stop at the edges, Home and End go to the ends
+ * of the row, and Ctrl (or ⌘) with Home or End to the grid's corners: the ARIA
+ * grid pattern's keys, which Calendar takes too. No wrapping, because in two
+ * dimensions a wrap lands somewhere nobody predicted.
+ */
+function heatMapKey(
+  event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey'>,
+  from: { row: number; column: number },
+  size: { rows: number; columns: number },
+): { row: number; column: number } | null {
+  const lastRow = size.rows - 1
+  const lastColumn = size.columns - 1
+  const corner = event.ctrlKey || event.metaKey
+  switch (event.key) {
+    case 'ArrowRight':
+      return { row: from.row, column: Math.min(from.column + 1, lastColumn) }
+    case 'ArrowLeft':
+      return { row: from.row, column: Math.max(from.column - 1, 0) }
+    case 'ArrowDown':
+      return { row: Math.min(from.row + 1, lastRow), column: from.column }
+    case 'ArrowUp':
+      return { row: Math.max(from.row - 1, 0), column: from.column }
+    case 'Home':
+      return corner ? { row: 0, column: 0 } : { row: from.row, column: 0 }
+    case 'End':
+      return corner ? { row: lastRow, column: lastColumn } : { row: from.row, column: lastColumn }
+    default:
+      return null
+  }
+}
+
 export function HeatMap({
   rows,
   columns,
@@ -132,6 +166,33 @@ export function HeatMap({
   className,
 }: HeatMapProps) {
   const [hover, setHover] = useState<HoverState | null>(null)
+  // The one cell in the tab order: the last one the keyboard was on, so Tab
+  // back into the grid lands where it left. Clamped, in case the data shrank.
+  const [current, setCurrent] = useState({ row: 0, column: 0 })
+  const focusRow = Math.min(current.row, rows.length - 1)
+  const focusColumn = Math.min(current.column, columns.length - 1)
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  // The tooltip sits over the middle of the cell's top edge, for a pointer and
+  // for focus alike.
+  const showAt = (cell: HTMLElement, row: number, column: number) => {
+    const box = cell.getBoundingClientRect()
+    const grid = cell.parentElement!.getBoundingClientRect()
+    setHover({ row, column, x: box.left - grid.left + box.width / 2, y: box.top - grid.top })
+  }
+
+  const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const next = heatMapKey(
+      event,
+      { row: focusRow, column: focusColumn },
+      { rows: rows.length, columns: columns.length },
+    )
+    if (!next) return
+    event.preventDefault()
+    gridRef.current
+      ?.querySelector<HTMLElement>(`[data-heat-map-cell="${next.row}-${next.column}"]`)
+      ?.focus()
+  }
 
   const colorFor = useMemo(
     () =>
@@ -247,6 +308,7 @@ export function HeatMap({
             baseline every other chart draws (`axisLine`).
           */}
           <div
+            ref={gridRef}
             className="border-surface-border-emphasized relative grid min-w-0 border-b pb-px"
             data-testid="heat-map-grid"
             style={{
@@ -254,6 +316,10 @@ export function HeatMap({
               gap: CELL_GAP,
             }}
             onMouseLeave={() => setHover(null)}
+            onKeyDown={onGridKeyDown}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setHover(null)
+            }}
           >
             {rows.map((_row, r) =>
               columns.map((_column, c) => {
@@ -263,17 +329,17 @@ export function HeatMap({
                 return (
                   <div
                     key={`${r}-${c}`}
-                    className={cn(CELL_RADIUS, 'min-w-0')}
+                    data-heat-map-cell={`${r}-${c}`}
+                    // A roving tab stop: one cell is in the tab order, the
+                    // arrows move focus between them. The ring is the library's
+                    // own, raised so the cells beside it do not paint over it.
+                    tabIndex={r === focusRow && c === focusColumn ? 0 : -1}
+                    className={cn(CELL_RADIUS, 'min-w-0', focusRing, 'focus-visible:z-10')}
                     style={{ height: cellHeight, background: color ?? 'transparent' }}
-                    onMouseEnter={(event) => {
-                      const cell = event.currentTarget.getBoundingClientRect()
-                      const grid = event.currentTarget.parentElement!.getBoundingClientRect()
-                      setHover({
-                        row: r,
-                        column: c,
-                        x: cell.left - grid.left + cell.width / 2,
-                        y: cell.top - grid.top,
-                      })
+                    onMouseEnter={(event) => showAt(event.currentTarget, r, c)}
+                    onFocus={(event) => {
+                      setCurrent({ row: r, column: c })
+                      showAt(event.currentTarget, r, c)
                     }}
                   />
                 )

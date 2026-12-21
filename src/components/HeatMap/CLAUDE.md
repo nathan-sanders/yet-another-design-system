@@ -117,6 +117,29 @@ cells, and 168 mounted popups is a real cost for something only ever visible onc
 It passes `swatch="colorSwatch"`: a cell is an area, so a rule-and-marker key would draw a line that
 is not there. That prop was added to `ChartTooltip` for this, mirroring `ChartContainer`'s.
 
+## Every value by keyboard (2026-12-21)
+
+The cells were not focusable and the tooltip was pointer-only, so a sighted keyboard user could not
+read a value at all; the hidden table serves only a screen reader (site FINDINGS 30).
+
+Now the grid is **one tab stop with a roving tabindex**, as Calendar's is: Tab lands on one cell,
+the arrows move a cell at a time and stop at the edges, Home and End go to the ends of the row, and
+Ctrl (or ⌘) with Home or End to the grid's corners. Tab back in returns to the cell you left. Those
+are the ARIA grid pattern's keys, and nothing wraps, because a wrap in two dimensions lands
+somewhere nobody predicted.
+
+**Real focus on the cell, not a marker drawn on a focused grid.** That keeps the library's one rule:
+one ring, on the thing that has focus. It is `focusRing` itself, with `focus-visible:z-10` so the
+cells after it in the DOM do not paint over the ring's 4px. The tooltip is the pointer's, positioned
+by the same `showAt`, and goes when focus leaves the grid. **An empty cell takes focus too**: its
+ring around nothing says "no data" the way the gap does to a pointer, and it shows no tooltip, as a
+pointer gets none.
+
+The cells sit inside `ChartContainer`'s `role="img"`, as Recharts' focusable `<svg>` does on every
+other chart, so the keyboard path is for sighted users and the hidden table stays the screen
+reader's. axe does not treat `img` as a control, so this is not a nested-interactive violation. The
+`Keyboard` story drives every key.
+
 ## Dark mode inverts the ramp, on purpose
 
 `--data-viz-mono-a01` is the _lightest_ purple in light mode and the _darkest_ in dark. So in both

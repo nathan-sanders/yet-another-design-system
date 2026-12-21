@@ -1213,7 +1213,8 @@
       ],
       "registryDependencies": [
         "@yads/chart",
-        "@yads/lib-cn"
+        "@yads/lib-cn",
+        "@yads/lib-focus"
       ]
     },
     {

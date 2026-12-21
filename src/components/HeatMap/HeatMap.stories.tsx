@@ -202,3 +202,60 @@ export const EveryFourthHour: Story = {
     })
   },
 }
+
+/**
+ * Every value, by keyboard. Tab lands on one cell; the arrows move a cell at a
+ * time, Home and End go to the ends of the row, and Ctrl+Home and Ctrl+End to
+ * the corners of the grid. The focused cell wears the library's focus ring and
+ * shows the same tooltip a pointer does.
+ *
+ * One tab stop for the whole grid, not 168: the grid is one control to Tab
+ * past, as a calendar is. An empty cell takes focus too, and its ring around
+ * nothing says "no data here" the way the gap does for a pointer.
+ */
+export const Keyboard: Story = {
+  play: async ({ canvasElement, step }) => {
+    const grid = canvasElement.querySelector<HTMLElement>('[data-testid="heat-map-grid"]')!
+    const cells = [...grid.querySelectorAll<HTMLElement>('[data-heat-map-cell]')]
+    const at = (row: number, column: number) => cells[row * 24 + column]!
+
+    await step('the grid is one tab stop, on its first cell', async () => {
+      await expect(cells.filter((cell) => cell.tabIndex === 0)).toHaveLength(1)
+      await userEvent.tab()
+      await expect(document.activeElement).toBe(at(0, 0))
+    })
+
+    await step('the arrows move focus, and the tooltip follows', async () => {
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      for (let i = 0; i < 10; i++) await userEvent.keyboard('{ArrowRight}')
+      await expect(document.activeElement).toBe(at(2, 10))
+      await waitFor(() => expect(grid).toHaveTextContent('Tue · 10'))
+      await expect(getComputedStyle(at(2, 10)).boxShadow).not.toBe('none')
+    })
+
+    await step('Home and End go to the ends of the row', async () => {
+      await userEvent.keyboard('{End}')
+      await expect(document.activeElement).toBe(at(2, 23))
+      await userEvent.keyboard('{Home}')
+      await expect(document.activeElement).toBe(at(2, 0))
+    })
+
+    await step('Ctrl+End and Ctrl+Home go to the corners, and the edges stop', async () => {
+      await userEvent.keyboard('{Control>}{End}{/Control}')
+      await expect(document.activeElement).toBe(at(6, 23))
+      await userEvent.keyboard('{ArrowDown}{ArrowRight}')
+      await expect(document.activeElement).toBe(at(6, 23))
+      await userEvent.keyboard('{Control>}{Home}{/Control}')
+      await expect(document.activeElement).toBe(at(0, 0))
+    })
+
+    await step('Tab leaves the grid, and comes back to the cell it left', async () => {
+      await userEvent.keyboard('{ArrowRight}')
+      await userEvent.tab()
+      await expect(grid.contains(document.activeElement)).toBe(false)
+      await waitFor(() => expect(grid).not.toHaveTextContent('Sessions'))
+      await userEvent.tab({ shift: true })
+      await expect(document.activeElement).toBe(at(0, 1))
+    })
+  },
+}

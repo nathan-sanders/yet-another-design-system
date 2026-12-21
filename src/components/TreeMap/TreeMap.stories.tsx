@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { TreeMap } from './TreeMap'
 import { treeMapData } from '../Chart/sample-data'
@@ -127,5 +128,47 @@ export const LongTail: Story = {
       },
     ],
     label: 'Sessions by channel, with a long tail',
+  },
+}
+
+/**
+ * Every tile, by keyboard. Tab to the chart and the first tile's tooltip shows;
+ * the arrows walk the tiles in the order they are drawn, group by group, Home
+ * and End go to either end, and it wraps — the same keys a donut's slices take.
+ * The chart wears the library's focus ring while it has focus.
+ */
+export const Keyboard: Story = {
+  play: async ({ canvasElement, step }) => {
+    const plot = canvasElement.querySelector<HTMLElement>('[role="img"]')!
+    const tooltip = () => canvasElement.querySelector('.recharts-tooltip-wrapper')
+    const tiles = [...canvasElement.querySelectorAll<SVGElement>('[data-tree-map-tile]')]
+    const names = tiles.map((tile) => tile.dataset.treeMapTile)
+
+    await step('the chart is a tab stop, and focus shows the first tile', async () => {
+      await userEvent.tab()
+      await expect(document.activeElement).toBe(plot)
+      await expect(getComputedStyle(plot).boxShadow).not.toBe('none')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[0]!))
+    })
+
+    await step('the arrows walk the tiles, and wrap', async () => {
+      await userEvent.keyboard('{ArrowRight}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[1]!))
+      await userEvent.keyboard('{End}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names.at(-1)!))
+      await userEvent.keyboard('{ArrowRight}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names[0]!))
+      await userEvent.keyboard('{ArrowLeft}')
+      await waitFor(() => expect(tooltip()).toHaveTextContent(names.at(-1)!))
+    })
+
+    await step('every tile is on the walk', async () => {
+      await expect(names).toHaveLength(treeMapData().flatMap((group) => group.tiles).length)
+    })
+
+    await step('the tooltip goes when focus leaves', async () => {
+      await userEvent.tab()
+      await waitFor(() => expect(tooltip()?.textContent ?? '').toBe(''))
+    })
   },
 }

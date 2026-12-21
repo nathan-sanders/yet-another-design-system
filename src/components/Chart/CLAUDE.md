@@ -415,6 +415,12 @@ charts whether or not they take a click — before it, a donut's arrows silently
 End go to the ends, and it wraps. `'rows'` finds the rows by their y-axis labels, which are one per
 row only because `categoryYAxisProps` sets `interval: 0`.
 
+**A third shape has no keyboard at all: a treemap (`keyboard="tiles"`, 2026-12-21).** Recharts'
+`Treemap` has no `accessibilityLayer`, so the container makes its own `role="img"` plot the tab
+stop (with `focusRing`, which closes "Left open" below for this one chart), shows the first tile on
+keyboard focus (`enterMarks`), and walks the tiles as it walks slices. HeatMap, which draws no
+Recharts at all, does its own roving tabindex instead; see its record.
+
 **Testing it.** `userEvent.click` on a Recharts group dispatches on the `<g>`, and Recharts' handler
 is often on the shape inside it (`.recharts-active-dot`'s circle). Hover and wait for the tooltip
 before clicking a line or an area: the chart's `onClick` reads the hovered index, and a press with
