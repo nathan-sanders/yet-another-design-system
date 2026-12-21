@@ -147,10 +147,11 @@ page and the drawer are *usually* used together, it is a `Panel`.
 - **Wait for motion with `settled`, not a bare `waitFor`.** A transition runs on the renderer's
   frames, and `waitFor`'s 1000ms is wall time; on a starved CI runner the frames stalled and
   `Playground` read `right` as 1201.84 — the 410ms slide at about 300ms, never a fractional end
-  position (2026-12-21, PR #478's run). `settled(() => expect(…))` in `story-motion.ts` awaits
-  every finite animation's `finished` before each attempt, so any wait on geometry, a fade or an
-  unmount after an exit goes through it. Panel's stories import it too. Focus waits stay on
-  `waitFor`: focus moves on open, not at the end of the slide.
+  position (2026-12-21, PR #478's run). `settled(() => expect(…))` in
+  `src/components/story-motion.ts` awaits every finite animation's `finished` before each
+  attempt, so any wait on geometry, a fade or an unmount after an exit goes through it — the
+  library record's traps have the rule. Focus waits stay on `waitFor`: focus moves on open, not
+  at the end of the slide.
 - **Wait for a level to settle before opening the next from it.** Clicking on while the popup
   is still sliding in is the focus-scroll trap above, in test form.
 

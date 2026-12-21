@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { expect, userEvent, within } from 'storybook/test'
 import {
   Bell,
   Calendar,
@@ -29,6 +29,7 @@ import { LineSeries } from '../LineSeries'
 import { MetricCard, MetricGrid } from '../Metric'
 import { MobileNav, NavItem, ResponsiveNav, SideNav, TopNav } from '../Nav'
 import { Logo } from '../Nav/story-logo'
+import { settled } from '../story-motion'
 import { Radar } from '../Radar'
 import { ThemeControl, type Theme } from '../ThemeControl'
 import { TopBar } from '../TopBar'
@@ -174,7 +175,9 @@ function PageTitle() {
       }
     >
       <div className="flex flex-col">
-        <Heading level={1} size="xl" weight="bold">Dashboard</Heading>
+        <Heading level={1} size="xl" weight="bold">
+          Dashboard
+        </Heading>
         <Text color="subtle">Subtitle goes here</Text>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -249,7 +252,9 @@ function Dashboard() {
             interactiveLegend
             center={
               <>
-                <Text render={<span />} size="sm" color="subtle">Total</Text>
+                <Text render={<span />} size="sm" color="subtle">
+                  Total
+                </Text>
                 <Text render={<span />} size="2xl" weight="semibold" color="emphasized">
                   {formatFullNumber(TOTAL)}
                 </Text>
@@ -618,7 +623,7 @@ export const ResizableRailKeyboard: Story = {
     const handle = canvas.getByRole('separator', { name: 'Resize Main' })
     const navWidth = () => nav.getBoundingClientRect().width
 
-    await step('the handle is the gap: 8 wide, from the rail\'s edge to the page\'s', async () => {
+    await step("the handle is the gap: 8 wide, from the rail's edge to the page's", async () => {
       await expect(handle).toHaveAttribute('aria-valuenow', '224')
       await expect(handle).toHaveAttribute('aria-valuemin', '192')
       await expect(handle).toHaveAttribute('aria-valuemax', '400')
@@ -635,15 +640,15 @@ export const ResizableRailKeyboard: Story = {
       await userEvent.keyboard('{ArrowRight}')
       await expect(handle).toHaveAttribute('aria-valuenow', '232')
       // The rail eases there over `duration-medium`.
-      await waitFor(() => expect(navWidth()).toBe(232))
+      await settled(() => expect(navWidth()).toBe(232))
       await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}')
       await expect(handle).toHaveAttribute('aria-valuenow', '272')
       await userEvent.keyboard('{End}')
       await expect(handle).toHaveAttribute('aria-valuenow', '400')
-      await waitFor(() => expect(navWidth()).toBe(400))
+      await settled(() => expect(navWidth()).toBe(400))
       await userEvent.keyboard('{Home}')
       await expect(handle).toHaveAttribute('aria-valuenow', '192')
-      await waitFor(() => expect(navWidth()).toBe(192))
+      await settled(() => expect(navWidth()).toBe(192))
       // The page moved with it: the handle is still exactly the gap.
       const rect = handle.getBoundingClientRect()
       await expect(rect.left).toBe(nav.getBoundingClientRect().right)
@@ -652,7 +657,7 @@ export const ResizableRailKeyboard: Story = {
 
     await step('collapsed, the handle says so and shrinking does nothing', async () => {
       await userEvent.click(canvas.getByRole('button', { name: 'Collapse' }))
-      await waitFor(() => expect(navWidth()).toBe(56))
+      await settled(() => expect(navWidth()).toBe(56))
       await expect(handle).toHaveAttribute('aria-valuenow', '56')
       await expect(handle).toHaveAttribute('aria-valuemin', '56')
       await expect(handle).toHaveAttribute('aria-valuetext', 'Collapsed')
@@ -670,7 +675,7 @@ export const ResizableRailKeyboard: Story = {
         'aria-expanded',
         'true',
       )
-      await waitFor(() => expect(navWidth()).toBe(192))
+      await settled(() => expect(navWidth()).toBe(192))
     })
   },
 }
@@ -779,17 +784,17 @@ export const Responsive: Story = {
       await expect(doc.scrollHeight).toBe(doc.clientHeight)
     })
 
-    await step('the pill opens the sheet, on the rail\'s tree', async () => {
+    await step("the pill opens the sheet, on the rail's tree", async () => {
       await userEvent.click(canvas.getByRole('button', { name: /Dashboard/ }))
       const sheet = await within(document.body).findByRole('dialog', { name: 'Main' })
       // It slides in over `duration-medium`, a Drawer's bottom sheet; the
       // numbers are at the end of it. Portalled to <body>, so the viewport.
-      await waitFor(() => expect(sheet.getBoundingClientRect().bottom).toBe(window.innerHeight))
+      await settled(() => expect(sheet.getBoundingClientRect().bottom).toBe(window.innerHeight))
       await expect(sheet).toHaveAttribute('data-swipe-direction', 'down')
       await expect(within(sheet).getByRole('link', { name: /Inbox/ })).toBeVisible()
       await expect(within(sheet).getByRole('link', { name: /Hi, Nathan!/ })).toBeVisible()
       await userEvent.keyboard('{Escape}')
-      await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
+      await settled(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
     })
   },
 }
@@ -804,7 +809,9 @@ export const ResponsiveFloating: Story = {
     const { root, mobile, shell } = measureBars(canvasElement)
     await expect(getComputedStyle(mobile).backgroundColor).not.toBe(shell.backgroundColor)
     await expect(getComputedStyle(mobile).boxShadow).not.toBe('none')
-    await expect(mobile.getBoundingClientRect().bottom).toBe(root.getBoundingClientRect().bottom - 8)
+    await expect(mobile.getBoundingClientRect().bottom).toBe(
+      root.getBoundingClientRect().bottom - 8,
+    )
   },
 }
 

@@ -8,6 +8,7 @@ import { Field } from '../Field'
 import { Text } from '../Text'
 import { DateInput } from './DateInput'
 import { formatDateInput } from './month'
+import { settled } from '../story-motion'
 
 /**
  * A fixed date, so the grid that opens is always October 2026 and the plays
@@ -140,10 +141,7 @@ export const PickADay: Story = {
     await expect(input).toHaveAttribute('aria-controls', panel.id)
     // Settle the enter transition (it scales from 95%), then measure: the
     // file's Single card, left-aligned under the field's box, 4px below it.
-    // A transition not started yet has no animation to finish, so wait for the
-    // card to reach full size rather than trusting `finish()` alone.
-    await Promise.all(panel.getAnimations({ subtree: true }).map((a) => a.finish()))
-    await waitFor(() => expect(panel.firstElementChild!.getBoundingClientRect().width).toBe(312))
+    await settled(() => expect(panel.firstElementChild!.getBoundingClientRect().width).toBe(312))
     const box = input.parentElement!.getBoundingClientRect()
     const card = panel.firstElementChild!.getBoundingClientRect()
     await expect([card.width, card.height]).toEqual([312, 344])
@@ -157,7 +155,7 @@ export const PickADay: Story = {
     await expect(page.getByRole('dialog', { name: 'Choose date' })).toBeInTheDocument()
 
     await userEvent.click(within(panel).getByRole('button', { name: /October 23, 2026/ }))
-    await waitFor(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
+    await settled(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
     await expect(input).toHaveValue('10/23/2026')
     await expect(canvas.getByTestId('value')).toHaveTextContent('10/23/2026')
     await expect(input).toHaveFocus()
@@ -187,7 +185,7 @@ export const Typing: Story = {
     await userEvent.clear(input)
     await userEvent.type(input, '11/2/2026{Enter}')
     await waitFor(() => expect(canvas.getByTestId('value')).toHaveTextContent('11/2/2026'))
-    await waitFor(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
+    await settled(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
 
     await userEvent.clear(input)
     await userEvent.type(input, 'next tuesday')
@@ -225,7 +223,7 @@ export const Keyboard: Story = {
 
     // Move a day and take it with Enter.
     await userEvent.keyboard('{ArrowRight}{Enter}')
-    await waitFor(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
+    await settled(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
     await expect(input).toHaveValue('10/20/2026')
     await expect(input).toHaveFocus()
     await expect(args.onValueChange).toHaveBeenLastCalledWith(new Date(2026, 9, 20))
@@ -235,7 +233,7 @@ export const Keyboard: Story = {
     await waitFor(() => page.getByRole('dialog', { name: 'Choose date' }))
     await userEvent.keyboard('{ArrowDown}')
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
+    await settled(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
     await expect(input).toHaveFocus()
   },
 }
@@ -274,8 +272,13 @@ export const StartAndEnd: Story = {
     await userEvent.click(end)
     const panel = await waitFor(() => page.getByRole('dialog', { name: 'Choose date' }))
     // Opens on the start's month, with the days before it unavailable.
-    await expect(within(panel).getByRole('button', { name: /October 18, 2026/ })).toHaveAttribute('aria-disabled', 'true')
-    await expect(within(panel).getByRole('button', { name: /October 19, 2026/ })).not.toHaveAttribute('aria-disabled')
+    await expect(within(panel).getByRole('button', { name: /October 18, 2026/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await expect(
+      within(panel).getByRole('button', { name: /October 19, 2026/ }),
+    ).not.toHaveAttribute('aria-disabled')
 
     await userEvent.type(end, '10/1/2026{Enter}')
     await waitFor(() => expect(end).toHaveValue(''))
@@ -312,11 +315,11 @@ export const InDialog: Story = {
     await waitFor(() => page.getByRole('dialog', { name: 'Choose date' }))
 
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
+    await settled(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
     await expect(page.getByRole('dialog', { name: 'New note' })).toBeInTheDocument()
 
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(page.queryByRole('dialog', { name: 'New note' })).toBeNull())
+    await settled(() => expect(page.queryByRole('dialog', { name: 'New note' })).toBeNull())
   },
 }
 
