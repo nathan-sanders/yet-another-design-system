@@ -53,6 +53,15 @@ a real number.
 **Every slot's character stays `Content/Primary`, including Invalid** — only the border goes red.
 Checked by reading the bound token off all eighteen variants rather than off a screenshot, where the
 digit beside a red border reads as red and is not.
+**Invalid arrives two ways, and the slot answers both (2026-12-21).** Inside a Field, Base UI puts
+`data-invalid` and `aria-invalid` on each slot; standing alone, the `invalid` prop sets
+`aria-invalid`. The slot used to style only `data-invalid`, so `<OTPInput invalid>` on its own never
+turned red (the AllVariants story's Invalid column passed it anyway). And it wrote
+`aria-invalid={invalid || undefined}` on every slot, which Base UI's merge copies as an explicit
+`undefined`, erasing the Field's: an invalid Field drew red boxes that a screen reader never called
+invalid. Now the border keys on `aria-invalid` too, and the key is spread only when `invalid` is set.
+The `InvalidState` story pins both. Input does not share the trap: Form's stories check its
+`aria-invalid` inside an invalid Field. Found writing the doc site's OTPInput page (site FINDINGS 29).
 Left out: a `groups` prop, a `separator` prop, and any per-slot API. `mask`, `validationType`,
 `autoSubmit`, `normalizeValue`, `onValueInvalid` and the rest arrive through the `Omit<…Root>`
 extend.
