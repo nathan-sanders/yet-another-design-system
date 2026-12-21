@@ -142,11 +142,10 @@ the records and comments that have drifted from the code. All open.
     `Separator` ship unstyled, and no story shows a split code.
 30. **Charts without a keyboard route to a value.** HeatMap's cells took no focus and TreeMap had
     no keyboard layer; both tooltips were mouse-only. _Fixed 2026-12-21_: HeatMap's grid is a
-    roving tab stop, and TreeMap walks its tiles (`keyboard="tiles"`). Still open: Sankey has the
-    opposite fault: Recharts turns its own keyboard layer on (`tabIndex=0`, `role="application"`) inside the `role="img"`
-    wrapper, a tab stop that likely does nothing (read from source, not run). Scatter has
-    `accessibilityLayer` on, but nothing says what its arrows do. A focused chart plot shows the
-    browser's outline, not `focusRing` (Chart's record, "Left open").
+    roving tab stop, and TreeMap walks its tiles (`keyboard="tiles"`). Sankey's tab stop showed one
+    flow and its arrows did nothing; Scatter's arrows walked only the first series. _Fixed
+    2026-12-21_: both walk every mark (`keyboard="marks"`). Still open: a focused Recharts plot
+    shows the browser's outline, not `focusRing` (Chart's record, "Left open").
 31. **TrendBadge announces no direction.** The arrow is `aria-hidden` and the default format is
     `${Math.abs(trend)}%`, so +8 and −8 both read "8%". The Metric page recommends `formatTrend`.
 32. **Calendar doesn't mark today for a screen reader**: no `aria-current="date"` on the day cell.

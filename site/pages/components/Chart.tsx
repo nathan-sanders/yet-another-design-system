@@ -500,9 +500,9 @@ function Accessibility() {
               [
                 'Arrows, Home and End',
                 <>
-                  With <Code>keyboard="slices"</Code>, <Code>"rows"</Code> or <Code>"tiles"</Code>,
-                  move to the next or previous mark, or the first or last, and wrap. The tooltip
-                  follows.
+                  With <Code>keyboard="slices"</Code>, <Code>"rows"</Code>, <Code>"tiles"</Code> or{' '}
+                  <Code>"marks"</Code>, move to the next or previous mark, or the first or last, and
+                  wrap. The tooltip follows.
                 </>,
               ],
               [
