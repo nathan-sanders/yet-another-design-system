@@ -94,9 +94,9 @@ export function OTPInputPlayground() {
       type: 'boolean',
       description: (
         <>
-          Sets <Code>aria-invalid</Code> on every box, for a row standing on its own. The red border
-          comes from a Field’s <Code>invalid</Code> or <Code>error</Code>, so set it there inside a
-          Field.
+          Turns every box’s border red and sets <Code>aria-invalid</Code> on it, for a row standing
+          on its own. Inside a Field, set the Field’s <Code>invalid</Code> or <Code>error</Code>{' '}
+          instead.
         </>
       ),
       control: <ToggleControl label="invalid" checked={values.invalid} onChange={set('invalid')} />,

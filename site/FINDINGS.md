@@ -116,10 +116,14 @@ the records and comments that have drifted from the code. All open.
 
 ### Accessibility
 
-26. **Slider's track fails 1.4.11.** The unfilled track and ticks are `surface-border` on
-    `surface-canvas`: 1.1:1 light, 1.9:1 dark, against 3:1. The page's live table marks it.
-    `thumbLabels` also replaces a labeled slider's handle name outright (Base UI's thumb
-    `aria-label` beats `aria-labelledby`), so a handle reads "Minimum", not "Volume, Minimum".
+26. **Slider's track is under 3:1 against the page.** The unfilled track and ticks are
+    `surface-border` on `surface-canvas`: 1.1:1 light, 1.9:1 dark. _Decided 2026-12-21, not a
+    failure:_ a track dark enough for 3:1 (`Input/Border`) is the tone of most primary fills, and
+    `primary-contrast.test.ts` failed 27 of 36 themes on the fill-against-track edge. The handle and
+    fill clear 3:1 on canvas, card and track in every theme, which is what 1.4.11 holds here. The
+    page now measures those and explains the track; the reason is in Slider's record. Still open:
+    `thumbLabels` replaces a labeled slider's handle name outright (Base UI's thumb `aria-label`
+    beats `aria-labelledby`), so a handle reads "Minimum", not "Volume, Minimum".
 27. **Stepper's upcoming number fails 1.4.3 in dark**: `content-subtle` on `surface-border`,
     3.9:1 (6.0:1 light). Also, `status` draws nothing when `indicator="none"`; the record is silent.
 28. **SegmentedControl's selected segment** (`surface-background-primary` on
@@ -130,8 +134,10 @@ the records and comments that have drifted from the code. All open.
     which only a Field supplies, so `<OTPInput invalid>` alone never turns red (the AllVariants
     story's Invalid column does exactly that). And every slot gets
     `aria-invalid={invalid || undefined}`, which Base UI's merge copies, erasing Field's own: inside
-    an invalid Field the slots look red but aren't announced invalid. `Root` / `Slot` / `Separator`
-    ship unstyled, and no story shows a split code.
+    an invalid Field the slots look red but aren't announced invalid. _Fixed in the library in
+    #470:_ the slots style on `aria-invalid` too, and the key is spread only when set; the page's
+    playground note now says `invalid` turns the boxes red. Still open: `Root` / `Slot` /
+    `Separator` ship unstyled, and no story shows a split code.
 30. **Charts without a keyboard route to a value.** HeatMap's cells take no focus and TreeMap has
     no keyboard layer; both tooltips are mouse-only, so a sighted keyboard user can't read a
     value (the hidden table helps screen readers only). Sankey has the opposite fault: Recharts
