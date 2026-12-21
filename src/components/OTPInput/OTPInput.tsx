@@ -33,8 +33,13 @@ const slot = tv({
     // *this* box rather than the whole value, which is what lets a filled slot
     // read stronger with no per-slot props.
     'data-filled:border-input-border-hover',
+    // Invalid arrives two ways: `data-invalid` from a Field around it, and
+    // `aria-invalid` from this component's own `invalid` prop standing alone.
+    // Styling off the first only left a standalone invalid row gray.
     'data-invalid:border-feedback-danger-highlight',
     'data-invalid:hover:border-feedback-danger-highlight',
+    'aria-invalid:border-feedback-danger-highlight',
+    'aria-invalid:hover:border-feedback-danger-highlight',
     'disabled:pointer-events-none disabled:opacity-40',
     'transition-colors duration-fast-min ease-standard',
   ],
@@ -54,11 +59,10 @@ const row = tv({
   base: 'flex w-fit items-center gap-2 font-sans',
 })
 
-export interface OTPInputProps
-  extends Omit<
-    ComponentPropsWithRef<typeof OTPFieldPrimitive.Root>,
-    'className' | 'render' | 'children'
-  > {
+export interface OTPInputProps extends Omit<
+  ComponentPropsWithRef<typeof OTPFieldPrimitive.Root>,
+  'className' | 'render' | 'children'
+> {
   /** How many characters. Base UI's `length`, and required there too. */
   length: number
   /** Slot size. Input's scale: 24 / 32 / 40px square. */
@@ -160,15 +164,17 @@ export function OTPInput({
       {Array.from({ length }, (_, index) => (
         <OTPFieldPrimitive.Input
           key={index}
-          aria-invalid={invalid || undefined}
+          // Only when set: Base UI copies a key whose value is `undefined`, so
+          // `aria-invalid={invalid || undefined}` wiped the `aria-invalid` an
+          // invalid Field puts on each slot. The boxes went red and a screen
+          // reader never heard it. The same trap as `naming` above.
+          {...(invalid ? { 'aria-invalid': true } : {})}
           // Slot one takes the field's name — from a `Field` around it, or from
           // `aria-label` here. The rest name their position, or a screen reader
           // reads six identically-named boxes. Base UI's own demo spells the
           // same split as `aria-label={index === 0 ? undefined : …}`, which is
           // the `undefined`-clobbers-ARIA bug written out; spread instead.
-          {...(index === 0
-            ? naming
-            : { 'aria-label': `Character ${index + 1} of ${length}` })}
+          {...(index === 0 ? naming : { 'aria-label': `Character ${index + 1} of ${length}` })}
           className={slot({ size })}
         />
       ))}

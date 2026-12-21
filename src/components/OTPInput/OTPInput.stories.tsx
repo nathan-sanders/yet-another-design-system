@@ -118,7 +118,9 @@ export const AllVariants: Story = {
 
       {sizes.map((size) => (
         <div key={size} className="contents">
-          <Text render={<span />} size="sm" color="subtle" className="pt-13 capitalize">{size}</Text>
+          <Text render={<span />} size="sm" color="subtle" className="pt-13 capitalize">
+            {size}
+          </Text>
           {states.map((state) => (
             <Field key={state.name} label="Label" description="Sub label">
               <OTPInput {...args} size={size} defaultValue="417" {...state.props} />
@@ -229,5 +231,43 @@ export const Behavior: Story = {
     await userEvent.paste('417293')
     await expect(slots[5]).toHaveValue('3')
     await expect(args.onValueComplete).toHaveBeenCalledWith('417293', expect.anything())
+  },
+}
+
+/**
+ * Invalid reaches every slot two ways, and both are pinned here. Standing
+ * alone, `invalid` has to turn the borders red as well as set `aria-invalid`.
+ * Inside a Field, Base UI sets `aria-invalid` on each slot itself, and the
+ * component must not write the key over it with `undefined`, or the boxes look
+ * red but a screen reader never hears that the code is wrong.
+ */
+export const InvalidState: Story = {
+  parameters: { controls: { disable: true } },
+  render: (args) => (
+    <div className="flex flex-col items-start gap-6">
+      <OTPInput {...args} invalid aria-label="Standalone code" />
+      <Field label="Code in a field" error="That code has expired">
+        <OTPInput {...args} />
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const slots = canvas.getAllByRole('textbox')
+    await expect(slots).toHaveLength(12)
+
+    const standalone = slots.slice(0, 6)
+    const inField = slots.slice(6)
+    // Read the danger border off a slot that is known to be red: the Field's,
+    // whose `data-invalid` has always worked.
+    const danger = getComputedStyle(inField[1]).borderTopColor
+
+    for (const slot of standalone) {
+      await expect(slot).toHaveAttribute('aria-invalid', 'true')
+      await expect(getComputedStyle(slot).borderTopColor).toBe(danger)
+    }
+    for (const slot of inField) {
+      await expect(slot).toHaveAttribute('aria-invalid', 'true')
+    }
   },
 }
