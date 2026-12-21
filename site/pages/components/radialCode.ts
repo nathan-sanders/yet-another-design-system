@@ -1,4 +1,4 @@
-import { jsxElement, stringAttribute } from '../../docs/jsxCode'
+import { jsxElement, stringAttribute, typedNumber } from '../../docs/jsxCode'
 
 /**
  * The Radial playground's state and the code it writes, as plain data so
@@ -56,12 +56,6 @@ export const RADIAL_DEFAULTS: RadialValues = {
   legend: 'horizontal',
   interactiveLegend: false,
   valueLabel: '',
-}
-
-/** A typed number, or nothing when the field is empty or not a number. */
-export const typedNumber = (value: string) => {
-  const number = Number(value)
-  return value.trim() !== '' && Number.isFinite(number) ? number : undefined
 }
 
 /** The hole's figure, as the Center figure example writes it. */

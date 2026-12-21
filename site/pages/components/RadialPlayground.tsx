@@ -12,14 +12,8 @@ import {
   union,
   type PropRow,
 } from '../../docs/Playground'
-import {
-  DATASETS,
-  LEGENDS,
-  RADIAL_DEFAULTS,
-  radialCode,
-  typedNumber,
-  type RadialValues,
-} from './radialCode'
+import { DATASETS, LEGENDS, RADIAL_DEFAULTS, radialCode, type RadialValues } from './radialCode'
+import { typedNumber } from '../../docs/jsxCode'
 
 /** The hole's figure the examples use, as `CENTER_CODE` writes it. */
 export function AverageFigure() {

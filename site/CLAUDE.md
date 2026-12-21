@@ -20,8 +20,9 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 
 - `paths.ts` — every page in nav order: path, title, nav group, and a Storybook story id for a page
   that is designed but not written yet. Plain data, because `vite.config.ts` imports it too.
-- `main.tsx` — the router. `written` maps a path to its page; every other entry in `paths.ts`
-  renders `pages/NotWritten.tsx`, which says so and links to Storybook.
+- `main.tsx` — the router. `written` maps a path to its page. A Components or Data Viz entry
+  loads lazily from `pages/components/{title}.tsx`, which exports `{title}Page`, so the 75 of them
+  stay out of the first load. Any entry with neither renders `pages/NotWritten.tsx`.
 - `shell/` — `SiteShell` (contained AppShell, the rail, the top bar's search and theme switch),
   `SiteSearch`, `Logo`, `BrandIcons` (GitHub, Figma, Storybook glyphs from the file's Brand Icons).
   `hashScroll.ts` lands a `#heading` in the address on its heading inside `<main>`, on a fresh load
@@ -51,7 +52,8 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 - **Real paths, not hashes.** The apps use `#/` routes because Pages cannot rewrite a deep path.
   Here the build copies `index.html` into each page's folder instead (`pageFolders()` in
   `vite.config.ts`), so `/docs/theming` is a real file that answers 200. **A new page is an entry
-  in `paths.ts` and a line in `main.tsx`'s `written`**, and the folder comes with it.
+  in `paths.ts` and a line in `main.tsx`'s `written`**, and the folder comes with it. A component
+  page needs only the entry, titled as the component is imported, and its file.
 - **Links inside the site go through the router**: `render={<RouterLink to=… />}` on NavItem,
   ClickableCard and Link. Links that leave the site are plain `href`s.
 - The golden rule and the Menu.Group test scan `site/` as well as `src/` and `apps/`.
@@ -222,7 +224,29 @@ children go in as they are, and each panel divides its own sections with `Sectio
   `<name>Code.ts` writes the code through `jsxElement`, defaults left out, one attribute a line
   past 72 characters, and is tested in node. The Property column is as wide as the longest prop
   name in mono, which can't wrap: 124 for Button, 168 for Radial (`interactiveLegend`).
-- **Accessibility** — Keyboard, Screen readers, Color contrast tables, copied from the frame.
+- **Accessibility** — Keyboard, Screen readers, Color contrast. Button's contrast figures are
+  Figma's; every other page's are measured live by `docs/ContrastTable.tsx` from token pairs
+  (`contrast.ts`, WCAG 2.2, a translucent color laid over what is under it, rounded down so a
+  fail never reads as a pass), in Light and Dark at the page's current ramp and primary theme.
+
+Only Button and Radial have Figma frames. Every other component and chart page (2026-12-21) was
+written in code from the same template, at Nathan's call: the frames defined the template, so the
+rest need no frames of their own. Their copy comes from each component's record, source and
+stories, and Best practices are the record's word for word; a record without them gets no
+section (FINDINGS 51). Shared pieces they lean on:
+
+- `docs/jsxCode.ts` — `jsxBlock` (an element with JSX children, indented) and `typedNumber` (a
+  text control read as a number, or left out) beside `jsxElement`.
+- `ComponentUsage`'s `folder` and `imports`, for a folder whose exports aren't named after it
+  (Chat, Chart, Nav, Resize), and `note` for a second paragraph.
+- `LinkPlayground.tsx`'s `StayHere` cancels in-page link clicks in a preview; `NavPlayground.tsx`'s
+  `NavDemo` resets the AppShell context so a bar previews on its own (FINDINGS 48);
+  `TreeMap.tsx`'s `PlateContrast` measures text on a translucent plate over each categorical color.
+- A family in one folder is one page: the playground drives the main part, and a Parts section
+  lists the others' props.
+
+Overlays preview as a trigger that opens the real thing, never held open. A preview that holds a
+`<main>` or `<aside>` landmark is drawn `inert` (FINDINGS 38).
 
 ### Button
 
@@ -248,12 +272,12 @@ questions, three chart cards each, then Common mix-ups (`BestPractices` with its
 `title`). Each thumbnail is the real chart, with its Storybook Playground's data, drawn at a size it
 lays out well at and scaled into the 128px well (`Thumbnail`), as the frame's are the components at
 about 40%. The thumbnail is `aria-hidden` and `inert`, so a card reads as its name and description.
-A card links to the chart's page once it has one (Radial) and to its Playground story until then.
+Each card links to its chart's page.
 The Outline uses the frame's shorter names, through `DocSection`'s `outlineLabel`.
 
 ## Built so far
 
-Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`), Radial (`40006700:17763`), Choosing a chart (`40006751:34590`). Theming's
+Shell, Home (hero, the two scroll scenes, the footer's four ways in), Customize (`40006666:53299`), Getting started (`40006691:13096`), Theming (`40006679:125239`), Color (`40006711:19384`), Typography (`40006763:37732`), Spacing (`40006762:44604`), Radius (`40006764:39006`), Elevation (`40006765:40431`), Motion (`40006766:41659`), Icons (`40006767:42575`), All tokens (`40006768:43613`), Button (`40006700:14559`), Radial (`40006700:17763`), Choosing a chart (`40006751:34590`), and every other component and chart page (code only, 2026-12-21). Theming's
 tokens preview on the page by setting `data-neutral`, `data-primary-theme` and `data-radius` on
 `<html>`, and take them off again when the page unmounts.
 
