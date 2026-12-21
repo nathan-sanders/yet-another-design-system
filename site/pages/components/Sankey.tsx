@@ -162,10 +162,22 @@ function Accessibility() {
       {[
         <DocSection key="keyboard" id="keyboard" title="Keyboard">
           <Text>
-            The library wires no keyboard path through the nodes or ribbons, and the tooltip is
-            pointer-only. Recharts still makes the diagram a stop in the tab order. Every flow
-            reaches keyboard and screen reader users through the hidden table.
+            The diagram is one stop in the tab order, and the arrow keys walk every flow, then every
+            node.
           </Text>
+          <TwoColumns
+            label="Keyboard"
+            head={['Key', 'Action']}
+            first={180}
+            rows={[
+              ['Tab', 'Focuses the diagram and shows the first flow’s tooltip.'],
+              [
+                'Arrow keys',
+                'Move the tooltip to the next or previous flow or node. Right and Down go forward, Left and Up back, and it wraps.',
+              ],
+              ['Home and End', 'Move the tooltip to the first or last flow or node.'],
+            ]}
+          />
         </DocSection>,
         <DocSection key="screen-readers" id="screen-readers" title="Screen readers">
           <Text>

@@ -210,8 +210,8 @@ function Accessibility() {
       {[
         <DocSection key="keyboard" id="keyboard" title="Keyboard">
           <Text>
-            The plot is one stop in the tab order. Moving between points from the keyboard is not
-            part of this chart’s design; every point’s values are in the hidden table.
+            The plot is one stop in the tab order, and the arrow keys walk every point of every
+            series shown, one series after the next.
           </Text>
           <TwoColumns
             label="Keyboard"
@@ -221,10 +221,16 @@ function Accessibility() {
               [
                 'Tab',
                 <>
-                  Focuses each legend key when <Code>interactiveLegend</Code> is on, then the plot.
-                  The legend sits above the plot, so it comes first.
+                  Focuses each legend key when <Code>interactiveLegend</Code> is on, then the plot,
+                  which shows the first point’s tooltip. The legend sits above the plot, so it comes
+                  first.
                 </>,
               ],
+              [
+                'Arrow keys',
+                'Move the tooltip to the next or previous point. Right and Down go forward, Left and Up back, and it wraps.',
+              ],
+              ['Home and End', 'Move the tooltip to the first or last point.'],
               ['Enter or Space', 'On a legend key, switches its series off or back on.'],
             ]}
           />
