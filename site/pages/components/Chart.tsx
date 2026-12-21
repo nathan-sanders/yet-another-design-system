@@ -475,7 +475,8 @@ function Accessibility() {
           <Text>
             What the arrows do depends on the plot. A cartesian chart with Recharts’{' '}
             <Code>accessibilityLayer</Code> walks its x axis; <Code>keyboard</Code> makes the
-            container walk the marks itself for the two shapes where Recharts’ arrows do nothing.
+            container walk the marks itself for the shapes where Recharts’ arrows do nothing, and
+            for a treemap, which has no keyboard of its own, makes the plot the tab stop too.
           </Text>
           <TwoColumns
             label="Keyboard"
@@ -499,8 +500,9 @@ function Accessibility() {
               [
                 'Arrows, Home and End',
                 <>
-                  With <Code>keyboard="slices"</Code> or <Code>"rows"</Code>, move to the next or
-                  previous mark, or the first or last, and wrap. The tooltip follows.
+                  With <Code>keyboard="slices"</Code>, <Code>"rows"</Code> or <Code>"tiles"</Code>,
+                  move to the next or previous mark, or the first or last, and wrap. The tooltip
+                  follows.
                 </>,
               ],
               [

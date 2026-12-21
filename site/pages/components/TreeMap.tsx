@@ -231,10 +231,22 @@ function Accessibility() {
       {[
         <DocSection key="keyboard" id="keyboard" title="Keyboard">
           <Text>
-            Nothing in a tree map takes focus. The tiles are not a tab stop and the tooltip is
-            pointer-only, so every value reaches keyboard and screen reader users through the hidden
-            table.
+            The chart is one stop in the tab order, and the arrow keys walk the tiles in the order
+            they are drawn, group by group.
           </Text>
+          <TwoColumns
+            label="Keyboard"
+            head={['Key', 'Action']}
+            first={180}
+            rows={[
+              ['Tab', 'Focuses the chart and shows the first tile’s tooltip.'],
+              [
+                'Arrow keys',
+                'Move the tooltip to the next or previous tile. Right and Down go forward, Left and Up back, and it wraps.',
+              ],
+              ['Home and End', 'Move the tooltip to the first or last tile.'],
+            ]}
+          />
         </DocSection>,
         <DocSection key="screen-readers" id="screen-readers" title="Screen readers">
           <Text>

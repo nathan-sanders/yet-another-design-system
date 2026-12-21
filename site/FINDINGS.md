@@ -140,10 +140,10 @@ the records and comments that have drifted from the code. All open.
     #470:_ the slots style on `aria-invalid` too, and the key is spread only when set; the page's
     playground note now says `invalid` turns the boxes red. Still open: `Root` / `Slot` /
     `Separator` ship unstyled, and no story shows a split code.
-30. **Charts without a keyboard route to a value.** HeatMap's cells take no focus and TreeMap has
-    no keyboard layer; both tooltips are mouse-only, so a sighted keyboard user can't read a
-    value (the hidden table helps screen readers only). Sankey has the opposite fault: Recharts
-    turns its own keyboard layer on (`tabIndex=0`, `role="application"`) inside the `role="img"`
+30. **Charts without a keyboard route to a value.** HeatMap's cells took no focus and TreeMap had
+    no keyboard layer; both tooltips were mouse-only. _Fixed 2026-12-21_: HeatMap's grid is a
+    roving tab stop, and TreeMap walks its tiles (`keyboard="tiles"`). Still open: Sankey has the
+    opposite fault: Recharts turns its own keyboard layer on (`tabIndex=0`, `role="application"`) inside the `role="img"`
     wrapper, a tab stop that likely does nothing (read from source, not run). Scatter has
     `accessibilityLayer` on, but nothing says what its arrows do. A focused chart plot shows the
     browser's outline, not `focusRing` (Chart's record, "Left open").

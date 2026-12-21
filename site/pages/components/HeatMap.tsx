@@ -187,7 +187,7 @@ function Overview() {
                   <Code>legend</Code>.
                 </>,
               ],
-              ['Tooltip', 'One for the whole grid, on hover: the row and column, and the value.'],
+              ['Tooltip', 'One for the whole grid, on hover or focus: the row and column, and the value.'],
             ]}
           />
         </DocSection>,
@@ -202,10 +202,27 @@ function Accessibility() {
       {[
         <DocSection key="keyboard" id="keyboard" title="Keyboard">
           <Text>
-            Nothing in a heat map takes focus. The cells are not a tab stop and the tooltip is
-            pointer-only, so the exact values reach keyboard and screen reader users through the
-            hidden table.
+            The grid is one stop in the tab order, and the arrow keys move between cells. The
+            focused cell wears the focus ring and shows the same tooltip a pointer does; an empty
+            cell takes focus too, and shows no tooltip.
           </Text>
+          <TwoColumns
+            label="Keyboard"
+            head={['Key', 'Action']}
+            first={180}
+            rows={[
+              [
+                'Tab',
+                'Focuses a cell: the first one, or the one you were last on. Tab again leaves the grid.',
+              ],
+              ['Arrow keys', 'Move to the next cell in that direction, stopping at the edge.'],
+              ['Home and End', 'Move to the first or last cell in the row.'],
+              [
+                'Ctrl + Home and Ctrl + End',
+                'Move to the first cell of the first row, or the last cell of the last row. ⌘ on a Mac.',
+              ],
+            ]}
+          />
         </DocSection>,
         <DocSection key="screen-readers" id="screen-readers" title="Screen readers">
           <Text>
