@@ -214,7 +214,7 @@ function makeNode({
               it is always over data rather than over the canvas, and at 0.4 the
               ribbons are exactly muddy enough to swallow a subtle gray.
 
-              `Data Viz/Utility/Accessibility Overlay` is the neutral at 56%,
+              `Data Viz/Utility/Accessibility Overlay` is the neutral at 55%,
               which is what a legible plate needs, and it **flips with the theme**
               (`neutral-900` in light, `neutral-100` in dark) — so
               `content-inverse` is the right text color in both without a single

@@ -39,8 +39,8 @@ Reading `dialog/root/useRenderDialogRoot.mjs`: `modal` is forced to `true`,
 Dialog's `Required` story, which *does* refuse Escape: a required dialog and an alert dialog are
 different things, and only the first one traps you.
 
-**Do not pass `modal={false}`.** The Root ignores it. That is Base UI being right rather than Base
-UI being surprising, but it will look like a bug to whoever tries it.
+**`modal={false}` doesn't type-check**: Base UI's AlertDialog props leave `modal` out, and the Root
+would force it to `true` anyway. That is Base UI being right rather than surprising.
 
 ## Anatomy, and the two rules that live at the call site
 

@@ -145,8 +145,9 @@ export const dayHeader = 'flex h-6 w-10 shrink-0 items-center justify-center tex
  * One month: the header, then the grid.
  *
  * 312 wide (`w-78`) and, in the file, 304 tall — 16px of padding either side of
- * a 280px block. The height is not set: it follows the row count, which is 5 or
- * 6 depending on the month. See `buildMonth` for why that is variable.
+ * a 280px block. The height is not set: it follows the row count, which is
+ * always 6 (`GRID_ROWS`), so every month is the same height. See `GRID_ROWS`
+ * for why it is fixed.
  */
 export const monthBlock = 'flex w-78 shrink-0 flex-col gap-4 p-4'
 

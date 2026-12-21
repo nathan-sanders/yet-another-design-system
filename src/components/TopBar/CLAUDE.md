@@ -144,8 +144,8 @@ The two are one text in two places — change one and change the other.
 **Do**
 
 - Pair it with a Side Navigation. It is the page header that sits above the content, beside the rail rather than under another bar.
-- Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the search a centre to sit in, so the arrangement follows from passing it.
-- Keep it to one per page. It is the page's banner, and a page that genuinely needs a second wants each one inside its own labelled section.
+- Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the search a center to sit in, so the arrangement follows from passing it.
+- Keep it to one per page. It is the page's banner, and a page that genuinely needs a second wants each one inside its own labeled section.
 
 **Don't**
 

@@ -221,9 +221,10 @@ export const IconTrigger: Story = {
  * `Type=Nested`. Hover or press the right arrow to open the flyout; the left
  * arrow or Escape closes it again.
  *
- * The offsets come off Figma's composed example: the flyout overlaps its parent
- * by exactly the popup's own `p-2`, so the two menus' inner padding boxes line
- * up rather than their borders.
+ * The offsets come off Figma's composed example: the flyout meets the column of
+ * items it came from (`sideOffset={0}`), and `alignOffset={-9}` lifts it so its
+ * first item lands level with the trigger row. `Menu.SubmenuPopup` explains
+ * the 9.
  */
 export const Submenu: Story = {
   render: () => (
@@ -236,12 +237,8 @@ export const Submenu: Story = {
             <Menu.Group>
               <Menu.Item>Get Up!</Menu.Item>
               <Menu.Item>Inside Out</Menu.Item>
-              <Menu.Submenu label="More">
-                <Menu.Group>
-                  <Menu.Item>Night Beats</Menu.Item>
-                  <Menu.Item>Slow Burn</Menu.Item>
-                </Menu.Group>
-              </Menu.Submenu>
+              <Menu.Item>Night Beats</Menu.Item>
+              <Menu.Item>Slow Burn</Menu.Item>
             </Menu.Group>
             <Menu.Group>
               <Menu.Item>New playlist…</Menu.Item>

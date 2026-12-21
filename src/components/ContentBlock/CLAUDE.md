@@ -106,7 +106,7 @@ call, 2026-09-19). Nothing measured moved here: the stories below still read 48 
 
 ## Measurements to check if this changes
 
-Header 48px tall, padding 8/8/8/16. Body 0/16/16/16 with a header and 16/16/16/16 without. Radius
+Header 48px tall, padding 8/16/8/16 (`py-2 px-4`). Body 0/16/16/16 with a header and 16/16/16/16 without. Radius
 12px, border 1px. `shadow-low` (0 2px 4px) present only when `floating`. Accent title white on
 stone-800 in light and black on stone-100 in dark, with no `dark:` class anywhere in the file.
 

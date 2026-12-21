@@ -48,7 +48,7 @@ import {
 /**
  * Panel — a region beside the page that pushes the page over to make room.
  *
- * Mirrors the frames on the Figma page `↪ Panel (In Progress)`
+ * Mirrors the frames on the Figma page `↪ Panel`
  * (`40004748:43534`): a 384-wide `Surface/Background Primary` card on the far
  * side of the Page, 8px from it, drawn in both the floating and the contained
  * shell. Composed, like the rest of the shell:

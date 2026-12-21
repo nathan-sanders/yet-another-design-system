@@ -168,8 +168,8 @@ string). Two things about that set are deliberate:
   evidence that `Popover.Header` should exist — Card's bar still applies.
 
 **And what the library owes.** Both of Astryx's "don't" rules — heavy input, and content that needs
-scrolling — point at a **Dialog**, which does not exist here. Popover landing is the evidence Card's
-record asks for.
+scrolling — point at a **Dialog**, which did not exist here when this was written and does now.
+Popover landing is the evidence Card's record asks for.
 
 ## Best practices
 

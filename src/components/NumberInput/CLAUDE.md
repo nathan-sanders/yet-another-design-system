@@ -50,9 +50,11 @@ divider, and the ghost hover wash is what gives the button its shape.
 label in `ScrubArea`; that is not available here, and a grip is the more discoverable affordance
 anyway — a label does not look draggable. The raw parts are re-attached for anyone who wants the
 label version.
-**`format` and `locale` are pass-through, and that is the whole feature.** Base UI already shows the
-formatted value at rest and the raw number on focus, and exposes the formatted one through
-`aria-valuetext`. Astryx models it as a `formatValue` callback; `Intl.NumberFormatOptions` is the
+**`format` and `locale` are pass-through, and that is the whole feature.** Base UI writes the
+formatted value into the input's text and normalizes it on blur; focus only moves the caret. The
+input is `type="text"` with `aria-roledescription="Number field"` and no `aria-valuetext`, so a
+screen reader reads the formatted text itself (read in `NumberFieldInput.js`, 2026-12-21). Astryx
+models it as a `formatValue` callback; `Intl.NumberFormatOptions` is the
 same idea in a vocabulary both sides share.
 **`_Number Stepper` carries a `Direction` axis rather than an icon swap, and Figma forced that.**
 `componentPropertyReferences` accepts only `characters`, `visible` and `mainComponent`, so the

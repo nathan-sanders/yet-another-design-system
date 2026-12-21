@@ -99,8 +99,8 @@ reaching 100% is bad news, not good. The component holds no opinion the file doe
 ## Marks, and the one Astryx rule not followed
 
 Marks are targets on the track — a quota, a goal, the point a download becomes playable — drawn
-**behind the track and poking 2px out of each side**, which is Slider's tick at 12px against an
-8px trough. `relative z-10` on the track is Slider's too, and for the same reason: an absolutely
+**behind the track and poking 4px out of each side**: a 16px tick (`h-4`) against the 8px
+trough. `relative z-10` on the track is Slider's too, and for the same reason: an absolutely
 positioned sibling paints over a static one whatever the DOM order.
 
 **Astryx draws its marks on top of the bar**, taking each one's color from what it sits on — the
@@ -113,7 +113,7 @@ construction. The two closest candidates measured 4.97:1 light against 1.87:1 da
 (`Feedback/Warning/Foreground`) and 5.18:1 against 2.69:1 (`Content/Primary`). A rule that cannot
 hold in one theme is not a rule.
 
-Behind the track there is no matrix at all: the visible 2px sits on the page, and
+Behind the track there is no matrix at all: the visible 4px sits on the page, and
 `Content/Primary` on any surface in either theme is comfortable. `Content/Primary` rather than
 Slider's `Surface/Border`, because these are not the same object — Slider's ticks mark a scale
 the bounds labels already state, while a progress mark is a target and nothing else on the

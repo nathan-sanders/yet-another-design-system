@@ -29,9 +29,10 @@ import {
  * row that should open. The rule from Button's icon-only form: a prop that
  * can contradict the children is a prop that will.
  *
- * **Four statuses where the file draws one.** Figma's row carries a hollow
- * circle, which is `pending`; `running`, `done` and `error` go past it the
- * way Menu's `destructive` did, and are owed to the file. The glyph is the
+ * **Four statuses, as the file draws them.** Figma's `Toolcall` has a `Status`
+ * axis (`Pending | Running | Done | Error`): a hollow circle, a spinner, a
+ * check and an X, the last in `Content/Danger`. The code went first and the
+ * file caught up, the way Menu's `destructive` did. The glyph is the
  * thing that says which, so it carries a label of its own and the row's text
  * does not have to repeat it. `running` spins, and turns the spin off under
  * reduced motion itself — the global 1ms clamp makes an infinite rotation a

@@ -32,11 +32,11 @@ import {
  * legends, tooltips — for the reason the shared record gives: several of the
  * twelve categorical hues are illegible under text. A treemap has nowhere else
  * to put a label, so Figma solves it with a **plate**: a translucent dark panel
- * behind the text, using `Data Viz/Utility/Accessibility Overlay` at its own 56%.
+ * behind the text, using `Data Viz/Utility/Accessibility Overlay` at its own 55%.
  *
  * That token's first job is outlining a mark that cannot separate from its
  * ground; this is a second, and it works for the same reason — it is the neutral
- * at 56%, which is exactly what a legible plate needs, and it **flips with the
+ * at 55%, which is exactly what a legible plate needs, and it **flips with the
  * theme** (`neutral-900` in light, `neutral-100` in dark) so `content-inverse`
  * is the right text color in both.
  *
@@ -215,7 +215,7 @@ function makeTile({ showValues, formatValue }: TileOptions) {
               height={plateHeight}
               rx={PLATE_RADIUS}
               ry={PLATE_RADIUS}
-              // Figma's plate: the accessibility overlay at its own 56%, which
+              // Figma's plate: the accessibility overlay at its own 55%, which
               // flips with the theme, so `content-inverse` is the right text
               // color in both.
               fill={accessibilityOverlay}

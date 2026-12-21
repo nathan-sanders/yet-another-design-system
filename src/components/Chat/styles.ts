@@ -330,8 +330,8 @@ export const disclosureChevron =
   'transition-transform duration-fast ease-standard group-data-[panel-open]:rotate-180'
 
 /**
- * Where a tool call is. Figma `Toolcall` (`40005215:44005`) draws one state, a
- * hollow circle; the other three go past the file and are owed to it.
+ * Where a tool call is. Figma `Toolcall` (`40005215:44005`) draws all four, on
+ * its `Status` axis: Pending, Running, Done and Error.
  */
 export type ToolCallStatus = 'pending' | 'running' | 'done' | 'error'
 
