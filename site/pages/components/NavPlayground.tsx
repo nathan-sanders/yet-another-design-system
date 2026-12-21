@@ -11,7 +11,6 @@ import {
   Users,
 } from 'lucide-react'
 
-import { AppShellContext } from '../../../src/components/AppShell/context'
 import { Avatar } from '../../../src/components/Avatar'
 import { Badge } from '../../../src/components/Badge'
 import { Code } from '../../../src/components/Code'
@@ -40,30 +39,26 @@ import {
 import { typedNumber } from '../../docs/jsxCode'
 
 /**
- * A nav preview on a docs page. Two things the site would otherwise leak into
- * it: the site's own `AppShell`, whose context every bar reads for its
- * `floating` and `docked` defaults (and which turns a `MobileNav` into a
- * `md:hidden` flex child), and real navigation, since the sample rows are
- * links to pages this site does not have. A click on a link is stopped in the
- * capture phase, so the bars' own handlers (a flyout or sheet closing as you
- * pick a row) still run.
+ * A nav preview on a docs page. The sample rows are links to pages this site
+ * does not have, so a click on a link is stopped in the capture phase, and the
+ * bars' own handlers (a flyout or sheet closing as you pick a row) still run.
+ * The site's own `AppShell` needs no reset: a nav inside `AppShell.Page` reads
+ * no shell (FINDINGS 48).
  */
 export function NavDemo({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <AppShellContext.Provider value={null}>
-      <div
-        // Caps the demo at the preview's width, so a child's max-w-full has
-        // something to resolve against on a phone.
-        className={cn('max-w-full', className)}
-        onClickCapture={(event) => {
-          if (event.target instanceof Element && event.target.closest('a[href]')) {
-            event.preventDefault()
-          }
-        }}
-      >
-        {children}
-      </div>
-    </AppShellContext.Provider>
+    <div
+      // Caps the demo at the preview's width, so a child's max-w-full has
+      // something to resolve against on a phone.
+      className={cn('max-w-full', className)}
+      onClickCapture={(event) => {
+        if (event.target instanceof Element && event.target.closest('a[href]')) {
+          event.preventDefault()
+        }
+      }}
+    >
+      {children}
+    </div>
   )
 }
 
