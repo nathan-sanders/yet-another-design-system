@@ -84,11 +84,11 @@ export const Playground: Story = {}
  * Every other one keeps text outside the data, because several of the twelve
  * categorical hues are illegible underneath it. A treemap has nowhere else to
  * put a label, so Figma solves it with a **plate** — a translucent panel using
- * `Data Viz/Utility/Accessibility Overlay` at its own 56%.
+ * `Data Viz/Utility/Accessibility Overlay` at its own 55%.
  *
  * That token's first job is outlining a mark that cannot separate from its
  * ground. This is a second, and it works for the same reason: it is the neutral
- * at 56%, and it flips with the theme, so `content-inverse` is the right text
+ * at 55%, and it flips with the theme, so `content-inverse` is the right text
  * color in both. Switch to dark in the toolbar and watch the plate invert.
  */
 export const WithValues: Story = {

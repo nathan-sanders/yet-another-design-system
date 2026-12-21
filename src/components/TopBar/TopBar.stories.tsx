@@ -26,7 +26,9 @@ const recent = [
   the default appearance puts a second rectangle under the one the bar already
   has. The 16rem stays: the hit area is the full width either way.
 */
-const search = <Autocomplete items={recent} placeholder="Search…" appearance="ghost" />
+const search = (
+  <Autocomplete items={recent} placeholder="Search…" appearance="ghost" aria-label="Search" />
+)
 
 const actions = (
   <>
@@ -74,9 +76,9 @@ const trailNamed = (label: string) => (
  * - Pair it with a Side Navigation. It is the page header that sits above the content, beside the
  *   rail rather than under another bar.
  * - Pass breadcrumbs when the page sits somewhere in a hierarchy. The trail is also what gives the
- *   search a centre to sit in, so the arrangement follows from passing it.
+ *   search a center to sit in, so the arrangement follows from passing it.
  * - Keep it to one per page. It is the page's banner, and a page that genuinely needs a second
- *   wants each one inside its own labelled section.
+ *   wants each one inside its own labeled section.
  *
  * **Don't**
  *

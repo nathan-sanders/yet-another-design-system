@@ -90,6 +90,13 @@ function registryName(root: string, folder: string): string | null {
 
 export type StoryDoc = { file: string; name: string; summary: string; body: string[] }
 
+/**
+ * Parts that share a record whose Best practices are about props they don't
+ * take. DateInput is one date in a field: Calendar's rules are about `min`,
+ * `max`, `dateConstraints`, a range `value` and `numberOfMonths`.
+ */
+const NOT_COVERED = new Set(['DateInput'])
+
 export function describeStory(root: string, file: string, rows: Row[]): StoryDoc {
   const story = fs.readFileSync(path.join(root, file), 'utf8')
   const folder = file.split('/')[2]
@@ -128,7 +135,10 @@ export function describeStory(root: string, file: string, rows: Row[]): StoryDoc
     .readdirSync(path.join(components, folder))
     .filter((f) => f.endsWith('.stories.tsx')).length
   const mine = siblings > 1 ? practices?.filter((g) => g.part && same(g.part, name)) : undefined
-  const groups = mine?.length ? mine : (practices ?? [])
+  // A part the record's unsplit rules don't fit, because every rule names a prop
+  // it doesn't take, gets none rather than its sibling's (site FINDINGS 57).
+  const groups =
+    NOT_COVERED.has(name) && !mine?.length ? [] : mine?.length ? mine : (practices ?? [])
 
   const summary = own ? row.purpose : `part of ${row.name}: ${row.purpose}`
   // What the import names: the export, so `Radio.Card` imports `Radio`.
@@ -180,7 +190,17 @@ export function describeStory(root: string, file: string, rows: Row[]): StoryDoc
         '',
       )
     body.push(...practiceLines(groups))
-  } else body.push('No Best practices section in its record yet.', '')
+  } else if (NOT_COVERED.has(name))
+    body.push(
+      ...wrap(
+        `No Best practices of its own yet. The ${folder} record's rules are about props` +
+          ` ${name} doesn't take.`,
+        '',
+        '',
+      ),
+      '',
+    )
+  else body.push('No Best practices section in its record yet.', '')
   body.push(
     ...wrap(
       `Why each rule holds, and the decisions behind the props, are in` +

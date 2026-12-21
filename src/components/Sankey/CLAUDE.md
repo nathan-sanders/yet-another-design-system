@@ -117,7 +117,7 @@ muddy enough to swallow a subtle gray. `Data Viz/Utility/Accessibility Overlay` 
 8 × 2 of padding, with `content-inverse` text: the same recipe, the same numbers, because two charts
 that both have to put text over their own marks should not invent two ways to make it legible.
 
-The token is the neutral at 56% and **flips with the theme** — `neutral-900` in light,
+The token is the neutral at 55% and **flips with the theme** — `neutral-900` in light,
 `neutral-100` in dark — so `content-inverse` is right in both with no `dark:` variant. A
 surface-colored halo (`Radar`'s answer for its scale numbers) was the first attempt and works, but a
 plate is the stronger one where the ground is a saturated fill rather than a gridline, and it is

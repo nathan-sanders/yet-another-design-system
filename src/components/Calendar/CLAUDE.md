@@ -319,4 +319,4 @@ or footer, use Calendar Month."*
 | **Do** | Use `dateConstraints` for rules a range cannot express — weekends, holidays — and say somewhere why those days are unavailable. |
 | **Do** | Use `numberOfMonths={2}` when the two ends usually fall in different months, which is most booking and travel flows. |
 | **Don't** | Reach for a calendar for a date far from today, like a birth date. A text field is faster for open-ended entry; `monthHeader="picker"` only narrows the gap. |
-| **Don't** | Disable large blocks of dates with no explanation. A user who cannot tell why half the month is grey assumes the picker is broken. |
+| **Don't** | Disable large blocks of dates with no explanation. A user who cannot tell why half the month is gray assumes the picker is broken. |

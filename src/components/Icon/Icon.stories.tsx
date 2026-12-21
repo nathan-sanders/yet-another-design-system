@@ -85,18 +85,18 @@ export const InheritsColor: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
     <div className="flex flex-col gap-3">
-      <p className="flex items-center gap-2 text-content-primary">
-        <Icon {...args} icon={Check} /> text-content-primary
-      </p>
-      <p className="flex items-center gap-2 text-content-subtle">
-        <Icon {...args} icon={Bell} /> text-content-subtle
-      </p>
-      <p className="flex items-center gap-2 text-content-danger">
-        <Icon {...args} icon={AlertTriangle} /> text-content-danger
-      </p>
-      <p className="flex items-center gap-2 text-action-link-foreground">
-        <Icon {...args} icon={ArrowRight} /> text-action-link-foreground
-      </p>
+      <Text color="primary" className="flex items-center gap-2">
+        <Icon {...args} icon={Check} /> Text color="primary"
+      </Text>
+      <Text color="subtle" className="flex items-center gap-2">
+        <Icon {...args} icon={Bell} /> Text color="subtle"
+      </Text>
+      <Text color="danger" className="flex items-center gap-2">
+        <Icon {...args} icon={AlertTriangle} /> Text color="danger"
+      </Text>
+      <Text color="emphasized" className="flex items-center gap-2">
+        <Icon {...args} icon={ArrowRight} /> Text color="emphasized"
+      </Text>
     </div>
   ),
 }

@@ -313,11 +313,10 @@ function AccordionPanel({ children, contentClassName, className, ...props }: Acc
         header already leaves 4px under the trigger, so the panel's own 8 read
         as a gap between the label and its content rather than as one block.
 
-        **The cost is at the top edge, and it is real.** The panel is the one
-        element here that clips, so a focusable child on the first line loses
-        the top of its ring — 4px of gap-plus-ring against 0px of padding.
-        Anything below the first line is fine, and the sides and bottom keep
-        their 16. Worth knowing before putting a Link or a Button first.
+        The panel is the one element here that clips, so with no top padding a
+        focusable child on the first line would lose the top of its ring. The
+        panel's 4px clip margin (`panel` above, 2026-09-14) gives it back, so a
+        Link or a Button can go first.
       */}
       <div className={cn('flex flex-col gap-2 px-4 pb-4', contentClassName)}>{children}</div>
     </AccordionPrimitive.Panel>

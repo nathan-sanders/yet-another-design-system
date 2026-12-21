@@ -33,6 +33,10 @@ import { Text } from '../Text'
  *   somebody whether paging through is worth it.
  * - Turn off the parts you cannot serve. A set whose total nobody has counted has no range and no
  *   page count, and the arrows still work.
+ * - Wire it to `Table` with `rowCount` and `rowIndexStart`. Without them a screen reader announces
+ *   "row 3" on page 4, true of the page and false of the data.
+ * - Give every bar on a page its own `aria-label`. Two landmarks called "Pagination" can't be told
+ *   apart in a landmark list.
  *
  * **Don't**
  *

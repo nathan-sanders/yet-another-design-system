@@ -212,7 +212,7 @@ export const Groups: Story = {
     return (
       <ContextMenu>
         <ContextMenu.Trigger render={<Surface>Right-click for view options</Surface>} />
-        <ContextMenu.Popup>
+        <ContextMenu.Popup label="View options">
           <ContextMenu.Group label="Sort by">
             <ContextMenu.RadioGroup value={sort} onValueChange={setSort}>
               <ContextMenu.RadioItem value="name">Name</ContextMenu.RadioItem>
@@ -254,19 +254,15 @@ export const Submenu: Story = {
   render: () => (
     <ContextMenu>
       <ContextMenu.Trigger render={<Surface>Right-click a track</Surface>} />
-      <ContextMenu.Popup>
+      <ContextMenu.Popup label="Track actions">
         <ContextMenu.Group>
           <ContextMenu.Item>Add to Library</ContextMenu.Item>
           <ContextMenu.Submenu label="Add to Playlist" startIcon={Star}>
             <ContextMenu.Group>
               <ContextMenu.Item>Get Up!</ContextMenu.Item>
               <ContextMenu.Item>Inside Out</ContextMenu.Item>
-              <ContextMenu.Submenu label="More">
-                <ContextMenu.Group>
-                  <ContextMenu.Item>Night Beats</ContextMenu.Item>
-                  <ContextMenu.Item>Slow Burn</ContextMenu.Item>
-                </ContextMenu.Group>
-              </ContextMenu.Submenu>
+              <ContextMenu.Item>Night Beats</ContextMenu.Item>
+              <ContextMenu.Item>Slow Burn</ContextMenu.Item>
             </ContextMenu.Group>
             <ContextMenu.Group>
               <ContextMenu.Item>New playlist…</ContextMenu.Item>

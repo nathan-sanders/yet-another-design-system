@@ -12,7 +12,7 @@ The roadmap entry set the burden of proof: *"if nobody asks for it, it is a `Con
 `ContentBlock.Header`, and the roadmap entry should be closed rather than built."* Three things
 answered it, and the first is geometry rather than opinion.
 
-- **A card is `rounded-md` (8px) with 12px of padding; a block is `rounded-lg` (12px) with 16.**
+- **A card is `rounded-container-inner` (8px at the default radius) with 12px of padding; a block is `rounded-container-outer` (12px) with 16.**
   Read back from the file, not inferred. They are drawn to nest, and 8-inside-12 is the right way
   round — that is the `InsideContentBlock` story, kept so the two radii cannot quietly converge.
 - **The compositions use both, differently.** `40004220:13045` is four plain Cards inside one

@@ -4,7 +4,7 @@ import { Globe, Lock, Users } from 'lucide-react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { Combobox, type ComboboxItemData } from './Combobox'
-import { countries } from './countries'
+import { countries } from './story-countries'
 import { Field } from '../Field'
 import { Text } from '../Text'
 

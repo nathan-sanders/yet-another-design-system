@@ -55,7 +55,7 @@ const paddings = [0, 2, 3, 4] as const
  * @summary exactly one of a visible set, each option a card
  */
 const meta = {
-  title: 'Components/RadioCard',
+  title: 'Components/Radio.Card',
   component: Radio.Card,
   argTypes: {
     emphasis: { control: 'select', options: emphases },

@@ -268,8 +268,9 @@ export function clampDate(date: Date, limits: DateLimits = {}): Date {
  * `Intl` width produces it — `narrow` is one letter and `short` is three — so
  * it is `short` truncated, which lands on exactly the file's labels in English
  * and on a reasonable abbreviation elsewhere. `long` is the real name, and it
- * goes in the `<th abbr>` so a screen reader says "Sunday" rather than
- * spelling out "Su".
+ * goes in the column header's `aria-label` (a `role="columnheader"` span, where
+ * `abbr` isn't valid) so a screen reader says "Sunday" rather than spelling out
+ * "Su".
  *
  * The anchor is 5 January 2025, a Sunday, so `getDay()` and the array index
  * line up without arithmetic.

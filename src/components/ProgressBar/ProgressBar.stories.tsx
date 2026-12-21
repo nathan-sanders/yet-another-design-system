@@ -203,8 +203,8 @@ export const Indeterminate: Story = {
  * playable. A bare number is an unlabeled tick; give it a `label` and the label
  * is drawn underneath and folded into what the bar announces.
  *
- * They sit *behind* the track and poke 2px out of each side, which is Slider's
- * tick. Astryx draws them on top of the bar instead; the reason that rule is not
+ * They sit *behind* the track and poke 4px out of each side, a 16px tick on
+ * the 8px trough. Astryx draws them on top of the bar instead; the reason that rule is not
  * followed here is measured, and written up in this component's record.
  */
 export const Marks: Story = {

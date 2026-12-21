@@ -81,7 +81,7 @@ an empty `role="progressbar"` in the tree says something is loading.
 
 ## The row
 
-`px-3 py-2 gap-3 rounded-md`, a 1px **inside** stroke on Surface/Border, no fill at rest. The
+`px-3 py-2 gap-3 rounded-input`, a 1px **inside** stroke on Surface/Border, no fill at rest. The
 stroke is an `inset-ring`, not a border, for Radio and Checkbox `inContainer`'s reason — the file
 draws the row 40px tall (24 of line-height plus 8 above and below) and a border would make it 42.
 Selected swaps the ring to Surface/Border Emphasized; hover and focus are the same wash of
