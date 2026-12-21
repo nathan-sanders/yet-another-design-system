@@ -5,7 +5,8 @@
  * `ChatMessage` takes an `avatar` slot and `ThoughtProcess` an `icon` slot
  * precisely so the assistant's mark stays the application's business — the
  * call `SideNav` makes with its `logo`, and `Nav/story-logo.tsx` is this
- * file's twin. It is here so every chat story draws the same one.
+ * file's twin. It is here so every chat story draws the same one, and the
+ * doc site's Chat page and Customize card import it for the same reason.
  *
  * `stroke="currentColor"` rather than the `#0A0807` the exported SVG carries —
  * Figma binds the scribble to `Content/Emphasized`, and inheriting is how it
