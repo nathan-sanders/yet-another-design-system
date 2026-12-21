@@ -22,6 +22,9 @@ export default defineConfig({
   root,
   base: process.env.APPS_BASE ?? '/',
   plugins: [react(), tailwindcss()],
+  // The repo's root `public/`, shared with the playground and Storybook, so all
+  // three serve the same favicon.svg. The doc site keeps its own copy.
+  publicDir: fileURLToPath(new URL('../public', import.meta.url)),
   // `yet-another-design-system` is the library's public index, `src/index.ts`:
   // the same modules as a relative import, under the name the Storybook MCP's
   // examples use. The root config and tsconfig.app.json say the same.

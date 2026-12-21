@@ -13,6 +13,9 @@ const config: StorybookConfig = {
     "@storybook/addon-mcp"
   ],
   "framework": "@storybook/react-vite",
+  // Storybook takes the first favicon.svg it finds in a static dir as its tab
+  // icon, so this gives it the Yet wordmark the doc site and apps use.
+  "staticDirs": ["../public"],
   // The Storybook MCP's `get-documentation` reads props from the components
   // manifest. Its default reader (react-docgen) failed on 48 of 100 entries —
   // every file importing tailwind-variants, whose package `exports` it cannot
