@@ -94,8 +94,8 @@ export const Playground: Story = {
 }
 
 /**
- * The `emphasis` axis against `floating`. Figma draws the top row only; `subtle`
- * and `accent` are code-first, and exist because a bento view needs a way to say
+ * The `emphasis` axis against `floating`. Figma draws all three rows; `subtle`
+ * and `accent` were code-first, and exist because a bento view needs a way to say
  * which compartment matters most that is not just "make it bigger".
  *
  * Every color here is a semantic token pair, so the whole grid works in dark

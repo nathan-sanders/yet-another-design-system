@@ -344,11 +344,11 @@ export const AnyRegion: Story = {
         {...dropProps}
       >
         <Text weight="semibold">Drop photos anywhere in here</Text>
-        <Text size="sm" className="text-content-subtle" data-testid="child">
+        <Text size="sm" color="subtle" data-testid="child">
           {kept.length ? `Kept ${kept.map((f) => f.name).join(', ')}` : 'Nothing yet'}
         </Text>
         {refused.map((r) => (
-          <Text key={r.file.name} size="sm" className="text-content-danger">
+          <Text key={r.file.name} size="sm" color="danger">
             {r.message}
           </Text>
         ))}

@@ -67,8 +67,9 @@ import { Text } from '../Text'
  *
  * `Combobox.Clear`, `Backdrop`, `Arrow` and `Row`; virtualization;
  * `Combobox.Label`, because `Field` owns the label; and Astryx's `maxEntries`,
- * `hasCreate`, `status`, `+N more` overflow, `endContent`, `isLabelHidden` and
- * `disabledMessage`. None of them are in the file. Figma has no `Hug` property
+ * `status`, `+N more` overflow, `endContent`, `isLabelHidden` and
+ * `disabledMessage`. None of them are in the file. (Astryx's `hasCreate` is
+ * built, as `onCreate`: see the record.) Figma has no `Hug` property
  * on this set either, unlike Select — a combobox fills its container.
  *
  * ## Half the recipes live in `styles.ts`

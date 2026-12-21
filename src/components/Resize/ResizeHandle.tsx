@@ -47,7 +47,7 @@ import { focusRing } from '../../lib/focus'
  * A keystroke is one resize, complete in itself; a drag is a stream of them,
  * and a caller whose size is on a CSS transition needs to know when the stream
  * starts and stops so it can switch the transition off for its length — a
- * 400ms ease trailing the pointer reads as a broken handle.
+ * 410ms ease trailing the pointer reads as a broken handle.
  *
  * **The pill follows the pointer along the strip**, as the prototype's does:
  * hovering a 160px-tall handle near its top puts the pill near the top, and

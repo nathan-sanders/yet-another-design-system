@@ -41,8 +41,8 @@ import { ToolCall } from './ToolCall'
  *
  * - Do not put both a delivery status and an actions row under one message. A sent message reports;
  *   a received one offers.
- * - Do not natively `disable` a button inside the composer. The box fades on any disabled
- *   descendant; use `aria-disabled` as the send button does.
+ * - Do not natively `disable` a button in the composer that is only waiting for input. Use
+ *   `aria-disabled` as the send button does, so it stays in the tab order.
  * - Do not build a reaction picker on the pills. They report what was said back; picking is a
  *   different component.
  * - Do not ship the Yet mark from a component. It comes in through `avatar` and `icon` slots

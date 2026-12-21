@@ -59,7 +59,7 @@ export const error = tv({ base: 'm-0 text-sm font-normal italic text-content-dan
  *
  * It is the shared control card (`Checkbox/styles.ts`), laid out flat like
  * Radio's and with no fill: Figma's `Questionnaire Item Radio` / `Checkbox`
- * draw the same `px-3 py-2 gap-3 rounded-md` row with the same 1px inside
+ * draw the same `px-3 py-2 gap-3 rounded-input` row with the same 1px inside
  * stroke on Surface/Border, and the answers stack inside a bubble that is
  * already the primary surface. `disabled` and `invalid` come from the shared
  * card too — the primitive puts `data-invalid` on the input, which the card's

@@ -36,10 +36,10 @@ names three things above eleven tiles.
 Every other chart here keeps text outside the data, because several of the twelve categorical hues
 are illegible underneath it. A treemap has nowhere else to put a label, and Figma solves it with a
 **plate**: a translucent panel behind the text using `Data Viz/Utility/Accessibility Overlay` at its
-own 56%.
+own 55%.
 
 That token's first job is outlining a mark that cannot separate from its ground. This is a second,
-and it works for the same reason — it is the neutral at 56%, exactly what a legible plate needs, and
+and it works for the same reason — it is the neutral at 55%, exactly what a legible plate needs, and
 it **flips with the theme** (`neutral-900` in light, `neutral-100` in dark), so `content-inverse` is
 the right text color in both. Verified in dark, where the plates invert to light with dark text.
 

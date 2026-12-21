@@ -243,7 +243,7 @@ export type TabsLayout = NonNullable<TabsVariants['layout']>
  * independent, and Figma steps this one only once.
  */
 const ICON_SIZE: Record<TabsSize, IconProps['size']> = {
-  small: 'small', // 12px
+  small: 'small', // 14px, Icon's small
   default: 'base', // 16px
   large: 'base', // 16px
 }

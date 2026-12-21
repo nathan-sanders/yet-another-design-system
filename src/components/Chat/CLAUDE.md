@@ -292,7 +292,7 @@ The two are one text in two places — change one and change the other.
 **Don't**
 
 - Do not put both a delivery status and an actions row under one message. A sent message reports; a received one offers.
-- Do not natively `disable` a button inside the composer. The box fades on any disabled descendant; use `aria-disabled` as the send button does.
+- Do not natively `disable` a button in the composer that is only waiting for input. Use `aria-disabled` as the send button does, so it stays in the tab order.
 - Do not build a reaction picker on the pills. They report what was said back; picking is a different component.
 - Do not ship the Yet mark from a component. It comes in through `avatar` and `icon` slots because it is the application's.
 - Do not make a tool call collapsible with a prop. Give it a `detail` and it opens; without one there is nothing to open.

@@ -294,7 +294,7 @@ export type InputGroupAddonAlign = NonNullable<AddonVariants['align']>
  * independent. Figma binds width/w-3 at small and width/w-4 above it.
  */
 export const ICON_SIZE: Record<InputSize, IconProps['size']> = {
-  small: 'small', // 12px
+  small: 'small', // 14px, Icon's small (Figma's w-3 is 12)
   default: 'base', // 16px
   large: 'base', // 16px
 }

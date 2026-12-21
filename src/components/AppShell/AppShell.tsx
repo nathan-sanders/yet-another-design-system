@@ -15,9 +15,9 @@ import {
  * AppShell — the frame an application sits in: a nav, and the page beside or
  * below it.
  *
- * Mirrors the frames on the Figma page `↪ App Shell` (`40004484:26623`). There is
- * no component set there yet — four frames and two worked examples — so this is
- * the code going first, with the file owing a component. Composed, like
+ * Mirrors the Figma page `↪ App Shell` (`40004484:26623`): the `App Shell` set
+ * (`40005265:10346`, `Page` × `Navigation` × `Frame`) and its worked examples.
+ * The code went first and the file caught up with the set. Composed, like
  * `SideNav`:
  *
  *     <AppShell>

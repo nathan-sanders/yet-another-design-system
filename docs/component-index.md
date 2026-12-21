@@ -137,7 +137,7 @@ Don't:
 Don't:
 
 - Reach for a calendar for a date far from today, like a birth date. A text field is faster for open-ended entry; `monthHeader="picker"` only narrows the gap.
-- Disable large blocks of dates with no explanation. A user who cannot tell why half the month is grey assumes the picker is broken.
+- Disable large blocks of dates with no explanation. A user who cannot tell why half the month is gray assumes the picker is broken.
 
 ## Card
 
@@ -188,7 +188,7 @@ Don't:
 Don't:
 
 - Do not put both a delivery status and an actions row under one message. A sent message reports; a received one offers.
-- Do not natively `disable` a button inside the composer. The box fades on any disabled descendant; use `aria-disabled` as the send button does.
+- Do not natively `disable` a button in the composer that is only waiting for input. Use `aria-disabled` as the send button does, so it stays in the tab order.
 - Do not build a reaction picker on the pills. They report what was said back; picking is a different component.
 - Do not ship the Yet mark from a component. It comes in through `avatar` and `icon` slots because it is the application's.
 - Do not make a tool call collapsible with a prop. Give it a `detail` and it opens; without one there is nothing to open.

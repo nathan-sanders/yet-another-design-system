@@ -78,7 +78,7 @@ is worse than a capture left to expire. `pointercancel` ends a drag like `pointe
 **The pill follows the pointer along the strip.** One CSS custom property, `--pill-offset`,
 written straight to the element on `pointermove` — a mousemove is not a reason to render — and
 read back by `top-(--pill-offset,50%)`. Clamped half a pill from either end. On `focus-visible` the
-property is unset and the fallback centres it, so a keyboard user can see which handle they are on.
+property is unset and the fallback centers it, so a keyboard user can see which handle they are on.
 Reading the pill's computed position mid-slide reads the wrong number: assert the property, then
 `waitFor` the position.
 
@@ -102,7 +102,8 @@ mean to a screen-reader user, and the `Sized after` story asserts it.
 
 ## Measurements to check if this changes
 
-Dashboard handle **16 × row height**, `cursor: col-resize`; row handle **16 tall**, `row-resize`.
+Dashboard handle **12 × row height** (`w-3`), `cursor: col-resize`; row handle **12 tall** (`h-3`),
+`row-resize`.
 Rail handle **8 wide**, `left` equal to the rail's `right` and `right` equal to the page's `left`
 in a framed shell; centered on the rail's edge docked. Panel handle the same 8, mirrored:
 `right` equal to the panel's `left`, and ArrowLeft grows it. `role="separator"` with all three value

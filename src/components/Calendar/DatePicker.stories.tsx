@@ -43,7 +43,7 @@ const RANGE: DateRange = [new Date(2025, 0, 12), new Date(2025, 1, 8)]
  * - Reach for a calendar for a date far from today, like a birth date. A text field is faster for
  *   open-ended entry; `monthHeader="picker"` only narrows the gap.
  * - Disable large blocks of dates with no explanation. A user who cannot tell why half the month is
- *   grey assumes the picker is broken.
+ *   gray assumes the picker is broken.
  *
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/Calendar/CLAUDE.md`.
