@@ -144,8 +144,9 @@ the records and comments that have drifted from the code. All open.
     no keyboard layer; both tooltips were mouse-only. _Fixed 2026-12-21_: HeatMap's grid is a
     roving tab stop, and TreeMap walks its tiles (`keyboard="tiles"`). Sankey's tab stop showed one
     flow and its arrows did nothing; Scatter's arrows walked only the first series. _Fixed
-    2026-12-21_: both walk every mark (`keyboard="marks"`). Still open: a focused Recharts plot
-    shows the browser's outline, not `focusRing` (Chart's record, "Left open").
+    2026-12-21_: both walk every mark (`keyboard="marks"`). A focused Recharts plot showed the
+    browser's outline, not `focusRing`. _Fixed 2026-12-21_: `focusRingOnPlot`, set by
+    `ChartContainer`. Nothing in this entry is open.
 31. **TrendBadge announces no direction.** The arrow is `aria-hidden` and the default format is
     `${Math.abs(trend)}%`, so +8 and −8 both read "8%". The Metric page recommends `formatTrend`.
 32. **Calendar doesn't mark today for a screen reader**: no `aria-current="date"` on the day cell.

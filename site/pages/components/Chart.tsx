@@ -515,8 +515,8 @@ function Accessibility() {
             ]}
           />
           <Text>
-            The focused plot shows the browser’s own focus outline, not the library’s ring: the
-            surface is Recharts’ SVG.
+            The focused plot wears the library’s focus ring, set by the container on Recharts’ SVG,
+            and a click on the plot shows none.
           </Text>
         </DocSection>,
         <DocSection key="screen-readers" id="screen-readers" title="Screen readers">
