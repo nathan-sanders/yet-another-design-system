@@ -5,6 +5,12 @@ Wraps any Lucide glyph. `size`: small 14 | base 16 | large 20 | x-large 24. Colo
 uses `--icon-stroke-weight` applied as CSS plus `vector-effect: non-scaling-stroke` — Lucide draws
 on a 24×24 viewBox, so without that a 1.5 stroke paints at 1px at 16px size.
 
+## `ref` reaches the `<svg>` (2026-12-21)
+
+`IconProps` no longer omits `ref`. It always reached the `<svg>` at runtime, because React 19 passes
+`ref` as a prop and Lucide forwards it, but the type refused it, unlike every other primitive. The
+`Ref` story is a type check as much as a runtime one. Site FINDINGS 44.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Icon` (`40004242:14911`) in Figma.

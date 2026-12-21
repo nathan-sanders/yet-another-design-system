@@ -320,3 +320,43 @@ export const SizedAfter: Story = {
     await expect(handle).toHaveAttribute('aria-valuenow', `${MAX_WIDTH}`)
   },
 }
+
+/**
+ * Anything a `<span>` takes that the handle doesn't own passes through: an
+ * `id`, `data-*` attributes, an `aria-describedby` pointing at a hint, a
+ * `ref`. What the handle owns (its role, value attributes, tab stop and
+ * pointer and key handlers) is not overridable.
+ */
+export const PassThrough: Story = {
+  render: function PassThroughStory() {
+    const [value, setValue] = useState(240)
+    return (
+      <div className="flex h-24 items-stretch gap-0">
+        <div
+          style={{ width: value }}
+          className="rounded-container-inner bg-surface-background-subtle"
+        />
+        <ResizeHandle
+          id="rail-handle"
+          data-testid="rail-handle"
+          aria-describedby="rail-hint"
+          label="Resize rail"
+          orientation="vertical"
+          value={value}
+          min={160}
+          max={400}
+          onResize={setValue}
+        />
+        <Text id="rail-hint" size="sm" color="subtle">
+          Drag, or use the arrow keys.
+        </Text>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const handle = within(canvasElement).getByRole('separator', { name: 'Resize rail' })
+    await expect(handle).toHaveAttribute('id', 'rail-handle')
+    await expect(handle).toHaveAttribute('data-testid', 'rail-handle')
+    await expect(handle).toHaveAccessibleDescription('Drag, or use the arrow keys.')
+  },
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 import { ChevronDown, Search } from 'lucide-react'
 
 import { Kbd } from './Kbd'
@@ -203,4 +204,21 @@ export const InContext: Story = {
       </Menu.Root>
     </div>
   ),
+}
+
+/**
+ * The plus key. `+` separates keys, so a plus *key* is the `+` where a key
+ * should be: `ctrl++` is Control then Plus, `+` alone is Plus, and
+ * `ctrl+++a` is Control, Plus, A. Zoom in is the shortcut that needs it.
+ */
+export const PlusKey: Story = {
+  args: { keys: 'ctrl++' },
+  play: async () => {
+    const labels = (keys: string) => parseKeys(keys, false).map((key) => key.label)
+    await expect(labels('ctrl++')).toEqual(['Control', 'Plus'])
+    await expect(labels('+')).toEqual(['Plus'])
+    await expect(labels('ctrl+++a')).toEqual(['Control', 'Plus', 'A'])
+    await expect(labels('ctrl + +')).toEqual(['Control', 'Plus'])
+    await expect(labels('mod+shift+k')).toEqual(['Control', 'Shift', 'K'])
+  },
 }

@@ -73,6 +73,17 @@ Left out: `Backdrop` and `Arrow` (Figma draws neither), `Select.Label` (Field ow
 filtering (Base UI is explicit that Combobox is the answer), and Astryx's `hasClear`, `isLoading`,
 `hasSelectAll` and `statusVariant`, none of which are in the file.
 
+## Rows inside a wrapper component (2026-12-21)
+
+`collectItems` reads `Select.Item`s written in the children, and can't see into a component that
+renders one, so a wrapper's rows put the raw value in the trigger ("gala +2 more"). Each
+`Select.Item` now also registers `{ value, label, startIcon }` with its Select as it renders
+(`registerItem` on the context, in a layout effect), and the Select fills gaps in the derived list
+from what registered, keeping entries after the list closes. So a value picked from a wrapper's row
+reads "Gala". **What it can't do:** a value selected before the list has ever opened, in a
+wrapper, still reads raw, because the rows haven't rendered yet; pass `items` for that, as before.
+The `WrappedItems` story asserts the picked case. Site FINDINGS 46.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Select` (`40004242:15044`) in Figma.

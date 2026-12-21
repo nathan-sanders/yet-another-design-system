@@ -118,6 +118,14 @@ per press, `onResizeEnd` once per release, neither on a keystroke.
 - **No `size` prop.** The width is the gap's, and the gap is the caller's; `className` carries it
   (`w-2`), as it carries the positioning.
 
+## Pass-through props (2026-12-21)
+
+`ResizeHandle` takes the rest of a `<span>`'s props (`id`, `data-*`, `aria-describedby`, `ref`) and
+spreads them first, so what it owns can't be overridden: the separator role, name and value
+attributes, `tabIndex`, and its pointer and key handlers (`OwnedSpanProps`, omitted from the type).
+`onResize` is omitted too, because the DOM's is a media event. Before, it took `className` only.
+The `PassThrough` story asserts it. Site FINDINGS 45.
+
 ## Best practices
 
 Mirrored to the **Best practices** block on `↪ Resize` (Docs frame `40005293:55859`). The two are

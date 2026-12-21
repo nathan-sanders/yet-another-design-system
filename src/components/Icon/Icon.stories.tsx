@@ -1,4 +1,6 @@
+import { createRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 import { AlertTriangle, ArrowRight, Bell, Check, Heart, Plus, Search, Settings, Star, Trash2 } from 'lucide-react'
 
 import { Icon } from './Icon'
@@ -109,4 +111,18 @@ export const Gallery: Story = {
       ))}
     </div>
   ),
+}
+
+const iconRef = createRef<SVGSVGElement>()
+
+/**
+ * Icon forwards a `ref` to its `<svg>`, as every other primitive does, so a
+ * caller can measure it or anchor something to it.
+ */
+export const Ref: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => <Icon icon={Bell} ref={iconRef} />,
+  play: async () => {
+    await expect(iconRef.current).toBeInstanceOf(SVGSVGElement)
+  },
 }

@@ -7,6 +7,7 @@ import {
   avatar,
   avatarGroup,
   avatarSurface,
+  overflowPill,
   DEFAULT_AVATAR_SURFACE,
   type AvatarSize,
   type AvatarSurface,
@@ -100,11 +101,15 @@ function AvatarGroupOverflow({
 
   // Sizing and the group ring come from the same variants the avatars use, so
   // the count can never drift out of step with the circles beside it.
+  const pill = overflowPill({ size: resolvedSize })
   const classes = cn(
     avatar({ size: resolvedSize, interactive, inGroup: true, surface: resolvedSurface }),
+    pill.box(),
     className,
   )
-  const content = <span className={avatarSurface()}>{children ?? `+${count}`}</span>
+  const content = (
+    <span className={cn(avatarSurface(), pill.fill())}>{children ?? `+${count}`}</span>
+  )
 
   if (interactive) {
     return (

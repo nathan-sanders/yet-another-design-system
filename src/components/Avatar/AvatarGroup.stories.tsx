@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 
 import { cn } from '../../lib/cn'
 import { Avatar } from './Avatar'
@@ -297,4 +298,43 @@ export const Surfaces: Story = {
       </div>
     </div>
   ),
+}
+
+/**
+ * The count is a circle for a short number and grows into a pill for a wider
+ * one, as the Best practice says, so `99+` or `+128` fits instead of
+ * overflowing the circle. The height never changes.
+ */
+export const OverflowPill: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <AvatarGroup>
+        <Avatar name="Ada Lovelace" />
+        <AvatarGroup.Overflow count={3} />
+      </AvatarGroup>
+      <AvatarGroup>
+        <Avatar name="Ada Lovelace" />
+        <AvatarGroup.Overflow count={128} label="128 more" />
+      </AvatarGroup>
+      <AvatarGroup>
+        <Avatar name="Ada Lovelace" />
+        <AvatarGroup.Overflow count={2400}>999+</AvatarGroup.Overflow>
+      </AvatarGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = (name: string) => canvas.getByRole('img', { name }).getBoundingClientRect()
+    await expect(box('3 more').width).toBe(36)
+    await expect(box('3 more').height).toBe(36)
+    for (const name of ['128 more', '2400 more']) {
+      await expect(box(name).width).toBeGreaterThan(36)
+      await expect(box(name).height).toBe(36)
+    }
+    // The text sits inside the pill, not over its edge.
+    const pill = canvas.getByRole('img', { name: '128 more' })
+    const text = pill.firstElementChild as HTMLElement
+    await expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth)
+  },
 }
