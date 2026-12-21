@@ -356,7 +356,7 @@ function Accessibility() {
               ],
               [
                 'Motion',
-                'There is no live region and no autoplay: the carousel moves only when the reader moves it.',
+                'There is no live region and no autoplay: the carousel moves only when the reader moves it. The arrows and dots glide to a slide, and jump instead under reduced motion.',
               ],
             ]}
           />

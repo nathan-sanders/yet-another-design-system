@@ -336,7 +336,7 @@ function Accessibility() {
             rows={[
               [
                 'Tab',
-                'Moves to the pill’s button or link, then to its remove button. A clickable, removable token is two stops. A disabled token’s buttons are skipped.',
+                'Moves to the pill’s button or link, then to its remove button. A clickable, removable token is two stops. A disabled token’s buttons are skipped, and a disabled link token has no link at all.',
               ],
               ['Enter', 'Follows the link, presses the button, or removes the token.'],
               ['Space', 'Presses the button or the remove button.'],

@@ -579,7 +579,7 @@ function Accessibility() {
               ],
               [
                 'New indicator',
-                'Hidden from assistive technology. If what is new matters, say it in the label.',
+                'The dot is hidden from assistive technology, and the item’s name says it instead: “Inbox, new”, expanded or collapsed. The tooltip keeps the bare label.',
               ],
               [
                 'Disabled row',

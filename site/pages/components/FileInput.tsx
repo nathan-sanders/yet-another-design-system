@@ -463,8 +463,8 @@ function Accessibility() {
                 'Disabled',
                 <>
                   The native disabled attribute on the input, announced as unavailable and skipped
-                  by Tab. The <Code>disabled</Code> prop disables the remove buttons too; a disabled
-                  Field reaches the input only.
+                  by Tab. The <Code>disabled</Code> prop and a disabled Field both disable the
+                  remove buttons too.
                 </>,
               ],
             ]}

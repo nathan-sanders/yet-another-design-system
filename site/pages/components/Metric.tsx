@@ -275,9 +275,9 @@ function Accessibility() {
               [
                 'Trend badge',
                 <>
-                  Its text only. The arrow is hidden from assistive technology and the color is not
-                  announced, so with the default format a reader hears “8%” with no direction. Pass{' '}
-                  <Code>formatTrend</Code> a format that writes the sign when the direction matters.
+                  Its text, led by the direction in words: “Up 8%”, “Down 3%”, “No change 0%”. The
+                  arrow is hidden from assistive technology and the color is not announced, so the
+                  word, visually hidden, is what says which way it went.
                 </>,
               ],
               [

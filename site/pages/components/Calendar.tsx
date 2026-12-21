@@ -446,7 +446,12 @@ function Accessibility() {
                 'Month change',
                 'A polite live region reads the visible month, since moving between months moves nothing else a screen reader would read.',
               ],
-              ['Today', 'Marked visually only. Nothing announces it.'],
+              [
+                'Today',
+                <>
+                  <Code>aria-current="date"</Code> on its day, as well as the drawn card and rule.
+                </>,
+              ],
               [
                 'DateInput',
                 <>

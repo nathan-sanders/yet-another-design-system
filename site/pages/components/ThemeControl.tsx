@@ -235,7 +235,7 @@ function Accessibility() {
               ],
               [
                 'Name',
-                '“Switch to dark theme” in light, “Switch to light theme” in dark. It changes with each press, naming the action rather than the state.',
+                '“Switch to dark theme” in light, “Switch to light theme” in dark. It changes with each press, naming the action rather than the state. An aria-label you pass replaces it, for a translation: keep it naming the destination.',
               ],
               ['Icon', 'Hidden. The name already says where it goes.'],
               [
