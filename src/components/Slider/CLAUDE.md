@@ -42,6 +42,15 @@ focused handle at `min` then **paints 6px over the bounds label**. `edge` insets
 the ring lands in the gap with 4px to spare, and nothing is lost visually because the
 indicator's 8px stub at `min` sits under the handle. Figma cannot settle this one — it draws the
 handle's focus state in isolation and never on a composed slider.
+**The unfilled track stays `Surface/Border`, under 3:1 against the page, and that is decided
+(2026-12-21).** It is 1.1:1 on the light canvas and 1.9:1 in dark, which the doc site's live table
+flagged. Darkening it does not work: `Input/Border`, the lightest token that clears 3:1 on canvas
+and card in both themes, is the same tone as most primary fills (red-600 on it is 1.01:1), so
+`primary-contrast.test.ts` failed 27 of 36 themes on the fill-against-track edge, which is the
+value itself. WCAG 1.4.11 is held where it identifies the control and its state: the handle and the
+fill (`Input/Selected`) clear 3:1 on canvas, card and the track in every primary theme. The track
+shows extent; the bounds labels or a number field carry it when the range has to read. Nathan
+chose this over outlining the track.
 **Marks paint behind the track**, per Figma's z-order, so all you see of a tick is the 2px
 poking out above and below; the tick uses the same `Surface/Border` as the unfilled track. The
 marks layer is **`inset-x-2` — the handle's radius, and load-bearing**: `edge` alignment makes a

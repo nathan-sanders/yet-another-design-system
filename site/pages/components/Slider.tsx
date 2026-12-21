@@ -292,11 +292,17 @@ const CONTRAST: ContrastPair[] = [
     minimum: 3,
   },
   {
-    part: 'Track',
-    foreground: 'surface-border',
-    background: 'surface-canvas',
-    against:
-      'The unfilled track and the ticks, Surface/Border, on the canvas. The handle, the bounds and the number field also mark where the track runs.',
+    part: 'Handle on a card',
+    foreground: 'input-selected',
+    background: 'surface-background-primary',
+    against: 'The same, on Background Primary.',
+    minimum: 3,
+  },
+  {
+    part: 'Fill on the track',
+    foreground: 'input-selected',
+    background: 'surface-border',
+    against: 'Where the fill stops on the unfilled track: the value, read off the track.',
     minimum: 3,
   },
   {
@@ -401,11 +407,20 @@ function Accessibility() {
         <DocSection key="color-contrast" id="color-contrast" title="Color contrast">
           <Text>
             Measured live from the tokens, in both themes, at the neutral ramp and primary theme the
-            page is in. Text needs 4.5:1, and the handle, track and focus ring 3:1 (WCAG 2.2 AA,
-            1.4.3 and 1.4.11). The number fields are Input’s box, and the value tooltip is Tooltip:
-            each is measured on its own page. A disabled slider is exempt.
+            page is in. Text needs 4.5:1, and the handle, the fill and the focus ring 3:1 (WCAG 2.2
+            AA, 1.4.3 and 1.4.11). The number fields are Input’s box, and the value tooltip is
+            Tooltip: each is measured on its own page. A disabled slider is exempt.
           </Text>
           <ContrastTable pairs={CONTRAST} />
+          <Text>
+            The unfilled track and the ticks are Surface/Border, light on purpose and not held to
+            3:1 against the page. They show how far the slider runs; the handle and the fill are
+            what identify it and its value, and they clear 3:1 on the page and on the track in all
+            36 primary themes. A track dark enough to clear 3:1 against the page would be the same
+            tone as most theme fills (red-600 on Input/Border is 1.0:1), and the edge where the fill
+            stops would disappear. Pair the slider with its bounds labels or a number field when the
+            range itself has to read.
+          </Text>
         </DocSection>,
       ]}
     </Sections>

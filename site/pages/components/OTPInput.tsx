@@ -339,7 +339,8 @@ function Accessibility() {
               [
                 'Invalid',
                 <>
-                  <Code>aria-invalid</Code> on every box, from the <Code>invalid</Code> prop.
+                  <Code>aria-invalid</Code> on every box, from the <Code>invalid</Code> prop or from
+                  an invalid Field around it.
                 </>,
               ],
               [
