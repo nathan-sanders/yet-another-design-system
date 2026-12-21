@@ -2,7 +2,7 @@ import { useContext, useMemo } from 'react'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 import { cn } from '../../lib/cn'
-import { AppShellContext, type AppShellContextValue } from './context'
+import { AppShellContext, AppShellPageContext, type AppShellContextValue } from './context'
 import {
   appShell,
   appShellContent,
@@ -132,9 +132,12 @@ function AppShellPage({ children, className, ...props }: AppShellPageProps) {
   return (
     <div
       className={cn(appShellPage({ page: shell?.page, frame: shell?.frame }), className)}
+      // The marker the frame's `:has()` rules stop at: what is in here is the
+      // page's, not the shell's.
+      data-shell-page=""
       {...props}
     >
-      {children}
+      <AppShellPageContext.Provider value={true}>{children}</AppShellPageContext.Provider>
     </div>
   )
 }
