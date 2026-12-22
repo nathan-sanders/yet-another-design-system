@@ -19,6 +19,8 @@ export const stageInfo = {
 
 export const STEPS = 4
 
+export const COURIER = 'Marcus'
+
 const MINUTE = 60_000
 const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' })
 export const clock = (ms: number) => time.format(ms).replace(/\s/g, ' ')
@@ -46,6 +48,9 @@ export function arrivalWindow(placedAt: number): string {
 
 /** Six minutes into the window, which is where the file's 7:41 falls in 7:35–7:45. */
 export const deliveredAt = (placedAt: number) => windowStart(placedAt) + 6 * MINUTE
+
+/** 16 minutes in, the file's 7:05 to 7:21. */
+export const pickedUpAt = (placedAt: number) => placedAt + 16 * MINUTE
 
 export const minutesTaken = (placedAt: number) =>
   Math.round((deliveredAt(placedAt) - placedAt) / MINUTE)

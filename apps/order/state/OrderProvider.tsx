@@ -33,6 +33,7 @@ interface Saved {
   orders: PlacedOrder[]
   ratings: Record<string, Rating>
   reports: Record<string, Report>
+  read: string[]
   alerts: Alerts
   addresses: Address[]
   deliverToId: string
@@ -50,6 +51,7 @@ const EMPTY: Saved = {
   orders: [],
   ratings: {},
   reports: {},
+  read: [],
   alerts: { orders: true, deals: false },
   addresses: savedAddresses,
   deliverToId: savedAddresses[0].id,
@@ -146,6 +148,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
               ? s.lines.map((l) => (l.id === id ? { ...l, quantity } : l))
               : s.lines.filter((l) => l.id !== id),
         })),
+      markRead: (ids) => setState((s) => ({ ...s, read: [...new Set([...s.read, ...ids])] })),
       setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
       setTip: (tip) => patch({ tip }),

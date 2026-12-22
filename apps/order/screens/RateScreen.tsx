@@ -1,6 +1,6 @@
 import { ThumbsDown, ThumbsUp, X } from 'lucide-react'
 import { useId, useRef, useState } from 'react'
-import { Link as RouterLink, Navigate, useNavigate, useParams } from 'react-router'
+import { Link as RouterLink, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 
 import {
   Avatar,
@@ -24,7 +24,7 @@ import { TopBar } from '../components/TopBar'
 import { itemById } from '../data/menu'
 import { photos } from '../data/photos'
 import { storeById } from '../data/stores'
-import { useTitle } from '../shell/hooks'
+import { backFrom, useTitle } from '../shell/hooks'
 import { useOrder, type PlacedOrder, type Thumb } from '../state/context'
 import { money } from '../state/pricing'
 import { clock, deliveredAt, minutesTaken, stageAt } from '../state/tracking'
@@ -58,6 +58,7 @@ function RatePage({ order }: { order: PlacedOrder }) {
   useTitle('Rate order')
   const { ratings, rate } = useOrder()
   const navigate = useNavigate()
+  const back = backFrom(useLocation(), '/orders')
   const toast = useToast()
   const saved = ratings[order.id]
   const store = storeById(order.storeId)!
@@ -104,7 +105,12 @@ function RatePage({ order }: { order: PlacedOrder }) {
   return (
     <>
       <main className="flex flex-col gap-6 px-4 pt-2 pb-6">
-        <TopBar title="Order delivered" to="/orders" back="Close and go to Orders" icon={X} />
+        <TopBar
+          title="Order delivered"
+          to={back}
+          back={back === '/orders' ? 'Close and go to Orders' : 'Close'}
+          icon={X}
+        />
 
         <div className="relative">
           <Photo src={photos.deliveredBox} className="h-45" />

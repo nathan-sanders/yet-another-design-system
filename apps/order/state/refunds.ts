@@ -11,7 +11,7 @@ export interface Report {
   /** Line ids. None for a late order, which is about all of it. */
   lines: string[]
   note: string
-  refund?: { to: 'payment' | 'credit'; amount: Cents }
+  refund?: { to: 'payment' | 'credit'; amount: Cents; at?: number }
 }
 
 /** In the file's order (`40006624:6420`). */
