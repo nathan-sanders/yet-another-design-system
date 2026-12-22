@@ -1,9 +1,7 @@
 import {
-  Briefcase,
   CreditCard,
   FileText,
   Heart,
-  House,
   LogOut,
   MapPin,
   MessageCircle,
@@ -26,6 +24,7 @@ import {
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
 import { DetailRow } from '../components/DetailRow'
+import { addressIcon, placeName } from '../data/addresses'
 import { Scroller } from '../components/Scroller'
 import { TopBar } from '../components/TopBar'
 import { useAppearance, type Appearance } from '../shell/appearance'
@@ -37,7 +36,7 @@ export function AccountScreen() {
   useTitle('Account')
   const member = useSearchParams()[0].has('member')
   const notBuilt = useNotBuilt()
-  const { alerts, setAlerts } = useOrder()
+  const { alerts, setAlerts, addresses, deliverTo } = useOrder()
   const [appearance, setAppearance] = useAppearance()
 
   return (
@@ -91,7 +90,7 @@ export function AccountScreen() {
           <Button
             appearance="secondary"
             startIcon={MapPin}
-            render={<RouterLink to="/soon/addresses" />}
+            render={<RouterLink to="/addresses" state={{ back: '/account' }} />}
           >
             Addresses
           </Button>
@@ -131,7 +130,8 @@ export function AccountScreen() {
             Saved addresses
           </Heading>
           <RouterLink
-            to="/soon/addresses"
+            to="/addresses?add="
+            state={{ back: '/account' }}
             aria-label="Add an address"
             className={['rounded-sm font-semibold text-(--order-offer)', ...focusRing].join(' ')}
           >
@@ -139,18 +139,17 @@ export function AccountScreen() {
           </RouterLink>
         </div>
         <ul className="flex flex-col">
-          <DetailRow
-            icon={House}
-            title="Home"
-            detail="123 Penny Lane, Chicago"
-            value={<Badge>Default</Badge>}
-          />
-          <DetailRow
-            icon={Briefcase}
-            title="Work"
-            detail="200 W Monroe St, Chicago"
-            to="/soon/addresses"
-          />
+          {addresses.map((a) => (
+            <DetailRow
+              key={a.id}
+              icon={addressIcon(a)}
+              title={a.label ?? a.street}
+              detail={a.label ? placeName(a) : a.city.split(',')[0]}
+              value={a.id === deliverTo.id ? <Badge>Default</Badge> : undefined}
+              to={a.id === deliverTo.id ? undefined : `/addresses?edit=${a.id}`}
+              back="/account"
+            />
+          ))}
         </ul>
       </section>
 

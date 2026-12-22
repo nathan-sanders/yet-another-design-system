@@ -5,6 +5,7 @@ import { Avatar, Button, Card, Heading, Icon, NavItem, Text } from 'yet-another-
 
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
+import { DeliverToSheet } from '../components/DeliverToSheet'
 import { Chip, FilterBar } from '../components/FilterBar'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
@@ -39,7 +40,7 @@ const promotions = [
 /** Home (`40006472:1716`). */
 export function HomeScreen() {
   useTitle()
-  const { count, favorites } = useOrder()
+  const { count, favorites, deliverTo } = useOrder()
   const [params, setParams] = useSearchParams()
   const storeFilters = useStoreFilters()
 
@@ -60,11 +61,12 @@ export function HomeScreen() {
             appearance="ghost"
             startIcon={MapPin}
             endIcon={ChevronDown}
-            aria-label="Deliver to 123 Penny Lane"
-            className="mr-auto"
-            render={<RouterLink to="/soon/addresses" />}
+            aria-label={`Deliver to ${deliverTo.street}`}
+            aria-haspopup="dialog"
+            className="mr-auto min-w-0"
+            onClick={() => storeFilters.setSheet('address')}
           >
-            123 Penny Lane
+            <span className="truncate">{deliverTo.street}</span>
           </Button>
           <RouterLink
             to="/account"
@@ -216,6 +218,10 @@ export function HomeScreen() {
         </section>
       </main>
 
+      <DeliverToSheet
+        open={storeFilters.sheet === 'address'}
+        onOpenChange={(open) => storeFilters.setSheet(open ? 'address' : undefined)}
+      />
       <SearchBar />
     </>
   )

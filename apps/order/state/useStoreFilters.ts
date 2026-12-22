@@ -2,7 +2,10 @@ import { useLocation, useSearchParams } from 'react-router'
 
 import { noFilters, readFilters, writeFilters, type Filters } from '../data/filters'
 
-export type FilterSheet = 'filters' | 'price'
+/** The last is Home's own. */
+export type FilterSheet = 'filters' | 'price' | 'address'
+
+const sheets: FilterSheet[] = ['filters', 'price', 'address']
 
 /** The filters in the address, and which sheet is open over them (`?open=filters`). */
 export function useStoreFilters() {
@@ -28,7 +31,7 @@ export function useStoreFilters() {
         return writeFilters(now, { ...filters, ...next })
       }),
     reset: () => change(() => writeFilters(new URLSearchParams(), noFilters)),
-    sheet: open === 'filters' || open === 'price' ? (open as FilterSheet) : undefined,
+    sheet: sheets.find((s) => s === open),
     setSheet: (sheet: FilterSheet | undefined) =>
       change((now) => {
         if (sheet) now.set('open', sheet)

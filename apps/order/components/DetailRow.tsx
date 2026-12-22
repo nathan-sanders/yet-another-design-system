@@ -13,11 +13,13 @@ interface DetailRowProps {
   /** On the right instead of a chevron, for a row that only states something. */
   value?: ReactNode
   to?: string
+  /** Where the screen it opens goes back to. */
+  back?: string
   onClick?: () => void
 }
 
 /** Checkout's address, door and phone, Account's lists, and the receipt lines on a placed order. */
-export function DetailRow({ icon, title, detail, value, to, onClick }: DetailRowProps) {
+export function DetailRow({ icon, title, detail, value, to, back, onClick }: DetailRowProps) {
   const body = (
     <>
       <Icon icon={icon} size="large" />
@@ -37,7 +39,7 @@ export function DetailRow({ icon, title, detail, value, to, onClick }: DetailRow
   return (
     <li className="border-t border-surface-border py-2 first:border-t-0">
       {to ? (
-        <Link to={to} className={cn(row, ...focusRing)}>
+        <Link to={to} state={back ? { back } : undefined} className={cn(row, ...focusRing)}>
           {body}
         </Link>
       ) : onClick ? (

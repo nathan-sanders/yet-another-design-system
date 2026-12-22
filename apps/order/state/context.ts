@@ -1,5 +1,6 @@
 import { createContext, use } from 'react'
 
+import type { Address } from '../data/addresses'
 import type { Cents, Store } from '../data/types'
 import type { CartLine, Tip, Totals } from './pricing'
 import type { Report } from './refunds'
@@ -11,6 +12,8 @@ export interface PlacedOrder {
   lines: CartLine[]
   totals: Totals
   payment: string
+  /** Where it went, as it was then. */
+  address?: Address
 }
 
 export type Thumb = 'up' | 'down'
@@ -70,6 +73,13 @@ export interface OrderState {
   /** What went wrong with an order, by its id. */
   reports: Record<string, Report>
   report: (orderId: string, report: Report) => void
+  addresses: Address[]
+  /** The one an order goes to. */
+  deliverTo: Address
+  setDeliverTo: (id: string) => void
+  /** Changes the one with its id, or adds it: last, or at `index` for an undone removal. */
+  saveAddress: (address: Address, index?: number) => void
+  removeAddress: (id: string) => void
   alerts: Alerts
   setAlerts: (alerts: Alerts) => void
 }
