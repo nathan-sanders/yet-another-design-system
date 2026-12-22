@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link as RouterLink, useLocation } from 'react-router'
 import {
   ExternalLink,
   Eye,
@@ -500,7 +500,6 @@ function CreatorPanel({
   /** Only the root resizes; a stacked panel takes the root's width. */
   resizable?: boolean
 }) {
-  const navigate = useNavigate()
   const location = useLocation()
   const [tab, setTab] = useState<DetailTab>('overview')
   // The stacked creator is kept after it closes, so it slides out with its content.
@@ -519,15 +518,11 @@ function CreatorPanel({
   const creator = creatorId ? creatorById(creatorId) : undefined
   if (!creator) return null
 
-  const expand = () => {
-    navigate(
-      creatorPath(
-        creator.id,
-        tab === 'overview' ? 'audience' : tab,
-        location.pathname + location.search,
-      ),
-    )
-  }
+  const fullView = creatorPath(
+    creator.id,
+    tab === 'overview' ? 'audience' : tab,
+    location.pathname + location.search,
+  )
 
   return (
     <Panel
@@ -541,7 +536,12 @@ function CreatorPanel({
       <Panel.Header
         closeButton
         actions={
-          <Button appearance="ghost" startIcon={Fullscreen} aria-label="Expand" onClick={expand} />
+          <Button
+            appearance="ghost"
+            startIcon={Fullscreen}
+            aria-label="Expand"
+            render={<RouterLink to={fullView} />}
+          />
         }
       >
         Creator details

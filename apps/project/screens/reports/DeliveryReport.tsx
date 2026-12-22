@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useSearchParams } from 'react-router'
 import { ArrowRight, Ellipsis, MessageCircle, TriangleAlert, Trash2 } from 'lucide-react'
 
 import { Avatar } from '../../../../src/components/Avatar'
@@ -84,7 +84,6 @@ function ChartBlock({
  * `40006323:56072`), `?team=ops`. Charts made in the builder follow the two.
  */
 export function DeliveryReport({ range }: { range: Range }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const chat = useYakChat()
   const toast = Toast.useToast()
@@ -281,7 +280,6 @@ export function DeliveryReport({ range }: { range: Range }) {
               open={Boolean(team)}
               tasks={tasks}
               onClose={() => setTeam(undefined)}
-              onOpenList={(projectId) => navigate(projectPath(projectId, 'list'))}
               onAsk={ask}
             />,
             shell.screenPanelHost,
@@ -302,14 +300,12 @@ function TeamPanel({
   open,
   tasks,
   onClose,
-  onOpenList,
   onAsk,
 }: {
   teamId?: string
   open: boolean
   tasks: Task[]
   onClose: () => void
-  onOpenList: (projectId: string) => void
   onAsk: (prompt: string) => void
 }) {
   const team = teams.find((t) => t.id === teamId)
@@ -374,7 +370,7 @@ function TeamPanel({
                 <Button
                   appearance="secondary"
                   startIcon={ArrowRight}
-                  onClick={() => onOpenList(projects[0])}
+                  render={<RouterLink to={projectPath(projects[0], 'list')} />}
                 >
                   Open as a list
                 </Button>

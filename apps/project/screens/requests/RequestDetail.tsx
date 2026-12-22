@@ -10,6 +10,7 @@ import {
   Smile,
   Tag,
 } from 'lucide-react'
+import { Link as RouterLink } from 'react-router'
 
 import { Avatar } from '../../../../src/components/Avatar'
 import { Badge } from '../../../../src/components/Badge'
@@ -65,13 +66,13 @@ export function RequestDetail({
   request,
   tasks,
   actions,
-  onBack,
+  backTo,
   backLabel,
 }: {
   request: IntakeRequest
   tasks: Task[]
   actions: DetailActions
-  onBack: () => void
+  backTo: string
   backLabel: string
 }) {
   const [routing, setRouting] = useState(request.routing)
@@ -88,7 +89,7 @@ export function RequestDetail({
         appearance="ghost"
         startIcon={ArrowLeft}
         className="self-start md:hidden"
-        onClick={onBack}
+        render={<RouterLink to={backTo} />}
       >
         {backLabel}
       </Button>

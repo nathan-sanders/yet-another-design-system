@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 import {
   ArrowLeft,
   ArrowRight,
@@ -60,17 +60,16 @@ export function InboxDetail({
   message,
   task,
   actions,
-  onBack,
+  backTo,
   backLabel,
 }: {
   message: Message
   task?: Task
   actions: DetailActions
   /** Below 768 the list and the message take turns, and this goes back. */
-  onBack: () => void
+  backTo: string
   backLabel: string
 }) {
-  const navigate = useNavigate()
   const project = projectFor(message.projectId)
   const inInbox = message.place.where === 'inbox'
   const context =
@@ -91,7 +90,7 @@ export function InboxDetail({
             startIcon={ArrowLeft}
             aria-label={`Back to ${backLabel}`}
             className="md:hidden"
-            onClick={onBack}
+            render={<RouterLink to={backTo} />}
           />
           {/* On a phone the actions keep the row and the context drops under them. */}
           <Text
@@ -104,7 +103,7 @@ export function InboxDetail({
             {context}
           </Text>
           {task ? (
-            <Button appearance="ghost" onClick={() => navigate(taskPath(task))}>
+            <Button appearance="ghost" render={<RouterLink to={taskPath(task)} />}>
               Open task
             </Button>
           ) : null}
@@ -143,7 +142,7 @@ export function InboxDetail({
             <Button
               appearance="secondary"
               startIcon={ArrowRight}
-              onClick={() => navigate(projectPath(project.id))}
+              render={<RouterLink to={projectPath(project.id)} />}
             >
               Open project
             </Button>

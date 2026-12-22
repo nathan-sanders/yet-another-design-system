@@ -1,4 +1,4 @@
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, PanelRight, X } from 'lucide-react'
 
 import { AppShell } from '../../../../src/components/AppShell'
@@ -55,7 +55,7 @@ export function CreatorFullView() {
               appearance="ghost"
               startIcon={ArrowLeft}
               aria-label="Back"
-              onClick={() => navigate(from)}
+              render={<RouterLink to={from} />}
             />
             <Heading level={1} size="base" weight="semibold">
               Creator details
@@ -72,17 +72,18 @@ export function CreatorFullView() {
               appearance="ghost"
               startIcon={PanelRight}
               aria-label="Collapse to panel"
-              onClick={() =>
-                navigate(from, {
-                  state: { panel: { type: 'creator', creatorId: creator.id, tab } },
-                })
+              render={
+                <RouterLink
+                  to={from}
+                  state={{ panel: { type: 'creator', creatorId: creator.id, tab } }}
+                />
               }
             />
             <Button
               appearance="ghost"
               startIcon={X}
               aria-label="Close creator details"
-              onClick={() => navigate(from)}
+              render={<RouterLink to={from} />}
             />
           </div>
         }

@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
 import { ArrowLeft, History, PanelRight, SquarePen, X } from 'lucide-react'
 
 import { AppShell } from '../../../src/components/AppShell'
@@ -34,9 +34,9 @@ export function YakScreen() {
   const historyOpen = shell.panel?.type === 'yak-history'
   const from = yakFrom(params)
 
-  const leave = (withPanel: boolean) => {
+  const collapse = () => {
     navigate(from)
-    if (withPanel) shell.setPanel({ type: 'yak' })
+    shell.setPanel({ type: 'yak' })
   }
 
   return (
@@ -48,7 +48,7 @@ export function YakScreen() {
               appearance="ghost"
               startIcon={ArrowLeft}
               aria-label="Back"
-              onClick={() => leave(false)}
+              render={<RouterLink to={from} />}
             />
             <YakMark className="size-4 text-content-primary" />
             <Heading level={1} size="base" weight="semibold">
@@ -75,13 +75,13 @@ export function YakScreen() {
               appearance="ghost"
               startIcon={PanelRight}
               aria-label="Collapse to panel"
-              onClick={() => leave(true)}
+              onClick={collapse}
             />
             <Button
               appearance="ghost"
               startIcon={X}
               aria-label="Close Yak"
-              onClick={() => leave(false)}
+              render={<RouterLink to={from} />}
             />
           </div>
         }

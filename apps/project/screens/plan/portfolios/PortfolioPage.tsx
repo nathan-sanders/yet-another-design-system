@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import {
   ArrowRight,
   Bell,
@@ -339,7 +339,6 @@ function StatusPanel({
   open: boolean
   onClose: () => void
 }) {
-  const navigate = useNavigate()
   const update = latestUpdates.find((u) => u.projectId === project?.id)
   const earlier = earlierUpdates.filter((u) => u.projectId === project?.id)
   return (
@@ -403,7 +402,7 @@ function StatusPanel({
               appearance="secondary"
               startIcon={ArrowRight}
               className="self-start"
-              onClick={() => navigate(projectPath(project.id))}
+              render={<RouterLink to={projectPath(project.id)} />}
             >
               Open project
             </Button>

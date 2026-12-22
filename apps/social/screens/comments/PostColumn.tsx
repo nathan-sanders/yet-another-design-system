@@ -1,5 +1,5 @@
 import { ArrowLeft, CalendarDays } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 
 import { Button } from '../../../../src/components/Button'
 import { toISODate } from '../../data/dates'
@@ -28,7 +28,6 @@ export function PostColumn({
   onTabChange: (tab: DetailTab) => void
   onBack: () => void
 }) {
-  const navigate = useNavigate()
   const { thread, add } = usePostThread(post)
 
   return (
@@ -56,10 +55,11 @@ export function PostColumn({
               appearance="ghost"
               startIcon={CalendarDays}
               aria-label="Open in calendar"
-              onClick={() =>
-                navigate(`/plan/calendar?view=day&date=${toISODate(postDate(post))}`, {
-                  state: { panel: { type: 'post', postId: post.id } },
-                })
+              render={
+                <RouterLink
+                  to={`/plan/calendar?view=day&date=${toISODate(postDate(post))}`}
+                  state={{ panel: { type: 'post', postId: post.id } }}
+                />
               }
             />
           }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useParams, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
   Check,
@@ -86,7 +86,6 @@ export function DocPage() {
 }
 
 function DocView({ doc }: { doc: ProjectDoc }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const toast = Toast.useToast()
   const docsState = useDocs()
@@ -344,7 +343,7 @@ function DocView({ doc }: { doc: ProjectDoc }) {
               appearance="ghost"
               startIcon={ArrowLeft}
               aria-label="Back"
-              onClick={() => navigate(from)}
+              render={<RouterLink to={from} />}
             />
             <Text render={<span />} weight="bold" color="emphasized" truncate>
               {doc.name}

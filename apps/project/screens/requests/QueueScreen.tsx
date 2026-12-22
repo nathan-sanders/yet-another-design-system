@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ClipboardList, Ellipsis, Send } from 'lucide-react'
 
 import { AppShell } from '../../../../src/components/AppShell'
@@ -197,7 +197,7 @@ function QueuePage({ view }: { view: QueueView }) {
               appearance="ghost"
               startIcon={Send}
               className="max-lg:hidden"
-              onClick={() => navigate(minePath())}
+              render={<RouterLink to={minePath()} />}
             >
               My requests
             </Button>
@@ -259,7 +259,7 @@ function QueuePage({ view }: { view: QueueView }) {
                   request={open}
                   tasks={tasks}
                   actions={actionsFor(open)}
-                  onBack={() => navigate(queuePath(view))}
+                  backTo={queuePath(view)}
                   backLabel={QUEUE_TABS.find((t) => t.id === view)!.label}
                 />
               </div>

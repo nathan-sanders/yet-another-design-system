@@ -1,5 +1,5 @@
 import { useContext, useState, type ReactNode } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Link as RouterLink, useParams } from 'react-router'
 import {
   ArrowRight,
   AtSign,
@@ -603,7 +603,6 @@ export function TaskPanel({
 }
 
 function TaskDetail({ task, tasks }: { task: Task; tasks: Task[] }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const [tab, setTab] = useState<DetailTab>('comments')
   // The view the panel is open over, so a dependency opens over it too.
@@ -620,7 +619,7 @@ function TaskDetail({ task, tasks }: { task: Task; tasks: Task[] }) {
               appearance="ghost"
               startIcon={Maximize2}
               aria-label="Open full view"
-              onClick={() => navigate(taskPagePath(task))}
+              render={<RouterLink to={taskPagePath(task)} />}
             />
             <Button
               appearance="ghost"
@@ -649,7 +648,7 @@ function TaskDetail({ task, tasks }: { task: Task; tasks: Task[] }) {
                 appearance="secondary"
                 size="small"
                 aria-label={`Open ${blocker.title}`}
-                onClick={() => navigate(taskPath(blocker, view))}
+                render={<RouterLink to={taskPath(blocker, view)} />}
               >
                 Open
               </Button>

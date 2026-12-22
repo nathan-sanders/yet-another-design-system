@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
   ChartArea,
@@ -155,7 +155,6 @@ export function ChartBuilder() {
 
   const title = chartTitle(config, project.short ?? project.name)
   const count = tasks.filter((t) => t.projectId === project.id).length
-  const back = () => navigate(reportPath('delivery'))
 
   return (
     <>
@@ -166,7 +165,7 @@ export function ChartBuilder() {
               appearance="ghost"
               startIcon={ArrowLeft}
               aria-label="Back to Reports"
-              onClick={back}
+              render={<RouterLink to={reportPath('delivery')} />}
             />
             <Heading level={1} size="base" weight="bold" truncate>
               New chart
@@ -175,7 +174,7 @@ export function ChartBuilder() {
         }
         end={
           <>
-            <Button appearance="ghost" onClick={back}>
+            <Button appearance="ghost" render={<RouterLink to={reportPath('delivery')} />}>
               Cancel
             </Button>
             <Button

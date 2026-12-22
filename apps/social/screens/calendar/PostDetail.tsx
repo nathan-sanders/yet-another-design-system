@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link as RouterLink, useLocation } from 'react-router'
 import {
   AtSign,
   CalendarClock,
@@ -134,7 +134,6 @@ export function PostByline({
  */
 export function PostBody({ post }: { post: Post }) {
   const shell = useShell()
-  const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const tagCount = post.tagNames?.length ?? post.tags
   // Read once opened in Comments by post, here as in that list's card.
@@ -166,7 +165,7 @@ export function PostBody({ post }: { post: Post }) {
           <Button
             appearance="ghost"
             startIcon={Pencil}
-            onClick={() => navigate(composePath({ post: post.id, from: pathname + search }))}
+            render={<RouterLink to={composePath({ post: post.id, from: pathname + search })} />}
           >
             Edit
           </Button>

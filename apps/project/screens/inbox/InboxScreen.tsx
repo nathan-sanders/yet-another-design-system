@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo } from 'react'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Check, Ellipsis, Inbox } from 'lucide-react'
 
 import { AppShell } from '../../../../src/components/AppShell'
@@ -267,7 +267,7 @@ function InboxPage({ view }: { view: InboxView }) {
                   message={open}
                   task={taskOf(open)}
                   actions={actionsFor(open)}
-                  onBack={() => navigate(inboxPath(view))}
+                  backTo={inboxPath(view)}
                   backLabel={TAB_TITLES[view]}
                 />
               </div>
@@ -295,7 +295,6 @@ function InboxPage({ view }: { view: InboxView }) {
  * others say only that they are empty.
  */
 function Empty({ view, laterLine }: { view: InboxView; laterLine: string }) {
-  const navigate = useNavigate()
   const words: Record<InboxView, { title: string; body: string }> = {
     primary: { title: 'You’re all caught up', body: laterLine },
     other: {
@@ -321,10 +320,10 @@ function Empty({ view, laterLine }: { view: InboxView; laterLine: string }) {
       </div>
       {view === 'primary' ? (
         <div className="flex gap-2">
-          <Button appearance="secondary" onClick={() => navigate(inboxPath('later'))}>
+          <Button appearance="secondary" render={<RouterLink to={inboxPath('later')} />}>
             See Later
           </Button>
-          <Button appearance="ghost" onClick={() => navigate(inboxPath('cleared'))}>
+          <Button appearance="ghost" render={<RouterLink to={inboxPath('cleared')} />}>
             See cleared
           </Button>
         </div>

@@ -47,12 +47,13 @@ None right now.
    search field. The calendar's title, segmented control and arrows went in as one wrapper `div`,
    or each would have taken a third of the bar. Worth a sentence in the TopBar record, or a
    toolbar shape if a second app does the same.
-7. **A navigating call to action has no button look.** `Button` is always a `<button>`, on
+7. **A navigating call to action has no button look.** `Button` was always a `<button>`, on
    purpose ("Do not use a button to navigate"), so the showcase's "Open Yet Social" was a `Link`.
    The design question is answered: the showcase's 2026-11-09 redesign wants a button-shaped
    "View Yet Social", so the app hand-styles an `<a>` with the secondary Button's tokens at its
-   `large` size (`showcase/Showcase.tsx`). Open: a link form of Button in the library, so that
-   copy can go.
+   `large` size (`showcase/Showcase.tsx`). **Fixed (#502): Button has a link form**, `href` or
+   `render={<RouterLink to={path} />}`, and every Button in both apps whose click only goes to a
+   path uses it. Open: the showcase's hand-styled copy can go.
 8. **The month chip is not a `ClickableCard`.** `_Calendar Post Chip` is a 24px row on
    `rounded-sm`, and the card's radius and 12px padding come with it even at `padding={0}`. It is
    a `button` carrying the card's surface, border, hover and `selected` tokens, plus `focusRing`.
@@ -356,10 +357,10 @@ and Remove live for the session (`ReportsProvider`, the inbox's pattern from fin
     harmless on a radio but says "current" as well as "checked". The Card record says a card you
     switch on and off is a different component (Astryx's `SelectableCard`) "and nothing in the file
     asks for one yet". This is the file asking.
-42. **Back is a `Button` that navigates** (finding 7 again). The file draws an icon-only button and
-    a `Link` cannot be one. It goes to the list or the board, not back in history, so a link opened
-    cold still has somewhere to go. The detail page's `h1` is `sr-only` beside the breadcrumbs,
-    because a heading cannot sit in a trail item's `<span>`.
+42. **Back is a `Button` that navigates** (finding 7 again; a real link since #502). The file draws
+    an icon-only button and a `Link` cannot be one. It goes to the list or the board, not back in
+    history, so a link opened cold still has somewhere to go. The detail page's `h1` is `sr-only`
+    beside the breadcrumbs, because a heading cannot sit in a trail item's `<span>`.
 43. **`ContentBlock` is `h-full`.** That is right in a grid cell and wrong stacked in
     `AppShell.Content`: the detail page's chart and Breakdown each stretched to 981px of a 1088
     window. They pass `h-auto`; on the board the stretch is what lines a pair's bottoms up.
@@ -869,12 +870,12 @@ Figma: `Plan - Creators / Creator Details / Full View` `40005952:23519`, `… / 
 89. **Similar is by audience overlap, seeded per pair.** `audienceOverlap` is symmetric and a shared
     category adds 30, so the six differ from the file's six (which were picked by hand). Its Sort by is
     local state, not the URL: it is a small list inside a tab, and the tab itself is in the URL.
-90. **Collapse carries the panel through the navigation.** The shell closes a screen's panel when the
-    path changes; a navigation can now carry the one the next screen opens with
-    (`navigate(from, { state: { panel } })`), so Collapse lands on Creators with the panel open on
-    the same tab, and Expand opens the full view on the panel's tab (Audience from Overview, which
-    the full view always shows). The panel starts on the requested tab each time it opens and keeps
-    its tab when Similar swaps the creator.
+90. **Collapse carries the panel through the navigation.** The shell closes a screen's panel when
+    the path changes; a navigation can now carry the one the next screen opens with (`<RouterLink
+    to={from} state={{ panel }} />`), so Collapse lands on Creators with the panel open on the same
+    tab, and Expand opens the full view on the panel's tab (Audience from Overview, which the full
+    view always shows). The panel starts on the requested tab each time it opens and keeps its tab
+    when Similar swaps the creator.
 91. **The floating Yak bar comes free.** `/plan/creators/:id` matches Creators' prefix in
     `yak/floating.ts`, so it is Creators' bar, as the file draws. Both columns carry
     `floatingYakClearance`; at 1280×700 the last Similar card ends 22px above the bar.
@@ -1456,6 +1457,7 @@ grid uploads them to the open folder, or to the library's root from a view.
     `useFileDrop` hand back a `screenFiles` for a picker that isn't a FileInput.
 171. **`Button` has no `render`**, so Asset details' Download can't be an `<a download>` and
     clicks a throwaway link instead. Download is the one icon button here that is really a link.
+    Button takes `href` and `download` since #502; Download has still to switch.
 
 ### Kept in the app
 

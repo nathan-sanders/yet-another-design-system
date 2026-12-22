@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
   Calendar,
@@ -117,7 +117,7 @@ function ProjectView({ project, tab }: { project: Project; tab: ProjectTab }) {
               startIcon={ArrowLeft}
               aria-label="Back to all projects"
               className="shrink-0"
-              onClick={() => navigate('/projects')}
+              render={<RouterLink to="/projects" />}
             />
             {/* The breadcrumb names the page to the eye; this names it to a
                 screen reader's heading list, as Yet Social's campaign page does. */}

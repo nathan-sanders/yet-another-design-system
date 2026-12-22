@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import type { ReactElement, ReactNode } from 'react'
+import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { Ellipsis, Plus, Sparkles } from 'lucide-react'
 
 import { Badge } from '../../../../src/components/Badge'
@@ -35,8 +35,8 @@ interface BoardColumn {
   id: string
   name: string
   cards: BoardCard[]
-  /** A column the team adds to; the derived ones fill themselves. */
-  add?: () => void
+  /** The link that adds to a column the team fills; the derived ones fill themselves. */
+  add?: ReactElement
   menu?: { label: string; onClick: () => void }
 }
 
@@ -63,8 +63,9 @@ export function CampaignIdeas({ campaign }: { campaign: Campaign }) {
   const { posts, drafts } = useSchedule()
   const gallery = params.get('view') === 'gallery'
 
-  const newIdea = () =>
-    navigate(newIdeaPath(from), { state: { prefill: { campaignId: campaign.id } } })
+  const newIdea = (
+    <RouterLink to={newIdeaPath(from)} state={{ prefill: { campaignId: campaign.id } }} />
+  )
 
   const asCard = (id: string): BoardCard | null => {
     const idea = ideas[id]
@@ -190,7 +191,7 @@ export function CampaignIdeas({ campaign }: { campaign: Campaign }) {
         <Button appearance="secondary" startIcon={Sparkles} onClick={generate}>
           Generate ideas
         </Button>
-        <Button appearance="primary" startIcon={Plus} onClick={newIdea}>
+        <Button appearance="primary" startIcon={Plus} render={newIdea}>
           New idea
         </Button>
       </div>
@@ -236,7 +237,7 @@ function Column({ column }: { column: BoardColumn }) {
                 appearance="ghost"
                 startIcon={Plus}
                 aria-label={`New idea in ${column.name}`}
-                onClick={column.add}
+                render={column.add}
               />
             )}
             {column.menu && (
@@ -274,7 +275,7 @@ function Column({ column }: { column: BoardColumn }) {
         ))}
         {column.add && (
           <div className="px-2">
-            <Button appearance="ghost" startIcon={Plus} onClick={column.add}>
+            <Button appearance="ghost" startIcon={Plus} render={column.add}>
               New idea
             </Button>
           </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { ArrowLeft, CalendarClock, Lightbulb } from 'lucide-react'
 
 import { AppShell } from '../../../../src/components/AppShell'
@@ -208,13 +208,10 @@ function Composer({ initial, from, editing }: { initial: ComposeFields; from: st
       },
     })
 
-  const leave = () => {
-    if (editing?.kind === 'post') {
-      navigate(from, { state: { panel: { type: 'post', postId: editing.id } } })
-    } else {
-      navigate(from)
-    }
-  }
+  // Back to where it was opened, with the post's panel open again if it was a post.
+  const leaveState =
+    editing?.kind === 'post' ? { panel: { type: 'post', postId: editing.id } } : undefined
+  const leave = () => navigate(from, { state: leaveState })
 
   const saveDraft = () => {
     setSubmitted(true)
@@ -274,7 +271,12 @@ function Composer({ initial, from, editing }: { initial: ComposeFields; from: st
       <TopBar
         start={
           <div className="flex items-center gap-2">
-            <Button appearance="ghost" startIcon={ArrowLeft} aria-label="Back" onClick={leave} />
+            <Button
+              appearance="ghost"
+              startIcon={ArrowLeft}
+              aria-label="Back"
+              render={<RouterLink to={from} state={leaveState} />}
+            />
             <Heading level={1} size="base" weight="semibold">
               {title}
             </Heading>
@@ -315,10 +317,10 @@ function Composer({ initial, from, editing }: { initial: ComposeFields; from: st
                 <Button
                   appearance="ghost"
                   size="small"
-                  onClick={() =>
-                    navigate(
-                      `/plan/ideas/${fromIdea.id}?from=${encodeURIComponent(location.pathname + location.search)}`,
-                    )
+                  render={
+                    <RouterLink
+                      to={`/plan/ideas/${fromIdea.id}?from=${encodeURIComponent(location.pathname + location.search)}`}
+                    />
                   }
                 >
                   Open idea
