@@ -1,6 +1,6 @@
 ---
 name: app-screen
-description: Build a screen or slice of a YADS mock app (Yet Social, Yet Project) from its Figma frames, using only library components, logging what it finds about the library in FINDINGS.md. Use when asked to build, match or extend a page under apps/.
+description: Build a screen or slice of a YADS mock app (Yet Social, Yet Project, Yet Order) from its Figma frames, using only library components, logging what it finds about the library in FINDINGS.md. Use when asked to build, match or extend a page under apps/.
 ---
 
 # Build an app screen

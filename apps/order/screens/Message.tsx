@@ -1,0 +1,32 @@
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+import { Heading, Icon, Text } from 'yet-another-design-system'
+
+/** The middle of a screen with nothing on it, as Cart / Empty draws it (`40006607:3439`). */
+export function Message({
+  icon,
+  title,
+  body,
+  children,
+}: {
+  icon: LucideIcon
+  title: string
+  body: string
+  children?: ReactNode
+}) {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 py-16 text-center">
+      <span className="flex size-14 items-center justify-center rounded-full bg-surface-background-primary">
+        <Icon icon={icon} size="large" />
+      </span>
+      <div className="flex flex-col gap-1">
+        <Heading level={1} size="lg" weight="bold">
+          {title}
+        </Heading>
+        <Text color="subtle">{body}</Text>
+      </div>
+      {children}
+    </div>
+  )
+}

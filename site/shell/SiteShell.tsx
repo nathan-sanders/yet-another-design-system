@@ -20,7 +20,6 @@ import {
 
 import { useDocumentTheme } from '../../apps/shared/theme'
 import { AppShell } from '../../src/components/AppShell'
-import { Badge } from '../../src/components/Badge'
 import { Button } from '../../src/components/Button'
 import { Icon } from '../../src/components/Icon'
 import { MobileNav, NavItem, SideNav } from '../../src/components/Nav'
@@ -59,8 +58,7 @@ const external = <Icon icon={ArrowUpRight} size="small" />
  *
  * The rail is `Home` and `Customize`, then Docs (Getting started, Theming,
  * and the Foundations / Components / Data Viz groups), then Built with YADS,
- * the mock apps. Yet Order is in the file but not built, so its row opens a
- * coming-soon page here rather than leaving the site.
+ * the mock apps, whose rows leave for `/apps/`.
  * GitHub, the Figma Community file and Storybook sit at the foot.
  */
 export function SiteShell() {
@@ -145,15 +143,7 @@ function Shell() {
       <SideNav.Section header="Built with YADS">
         {outbound(`${APPS}social/`, 'Yet Social', undefined, Megaphone)}
         {outbound(`${APPS}project/`, 'Yet Project', undefined, SquareKanban)}
-        <NavItem
-          key="/yet-order"
-          startIcon={ShoppingBag}
-          selected={page?.path === '/yet-order'}
-          render={<RouterLink to="/yet-order" />}
-          end={<Badge color="neutral">Soon</Badge>}
-        >
-          Yet Order
-        </NavItem>
+        {outbound(`${APPS}order/`, 'Yet Order', undefined, ShoppingBag)}
       </SideNav.Section>
     </>
   )

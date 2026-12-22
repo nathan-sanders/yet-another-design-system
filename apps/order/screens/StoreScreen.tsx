@@ -1,0 +1,307 @@
+import {
+  ArrowLeft,
+  Ellipsis,
+  Info,
+  Search,
+  ShoppingCart,
+  Store as StoreIcon,
+  Users,
+} from 'lucide-react'
+import { useState } from 'react'
+import { Link as RouterLink, useParams, useSearchParams } from 'react-router'
+
+import {
+  Banner,
+  Button,
+  Heading,
+  Icon,
+  Link,
+  SegmentedControl,
+  Tabs,
+  Text,
+} from 'yet-another-design-system'
+
+import { focusRing } from '../../../src/lib/focus'
+import { Facts } from '../components/Facts'
+import { FloatingBar } from '../components/Footer'
+import { ItemCard, ItemRow } from '../components/ItemCard'
+import { Photo } from '../components/Photo'
+import { Sheet } from '../components/Sheet'
+import { FavoriteButton, Rating } from '../components/StoreCard'
+import { menu, sections } from '../data/menu'
+import { storeById } from '../data/stores'
+import type { Store } from '../data/types'
+import { designed, FIGMA_FILE } from '../shell/designed'
+import { useNotBuilt, useTitle } from '../shell/hooks'
+import { useOrder } from '../state/context'
+import { money, SERVICE_RATE, SMALL_ORDER_FEE, SMALL_ORDER_MINIMUM } from '../state/pricing'
+import { Message } from './Message'
+import { NotBuilt } from './NotBuilt'
+
+const minimum = `$${SMALL_ORDER_MINIMUM / 100}`
+
+/** Store (`40006472:2009`), with its Pricing and fees sheet (`40006602:2467`). */
+export function StoreScreen() {
+  const store = storeById(useParams().storeId)
+  return store ? <StorePage key={store.id} store={store} /> : <NotBuilt />
+}
+
+function StorePage({ store }: { store: Store }) {
+  useTitle(store.name)
+  const { count } = useOrder()
+  const notBuilt = useNotBuilt()
+  const [feesOpen, setFeesOpen] = useState(false)
+
+  return (
+    <>
+      <main className="flex flex-1 flex-col">
+        <div className="relative">
+          <Photo src={store.photo} className="h-50 rounded-none" />
+          <Button
+            appearance="overlay"
+            size="large"
+            startIcon={ArrowLeft}
+            aria-label="Back to Home"
+            render={<RouterLink to="/home" />}
+            className="absolute top-4 left-4"
+          />
+          <div className="absolute top-4 right-4 flex gap-2 [&>button]:static">
+            <FavoriteButton store={store} size="large" />
+            <Button
+              appearance="overlay"
+              size="large"
+              startIcon={Ellipsis}
+              aria-label="More about this store"
+              onClick={() => notBuilt('The store menu')}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-5 px-4 pt-4 pb-8">
+          <div className="flex flex-col items-start">
+            <Heading level={1} size="2xl" weight="bold">
+              {store.name}
+            </Heading>
+            <Rating store={store}>
+              {[`(${store.reviews})`, ...store.tags, `${store.miles} mi`].join(' · ')}
+            </Rating>
+            <button
+              type="button"
+              onClick={() => setFeesOpen(true)}
+              className={[
+                'flex cursor-pointer items-center gap-1 rounded-sm text-sm text-content-subtle hover:text-content-primary',
+                ...focusRing,
+              ].join(' ')}
+            >
+              Pricing and fees
+              <Icon icon={Info} size="small" />
+            </button>
+          </div>
+
+          {store.hasMenu ? (
+            <Menu store={store} />
+          ) : (
+            <Message
+              icon={StoreIcon}
+              title="No menu yet"
+              body={`Only Protein Plates has a menu in this demo, so ${store.name} can’t take an order.`}
+            >
+              <Button render={<RouterLink to="/store/protein-plates" />}>See Protein Plates</Button>
+              {store.id === 'green-basket' ? (
+                <Link href={`${FIGMA_FILE}?node-id=${designed.groceries!.node}`} external>
+                  See the grocery design
+                </Link>
+              ) : null}
+            </Message>
+          )}
+        </div>
+
+        {store.hasMenu ? (
+          <FloatingBar>
+            <Button
+              appearance="secondary"
+              size="large"
+              startIcon={Search}
+              aria-label={`Search ${store.name}`}
+              className="w-10 px-0 shadow-low"
+              render={<RouterLink to="/soon/search" />}
+            />
+            {count > 0 ? (
+              <Button
+                size="large"
+                startIcon={ShoppingCart}
+                render={<RouterLink to="/cart" />}
+                className="shadow-low"
+              >
+                View Cart · {count}
+              </Button>
+            ) : null}
+          </FloatingBar>
+        ) : null}
+      </main>
+
+      <FeesSheet store={store} open={feesOpen} onOpenChange={setFeesOpen} />
+    </>
+  )
+}
+
+function Menu({ store }: { store: Store }) {
+  const [params, setParams] = useSearchParams()
+  const tab = sections.some((s) => s.id === params.get('tab')) ? params.get('tab')! : 'featured'
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <DeliveryControl />
+        <Button
+          appearance="secondary"
+          startIcon={Users}
+          render={<RouterLink to="/soon/group-order" />}
+        >
+          Group order
+        </Button>
+      </div>
+
+      <Facts
+        facts={[
+          { label: 'Delivery fee', value: money(store.deliveryFee) },
+          { label: 'Delivery time', value: `${store.minutes}–${store.minutes + 10} min` },
+          { label: 'Minimum', value: minimum },
+        ]}
+      />
+
+      <Tabs
+        value={tab}
+        onValueChange={(next) =>
+          setParams(next === 'featured' ? {} : { tab: String(next) }, {
+            replace: true,
+            preventScrollReset: true,
+          })
+        }
+      >
+        <Tabs.List aria-label="Menu">
+          <Tabs.Tab value="featured">Featured</Tabs.Tab>
+          {sections.map((s) => (
+            <Tabs.Tab key={s.id} value={s.id}>
+              {s.label}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+
+        <Tabs.Panel value="featured" className="flex flex-col gap-5 pt-5">
+          <Heading level={2} size="lg" weight="bold">
+            Featured items
+          </Heading>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-4">
+            {menu
+              .filter((i) => i.featured)
+              .map((i) => (
+                <ItemCard key={i.id} item={i} />
+              ))}
+          </ul>
+          <Section id="drinks" label="Drinks" />
+        </Tabs.Panel>
+        {sections.map((s) => (
+          <Tabs.Panel key={s.id} value={s.id} className="flex flex-col gap-5 pt-5">
+            <Section id={s.id} label={s.label} />
+          </Tabs.Panel>
+        ))}
+      </Tabs>
+    </>
+  )
+}
+
+function Section({ id, label }: { id: string; label: string }) {
+  return (
+    <>
+      <Heading level={2} size="lg" weight="bold">
+        {label}
+      </Heading>
+      <ul className="flex flex-col">
+        {menu
+          .filter((i) => i.section === id)
+          .map((i) => (
+            <ItemRow key={i.id} item={i} />
+          ))}
+      </ul>
+    </>
+  )
+}
+
+/** Delivery or Pickup, on Store and Cart. Pickup is a flow of its own, not built here. */
+export function DeliveryControl() {
+  const notBuilt = useNotBuilt()
+  return (
+    <SegmentedControl
+      aria-label="How to get it"
+      value="delivery"
+      onValueChange={(value) => {
+        if (value === 'pickup') notBuilt('Pickup')
+      }}
+    >
+      <SegmentedControl.Item value="delivery">Delivery</SegmentedControl.Item>
+      <SegmentedControl.Item value="pickup">Pickup</SegmentedControl.Item>
+    </SegmentedControl>
+  )
+}
+
+function FeesSheet({
+  store,
+  open,
+  onOpenChange,
+}: {
+  store: Store
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const fees = [
+    {
+      name: 'Delivery fee',
+      value: money(store.deliveryFee),
+      about: 'Covers getting your order from the store to your door.',
+    },
+    {
+      name: 'Service fee',
+      value: `${(SERVICE_RATE * 100).toFixed(1)}%`,
+      about: 'Based on your subtotal. Helps pay for support and running Yet Order.',
+    },
+    {
+      name: 'Small order fee',
+      value: money(SMALL_ORDER_FEE),
+      about: `Only added when your subtotal is under the ${minimum} minimum.`,
+    },
+    {
+      name: 'Menu prices',
+      about: `Set by ${store.name}. They can differ from prices in the restaurant.`,
+    },
+  ]
+  return (
+    <Sheet title="Pricing and fees" open={open} onOpenChange={onOpenChange}>
+      <div className="flex flex-col gap-4">
+        <ul className="flex flex-col">
+          {fees.map((fee) => (
+            <li
+              key={fee.name}
+              className="border-t border-surface-border py-3 first:border-t-0 first:pt-0 last:pb-0"
+            >
+              <div className="flex justify-between gap-4 font-semibold">
+                <span>{fee.name}</span>
+                {fee.value ? <span>{fee.value}</span> : null}
+              </div>
+              <Text size="sm" color="subtle">
+                {fee.about}
+              </Text>
+            </li>
+          ))}
+        </ul>
+        <Banner
+          type="info"
+          title={`Yet Pass members pay a $0 delivery fee on orders over ${minimum}.`}
+        />
+        <Button size="large" onClick={() => onOpenChange(false)}>
+          Got it
+        </Button>
+      </div>
+    </Sheet>
+  )
+}

@@ -12,11 +12,7 @@ import { Hero } from '../home/Hero'
 import { HowItWasBuilt } from '../home/HowItWasBuilt'
 import { FigmaIcon, GitHubIcon, StorybookIcon } from '../shell/BrandIcons'
 
-/**
- * Yet Social, Yet Project and Yet Order, as the Home frame counts them and
- * the bento's "Three demo apps" says. Yet Order is designed in Figma but not
- * built yet, so /apps/ shows two (site/FINDINGS.md).
- */
+/** Yet Social, Yet Project and Yet Order, as the bento's "Three demo apps" says. */
 const DEMO_APPS = 3
 
 const destinations: {

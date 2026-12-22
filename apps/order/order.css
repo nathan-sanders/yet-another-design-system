@@ -1,0 +1,13 @@
+/*
+ * The one color Yet Order adds. Its frames set offers and "See all" in
+ * Fuchsia/700, a primitive: no semantic token is a readable colored text for a
+ * promotion (FINDINGS 1). Named here, with a dark value of its own, so
+ * components can ask for a role instead of a ramp step.
+ */
+:root {
+  --order-offer: var(--color-fuchsia-700);
+}
+
+.dark {
+  --order-offer: var(--color-fuchsia-400);
+}

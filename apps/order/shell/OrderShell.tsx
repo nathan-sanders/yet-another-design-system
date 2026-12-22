@@ -1,0 +1,48 @@
+import { useEffect } from 'react'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+
+import { cn, Toast } from 'yet-another-design-system'
+
+import { useDocumentTheme } from '../../shared/theme'
+import { framed, tellHost } from './host'
+import { StatusBar } from './StatusBar'
+
+/**
+ * Yet Order is a phone app: every frame is 402 wide. A phone gets it edge to
+ * edge, whatever its width; a wide screen gets it inside a drawn phone
+ * (`DeviceStage`). The page itself scrolls, so a phone's browser bars fold
+ * away as they should. The 480px cap is for a phone on its side.
+ */
+export function OrderShell() {
+  useDocumentTheme({ storageKey: 'yet-order-theme' })
+  const { pathname, search } = useLocation()
+  // Toasts sit above the floating bar, or above the taller footer.
+  const tallFooter = /^\/(cart|checkout|item)/.test(pathname)
+
+  useEffect(() => {
+    tellHost({ hash: `#${pathname}${search}` })
+  }, [pathname, search])
+
+  // A phone shows no scrollbar, and a jump down the page stops below the status bar.
+  useEffect(() => {
+    if (!framed) return
+    document.documentElement.classList.add('[scrollbar-width:none]', 'scroll-pt-12')
+  }, [])
+
+  return (
+    <div className="min-h-dvh bg-surface-canvas font-sans text-base text-content-primary">
+      <div className="mx-auto flex min-h-dvh max-w-120 flex-col pt-[env(safe-area-inset-top)]">
+        {framed ? <StatusBar /> : null}
+        <Outlet />
+      </div>
+      <Toast.Viewport
+        position="bottom-center"
+        className={cn(
+          'w-full max-w-[min(calc(100vw-2rem),28rem)]',
+          tallFooter ? 'bottom-32' : 'bottom-18',
+        )}
+      />
+      <ScrollRestoration />
+    </div>
+  )
+}

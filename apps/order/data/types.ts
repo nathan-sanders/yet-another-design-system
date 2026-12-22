@@ -1,0 +1,64 @@
+/** Money is whole cents everywhere, so a total never drifts by a rounding. */
+export type Cents = number
+
+export interface Store {
+  id: string
+  name: string
+  photo: string
+  rating: number
+  /** As the file writes it: "1,200+". */
+  reviews: string
+  /** What it serves, for the line under its name on the Store screen. */
+  tags: string[]
+  miles: number
+  minutes: number
+  deliveryFee: Cents
+  /** The label on its photo in All stores. */
+  badge?: string
+  offer?: string
+  /** Only a store with a menu opens; the others say so. */
+  hasMenu?: boolean
+}
+
+export interface Nutrition {
+  calories: number
+  protein: number
+  carbs: number
+}
+
+export interface Option extends Partial<Nutrition> {
+  id: string
+  label: string
+  /** Under the label. Added to by the price, when there is one. */
+  detail: string
+  price?: Cents
+}
+
+export interface OptionGroup {
+  id: string
+  label: string
+  /** One answer is a radio list and required; more is checkboxes and optional. */
+  max: number
+  options: Option[]
+  /** What the item comes with. */
+  defaults: string[]
+}
+
+export type MenuSection = 'plates' | 'bowls' | 'sides' | 'drinks'
+
+export interface MenuItem {
+  id: string
+  name: string
+  photo: string
+  price: Cents
+  section: MenuSection
+  featured?: boolean
+  description: string
+  /** Share of thumbs up, and how many voted. */
+  liked?: { percent: number; votes: number }
+  /** The whole dish as it comes, with its default options. */
+  nutrition?: Nutrition
+  groups?: OptionGroup[]
+  /** Whether the Portion slider shows. */
+  portions?: boolean
+}
