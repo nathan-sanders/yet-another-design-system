@@ -112,8 +112,8 @@ export function ComponentUsage({
         languageLabel={false}
       />
       <Text>
-        {name} paints with the theme's tokens. If you haven't yet, add <Code>@yads/theme</Code> too.
-        It brings its own Tailwind, so its import is the only line your stylesheet needs.
+        {name} paints with the theme's tokens. If you haven't yet, add them with{' '}
+        <Code>npx shadcn@latest add @yads/theme -y</Code>. The theme brings its own Tailwind, so its import is the only line your stylesheet needs.
       </Text>
       <ThemeSetup />
       <Text>
