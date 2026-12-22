@@ -29,7 +29,7 @@ export function OrdersScreen() {
   return (
     <>
       <main className="flex flex-1 flex-col gap-5 px-4 pt-2 pb-8">
-        <TopBar title="Orders" to="/home" back="Back to Home" />
+        <TopBar title="Orders" to="/account" back="Back to Account" />
 
         {orders.length === 0 ? (
           <Message

@@ -9,7 +9,7 @@ import {
 
 import { cn, Heading, Radio, Select, Text } from 'yet-another-design-system'
 
-import { useDocumentTheme } from '../../shared/theme'
+import { useApplyAppearance } from './appearance'
 import { BEZEL, bezelOf, devices, stageScale, type Device } from './devices'
 import type { HostMessage } from './host'
 
@@ -36,7 +36,7 @@ function deviceFromUrl(): Device {
 const windowSize = () => ({ width: window.innerWidth, height: window.innerHeight })
 
 function Stage() {
-  useDocumentTheme({ storageKey: 'yet-order-theme' })
+  useApplyAppearance()
   const frame = useRef<HTMLIFrameElement>(null)
   const [device, setDevice] = useState(deviceFromUrl)
   // Set once: from then on the app inside moves itself.

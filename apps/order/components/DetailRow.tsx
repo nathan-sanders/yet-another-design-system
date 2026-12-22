@@ -1,4 +1,5 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { cn, Icon, Text } from 'yet-another-design-system'
@@ -10,12 +11,12 @@ interface DetailRowProps {
   title: string
   detail?: string
   /** On the right instead of a chevron, for a row that only states something. */
-  value?: string
+  value?: ReactNode
   to?: string
   onClick?: () => void
 }
 
-/** Checkout's address, door and phone, and the receipt lines on a placed order. */
+/** Checkout's address, door and phone, Account's lists, and the receipt lines on a placed order. */
 export function DetailRow({ icon, title, detail, value, to, onClick }: DetailRowProps) {
   const body = (
     <>

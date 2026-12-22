@@ -1,10 +1,10 @@
 import {
   Beef,
   Bell,
-  Bike,
   ChevronDown,
   Coffee,
   Footprints,
+  Heart,
   MapPin,
   Pizza,
   Salad,
@@ -16,16 +16,7 @@ import {
 } from 'lucide-react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
-import {
-  Avatar,
-  Button,
-  Card,
-  ClickableCard,
-  Heading,
-  Icon,
-  NavItem,
-  Text,
-} from 'yet-another-design-system'
+import { Avatar, Button, Card, Heading, Icon, NavItem, Text } from 'yet-another-design-system'
 
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
@@ -39,8 +30,6 @@ import type { Store } from '../data/types'
 import { useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
 import { countLabel } from '../state/pricing'
-import { arrivalWindow, stageAt } from '../state/tracking'
-import { useNow } from '../state/useNow'
 
 const categories = [
   { label: 'Healthy', icon: Salad },
@@ -78,10 +67,23 @@ const promotions = [
 /** Home (`40006472:1716`). */
 export function HomeScreen() {
   useTitle()
-  const { count } = useOrder()
+  const { count, favorites } = useOrder()
   const [params, setParams] = useSearchParams()
 
-  const active = filters.filter((f) => params.has(f.id))
+  // Saved stores on Account leads here. Its chip shows only while it is on, to be let go.
+  const saved = params.has('saved')
+  const chips = saved
+    ? [
+        {
+          id: 'saved',
+          label: 'Saved',
+          icon: Heart,
+          test: (s: Store) => favorites.includes(s.id),
+        },
+        ...filters,
+      ]
+    : filters
+  const active = chips.filter((f) => params.has(f.id))
   const shown = stores.filter((s) => active.every((f) => f.test(s)))
   // The frame's two big cards come first; the quick ones have their own row above.
   const unfiltered = stores.filter((s) => s.badge !== undefined)
@@ -113,7 +115,7 @@ export function HomeScreen() {
             123 Penny Lane
           </Button>
           <RouterLink
-            to="/soon/account"
+            to="/account"
             aria-label="Account"
             className={['flex rounded-full', ...focusRing].join(' ')}
           >
@@ -133,8 +135,6 @@ export function HomeScreen() {
             render={<RouterLink to="/cart" />}
           />
         </div>
-
-        <ActiveOrder />
 
         <ul aria-label="Categories" className="flex justify-between">
           {categories.map(({ label, icon }) => (
@@ -173,7 +173,7 @@ export function HomeScreen() {
               Pickup
             </Button>
           </li>
-          {filters.map((f) => (
+          {chips.map((f) => (
             <li key={f.id} className="shrink-0">
               <Button
                 appearance={params.has(f.id) ? 'primary' : 'secondary'}
@@ -251,6 +251,9 @@ export function HomeScreen() {
               ? `${shown.length} ${shown.length === 1 ? 'store' : 'stores'}`
               : 'All stores'}
           </Heading>
+          {saved && favorites.length === 0 ? (
+            <Text color="subtle">Press the heart on a store to save it here.</Text>
+          ) : null}
           <ul className="flex flex-col gap-5">
             {(active.length > 0 ? shown : unfiltered).map((s) => (
               <StoreCard key={s.id} store={s} />
@@ -261,30 +264,5 @@ export function HomeScreen() {
 
       <SearchBar />
     </>
-  )
-}
-
-/**
- * The way back to an order on its way. Not in the frame: the file reaches
- * Orders through Account, which is not built (FINDINGS 5).
- */
-function ActiveOrder() {
-  const { orders } = useOrder()
-  const now = useNow(orders.some((o) => stageAt(o.placedAt, Date.now()) !== 'delivered'))
-  const order = orders.find((o) => stageAt(o.placedAt, now) !== 'delivered')
-  if (!order) return null
-  return (
-    <ClickableCard
-      render={<RouterLink to={`/orders/${order.id}`} />}
-      className="flex-row items-center gap-3"
-    >
-      <Icon icon={Bike} size="large" />
-      <span className="flex flex-col">
-        <span className="font-semibold">Track your order</span>
-        <span className="text-sm text-content-subtle">
-          Arriving {arrivalWindow(order.placedAt)}
-        </span>
-      </span>
-    </ClickableCard>
   )
 }
