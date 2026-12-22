@@ -50,10 +50,10 @@ None right now.
 7. **A navigating call to action has no button look.** `Button` was always a `<button>`, on
    purpose ("Do not use a button to navigate"), so the showcase's "Open Yet Social" was a `Link`.
    The design question is answered: the showcase's 2026-11-09 redesign wants a button-shaped
-   "View Yet Social", so the app hand-styles an `<a>` with the secondary Button's tokens at its
-   `large` size (`showcase/Showcase.tsx`). **Fixed (#502): Button has a link form**, `href` or
-   `render={<RouterLink to={path} />}`, and every Button in both apps whose click only goes to a
-   path uses it. Open: the showcase's hand-styled copy can go.
+   "View Yet Social", which was an `<a>` hand-styled with the secondary Button's tokens at its
+   `large` size. **Fixed (#502): Button has a link form**, `href` or
+   `render={<RouterLink to={path} />}`. Every Button in both apps whose click only goes to a path
+   uses it, and so does the showcase's View (`showcase/Showcase.tsx`).
 8. **The month chip is not a `ClickableCard`.** `_Calendar Post Chip` is a 24px row on
    `rounded-sm`, and the card's radius and 12px padding come with it even at `padding={0}`. It is
    a `button` carrying the card's surface, border, hover and `selected` tokens, plus `focusRing`.
@@ -1455,9 +1455,9 @@ grid uploads them to the open folder, or to the library's root from a view.
     rules a drop does (the picker's filter can be overridden with "All files"), so
     `AssetsScreen.tsx` deep-imports `FileInput/files`. Export it from the barrel, or have
     `useFileDrop` hand back a `screenFiles` for a picker that isn't a FileInput.
-171. **`Button` has no `render`**, so Asset details' Download can't be an `<a download>` and
-    clicks a throwaway link instead. Download is the one icon button here that is really a link.
-    Button takes `href` and `download` since #502; Download has still to switch.
+171. **Fixed (#502): `Button` takes `href` and `download`.** It had no link form, so Asset details'
+    Download clicked a throwaway link. Download is the one icon button here that is really a link,
+    and now it is an `<a download>`.
 
 ### Kept in the app
 

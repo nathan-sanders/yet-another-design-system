@@ -207,14 +207,8 @@ function AssetDetails({
             appearance="ghost"
             startIcon={Download}
             aria-label={`Download ${asset.name}`}
-            // Button renders a <button> only, so the download is a throwaway
-            // link clicked on its behalf (FINDINGS 171).
-            onClick={() => {
-              const link = document.createElement('a')
-              link.href = asset.src
-              link.download = asset.name
-              link.click()
-            }}
+            href={asset.src}
+            download={asset.name}
           />
           <Button
             appearance="ghost"
