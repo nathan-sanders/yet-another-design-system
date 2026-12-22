@@ -95,7 +95,6 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
       const rotate = lerp((phi * 180) / Math.PI, 0, t)
       const scale = L.scale * lerp(arcScale, 1, t)
       card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${scale})`
-      card.style.zIndex = String(t > 0 && t < 1 ? 20 + i : 10 + i)
       const landed = t >= 1
       card.inert = !landed
       tags.current[i]?.toggleAttribute('data-landed', p > start + 0.3)
@@ -238,7 +237,10 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
                     'absolute top-0 left-0 origin-center will-change-transform',
                     theme.dark && 'dark',
                   )}
-                  style={{ width: BLOCK_WIDTH }}
+                  // One stacking order for the whole scene: each block over the
+                  // one before it. They peel off in this order too, so a block
+                  // in flight is already above every one that has landed.
+                  style={{ width: BLOCK_WIDTH, zIndex: 10 + i }}
                   aria-label={`${label} theme`}
                   role="group"
                 >
