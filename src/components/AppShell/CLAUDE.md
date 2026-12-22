@@ -281,6 +281,17 @@ cannot be exercised by a phone-shaped `div`.
 - The three hand-rolled frames in the Nav and TopBar stories were left as they are. They are
   evidence of the reinvention, and rewriting them would turn a component PR into a story PR.
 
+**What is in the page is the page's (2026-12-21, site FINDINGS 47 and 48).** The frame's three
+phone rules (`:has()` on `data-mobile-nav` and `data-panel`, and hiding `data-wide-nav`) read only
+markers beside `AppShell.Page`: a child of the frame, or inside a child that isn't the Page
+(`data-shell-page`). A wrapper still works, as the Project app's `display: contents` host for
+portalled panels shows; a nav or panel drawn *in* the page, as the doc site's examples are, moves
+nothing. Likewise `AppShell.Page` sets `AppShellPageContext`, and the three navs read the shell
+through `useNavShell()`, which is `null` under the Page, so an example rail takes no `floating` or
+`docked` default from the shell around it. Panel still reads the shell directly: apps portal
+panels out of the page in the DOM, but React's tree keeps them under it. The doc site's
+`NavDemo` used to import the unexported context to reset it; it doesn't now.
+
 ## Best practices
 
 Mirrored to the **Best practices** block on `↪ App Shell` (`40005266:487`) on 2026-09-17, written

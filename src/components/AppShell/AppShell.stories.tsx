@@ -28,6 +28,7 @@ import { Donut } from '../Donut'
 import { LineSeries } from '../LineSeries'
 import { MetricCard, MetricGrid } from '../Metric'
 import { MobileNav, NavItem, ResponsiveNav, SideNav, TopNav } from '../Nav'
+import { Panel } from '../Panel'
 import { Logo } from '../Nav/story-logo'
 import { settled } from '../story-motion'
 import { Radar } from '../Radar'
@@ -955,5 +956,46 @@ export const ResponsiveTopNavigation: Story = {
     const bar = mobile.getBoundingClientRect()
     await expect(bar.top).toBe(frame.top + 8)
     await expect(bar.width).toBe(frame.width - 16)
+  },
+}
+
+/**
+ * **What is inside the page is the page's, not the shell's.** A doc site shows
+ * a rail, a phone bar and a panel as examples inside its own page, and none of
+ * them is this shell's nav or panel. So below 768 the frame stays a row and its
+ * rail stays put, and a rail drawn in the content is flush, as it is outside a
+ * shell, rather than lifted because the shell is floating. The shell reads
+ * only what sits beside its `Page`.
+ */
+export const ContentIsNotShell: Story = {
+  args: {
+    page: 'floating',
+    children: (
+      <>
+        <Rail />
+        <AppShell.Page>
+          <AppShell.Content>
+            <SideNav aria-label="Example rail">{sections}</SideNav>
+            <MobileNav aria-label="Example bar">{sections}</MobileNav>
+            <Panel aria-label="Example panel" defaultOpen>
+              <Panel.Body>A panel drawn as an example.</Panel.Body>
+            </Panel>
+          </AppShell.Content>
+        </AppShell.Page>
+      </>
+    ),
+  },
+  parameters: { ...phone, controls: { disable: true } },
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>('#shell')!
+    const rail = canvasElement.querySelector<HTMLElement>('nav[aria-label="Main"]')!
+    const example = canvasElement.querySelector<HTMLElement>('nav[aria-label="Example rail"]')!
+
+    await expect(getComputedStyle(root).flexDirection).toBe('row')
+    await expect(getComputedStyle(rail).display).not.toBe('none')
+    await expect(getComputedStyle(example).display).not.toBe('none')
+    await expect(getComputedStyle(rail).boxShadow).not.toBe('none')
+    await expect(getComputedStyle(example).boxShadow).toBe('none')
   },
 }

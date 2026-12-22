@@ -1,4 +1,4 @@
-import { createContext } from 'react'
+import { createContext, useContext } from 'react'
 
 import type { AppShellPageStyle, AppShellNavigation } from './styles'
 
@@ -32,3 +32,18 @@ export interface AppShellContextValue {
 }
 
 export const AppShellContext = createContext<AppShellContextValue | null>(null)
+
+/**
+ * True under `AppShell.Page`. A nav drawn in the page (a doc site's example)
+ * is the page's, not the shell's, so it reads no shell (site FINDINGS 48).
+ * Panel keeps reading the shell: apps portal their panels out of the page in
+ * the DOM, but React's tree still has them under it.
+ */
+export const AppShellPageContext = createContext(false)
+
+/** The shell a nav belongs to: `null` outside a shell, and inside its page. */
+export function useNavShell(): AppShellContextValue | null {
+  const shell = useContext(AppShellContext)
+  const inPage = useContext(AppShellPageContext)
+  return inPage ? null : shell
+}
