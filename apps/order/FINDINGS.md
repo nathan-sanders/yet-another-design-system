@@ -173,3 +173,27 @@ frame and `#/search?q=birria ramen` the second.
     empty screen. A search is kept once somebody acts on it, five at most.
 44. **Ask Yak carries the words along**, and Yak answers with the best liked dishes when it has
     nothing either.
+
+## Slice 7 — Category results and Filter and sort (2026-12-22)
+
+Category results (`40006548:2404`) and its sheet (`40006603:2838`).
+`#/category/healthy?rating=4.5` is the first frame, and `&open=filters` the second.
+
+### Open: file changes worth making
+
+45. **The frames say 18 results; the app has three.** It counts the stores that exist.
+46. **No pizza or burger store is drawn anywhere in the file.** Those two categories say so and offer
+    Yak, instead of showing invented stores.
+47. **"Over 4.5" includes a 4.5**, since the frame shows Bowl & Barrel under it. The sheet's "4.5+"
+    says it better.
+
+### Kept in the app
+
+48. **One set of filters, on Home and in a category**, kept in the address. Home's now cover every
+    store, so its Deals finds Fresh Fork Salads too.
+49. **The sheet changes nothing until "Show"**, whose count follows along. Closing it any other way
+    leaves the list as it was. A sort or a $0 fee has no chip, so the first button turns green.
+50. **Price opens a sheet of its own**, which the file does not draw: any, mostly under $10, or
+    mostly $10 to $15. Which one a store is in was decided here.
+51. **"See all" on Fastest near you** opens All stores, quickest first. The map button says it is not
+    built.

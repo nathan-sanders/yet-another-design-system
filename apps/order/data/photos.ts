@@ -9,6 +9,7 @@ import harvestBowl from '../assets/photos/harvest-bowl.jpg'
 import mangoShavedIce from '../assets/photos/mango-shaved-ice.jpg'
 import mealPrepBowls from '../assets/photos/meal-prep-bowls.jpg'
 import pineappleSmoothies from '../assets/photos/pineapple-smoothies.jpg'
+import saladBowl from '../assets/photos/salad-bowl.jpg'
 import saladBowls from '../assets/photos/salad-bowls.jpg'
 import streetCorn from '../assets/photos/street-corn.jpg'
 import wraps from '../assets/photos/wraps.jpg'
@@ -26,6 +27,7 @@ export const photos = {
   mangoShavedIce,
   mealPrepBowls,
   pineappleSmoothies,
+  saladBowl,
   saladBowls,
   streetCorn,
   wraps,

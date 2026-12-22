@@ -15,8 +15,14 @@ export interface Store {
   miles: number
   minutes: number
   deliveryFee: Cents
+  /** Which of Home's categories it is in. */
+  categories?: string[]
+  /** What most of it costs: under $10, or $10 to $15. */
+  price: 'low' | 'mid'
   /** The label on its photo in All stores. */
   badge?: string
+  /** Amber for one that is running out of time. */
+  badgeColor?: 'amber'
   offer?: string
   /** Only a store with a menu opens; the others say so. */
   hasMenu?: boolean
