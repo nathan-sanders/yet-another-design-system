@@ -127,7 +127,7 @@ Don't:
 
 Don't:
 
-- Do not use a button to navigate. A link belongs in an anchor, which is what the Link component is for.
+- Do not navigate from onClick. Pass href, or render a router link, so the button is an anchor people can open in a new tab.
 - Do not lean on destructive alone to signal danger. The label itself has to say what will happen.
 - Do not reach past the default size. Small is for fitting inside something, large is for a page's main action.
 
