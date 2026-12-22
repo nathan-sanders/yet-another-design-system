@@ -22,6 +22,7 @@ import { Toast } from '../../../../src/components/Toast'
 import { Token } from '../../../../src/components/Token'
 import { TopBar } from '../../../../src/components/TopBar'
 import { cn } from '../../../../src/lib/cn'
+import { fromParam } from '../../../shared/from'
 import { datedText, day, fileIso, today } from '../../data/dates'
 import { yakRewrites, yakTodos, type DocThread, type ProjectDoc } from '../../data/docs'
 import { me, personFor } from '../../data/people'
@@ -99,7 +100,7 @@ function DocView({ doc }: { doc: ProjectDoc }) {
     params.get('side') === 'comments' || params.get('side') === 'history'
       ? (params.get('side') as DocSide)
       : 'details'
-  const from = params.get('from') ?? docsPath()
+  const from = fromParam(params) ?? docsPath()
 
   /** Changes the view's params, keeping where the back arrow goes. */
   const view = (next: Record<string, string | undefined>) => {

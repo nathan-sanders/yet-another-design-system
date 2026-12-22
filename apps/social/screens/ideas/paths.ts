@@ -1,3 +1,5 @@
+import { fromParam } from '../../../shared/from'
+
 /**
  * `#/plan/ideas/back-in-stalk?from=…`: an idea's page — where it is written
  * and edited (`Plan - Ideas / Idea / Full View`, `40006058:33896`) — and the
@@ -20,6 +22,6 @@ export function newIdeaPath(from?: string): string {
 
 /** Where the idea page goes back to: the page it came from, or the board. */
 export function ideaFrom(params: URLSearchParams): string {
-  const from = params.get('from')
-  return from && from.startsWith('/') && !from.startsWith(`${BOARD}/`) ? from : BOARD
+  const from = fromParam(params)
+  return from && !from.startsWith(`${BOARD}/`) ? from : BOARD
 }
