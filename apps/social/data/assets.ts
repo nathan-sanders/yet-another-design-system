@@ -459,7 +459,7 @@ const seeds: Seed[] = [
     tags: ['citrus crunch', 'summer menu'],
   },
   {
-    id: 'a-pineapple',
+    id: 'a-pineapple-sunrise',
     name: 'pineapple-sunrise-smoothie.jpg',
     kind: 'image',
     src: mangoShavedIce,
