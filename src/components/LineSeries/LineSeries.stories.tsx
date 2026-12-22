@@ -22,7 +22,25 @@ const SERIES = [
  * component. In another project, install it with `npx shadcn@latest add @yads/line-series` and
  * import it from `@/components/LineSeries`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for a level that moves over time. When the amount itself is the story, Area Series says
+ *   how much.
+ * - Mark a target or a prior period with `benchmark`. It takes the neutral gray and a dashed line,
+ *   and every real series keeps its color.
+ * - Turn `showPoints` off past about forty points a series. The markers merge into a band, and the
+ *   line's shape still does the work.
+ * - Leave a missing reading out of its row. The line breaks at the gap, where a zero would draw a
+ *   drop that never happened.
+ *
+ * **Don't**
+ *
+ * - Don't join categories that have no order. A line between two products claims there is something
+ *   in between; use a Vertical Bar.
+ * - Don't dash a series that was measured. A dash says projection or benchmark, and it has to keep
+ *   meaning that.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

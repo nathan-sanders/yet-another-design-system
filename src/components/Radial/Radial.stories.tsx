@@ -16,7 +16,19 @@ const DATA = radialData(5)
  * In another project, install it with `npx shadcn@latest add @yads/radial` and import it from
  * `@/components/Radial`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Keep the full-sweep track behind every ring, so values stay comparable from the inner ring to
+ *   the outer one.
+ * - Write `label` as a sentence. It becomes the chart's accessible name.
+ *
+ * **Don't**
+ *
+ * - Don't use it for parts of a whole. The rings don't add up to anything, so use Donut.
+ * - Don't leave `max` out when there is a real target. The outer ring then fills by definition and
+ *   reads as done.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

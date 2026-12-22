@@ -88,3 +88,24 @@ through the middle competes with the shapes for exactly the space they need.
 Past about four series it is a knot whatever the opacity. Past about eight axes the polygon
 approximates a circle and the dimensions stop being distinguishable. Figma's grid offers five or six
 points, which is the honest range.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it to compare the shape of a few series across the same five or six dimensions.
+- Put every dimension on the same scale. They share one, so a dimension counted in thousands
+  flattens one scored out of ten.
+- Leave `showScale` off unless the numbers matter. The shape is the message, and the scale runs
+  through the middle of it.
+
+**Don't**
+
+- Don't go past about four series. The shapes overlap in every direction, and it turns into a knot.
+- Don't go past about eight dimensions. The outline approaches a circle, and the dimensions stop
+  being distinguishable.
+- Don't use it when exact values are the point. Use a Horizontal Bar, where every value starts from
+  one baseline.

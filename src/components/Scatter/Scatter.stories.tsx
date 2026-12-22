@@ -24,7 +24,22 @@ const markers = (canvasElement: HTMLElement) =>
  * In another project, install it with `npx shadcn@latest add @yads/scatter` and import it from
  * `@/components/Scatter`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it to ask whether two measures move together, one mark per observation.
+ * - Say what the axes measure in the title around it. `xLabel` and `yLabel` reach the tooltip and
+ *   the hidden table, and only the quadrant form draws them on the plot.
+ * - Give a point a `label` when it has a name. It becomes the tooltip's heading.
+ * - Use `quadrant` when the question is which side of a threshold something falls on. Set its `x`
+ *   and `y` when the threshold isn't the middle.
+ *
+ * **Don't**
+ *
+ * - Don't use it when every point shares the same dates. That is a Line Series with its points on.
+ * - Don't try to show a third measure. Every mark is the same size, and size is not something this
+ *   chart encodes.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

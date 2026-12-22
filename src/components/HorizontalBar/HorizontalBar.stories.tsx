@@ -38,6 +38,34 @@ const SERIES = [
  * - Don't give it a paragraph for a category name. The axis takes the room it needs from the plot,
  *   and it has no cap.
  *
+ * The data-viz family's rules apply too, from Chart's record.
+ *
+ * **Do**
+ *
+ * - Pick the chart by the question. Change over time is a line or an area, amounts per category a
+ *   bar — on its side when the category names need the room — parts of one whole a donut, two
+ *   measures against each other a scatter.
+ * - Keep the legend on, even for one series. The swatch is what says which color and shape mean the
+ *   thing the title names.
+ * - Keep every series in the order the data was given. Color and marker come from position, which
+ *   is what lets two charts on one dashboard agree.
+ * - Put a chart inside a Content Block. The block owns the title and the overflow menu; the chart
+ *   owns the plot.
+ * - Give every chart a label that says what it shows, as a sentence. It is the accessible name and
+ *   the hidden table's caption.
+ *
+ * **Don't**
+ *
+ * - Don't put more than twelve series on one chart. Past twelve the scale returns gray on purpose;
+ *   group, facet or filter instead.
+ * - Don't color text in the series color. Identity comes from the swatch beside it, and three of
+ *   the twelve hues are illegible as text.
+ * - Don't add a target as a series. A benchmark takes the neutral gray and a dashed line, and no
+ *   categorical slot.
+ * - Don't dash a gridline. A dashed line means a projection or a benchmark, and it has to stay the
+ *   only dashed thing on the plot.
+ * - Don't animate a chart. Motion comes from the tokens, not from the chart library.
+ *
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/HorizontalBar/CLAUDE.md`.
  *

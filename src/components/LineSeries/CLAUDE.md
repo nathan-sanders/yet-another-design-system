@@ -113,3 +113,26 @@ own, because those belong to `ContentBlock` and it already has them. That line i
 
 It also demonstrates the breakpoint doing real work with nothing declared: the two half-width blocks
 land under 600px, so their axes drop to six labels while the full-width block above keeps sixteen.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for a level that moves over time. When the amount itself is the story, Area Series says how
+  much.
+- Mark a target or a prior period with `benchmark`. It takes the neutral gray and a dashed line, and
+  every real series keeps its color.
+- Turn `showPoints` off past about forty points a series. The markers merge into a band, and the
+  line's shape still does the work.
+- Leave a missing reading out of its row. The line breaks at the gap, where a zero would draw a drop
+  that never happened.
+
+**Don't**
+
+- Don't join categories that have no order. A line between two products claims there is something in
+  between; use a Vertical Bar.
+- Don't dash a series that was measured. A dash says projection or benchmark, and it has to keep
+  meaning that.

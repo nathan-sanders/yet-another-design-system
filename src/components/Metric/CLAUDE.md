@@ -104,3 +104,23 @@ The arrow is an `aria-hidden` Icon, and the default format is the bare magnitude
 "Up 8%". A custom `formatTrend` that writes its own sign reads "Up +8%", redundant but never wrong.
 The `TrendDirection` story asserts the text. Site FINDINGS 31.
 
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md), and they are about plots. These are this
+family's own.
+
+**Do**
+
+- Format the value before you pass it. The component prints what it is given.
+- Set `goodDirection="down"` when a rise is bad news: churn, cost, load time. The color changes
+  sides, and the arrow still says what the number did.
+- Put metric cards on a primary surface, such as inside a Content Block. A card is the same color as
+  the canvas, so there it disappears.
+- Lay a row of cards out in a `MetricGrid`. On a phone it keeps two across, where a Bento Grid would
+  stack them.
+
+**Don't**
+
+- Don't put a `MetricCard` in the middle of a Donut or a Gauge. Use `Metric`, which has no surface
+  of its own.
+- Don't put an `area` spark beside the number. The fill is louder than the value; use a line.

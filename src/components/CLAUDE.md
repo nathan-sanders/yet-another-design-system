@@ -61,16 +61,16 @@ lives in a `CLAUDE.md` in its own folder, and is loaded automatically when you w
 **Read that file before changing a component.** Most of what looks like a free choice in the code was
 settled once, against the Figma file, for a reason that is written down.
 
-**Most records now end in a `## Best practices` section**, which is the same text as the Best
+**Every record ends in a `## Best practices` section**, which is the same text as the Best
 practices block on that component's Figma Docs page, node id cited. It answers *when to reach for
 this component and when not to*, where the rest of the record answers *how it is built* — so it is
 the half to read when you are choosing between two components rather than changing one. **The two
 copies are one text in two places**: change a rule here and change it in Figma in the same breath,
 or the file and the repo start disagreeing about what the component is for, which is the one kind of
-drift nothing in CI can catch. **Sixty-one records carry it.** The data-viz family shares one: the `↪ Data Viz`
+drift nothing in CI can catch. **All seventy-six carry it.** The data-viz family shares one: the `↪ Data Viz`
 page has a single Docs frame for all fifteen charts, so `Chart`'s record holds the family's rules —
 which chart answers which question, and the rules that hold across all of them — and each chart's
-own record adds only what is its alone.
+own record adds only what is its alone, with no block of its own on that page.
 
 **Three records have no Figma block to mirror, and say so where the source line goes.**
 `ThemeControl`'s set is drawn on the `↪ Navigation` page, which has a single block covering the

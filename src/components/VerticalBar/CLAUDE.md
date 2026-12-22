@@ -71,3 +71,22 @@ the three categorical colors that fall short of 3:1 on the light canvas — `04`
 above all — where a large flat fill is genuinely hard to find against the surface. It is the
 sanctioned mitigation the root `CLAUDE.md` points to, and the reason those three colors are allowed
 to stay as they are.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for an amount per period, or per category with a short name. A name that needs room wants a
+  Horizontal Bar.
+- Set `stacked` only when the parts add up to a real total. The tooltip gains a Total row with it.
+- Turn on `accessibilityOverlay` when a series is yellow, or another color that is hard to find on
+  the page. It outlines every bar.
+
+**Don't**
+
+- Don't stack to save width. Stacking invents a total, and the reader will try to read it.
+- Don't group more than a few series. They all share one category's width, so every series added
+  makes every bar thinner.

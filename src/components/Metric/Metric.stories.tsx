@@ -19,7 +19,21 @@ import { sentiment } from "../Chart";
  * In another project, install it with `npx shadcn@latest add @yads/metric` and import it from
  * `@/components/Metric`.
  *
- * No Best practices section in its record yet.
+ * **Do**
+ *
+ * - Format the value before you pass it. The component prints what it is given.
+ * - Set `goodDirection="down"` when a rise is bad news: churn, cost, load time. The color changes
+ *   sides, and the arrow still says what the number did.
+ * - Put metric cards on a primary surface, such as inside a Content Block. A card is the same color
+ *   as the canvas, so there it disappears.
+ * - Lay a row of cards out in a `MetricGrid`. On a phone it keeps two across, where a Bento Grid
+ *   would stack them.
+ *
+ * **Don't**
+ *
+ * - Don't put a `MetricCard` in the middle of a Donut or a Gauge. Use `Metric`, which has no
+ *   surface of its own.
+ * - Don't put an `area` spark beside the number. The fill is louder than the value; use a line.
  *
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/Metric/CLAUDE.md`.

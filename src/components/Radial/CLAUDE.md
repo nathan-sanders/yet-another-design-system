@@ -137,3 +137,21 @@ A reader compares arc lengths at different radii, which is harder than comparing
 baseline. It is right when the shape — a few values against a common ceiling — is the message, and
 wrong when the exact comparison is; `HorizontalBar` is the answer there — the same named rows on one
 baseline, readable at any count. Past about eight rings the bands are too thin to carry a color, which `TooManyRings` shows.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame.
+These are this chart's alone, and the same text as the Best practices on the doc site's Figma frame,
+`Data Viz / Radial` (`40006700:17763`). Change a rule in one and change it in the other.
+
+**Do**
+
+- Keep the full-sweep track behind every ring, so values stay comparable from the inner ring to the
+  outer one.
+- Write `label` as a sentence. It becomes the chart's accessible name.
+
+**Don't**
+
+- Don't use it for parts of a whole. The rings don't add up to anything, so use Donut.
+- Don't leave `max` out when there is a real target. The outer ring then fills by definition and
+  reads as done.

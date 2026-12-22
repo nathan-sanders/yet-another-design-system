@@ -50,7 +50,28 @@ function fillOf(bar: HTMLElement): HTMLElement {
  * component. In another project, install it with `npx shadcn@latest add @yads/progress-bar` and
  * import it from `@/components/ProgressBar`.
  *
- * No Best practices section in its record yet.
+ * **Do**
+ *
+ * - Use a determinate bar when you know how much work there is, and pass `null` as the value when
+ *   you do not — the bar then sweeps instead of filling.
+ * - Always give it a label, even a hidden one. A screen reader has nothing else to announce, and
+ *   the types will not compile without either a `label` or an `aria-label`.
+ * - Keep the default color for ordinary progress. Reach for a severity only when the number itself
+ *   is the news, as with a quota nearly spent.
+ * - Turn the value on when the exact figure matters, and let `format` print it in whatever the task
+ *   counts in — gigabytes, seats, pages.
+ * - Use a mark for a target the reader is working toward: a free-tier ceiling, a goal, the point a
+ *   download becomes playable.
+ *
+ * **Don't**
+ *
+ * - Do not put text or icons inside the bar. The label and the value sit above it, where they can
+ *   be read at any width.
+ * - Do not use one for something instantaneous. A bar that appears and vanishes reads as a glitch,
+ *   not as progress.
+ * - Do not stack several bars for one operation. Use one bar and say more in its label.
+ * - Do not expect it to turn green on its own at 100%. A quota reaching full is bad news, so the
+ *   color is the caller's decision, not the component's.
  *
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/ProgressBar/CLAUDE.md`.

@@ -19,7 +19,24 @@ const SERIES = [
  * In another project, install it with `npx shadcn@latest add @yads/radar` and import it from
  * `@/components/Radar`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it to compare the shape of a few series across the same five or six dimensions.
+ * - Put every dimension on the same scale. They share one, so a dimension counted in thousands
+ *   flattens one scored out of ten.
+ * - Leave `showScale` off unless the numbers matter. The shape is the message, and the scale runs
+ *   through the middle of it.
+ *
+ * **Don't**
+ *
+ * - Don't go past about four series. The shapes overlap in every direction, and it turns into a
+ *   knot.
+ * - Don't go past about eight dimensions. The outline approaches a circle, and the dimensions stop
+ *   being distinguishable.
+ * - Don't use it when exact values are the point. Use a Horizontal Bar, where every value starts
+ *   from one baseline.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

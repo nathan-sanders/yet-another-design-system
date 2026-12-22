@@ -21,33 +21,23 @@ const budget = [
  * component. In another project, install it with `npx shadcn@latest add @yads/stacked-bar` and
  * import it from `@/components/StackedBar`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
- *
  * **Do**
  *
- * - Pick the chart by the question. Change over time is a line or an area, amounts per category a
- *   bar — on its side when the category names need the room — parts of one whole a donut, two
- *   measures against each other a scatter.
- * - Keep the legend on, even for one series. The swatch is what says which color and shape mean the
- *   thing the title names.
- * - Keep every series in the order the data was given. Color and marker come from position, which
- *   is what lets two charts on one dashboard agree.
- * - Put a chart inside a Content Block. The block owns the title and the overflow menu; the chart
- *   owns the plot.
- * - Give every chart a label that says what it shows, as a sentence. It is the accessible name and
- *   the hidden table's caption.
+ * - Use it for one breakdown read at a glance, in a table cell, a card or a row of text.
+ * - Pass `decorative` when the figures are in text beside it, and a `label` when they are not. The
+ *   label is read out with every part and its share.
+ * - Keep an empty part in `segments`. It isn't drawn, but it holds its color, so the parts after it
+ *   don't change theirs.
+ * - Save `color` for parts that are a scale, such as health or status. Plain categories keep the
+ *   default, so two bars on a page agree.
  *
  * **Don't**
  *
- * - Don't put more than twelve series on one chart. Past twelve the scale returns gray on purpose;
- *   group, facet or filter instead.
- * - Don't color text in the series color. Identity comes from the swatch beside it, and three of
- *   the twelve hues are illegible as text.
- * - Don't add a target as a series. A benchmark takes the neutral gray and a dashed line, and no
- *   categorical slot.
- * - Don't dash a gridline. A dashed line means a projection or a benchmark, and it has to stay the
- *   only dashed thing on the plot.
- * - Don't animate a chart. Motion comes from the tokens, not from the chart library.
+ * - Don't use it for one task moving toward done. That is a Progress Bar.
+ * - Don't use it when the exact comparison between rows is the point. It has no axis; use a
+ *   Horizontal Bar.
+ * - Don't rely on it to give a value. It has no hover and no tooltip, so the figures have to be
+ *   beside it.
  *
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/StackedBar/CLAUDE.md`.

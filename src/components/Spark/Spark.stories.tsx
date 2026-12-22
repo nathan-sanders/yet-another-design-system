@@ -15,33 +15,20 @@ import { Text } from '../Text'
  * In another project, install it with `npx shadcn@latest add @yads/spark` and import it from
  * `@/components/Spark`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
- *
  * **Do**
  *
- * - Pick the chart by the question. Change over time is a line or an area, amounts per category a
- *   bar — on its side when the category names need the room — parts of one whole a donut, two
- *   measures against each other a scatter.
- * - Keep the legend on, even for one series. The swatch is what says which color and shape mean the
- *   thing the title names.
- * - Keep every series in the order the data was given. Color and marker come from position, which
- *   is what lets two charts on one dashboard agree.
- * - Put a chart inside a Content Block. The block owns the title and the overflow menu; the chart
- *   owns the plot.
- * - Give every chart a label that says what it shows, as a sentence. It is the accessible name and
- *   the hidden table's caption.
+ * - Set it beside the number it explains and pass `decorative`. The text already says the trend,
+ *   and announcing the shape repeats it less clearly.
+ * - Give it a `label` when it is the only thing carrying the trend.
+ * - Use `type="line"` beside a number, and save `area` for a spark that stands alone. A fill
+ *   competes with the number.
  *
  * **Don't**
  *
- * - Don't put more than twelve series on one chart. Past twelve the scale returns gray on purpose;
- *   group, facet or filter instead.
- * - Don't color text in the series color. Identity comes from the swatch beside it, and three of
- *   the twelve hues are illegible as text.
- * - Don't add a target as a series. A benchmark takes the neutral gray and a dashed line, and no
- *   categorical slot.
- * - Don't dash a gridline. A dashed line means a projection or a benchmark, and it has to stay the
- *   only dashed thing on the plot.
- * - Don't animate a chart. Motion comes from the tokens, not from the chart library.
+ * - Don't plot two series. At this size they are two lines a few pixels apart; use a chart with an
+ *   axis.
+ * - Don't use it where someone needs to read a value. It has no axis, no tooltip and no hidden
+ *   table.
  *
  * Why each rule holds, and the decisions behind the props, are in `src/components/Spark/CLAUDE.md`.
  *

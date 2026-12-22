@@ -140,3 +140,23 @@ different reading and would be its own decision. Past twelve series the scale re
 placeholder gray (`ManySeries` shows the thirteenth); facet before that. And a scatter with a shared
 x — every point at the same dates — is a line chart with the line removed, and wants `LineSeries`
 with `showPoints`.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it to ask whether two measures move together, one mark per observation.
+- Say what the axes measure in the title around it. `xLabel` and `yLabel` reach the tooltip and the
+  hidden table, and only the quadrant form draws them on the plot.
+- Give a point a `label` when it has a name. It becomes the tooltip's heading.
+- Use `quadrant` when the question is which side of a threshold something falls on. Set its `x` and
+  `y` when the threshold isn't the middle.
+
+**Don't**
+
+- Don't use it when every point shares the same dates. That is a Line Series with its points on.
+- Don't try to show a third measure. Every mark is the same size, and size is not something this
+  chart encodes.

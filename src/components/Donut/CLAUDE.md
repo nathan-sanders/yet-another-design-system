@@ -72,3 +72,23 @@ Past about six slices the small ones are arcs of a few degrees and the legend is
 chart was supposed to. Group the tail into "Other", or use a bar chart, which stays readable at any
 count — `HorizontalBar` when the slices have names, since every row is labeled. Figma's own example
 uses six, and `TooManySlices` shows eight so the failure is on record.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for parts of one whole, up to about six slices. Past that, group the small ones into Other,
+  or use a Horizontal Bar.
+- Put the total in `center`, usually as a Metric. It is the one figure the slices can't show.
+- Save `colorKey` for slices that are a scale of their own, such as sentiment. Otherwise color comes
+  from position, so two charts agree.
+
+**Don't**
+
+- Don't use it when two close values have to be told apart. Arcs are harder to compare than bars on
+  one baseline.
+- Don't use it for values that don't add up to one whole. The ring always closes, so it shows shares
+  either way.
