@@ -192,7 +192,6 @@ function Block({
  * from Discover, the idea in progress on the board.
  */
 function useTasks() {
-  const navigate = useNavigate()
   const shell = useShell()
   // The post the file says failed: this morning's Instagram post.
   const failed = posts.find((post) => post.id === 'p-13')!
@@ -204,7 +203,7 @@ function useTasks() {
       title: 'Approve 2 posts for Smoothie Week',
       meta: 'Submitted by Maya Okafor · due today, 11:00 am',
       action: 'Review',
-      onAction: () => navigate('/plan/calendar'),
+      to: '/plan/calendar',
     },
     {
       id: 'failed',
@@ -228,7 +227,7 @@ function useTasks() {
       title: 'Finish the Harvest Glow reel',
       meta: 'Drafting from Ideas · Seasonal Items',
       action: 'Open',
-      onAction: () => navigate(ideaPath('harvest-glow', '/home')),
+      to: ideaPath('harvest-glow', '/home'),
     },
   ]
 }

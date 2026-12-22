@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { Link as RouterLink } from 'react-router'
 
 import { Button } from '../../../src/components/Button'
 import { Icon } from '../../../src/components/Icon'
@@ -12,21 +13,22 @@ import { Text } from '../../../src/components/Text'
  * between rows.
  *
  * The action's visible label is one word ("Review"), ambiguous in a list of
- * four, so the row's title describes it.
+ * four, so the row's title describes it. `to` makes it a link to another
+ * page; `onAction` is for one that acts here.
  */
 export function HomeTaskRow({
   icon,
   title,
   meta,
   action,
+  to,
   onAction,
 }: {
   icon: LucideIcon
   title: string
   meta: string
   action: string
-  onAction: () => void
-}) {
+} & ({ to: string; onAction?: never } | { to?: never; onAction: () => void })) {
   const titleId = useId()
   return (
     <li className="flex min-w-0 items-center gap-3 py-3">
@@ -41,7 +43,13 @@ export function HomeTaskRow({
           {meta}
         </Text>
       </div>
-      <Button appearance="secondary" size="small" aria-describedby={titleId} onClick={onAction}>
+      <Button
+        appearance="secondary"
+        size="small"
+        aria-describedby={titleId}
+        onClick={onAction}
+        render={to === undefined ? undefined : <RouterLink to={to} />}
+      >
         {action}
       </Button>
     </li>

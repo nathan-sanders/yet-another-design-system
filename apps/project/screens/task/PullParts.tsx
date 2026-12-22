@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 import {
   CircleCheck,
   CircleCheckBig,
@@ -74,7 +74,6 @@ export function MergeLine({ pull, stat = false }: { pull: PullRequest; stat?: bo
  * command and what the rule will do with the task.
  */
 export function PullRequestSection({ task, pull }: { task: Task; pull: PullRequest }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const merged = pull.state === 'merged'
   return (
@@ -112,7 +111,7 @@ export function PullRequestSection({ task, pull }: { task: Task; pull: PullReque
               appearance="secondary"
               size="small"
               startIcon={FileDiff}
-              onClick={() => navigate(reviewPath(task))}
+              render={<RouterLink to={reviewPath(task)} />}
             >
               Review changes
             </Button>
@@ -160,7 +159,6 @@ export function AgentSteps({ steps }: { steps: string[] }) {
  * pull request is open, the task shows that instead.
  */
 export function AgentRunSection({ task }: { task: Task }) {
-  const navigate = useNavigate()
   const { openAgentPull, retryAgent } = useTasks()
   const run = task.agent
   if (!run) return null
@@ -198,7 +196,7 @@ export function AgentRunSection({ task }: { task: Task }) {
             <Button appearance="secondary" size="small" onClick={() => openAgentPull(task.id)}>
               Open pull request
             </Button>
-            <Button appearance="ghost" size="small" onClick={() => navigate(reviewPath(task))}>
+            <Button appearance="ghost" size="small" render={<RouterLink to={reviewPath(task)} />}>
               Review changes
             </Button>
             <Button appearance="ghost" size="small" onClick={() => retryAgent(task.id)}>

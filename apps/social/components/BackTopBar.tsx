@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 import { ArrowLeft } from 'lucide-react'
 
 import { Avatar } from '../../../src/components/Avatar'
@@ -20,12 +20,10 @@ export interface BackTopBarProps {
  * start. A report's board and widget, and a campaign's page. One child in
  * `start`, because TopBar stretches each (FINDINGS 6).
  *
- * Back is a `Button` that navigates — Button has no `href`, on purpose
- * (FINDINGS 7) — because the file draws an icon-only button here and a `Link`
- * cannot be one.
+ * Back is a `Button` rendered as a router link: the file draws an icon-only
+ * button here, and a `Link` cannot be one.
  */
 export function BackTopBar({ start, end, backTo, backLabel }: BackTopBarProps) {
-  const navigate = useNavigate()
   return (
     <TopBar
       start={
@@ -35,7 +33,7 @@ export function BackTopBar({ start, end, backTo, backLabel }: BackTopBarProps) {
             startIcon={ArrowLeft}
             aria-label={backLabel}
             className="shrink-0"
-            onClick={() => navigate(backTo)}
+            render={<RouterLink to={backTo} />}
           />
           <div className="min-w-0">{start}</div>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
 import type { DragEndEvent, DragOverEvent } from '@dnd-kit/core'
 import { Ellipsis, ListFilter, Plus } from 'lucide-react'
 
@@ -55,7 +55,7 @@ export function IdeasScreen() {
   }, [focusTarget])
 
   // A new idea is written on its own page, and lands in Unassigned when saved.
-  const newIdea = () => navigate(newIdeaPath('/plan/ideas'))
+  const newIdea = newIdeaPath('/plan/ideas')
 
   // Escape puts every card back where the drag found it.
   const snapshot = useRef<Containers<string>>(board)
@@ -141,7 +141,7 @@ export function IdeasScreen() {
                     key={group.id}
                     group={group}
                     ids={board[group.id] ?? []}
-                    onNewIdea={newIdea}
+                    newIdeaTo={newIdea}
                     onClear={() => clearGroup(group.id)}
                     onRemove={() => removeGroup(group.id)}
                     onRename={() => shell.notBuilt('Renaming a group')}
@@ -208,7 +208,7 @@ function newIdeaButtonId(groupId: string) {
 function IdeaColumn({
   group,
   ids,
-  onNewIdea,
+  newIdeaTo,
   onClear,
   onRemove,
   onRename,
@@ -216,7 +216,7 @@ function IdeaColumn({
 }: {
   group: IdeaGroup
   ids: string[]
-  onNewIdea: () => void
+  newIdeaTo: string
   onClear: () => void
   onRemove: () => void
   onRename: () => void
@@ -238,7 +238,7 @@ function IdeaColumn({
               appearance="ghost"
               startIcon={Plus}
               aria-label={`New idea in ${group.name}`}
-              onClick={onNewIdea}
+              render={<RouterLink to={newIdeaTo} />}
             />
             {group.id !== UNASSIGNED && (
               <Menu>
@@ -287,7 +287,7 @@ function IdeaColumn({
             </div>
           )}
           <div className="flex justify-center">
-            <Button appearance="ghost" startIcon={Plus} onClick={onNewIdea}>
+            <Button appearance="ghost" startIcon={Plus} render={<RouterLink to={newIdeaTo} />}>
               New idea
             </Button>
           </div>

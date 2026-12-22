@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, Image, Link } from 'lucide-react'
 
 import { AppShell } from '../../../../src/components/AppShell'
@@ -172,7 +172,12 @@ function IdeaEditor({ idea, from }: { idea: Idea | undefined; from: string }) {
       <TopBar
         start={
           <div className="flex items-center gap-2">
-            <Button appearance="ghost" startIcon={ArrowLeft} aria-label="Back" onClick={() => navigate(from)} />
+            <Button
+              appearance="ghost"
+              startIcon={ArrowLeft}
+              aria-label="Back"
+              render={<RouterLink to={from} />}
+            />
             <Heading level={1} size="base" weight="bold">
               {idea ? 'Idea' : 'New idea'}
             </Heading>

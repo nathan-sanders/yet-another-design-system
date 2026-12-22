@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useSearchParams } from 'react-router'
 import { ChevronDown, Plus, Send } from 'lucide-react'
 
 import { Avatar } from '../../../../src/components/Avatar'
@@ -61,7 +61,6 @@ interface Row {
  */
 export function CampaignCreators({ campaign }: { campaign: Campaign }) {
   const [params, setParams] = useSearchParams()
-  const navigate = useNavigate()
   const shell = useShell()
   const toast = Toast.useToast()
   const { setCreatorStatus } = useCampaigns()
@@ -203,7 +202,7 @@ export function CampaignCreators({ campaign }: { campaign: Campaign }) {
         >
           Invite selected
         </Button>
-        <Button appearance="primary" startIcon={Plus} onClick={() => navigate('/plan/creators')}>
+        <Button appearance="primary" startIcon={Plus} render={<RouterLink to="/plan/creators" />}>
           Add creator
         </Button>
       </div>

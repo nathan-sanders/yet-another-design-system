@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 
 import { Button } from '../../../../src/components/Button'
 import { Text } from '../../../../src/components/Text'
@@ -28,7 +28,6 @@ import { useSchedule } from '../calendar/scheduleState'
  */
 export function WeekStrip() {
   const shell = useShell()
-  const navigate = useNavigate()
   const { posts } = useSchedule()
   const days = weekDays(today)
   const openPostId = shell.panel?.type === 'post' ? shell.panel.postId : undefined
@@ -70,7 +69,7 @@ export function WeekStrip() {
                     appearance="ghost"
                     startIcon={Plus}
                     aria-label={`Add a post on ${fullDate.format(day)}`}
-                    onClick={() => navigate(composePath({ date: day, from: '/home' }))}
+                    render={<RouterLink to={composePath({ date: day, from: '/home' })} />}
                   />
                 )}
               </div>

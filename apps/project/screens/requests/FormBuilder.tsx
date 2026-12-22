@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
   CircleHelp,
@@ -133,7 +133,7 @@ function FormBuilder({ form }: { form: RequestForm }) {
               appearance="ghost"
               startIcon={ArrowLeft}
               aria-label="Back to requests"
-              onClick={() => navigate(queuePath('new'))}
+              render={<RouterLink to={queuePath('new')} />}
             />
             <Heading level={1} size="base" weight="bold" className="truncate">
               {form.name}
@@ -146,7 +146,7 @@ function FormBuilder({ form }: { form: RequestForm }) {
               appearance="ghost"
               startIcon={Eye}
               className="max-lg:hidden"
-              onClick={() => navigate(submitPath(form.id))}
+              render={<RouterLink to={submitPath(form.id)} />}
             >
               Preview
             </Button>

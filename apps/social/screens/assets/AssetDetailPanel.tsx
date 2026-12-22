@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link as RouterLink, useLocation } from 'react-router'
 import {
   Clock,
   Crop,
@@ -147,7 +147,6 @@ function AssetDetails({
 }) {
   const shell = useShell()
   const toast = Toast.useToast()
-  const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const { toggleFavorite } = useAssets()
   const now = new Date()
@@ -239,10 +238,11 @@ function AssetDetails({
           </Button>
           <Button
             disabled={asset.upload !== undefined}
-            onClick={() =>
-              navigate(composePath({ from: pathname + search }), {
-                state: { prefill: { media: [asset.src] } },
-              })
+            render={
+              <RouterLink
+                to={composePath({ from: pathname + search })}
+                state={{ prefill: { media: [asset.src] } }}
+              />
             }
           >
             Use asset

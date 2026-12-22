@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 import {
   ArrowLeft,
   ChevronDown,
@@ -90,7 +90,6 @@ export function TaskPage() {
 }
 
 function TaskView({ task }: { task: Task }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const toast = useToast()
   const { tasks } = useTasks()
@@ -113,8 +112,10 @@ function TaskView({ task }: { task: Task }) {
               startIcon={ArrowLeft}
               aria-label="Back to the project"
               className="shrink-0"
-              onClick={() =>
-                navigate(task.projectId ? projectPath(task.projectId, 'list') : '/my-work/list')
+              render={
+                <RouterLink
+                  to={task.projectId ? projectPath(task.projectId, 'list') : '/my-work/list'}
+                />
               }
             />
             <TaskTrail task={task} />
@@ -130,14 +131,14 @@ function TaskView({ task }: { task: Task }) {
               startIcon={ChevronUp}
               aria-label="Previous task"
               disabled={!at.previous}
-              onClick={() => at.previous && navigate(taskPagePath(at.previous))}
+              render={<RouterLink to={at.previous ? taskPagePath(at.previous) : '.'} />}
             />
             <Button
               appearance="ghost"
               startIcon={ChevronDown}
               aria-label="Next task"
               disabled={!at.next}
-              onClick={() => at.next && navigate(taskPagePath(at.next))}
+              render={<RouterLink to={at.next ? taskPagePath(at.next) : '.'} />}
             />
             <Button
               appearance="ghost"
@@ -171,7 +172,7 @@ function TaskView({ task }: { task: Task }) {
                     appearance="secondary"
                     size="small"
                     aria-label={`Open ${blocker.title}`}
-                    onClick={() => navigate(taskPagePath(blocker))}
+                    render={<RouterLink to={taskPagePath(blocker)} />}
                   >
                     Open
                   </Button>

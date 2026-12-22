@@ -191,7 +191,6 @@ function ProjectCard({ project }: { project: Project }) {
  * (`Project - Post update`) and not built.
  */
 function useNeedsYou() {
-  const navigate = useNavigate()
   const shell = useShell()
   return [
     {
@@ -200,7 +199,7 @@ function useNeedsYou() {
       title: 'Approve the Austin signage proof',
       meta: 'Requested by Katie Powell · due today',
       action: 'Review',
-      onAction: () => navigate('/inbox/primary?item=signage-approval'),
+      to: '/inbox/primary?item=signage-approval',
     },
     {
       id: 'permit',
@@ -208,7 +207,7 @@ function useNeedsYou() {
       title: 'Health permit is blocked',
       meta: 'Austin store opening · waiting on the electrical inspection',
       action: 'Open',
-      onAction: () => navigate(projectPath('austin', 'list')),
+      to: projectPath('austin', 'list'),
     },
     {
       id: 'update',
@@ -224,7 +223,7 @@ function useNeedsYou() {
       title: 'Priya asked about the Austin supplier list',
       meta: 'Finalize Austin supplier list · 2h ago',
       action: 'Reply',
-      onAction: () => navigate('/inbox/primary?item=second-vendor'),
+      to: '/inbox/primary?item=second-vendor',
     },
   ]
 }

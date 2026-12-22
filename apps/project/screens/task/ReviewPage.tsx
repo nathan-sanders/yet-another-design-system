@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
   AtSign,
@@ -67,7 +67,6 @@ export function ReviewPage() {
 }
 
 function Review({ task }: { task: Task }) {
-  const navigate = useNavigate()
   const shell = useShell()
   const toast = useToast()
   const { reviewPull, addReviewComment, openAgentPull } = useTasks()
@@ -101,7 +100,7 @@ function Review({ task }: { task: Task }) {
               startIcon={ArrowLeft}
               aria-label={`Back to ${task.title}`}
               className="shrink-0"
-              onClick={() => navigate(taskPagePath(task))}
+              render={<RouterLink to={taskPagePath(task)} />}
             />
             <Heading level={1} className="sr-only">
               {pull

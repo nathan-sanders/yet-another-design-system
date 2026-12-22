@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router'
+import { Link as RouterLink, useLocation } from 'react-router'
 
 import { Button } from '../../../src/components/Button'
 import { Card } from '../../../src/components/Card'
@@ -26,7 +26,6 @@ export function CaptionCard({
   bubble: Extract<ReplyBubble, { kind: 'caption' }>
 }) {
   const chat = useYakChat()
-  const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const applied = chat.applied.find((a) => a.turnId === turn.id && a.kind === 'caption')
   const text = applied?.text ?? bubble.text
@@ -35,13 +34,10 @@ export function CaptionCard({
   const onIdea = pathname.match(/^\/plan\/ideas\/([^/]+)/)?.[1]
   const name = NETWORK_NAMES[bubble.network]
 
-  const open = () => {
-    const from = pathname + search
-    const prefill = { captions: { [bubble.network]: bubble.text } }
-    navigate(onIdea && onIdea !== 'new' ? composePath({ idea: onIdea, from }) : composePath({ from }), {
-      state: { prefill },
-    })
-  }
+  const from = pathname + search
+  const composer =
+    onIdea && onIdea !== 'new' ? composePath({ idea: onIdea, from }) : composePath({ from })
+  const prefill = { captions: { [bubble.network]: bubble.text } }
 
   return (
     <Card emphasis="subtle" padding={3} className="flex flex-col gap-2">
@@ -80,7 +76,11 @@ export function CaptionCard({
             Apply to {name}
           </Button>
         ) : (
-          <Button appearance="secondary" size="small" onClick={open}>
+          <Button
+            appearance="secondary"
+            size="small"
+            render={<RouterLink to={composer} state={{ prefill }} />}
+          >
             {onIdea ? 'Make a post with this' : 'Open composer'}
           </Button>
         )}
