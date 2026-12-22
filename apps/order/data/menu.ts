@@ -206,6 +206,18 @@ const elsewhere: MenuItem[] = (
 export const itemById = (id: string | undefined) =>
   menu.find((item) => item.id === id) ?? elsewhere.find((item) => item.id === id)
 
+/** Where the last word of its name does not say what it is: "Sorry about the flat white". */
+const shortNames: Record<string, string> = {
+  'mango-shaved-ice': 'shaved ice',
+  'oat-milk': 'oat milk',
+  'celery-hearts': 'celery',
+  'mango-chunks': 'mango',
+  'flat-white': 'flat white',
+}
+
+export const shortName = (id: string) =>
+  shortNames[id] ?? itemById(id)!.name.split(' ').at(-1)!.toLowerCase()
+
 export const sections: { id: MenuSection; label: string }[] = [
   { id: 'plates', label: 'Plates' },
   { id: 'bowls', label: 'Bowls' },

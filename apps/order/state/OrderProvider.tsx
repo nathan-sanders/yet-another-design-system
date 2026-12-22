@@ -19,6 +19,7 @@ import {
   type CartLine,
   type Tip,
 } from './pricing'
+import { creditLeft, type Report } from './refunds'
 
 interface Saved {
   lines: CartLine[]
@@ -27,6 +28,7 @@ interface Saved {
   favorites: string[]
   orders: PlacedOrder[]
   ratings: Record<string, Rating>
+  reports: Record<string, Report>
   alerts: Alerts
 }
 
@@ -38,6 +40,7 @@ const EMPTY: Saved = {
   favorites: [],
   orders: [],
   ratings: {},
+  reports: {},
   alerts: { orders: true, deals: false },
 }
 
@@ -71,7 +74,12 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const value = useMemo<OrderState>(() => {
     const patch = (change: Partial<Saved>) => setState((s) => ({ ...s, ...change }))
     const store = storeOf(state.lines)
-    const totals = totalsOf(state.lines, store.deliveryFee, state.tip)
+    const totals = totalsOf(
+      state.lines,
+      store.deliveryFee,
+      state.tip,
+      creditLeft(state.orders, state.reports),
+    )
     return {
       ...state,
       count: itemCount(state.lines),
@@ -92,6 +100,8 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       restore: (lines) => patch({ lines }),
       rate: (orderId, rating) =>
         setState((s) => ({ ...s, ratings: { ...s.ratings, [orderId]: rating } })),
+      report: (orderId, report) =>
+        setState((s) => ({ ...s, reports: { ...s.reports, [orderId]: report } })),
       takeBack: (line) =>
         setState((s) => ({
           ...s,

@@ -132,16 +132,25 @@ export interface Totals {
   smallOrderFee: Cents
   tax: Cents
   tip: Cents
+  /** Yet Order credit taken off the total, when there is any. */
+  credit?: Cents
   total: Cents
 }
 
-export function totalsOf(lines: CartLine[], storeFee: Cents, tip: Tip): Totals {
+export function totalsOf(
+  lines: CartLine[],
+  storeFee: Cents,
+  tip: Tip,
+  creditLeft: Cents = 0,
+): Totals {
   const subtotal = lines.reduce((sum, l) => sum + linePrice(l), 0)
   const deliveryFee = subtotal >= FREE_DELIVERY_AT ? 0 : storeFee
   const serviceFee = Math.round(subtotal * SERVICE_RATE)
   const smallOrderFee = subtotal < SMALL_ORDER_MINIMUM ? SMALL_ORDER_FEE : 0
   const tax = Math.round(subtotal * TAX_RATE)
   const tipAmount = tip.kind === 'percent' ? Math.round((subtotal * tip.percent) / 100) : tip.amount
+  const before = subtotal + deliveryFee + serviceFee + smallOrderFee + tax + tipAmount
+  const credit = Math.min(creditLeft, before)
   return {
     subtotal,
     deliveryFee,
@@ -149,7 +158,8 @@ export function totalsOf(lines: CartLine[], storeFee: Cents, tip: Tip): Totals {
     smallOrderFee,
     tax,
     tip: tipAmount,
-    total: subtotal + deliveryFee + serviceFee + smallOrderFee + tax + tipAmount,
+    credit,
+    total: before - credit,
   }
 }
 

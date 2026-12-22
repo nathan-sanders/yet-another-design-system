@@ -8,7 +8,6 @@ export const designed: Record<string, { title: string; node: string }> = {
   filters: { title: 'Filter and sort', node: '40006603-2838' },
   groceries: { title: 'Grocery store', node: '40006546-1652' },
   'group-order': { title: 'Group order', node: '40006614-4422' },
-  help: { title: 'Help', node: '40006624-6175' },
   notifications: { title: 'Notifications', node: '40006548-2090' },
   pickup: { title: 'Pickup', node: '40006548-2587' },
   search: { title: 'Search', node: '40006545-1198' },

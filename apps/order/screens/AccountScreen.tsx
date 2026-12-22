@@ -195,7 +195,7 @@ export function AccountScreen() {
           detail="Apple Pay, Visa ending in 4417"
           onClick={() => notBuilt('Payment methods')}
         />
-        <DetailRow icon={MessageCircle} title="Get help" to="/soon/help" />
+        <DetailRow icon={MessageCircle} title="Get help" to="/help" />
         <DetailRow
           icon={FileText}
           title="Terms and privacy"

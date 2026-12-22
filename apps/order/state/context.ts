@@ -2,6 +2,7 @@ import { createContext, use } from 'react'
 
 import type { Cents, Store } from '../data/types'
 import type { CartLine, Tip, Totals } from './pricing'
+import type { Report } from './refunds'
 
 export interface PlacedOrder {
   id: string
@@ -62,6 +63,9 @@ export interface OrderState {
   /** By order id. */
   ratings: Record<string, Rating>
   rate: (orderId: string, rating: Rating) => void
+  /** What went wrong with an order, by its id. */
+  reports: Record<string, Report>
+  report: (orderId: string, report: Report) => void
   alerts: Alerts
   setAlerts: (alerts: Alerts) => void
 }
