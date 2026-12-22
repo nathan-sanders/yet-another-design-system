@@ -4,6 +4,7 @@ import { createHashRouter, Navigate, RouterProvider } from 'react-router'
 import { Toast } from 'yet-another-design-system'
 
 import { AccountScreen } from './screens/AccountScreen'
+import { AddressesScreen } from './screens/AddressesScreen'
 import { CartScreen } from './screens/CartScreen'
 import { CategoryScreen } from './screens/CategoryScreen'
 import { CheckoutScreen } from './screens/CheckoutScreen'
@@ -34,6 +35,7 @@ const createRouter = () =>
         { index: true, element: <Navigate to="/home" replace /> },
         { path: 'home', element: <HomeScreen /> },
         { path: 'category/:category', element: <CategoryScreen /> },
+        { path: 'addresses', element: <AddressesScreen /> },
         { path: 'search', element: <SearchScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
         { path: 'item/:itemId', element: <ItemScreen /> },

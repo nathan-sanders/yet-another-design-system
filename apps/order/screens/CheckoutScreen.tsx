@@ -33,7 +33,7 @@ const TIPS = [10, 15, 20]
 /** Checkout (`40006474:2313`). */
 export function CheckoutScreen() {
   useTitle('Checkout')
-  const { count, store, totals: sums, tip, setTip, place } = useOrder()
+  const { count, store, totals: sums, tip, setTip, place, deliverTo } = useOrder()
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
@@ -113,15 +113,17 @@ export function CheckoutScreen() {
           <ul className="flex flex-col pt-2">
             <DetailRow
               icon={MapPin}
-              title="123 Penny Lane"
-              detail="Chicago, IL 60607"
-              to="/soon/addresses"
+              title={deliverTo.street}
+              detail={[deliverTo.unit, deliverTo.city].filter(Boolean).join(', ')}
+              to="/addresses"
+              back="/checkout"
             />
             <DetailRow
               icon={DoorOpen}
-              title="Leave it at my door"
+              title={deliverTo.dropOff}
               detail="Add more details"
-              onClick={() => notBuilt('Drop-off details')}
+              to={`/addresses?edit=${deliverTo.id}`}
+              back="/checkout"
             />
             <DetailRow
               icon={Phone}

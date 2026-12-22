@@ -25,6 +25,16 @@ const plans = {
       [555, 198, 120, 70],
     ],
   },
+  /** Addresses, 370 × 128 (`40006548:2229`). */
+  addresses: {
+    size: [370, 128],
+    origin: [-222, -90],
+    extent: [888, 333],
+    parks: [
+      [333, 121, 150, 96],
+      [555, 192, 120, 70],
+    ],
+  },
 } as const
 
 /** Every third street across and every second one down is an avenue. */

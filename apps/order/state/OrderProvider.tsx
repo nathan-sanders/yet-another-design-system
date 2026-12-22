@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
+import { savedAddresses, type Address } from '../data/addresses'
 import { history } from '../data/history'
 import { itemById } from '../data/menu'
 import {
@@ -31,6 +32,8 @@ interface Saved {
   ratings: Record<string, Rating>
   reports: Record<string, Report>
   alerts: Alerts
+  addresses: Address[]
+  deliverToId: string
 }
 
 const KEY = 'yet-order'
@@ -45,6 +48,8 @@ const EMPTY: Saved = {
   ratings: {},
   reports: {},
   alerts: { orders: true, deals: false },
+  addresses: savedAddresses,
+  deliverToId: savedAddresses[0].id,
 }
 
 /** Survives a reload. A line whose item has left the menu is dropped. */
@@ -83,8 +88,24 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       state.tip,
       creditLeft(state.orders, state.reports),
     )
+    // Removing the one in use falls back to the first, and the last cannot be removed.
+    const deliverTo =
+      state.addresses.find((a) => a.id === state.deliverToId) ??
+      state.addresses[0] ??
+      savedAddresses[0]
     return {
       ...state,
+      deliverTo,
+      setDeliverTo: (deliverToId) => patch({ deliverToId }),
+      saveAddress: (address, index) =>
+        setState((s) => ({
+          ...s,
+          addresses: s.addresses.some((a) => a.id === address.id)
+            ? s.addresses.map((a) => (a.id === address.id ? address : a))
+            : s.addresses.toSpliced(index ?? s.addresses.length, 0, address),
+        })),
+      removeAddress: (id) =>
+        setState((s) => ({ ...s, addresses: s.addresses.filter((a) => a.id !== id) })),
       count: itemCount(state.lines),
       store,
       totals,
@@ -148,6 +169,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
           lines: state.lines,
           totals,
           payment,
+          address: deliverTo,
         }
         setState((s) => ({
           ...s,

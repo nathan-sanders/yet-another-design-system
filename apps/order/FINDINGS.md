@@ -197,3 +197,31 @@ Category results (`40006548:2404`) and its sheet (`40006603:2838`).
     mostly $10 to $15. Which one a store is in was decided here.
 51. **"See all" on Fastest near you** opens All stores, quickest first. The map button says it is not
     built.
+
+## Slice 8 — Addresses (2026-12-22)
+
+Addresses (`40006548:2229`), Out of range (`40006608:4025`) and Home's Address sheet
+(`40006603:3155`), at `#/addresses`, `#/addresses?find=900 Marigold Way, Fox Hollow` and
+`#/home?open=address`.
+
+### Open: library or file changes worth making
+
+52. **Enter does not submit a form that holds only an Autocomplete.** It keeps a second, hidden input
+    in the form, and a browser submits a form with two text fields only if it has a submit button.
+    The app adds a hidden one. Autocomplete's record should say so, or the hidden input should go.
+53. **The form for a new address is not drawn**, nor is what Edit does. The form here asks for the
+    address, unit, label and drop-off, and Edit turns the list into rows that open it.
+54. **These frames draw a chosen Radio card with a green border too.** See 22.
+
+### Kept in the app
+
+55. **There is no map behind the search.** It suggests five made-up places and takes any numbered
+    street in Chicago. Anywhere else is out of range. "Use current location" fills in 912 W Fulton
+    St and never asks the browser where you are.
+56. **Home and Work choose that address, and Add label opens the chosen one's form.** The frames do
+    not say what the row does.
+57. **Home's sheet has no button to confirm with, so a choice counts at once** and the sheet stays
+    open, or the first arrow key would close it.
+58. **An order keeps the address it was sent to.** Changing yours later leaves its receipt alone.
+59. **Account lists every saved address**, where its frame has two of the three.
+60. **Stores, distances and times do not change with the address.**

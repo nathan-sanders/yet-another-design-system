@@ -1,7 +1,8 @@
-import { CreditCard, House, Undo2 } from 'lucide-react'
+import { CreditCard, Undo2 } from 'lucide-react'
 
 import { Divider, Heading, Text } from 'yet-another-design-system'
 
+import { addressIcon, savedAddresses } from '../data/addresses'
 import { itemById } from '../data/menu'
 import { useOrder, type PlacedOrder } from '../state/context'
 import { countLabel, itemCount, linePrice, money } from '../state/pricing'
@@ -19,6 +20,8 @@ export function OrderBill({
   headingId?: string
 }) {
   const refund = useOrder().reports[order.id]?.refund
+  // An order from before addresses could change went to the only one there was.
+  const address = order.address ?? savedAddresses[0]
   return (
     <>
       <div className="flex items-center justify-between">
@@ -55,7 +58,11 @@ export function OrderBill({
             value={money(refund.amount)}
           />
         ) : null}
-        <DetailRow icon={House} title="123 Penny Lane" detail="Leave it at my door" />
+        <DetailRow
+          icon={addressIcon(address)}
+          title={address.street}
+          detail={[address.unit, address.dropOff].filter(Boolean).join(' · ')}
+        />
       </ul>
     </>
   )
