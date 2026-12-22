@@ -3,7 +3,8 @@
 Real, routed products built only from the library, for two jobs: **show the range of the system**
 to anyone with a link, and **stress-test it** — every app screen is a place a component meets a
 use it was not written for. Started 2026-10-17 with Yet Social; Yet Project, a project manager
-from the Figma page ↪ Yet Project, followed on 2026-11-08.
+from the Figma page ↪ Yet Project, followed on 2026-11-08, and Yet Order, a food delivery app drawn
+only for a phone (↪ Yet Order), on 2026-12-22.
 
 ## The library, from here
 

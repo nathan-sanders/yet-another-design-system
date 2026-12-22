@@ -24,7 +24,7 @@ export const pages: readonly SitePage[] = [
   { path: '/customize', title: 'Customize' },
   { path: '/docs/getting-started', title: 'Getting started' },
   { path: '/docs/theming', title: 'Theming' },
-  // Built with YADS: the one demo app not built yet, a coming-soon page.
+  // The old coming-soon page, which now sends people to the app.
   { path: '/yet-order', title: 'Yet Order' },
 
   // `Docs · Foundations` (40006772:103786)

@@ -27,4 +27,11 @@ export const apps: ShowcaseApp[] = [
       'Project management for a cross-functional team: projects, the tasks inside them and the plan above them.',
     image: 'project.png',
   },
+  {
+    slug: 'order',
+    name: 'Yet Order',
+    description:
+      'Food delivery on a phone: pick a store, make a plate your way, check out and follow the courier to your door.',
+    image: 'order.png',
+  },
 ]
