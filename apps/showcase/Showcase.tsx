@@ -1,11 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 
-import { Icon } from '../../src/components/Icon'
+import { Button } from '../../src/components/Button'
 import { Link } from '../../src/components/Link'
 import { ThemeControl } from '../../src/components/ThemeControl'
 import { Heading, Text } from '../../src/components/Text'
-import { cn } from '../../src/lib/cn'
-import { focusRing } from '../../src/lib/focus'
 import { useDocumentTheme } from '../shared/theme'
 import { apps } from './apps'
 
@@ -87,22 +85,14 @@ export function Showcase() {
                       </Text>
                     </div>
                   </dl>
-                  {/* Button-shaped by hand: `Button` is always a <button> and
-                      never navigates, so a call to action that opens a page has
-                      no library look yet (Yet Social FINDINGS 7). These are the
-                      secondary Button's tokens at its `large` size. */}
-                  <a
+                  <Button
+                    appearance="secondary"
+                    size="large"
+                    endIcon={ArrowRight}
                     href={`./${app.slug}/`}
-                    className={cn(
-                      'inline-flex h-10 items-center gap-2 rounded-md border px-4 text-base font-semibold',
-                      'border-action-secondary-border bg-action-secondary-background text-action-secondary-foreground',
-                      'transition-colors hover:border-action-secondary-border-hover hover:bg-action-secondary-background-hover',
-                      focusRing,
-                    )}
                   >
                     View {app.name}
-                    <Icon icon={ArrowRight} size="base" />
-                  </a>
+                  </Button>
                 </div>
               </li>
             ))}
