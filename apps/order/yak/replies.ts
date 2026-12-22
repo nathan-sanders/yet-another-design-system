@@ -1,6 +1,6 @@
 import type { QuestionnaireAnswers } from 'yet-another-design-system'
 
-import { itemById } from '../data/menu'
+import { itemById, menu } from '../data/menu'
 import { PROTEIN_PLATES, storeById } from '../data/stores'
 import type { Cents, MenuItem, Store } from '../data/types'
 import type { PlacedOrder } from '../state/context'
@@ -323,6 +323,22 @@ export function replyTo(prompt: string, { orders, reports, now }: Known): Reply 
 
   const wants = read(prompt)
   if (asksForFood(wants)) return dishReply(wants, true)
+  // What Search sends here when it has nothing.
+  const [, sought] = /^find me (.+?)[.?!]*$/i.exec(prompt.trim()) ?? []
+  if (sought)
+    return {
+      summary: `Checked ${NEARBY} stores near you`,
+      tools: [`Searched ${NEARBY} stores near you`, `Looked for “${sought}”`],
+      text: [`I couldn’t find ${sought} near you either. These are the best liked dishes nearby.`],
+      dishes: menu
+        .filter((i) => i.liked)
+        .toSorted((a, b) => b.liked!.percent - a.liked!.percent)
+        .slice(0, 3)
+        .map((i) => i.id),
+      wants: { diets: [], words: [] },
+      followUps: [FILE_QUESTION, 'Something sweet'],
+    }
+
   return {
     summary: 'Read your message',
     tools: ['Looked for a dish or an order in it'],

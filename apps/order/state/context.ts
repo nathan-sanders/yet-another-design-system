@@ -56,6 +56,10 @@ export interface OrderState {
   totals: Totals
   favorites: string[]
   toggleFavorite: (storeId: string) => void
+  /** Recent searches, newest first. */
+  searches: string[]
+  remember: (search: string) => void
+  forget: (search: string) => void
   /** Placed here and in the past, newest first, with any later tip in the bill. */
   orders: PlacedOrder[]
   /** Empties the cart into an order and returns its id. */

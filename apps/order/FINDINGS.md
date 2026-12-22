@@ -149,3 +149,27 @@ the chat with a question asked, so `#/yak?ask=High-protein, under $15, fast.` is
 36. **The start screen, the second question, the "Next, I can" chips and the cart button are written
     here.** The file draws only the first question of its two.
 37. **The chat lasts until a reload.** Adding a photo and voice input say they aren't built.
+
+## Slice 6 — Search (2026-12-22)
+
+Search (`40006545:1198`) and Search / No results (`40006607:3670`). `#/search?q=bowl` is the first
+frame and `#/search?q=birria ramen` the second.
+
+### Open: library or file changes worth making
+
+38. **A search field's clear button is the browser's own**, a blue "x" in Chrome and none in Firefox.
+    Input and Input Group with `type="search"` could draw it with the library's icon and color.
+39. **Bowl & Barrel says 24 min here**, where this frame has 30. See 33.
+
+### Kept in the app
+
+40. **Results come as you type**, over every dish and store in the data (`data/search.ts`), from two
+    letters on. When nothing has all the words, it shows what has some and says so.
+41. **"See all" shows only when there are more than three dishes**, and opens the rest in place. The
+    frame has it above exactly three.
+42. **A press on Home's or Orders' field opens Search; focus alone does not**, so Tab can pass it.
+    Store's search button leads here too, since the file has no search inside a store.
+43. **Recent starts with the file's three.** One of them, "tacos", finds nothing, which is a way to the
+    empty screen. A search is kept once somebody acts on it, five at most.
+44. **Ask Yak carries the words along**, and Yak answers with the best liked dishes when it has
+    nothing either.

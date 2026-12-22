@@ -62,6 +62,13 @@ describe('finding a dish', () => {
     expect(read('sweet potato').diets).toEqual([])
   })
 
+  it('picks up a search that found nothing, and never blames a real dish', () => {
+    const reply = ask('Find me birria ramen')
+    expect(reply.text[0]).toContain('birria ramen')
+    expect(reply.dishes?.[0]).toBe('grilled-chicken-plate')
+    expect(ask('Find me a wrap').dishes).toContain('turkey-avocado-wrap')
+  })
+
   it('says when there is nothing', () => {
     expect(dishReply({ diets: ['sweet', 'spicy'], words: [] }, true).dishes).toEqual([])
   })

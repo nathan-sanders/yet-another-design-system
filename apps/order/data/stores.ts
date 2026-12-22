@@ -10,6 +10,7 @@ export const stores: Store[] = [
     rating: 4.8,
     reviews: '1,200+',
     tags: ['Bowls', 'Healthy'],
+    alsoServes: ['Salads'],
     miles: 0.6,
     minutes: 20,
     deliveryFee: 99,
@@ -24,6 +25,7 @@ export const stores: Store[] = [
     rating: 4.7,
     reviews: '640+',
     tags: ['Grocery'],
+    alsoServes: ['Produce'],
     miles: 1.2,
     minutes: 35,
     deliveryFee: 299,
@@ -84,8 +86,9 @@ const furtherStores: Store[] = [
   },
 ]
 
-export const storeById = (id: string | undefined) =>
-  [...stores, ...furtherStores].find((s) => s.id === id)
+export const everyStore = [...stores, ...furtherStores]
+
+export const storeById = (id: string | undefined) => everyStore.find((s) => s.id === id)
 
 /** The cart holds one store's items, and Protein Plates is the one with a menu. */
 export const PROTEIN_PLATES = stores[0]!
