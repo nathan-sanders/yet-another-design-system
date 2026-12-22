@@ -35,6 +35,7 @@ type Folder = {
   donts: DontGroup[]
   hasPractices: boolean
   chart: boolean
+  plot: boolean
 }
 
 /** `| [Name](Folder/CLAUDE.md) | purpose | notes |` rows of the index table, in table order. */
@@ -98,6 +99,18 @@ export function readDonts(record: string): DontGroup[] | null {
   return practices.filter((g) => g.donts.length).map((g) => ({ part: g.part, items: g.donts }))
 }
 
+/**
+ * A chart drawn in `ChartContainer`, so it has the legend, the series colors and
+ * the plot the family's rules are about. Spark, StackedBar and Metric take only
+ * the palette, and most of those rules name things they don't have.
+ */
+export function drawsPlot(dir: string): boolean {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /\.tsx$/.test(f) && !/\.(stories|test)\.tsx$/.test(f))
+    .some((f) => /<ChartContainer\b/.test(fs.readFileSync(path.join(dir, f), 'utf8')))
+}
+
 /** A component in the data-viz family builds on Chart, whose record holds the family's rules. */
 function importsChart(dir: string): boolean {
   return fs
@@ -122,6 +135,7 @@ export function collect(root: string): Folder[] {
         donts: donts ?? [],
         hasPractices: donts !== null,
         chart: folder !== 'Chart' && importsChart(path.join(components, folder)),
+        plot: folder !== 'Chart' && drawsPlot(path.join(components, folder)),
       }
       byFolder.set(folder, f)
     }
@@ -157,6 +171,7 @@ export function render(folders: Folder[]): string {
         out.push('', g.part ? `Don't, for ${g.part}:` : "Don't:", '')
         for (const item of g.items) out.push(`- ${item}`)
       }
+      if (f.plot) out.push('', "The data-viz family's rules, under Chart, apply too.")
     } else if (f.chart) {
       out.push('', "No Best practices of its own: the data-viz family's rules are under Chart.")
     } else if (!f.hasPractices) {

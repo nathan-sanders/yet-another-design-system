@@ -22,7 +22,22 @@ const SERIES = [
  * component. In another project, install it with `npx shadcn@latest add @yads/area-series` and
  * import it from `@/components/AreaSeries`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for an amount over time. The fill says how much, where a line says what level.
+ * - Order the series largest first when the fill is solid. The array is the paint order, back to
+ *   front, and a solid area hides whatever is behind it.
+ * - Use `fill="gradient"` when no area should hide another. The fill fades out, and the edge
+ *   carries the series color.
+ *
+ * **Don't**
+ *
+ * - Don't use solid areas for series that cross. No order keeps both in view, and two lines can
+ *   cross and stay readable.
+ * - Don't expect the areas to add up. They sit in front of each other, not on top; for parts of a
+ *   real total, stack a Vertical Bar.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

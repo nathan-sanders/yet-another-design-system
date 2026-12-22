@@ -20,7 +20,22 @@ const TOTAL = DATA.reduce((sum, row) => sum + (row.sessions as number), 0)
  * In another project, install it with `npx shadcn@latest add @yads/donut` and import it from
  * `@/components/Donut`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for parts of one whole, up to about six slices. Past that, group the small ones into
+ *   Other, or use a Horizontal Bar.
+ * - Put the total in `center`, usually as a Metric. It is the one figure the slices can't show.
+ * - Save `colorKey` for slices that are a scale of their own, such as sentiment. Otherwise color
+ *   comes from position, so two charts agree.
+ *
+ * **Don't**
+ *
+ * - Don't use it when two close values have to be told apart. Arcs are harder to compare than bars
+ *   on one baseline.
+ * - Don't use it for values that don't add up to one whole. The ring always closes, so it shows
+ *   shares either way.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

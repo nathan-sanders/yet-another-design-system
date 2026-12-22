@@ -67,3 +67,23 @@ rule-and-marker a line chart uses. Figma binds exactly this. The chart states it
 Each series needs its own `<linearGradient>`, and the id comes from React's `useId`. Two area charts
 on one page would otherwise define the same id twice and the second definition would silently win for
 both — a bug that only appears on a dashboard, which is exactly where these charts live.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for an amount over time. The fill says how much, where a line says what level.
+- Order the series largest first when the fill is solid. The array is the paint order, back to
+  front, and a solid area hides whatever is behind it.
+- Use `fill="gradient"` when no area should hide another. The fill fades out, and the edge carries
+  the series color.
+
+**Don't**
+
+- Don't use solid areas for series that cross. No order keeps both in view, and two lines can cross
+  and stay readable.
+- Don't expect the areas to add up. They sit in front of each other, not on top; for parts of a real
+  total, stack a Vertical Bar.

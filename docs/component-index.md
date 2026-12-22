@@ -42,7 +42,12 @@ Don't:
 
 `src/components/AreaSeries` · [record](../src/components/AreaSeries/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use solid areas for series that cross. No order keeps both in view, and two lines can cross and stay readable.
+- Don't expect the areas to add up. They sit in front of each other, not on top; for parts of a real total, stack a Vertical Bar.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## AspectRatio — a box that keeps its shape
 
@@ -281,7 +286,12 @@ Don't:
 
 `src/components/Donut` · [record](../src/components/Donut/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it when two close values have to be told apart. Arcs are harder to compare than bars on one baseline.
+- Don't use it for values that don't add up to one whole. The ring always closes, so it shows shares either way.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## DragAndDrop — the drag foundation: a root, sortable containers and items, a grip
 
@@ -339,13 +349,23 @@ Don't:
 
 `src/components/Gauge` · [record](../src/components/Gauge/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it to compare parts. Half a circle gives every slice half the arc a Donut would.
+- Don't use it for a task that is still running. A Progress Bar announces its value and can say that the end isn't known.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## HeatMap — how much, across two dimensions
 
 `src/components/HeatMap` · [record](../src/components/HeatMap/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it for kinds of thing. Color here is one hue getting stronger, which says more or less and never which.
+- Don't use it when exact values are the point. Color gives the pattern, and the number is only in the tooltip and the hidden table.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## HorizontalBar — how much, per named category, when the label needs the room
 
@@ -356,6 +376,8 @@ Don't:
 - Don't use it for change over time. Time reads left to right; a bar over time is a Vertical Bar.
 - Don't stack series that do not sum to something. The rule is the column chart's, on its side.
 - Don't give it a paragraph for a category name. The axis takes the room it needs from the plot, and it has no cap.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## Icon — any Lucide glyph
 
@@ -400,7 +422,12 @@ Don't:
 
 `src/components/LineSeries` · [record](../src/components/LineSeries/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't join categories that have no order. A line between two products claims there is something in between; use a Vertical Bar.
+- Don't dash a series that was measured. A dash says projection or benchmark, and it has to keep meaning that.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## Link — inline and standalone navigation
 
@@ -426,7 +453,10 @@ Don't:
 
 `src/components/Metric` · [record](../src/components/Metric/CLAUDE.md)
 
-No Best practices section in its record yet.
+Don't:
+
+- Don't put a `MetricCard` in the middle of a Donut or a Gauge. Use `Metric`, which has no surface of its own.
+- Don't put an `area` spark beside the number. The fill is louder than the value; use a line.
 
 ## Nav
 
@@ -511,7 +541,12 @@ Don't:
 
 `src/components/ProgressBar` · [record](../src/components/ProgressBar/CLAUDE.md)
 
-No Best practices section in its record yet.
+Don't:
+
+- Do not put text or icons inside the bar. The label and the value sit above it, where they can be read at any width.
+- Do not use one for something instantaneous. A bar that appears and vanishes reads as a glitch, not as progress.
+- Do not stack several bars for one operation. Use one bar and say more in its label.
+- Do not expect it to turn green on its own at 100%. A quota reaching full is bad news, so the color is the caller's decision, not the component's.
 
 ## Questionnaire — an assistant asking before it acts, one question at a time
 
@@ -528,13 +563,24 @@ Don't:
 
 `src/components/Radar` · [record](../src/components/Radar/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't go past about four series. The shapes overlap in every direction, and it turns into a knot.
+- Don't go past about eight dimensions. The outline approaches a circle, and the dimensions stop being distinguishable.
+- Don't use it when exact values are the point. Use a Horizontal Bar, where every value starts from one baseline.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## Radial — how much, per category, on a common scale
 
 `src/components/Radial` · [record](../src/components/Radial/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it for parts of a whole. The rings don't add up to anything, so use Donut.
+- Don't leave `max` out when there is a real target. The outer ring then fills by definition and reads as done.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## Radio
 
@@ -564,13 +610,23 @@ Don't:
 
 `src/components/Sankey` · [record](../src/components/Sankey/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't go past twelve nodes. Color runs out and the rest turn gray; group the small paths into Other first.
+- Don't send a flow to its own node, or to one that isn't in `nodes`. Neither is drawn.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## Scatter — two measures against each other, one mark per observation
 
 `src/components/Scatter` · [record](../src/components/Scatter/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it when every point shares the same dates. That is a Line Series with its points on.
+- Don't try to show a third measure. Every mark is the same size, and size is not something this chart encodes.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## SegmentedControl — one of a few, all visible
 
@@ -617,13 +673,20 @@ Don't:
 
 `src/components/Spark` · [record](../src/components/Spark/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't plot two series. At this size they are two lines a few pixels apart; use a chart with an axis.
+- Don't use it where someone needs to read a value. It has no axis, no tooltip and no hidden table.
 
 ## StackedBar — the parts of one whole, in a row or a table cell
 
 `src/components/StackedBar` · [record](../src/components/StackedBar/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it for one task moving toward done. That is a Progress Bar.
+- Don't use it when the exact comparison between rows is the point. It has no axis; use a Horizontal Bar.
+- Don't rely on it to give a value. It has no hover and no tooltip, so the figures have to be beside it.
 
 ## Stepper — where someone is in a sequence of steps
 
@@ -757,10 +820,20 @@ Don't:
 
 `src/components/TreeMap` · [record](../src/components/TreeMap/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't use it when two close values have to be told apart. Areas are harder to compare than lengths; use a Horizontal Bar.
+- Don't turn the legend off. The tiles carry their own names, and nothing else on the chart names the groups.
+
+The data-viz family's rules, under Chart, apply too.
 
 ## VerticalBar — how much, per category
 
 `src/components/VerticalBar` · [record](../src/components/VerticalBar/CLAUDE.md)
 
-No Best practices of its own: the data-viz family's rules are under Chart.
+Don't:
+
+- Don't stack to save width. Stacking invents a total, and the reader will try to read it.
+- Don't group more than a few series. They all share one category's width, so every series added makes every bar thinner.
+
+The data-viz family's rules, under Chart, apply too.

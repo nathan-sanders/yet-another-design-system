@@ -16,7 +16,21 @@ const { nodes, flows } = sankeyData()
  * In another project, install it with `npx shadcn@latest add @yads/sankey` and import it from
  * `@/components/Sankey`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for where a quantity went, from one stage to the next, such as a signup funnel.
+ * - List the nodes in the order the colors and the legend should follow. The chart sets their
+ *   vertical order itself, to keep crossings few.
+ * - Keep the legend on where the chart can get narrow. A node's name is dropped when it has no
+ *   room, and the legend still has it.
+ *
+ * **Don't**
+ *
+ * - Don't go past twelve nodes. Color runs out and the rest turn gray; group the small paths into
+ *   Other first.
+ * - Don't send a flow to its own node, or to one that isn't in `nodes`. Neither is drawn.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

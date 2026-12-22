@@ -261,7 +261,7 @@ fills the output before a component does. The full process is in `src/styles/CLA
 Every component's full decision record lives in a `CLAUDE.md` in its own folder, and loads
 automatically when you work on files there. **Read it before changing a component**: most of what
 looks like a free choice in the code was settled once, against the Figma file, for a reason that is
-written down. Most records end in a `## Best practices` section mirroring the Best practices block
+written down. Every record ends in a `## Best practices` section mirroring the Best practices block
 on that component's Figma Docs page. **The two copies are one text**: change a rule in one and
 change the other in the same sitting, and check each rule against the code before mirroring it.
 

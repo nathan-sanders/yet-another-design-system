@@ -172,3 +172,22 @@ wrapping). Each flow's `<path>` carries `data-chart-mark="Source - Target"`, the
 shows, and each node's `<g>` its name, ordered after every flow (`NODE_ORDER`). The `Keyboard`
 story drives it. The focused `<svg>` wears the library's ring through `ChartContainer`'s
 `focusRingOnPlot`, as every chart's plot does.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for where a quantity went, from one stage to the next, such as a signup funnel.
+- List the nodes in the order the colors and the legend should follow. The chart sets their vertical
+  order itself, to keep crossings few.
+- Keep the legend on where the chart can get narrow. A node's name is dropped when it has no room,
+  and the legend still has it.
+
+**Don't**
+
+- Don't go past twelve nodes. Color runs out and the rest turn gray; group the small paths into
+  Other first.
+- Don't send a flow to its own node, or to one that isn't in `nodes`. Neither is drawn.

@@ -19,7 +19,22 @@ const SERIES = [
  * component. In another project, install it with `npx shadcn@latest add @yads/vertical-bar` and
  * import it from `@/components/VerticalBar`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for an amount per period, or per category with a short name. A name that needs room
+ *   wants a Horizontal Bar.
+ * - Set `stacked` only when the parts add up to a real total. The tooltip gains a Total row with
+ *   it.
+ * - Turn on `accessibilityOverlay` when a series is yellow, or another color that is hard to find
+ *   on the page. It outlines every bar.
+ *
+ * **Don't**
+ *
+ * - Don't stack to save width. Stacking invents a total, and the reader will try to read it.
+ * - Don't group more than a few series. They all share one category's width, so every series added
+ *   makes every bar thinner.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

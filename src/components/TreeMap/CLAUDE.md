@@ -115,3 +115,23 @@ drives it and checks every tile is on the walk.
 
 **A page scroll under a resting pointer hides the tooltip** (measured on the doc site). That is
 Recharts answering a real pointer event, and Donut does the same; the next arrow brings it back.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for parts of a whole when there are too many for a Donut and a few of them dominate.
+- Group the tiles by what the color should say. A group shares one hue, and the legend names the
+  groups.
+- Keep tile names short. A name that doesn't fit its tile is dropped, and stays in the tooltip and
+  the hidden table.
+
+**Don't**
+
+- Don't use it when two close values have to be told apart. Areas are harder to compare than
+  lengths; use a Horizontal Bar.
+- Don't turn the legend off. The tiles carry their own names, and nothing else on the chart names
+  the groups.

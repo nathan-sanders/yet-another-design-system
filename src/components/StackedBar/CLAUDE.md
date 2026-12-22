@@ -48,3 +48,26 @@ is a chart.
 Segments are the chart family's `_Resizer`, so a segment's length is its width in the design: the file
 cannot compute it. Ten are there; turn off what you do not need. A status bar overrides each segment's
 fill. Bars on `↪ Yet Project` use Small; Yet Social's campaign budget uses Default.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md), and most don't reach this one: it has no
+legend and no axes. These are its own.
+
+**Do**
+
+- Use it for one breakdown read at a glance, in a table cell, a card or a row of text.
+- Pass `decorative` when the figures are in text beside it, and a `label` when they are not. The
+  label is read out with every part and its share.
+- Keep an empty part in `segments`. It isn't drawn, but it holds its color, so the parts after it
+  don't change theirs.
+- Save `color` for parts that are a scale, such as health or status. Plain categories keep the
+  default, so two bars on a page agree.
+
+**Don't**
+
+- Don't use it for one task moving toward done. That is a Progress Bar.
+- Don't use it when the exact comparison between rows is the point. It has no axis; use a Horizontal
+  Bar.
+- Don't rely on it to give a value. It has no hover and no tooltip, so the figures have to be beside
+  it.

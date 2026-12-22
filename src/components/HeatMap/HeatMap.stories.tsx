@@ -16,7 +16,24 @@ const DATA = heatMapData()
  * In another project, install it with `npx shadcn@latest add @yads/heat-map` and import it from
  * `@/components/HeatMap`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for how much across two dimensions at once, such as day by hour.
+ * - Pass `null` for a cell with no measurement. It is drawn as a gap, where a zero would claim that
+ *   something was measured.
+ * - Set the same `min` and `max` on two heat maps that will be compared. Each one otherwise scales
+ *   its color to its own data.
+ * - Use `columnLabelEvery` when the columns are narrow. The tooltip and the hidden table keep every
+ *   name.
+ *
+ * **Don't**
+ *
+ * - Don't use it for kinds of thing. Color here is one hue getting stronger, which says more or
+ *   less and never which.
+ * - Don't use it when exact values are the point. Color gives the pattern, and the number is only
+ *   in the tooltip and the hidden table.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

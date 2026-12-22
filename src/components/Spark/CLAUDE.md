@@ -57,3 +57,22 @@ BentoGrid); what is not allowed is leaving the file behind, so it belongs in Fig
 
 Note the fill is a **wash**, unlike `AreaSeries`'s opaque `solid` — at this height an opaque fill
 would read as a solid block and swallow the line on top of it.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md), and most don't reach this one: it has no
+legend, no axes and one series. These are its own.
+
+**Do**
+
+- Set it beside the number it explains and pass `decorative`. The text already says the trend, and
+  announcing the shape repeats it less clearly.
+- Give it a `label` when it is the only thing carrying the trend.
+- Use `type="line"` beside a number, and save `area` for a spark that stands alone. A fill competes
+  with the number.
+
+**Don't**
+
+- Don't plot two series. At this size they are two lines a few pixels apart; use a chart with an
+  axis.
+- Don't use it where someone needs to read a value. It has no axis, no tooltip and no hidden table.

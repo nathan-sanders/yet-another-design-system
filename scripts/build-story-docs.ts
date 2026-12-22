@@ -31,7 +31,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { readPractices, readTable, type PracticeGroup } from './build-component-index.ts'
+import { drawsPlot, readPractices, readTable, type PracticeGroup } from './build-component-index.ts'
 
 const WIDTH = 100
 
@@ -190,6 +190,15 @@ export function describeStory(root: string, file: string, rows: Row[]): StoryDoc
         '',
       )
     body.push(...practiceLines(groups))
+    // A chart's own rules add to the family's; they don't replace them.
+    if (!family && folder !== 'Chart' && drawsPlot(path.join(components, folder)))
+      body.push(
+        ...wrap("The data-viz family's rules apply too, from Chart's record.", '', ''),
+        '',
+        ...practiceLines(
+          readPractices(fs.readFileSync(path.join(components, 'Chart/CLAUDE.md'), 'utf8')) ?? [],
+        ),
+      )
   } else if (NOT_COVERED.has(name))
     body.push(
       ...wrap(

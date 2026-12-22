@@ -19,7 +19,21 @@ import { Text } from '../Text'
  * In another project, install it with `npx shadcn@latest add @yads/gauge` and import it from
  * `@/components/Gauge`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for how far along one thing is: a budget spent, a quota filled, a score out of a
+ *   maximum.
+ * - Give what is left a row of its own. The slices always fill the arch, so without it any amount
+ *   draws as full.
+ * - Put the figure in `center`. It sits under the arch, where the eye lands first.
+ *
+ * **Don't**
+ *
+ * - Don't use it to compare parts. Half a circle gives every slice half the arc a Donut would.
+ * - Don't use it for a task that is still running. A Progress Bar announces its value and can say
+ *   that the end isn't known.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

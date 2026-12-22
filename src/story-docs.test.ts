@@ -47,6 +47,29 @@ describe('the doc comment above each story meta', () => {
     const missing = [...generated].filter(([, c]) => !/\n \* @summary \S/.test(c)).map(([f]) => f)
     expect(missing).toEqual([])
   })
+
+  it("keeps the data-viz family's rules under a chart's own", () => {
+    // A chart gaining rules of its own used to lose the family's from its docs.
+    const family = "The data-viz family's rules apply too"
+    const withFamily = [...generated]
+      .filter(([, c]) => c.includes(family))
+      .map(([f]) => f.split('/')[2])
+      .sort()
+    expect(withFamily).toEqual([
+      'AreaSeries',
+      'Donut',
+      'Gauge',
+      'HeatMap',
+      'HorizontalBar',
+      'LineSeries',
+      'Radar',
+      'Radial',
+      'Sankey',
+      'Scatter',
+      'TreeMap',
+      'VerticalBar',
+    ])
+  })
 })
 
 describe('withComment', () => {

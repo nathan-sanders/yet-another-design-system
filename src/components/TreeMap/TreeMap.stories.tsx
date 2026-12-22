@@ -14,7 +14,22 @@ import { onSurface } from '../Chart/story-surface'
  * In another project, install it with `npx shadcn@latest add @yads/tree-map` and import it from
  * `@/components/TreeMap`.
  *
- * No Best practices of its own yet. These are the data-viz family's, from Chart's record.
+ * **Do**
+ *
+ * - Use it for parts of a whole when there are too many for a Donut and a few of them dominate.
+ * - Group the tiles by what the color should say. A group shares one hue, and the legend names the
+ *   groups.
+ * - Keep tile names short. A name that doesn't fit its tile is dropped, and stays in the tooltip
+ *   and the hidden table.
+ *
+ * **Don't**
+ *
+ * - Don't use it when two close values have to be told apart. Areas are harder to compare than
+ *   lengths; use a Horizontal Bar.
+ * - Don't turn the legend off. The tiles carry their own names, and nothing else on the chart names
+ *   the groups.
+ *
+ * The data-viz family's rules apply too, from Chart's record.
  *
  * **Do**
  *

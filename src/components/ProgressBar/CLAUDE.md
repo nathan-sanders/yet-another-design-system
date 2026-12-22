@@ -203,3 +203,32 @@ the one whose parent also carries the attribute: the only part nested inside ano
 **The sweep is asserted, never screenshotted.** A capture is a still, so `Indeterminate` checks
 `getAnimations()` and the animation's name instead. Nobody but a person in a real browser can
 confirm it actually moves.
+
+## Best practices
+
+The same text as the Best practices block on the `↪ Progress Bar` Docs frame (`40005112:40377`). It was
+written there with the component, and the record went without it until 2026-12-21 (site FINDINGS 51).
+Change a rule here and change it there in the same sitting.
+
+**Do**
+
+- Use a determinate bar when you know how much work there is, and pass `null` as the value when you
+  do not — the bar then sweeps instead of filling.
+- Always give it a label, even a hidden one. A screen reader has nothing else to announce, and the
+  types will not compile without either a `label` or an `aria-label`.
+- Keep the default color for ordinary progress. Reach for a severity only when the number itself is
+  the news, as with a quota nearly spent.
+- Turn the value on when the exact figure matters, and let `format` print it in whatever the task
+  counts in — gigabytes, seats, pages.
+- Use a mark for a target the reader is working toward: a free-tier ceiling, a goal, the point a
+  download becomes playable.
+
+**Don't**
+
+- Do not put text or icons inside the bar. The label and the value sit above it, where they can be
+  read at any width.
+- Do not use one for something instantaneous. A bar that appears and vanishes reads as a glitch, not
+  as progress.
+- Do not stack several bars for one operation. Use one bar and say more in its label.
+- Do not expect it to turn green on its own at 100%. A quota reaching full is bad news, so the color
+  is the caller's decision, not the component's.

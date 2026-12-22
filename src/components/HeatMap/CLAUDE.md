@@ -145,3 +145,25 @@ reader's. axe does not treat `img` as a control, so this is not a nested-interac
 `--data-viz-mono-a01` is the _lightest_ purple in light mode and the _darkest_ in dark. So in both
 themes a higher value is the more prominent mark, and the gradient legend inverts with it. That is
 the semantic layer working, not a bug to fix.
+
+## Best practices
+
+The family's rules are in [Chart/CLAUDE.md](../Chart/CLAUDE.md) and on the `↪ Data Viz` Docs frame;
+these are the ones that are this chart's alone.
+
+**Do**
+
+- Use it for how much across two dimensions at once, such as day by hour.
+- Pass `null` for a cell with no measurement. It is drawn as a gap, where a zero would claim that
+  something was measured.
+- Set the same `min` and `max` on two heat maps that will be compared. Each one otherwise scales its
+  color to its own data.
+- Use `columnLabelEvery` when the columns are narrow. The tooltip and the hidden table keep every
+  name.
+
+**Don't**
+
+- Don't use it for kinds of thing. Color here is one hue getting stronger, which says more or less
+  and never which.
+- Don't use it when exact values are the point. Color gives the pattern, and the number is only in
+  the tooltip and the hidden table.
