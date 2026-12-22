@@ -89,7 +89,11 @@ export function HelpScreen() {
         </section>
       </main>
       <Footer className="flex-col">
-        <Button size="large" appearance="secondary" render={<RouterLink to="/soon/yak" />}>
+        <Button
+          size="large"
+          appearance="secondary"
+          render={<RouterLink to="/yak" state={{ back: '/help' }} />}
+        >
           Chat with Yak
         </Button>
       </Footer>

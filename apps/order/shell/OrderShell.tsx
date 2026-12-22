@@ -11,6 +11,7 @@ import { StatusBar } from './StatusBar'
 /** How far up a toast sits to clear the footer of each screen that has one. */
 const footers: [screens: RegExp, bottom: string][] = [
   [/^\/orders\/.+\/(receipt|rate)$/, 'bottom-36'],
+  [/^\/yak$/, 'bottom-36'],
   [/^\/(cart|checkout|item)/, 'bottom-32'],
   [/^\/(help|orders\/.+\/(issue|refund))$/, 'bottom-24'],
 ]

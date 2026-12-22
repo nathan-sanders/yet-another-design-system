@@ -176,13 +176,15 @@ export const menu: MenuItem[] = [
 ]
 
 /**
- * What the past orders are made of (`40006546:1881`, `40006624:6000`). The
+ * What the past orders and Yak's suggestions are made of (`40006546:1881`, `40006624:6000`). The
  * grocery prices are the grocery store's (`40006546:1652`) where it lists them.
  */
 const elsewhere: MenuItem[] = (
   [
     ['wrap-and-roll', 'Chicken Caesar Wrap', 1400, 'Grilled chicken, romaine, parmesan'],
     ['wrap-and-roll', 'Sweet Potato Fries', 700, 'With chipotle mayo'],
+    ['wrap-and-roll', 'Turkey Avocado Wrap', 1125, 'Roast turkey, avocado, greens'],
+    ['bowl-and-barrel', 'Salmon Poke Bowl', 1400, 'Salmon, rice, edamame, spicy mayo'],
     ['green-basket', 'Rainbow Chard', 299, '1 bunch'],
     ['green-basket', 'Oat Milk', 549, '64 oz'],
     ['green-basket', 'Sourdough', 899, '1 loaf'],

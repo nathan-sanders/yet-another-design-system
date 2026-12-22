@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react'
 import { useState } from 'react'
-import { Link as RouterLink, useNavigate } from 'react-router'
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router'
 
 import { Button, Icon, InputGroup } from 'yet-another-design-system'
 
@@ -10,6 +10,7 @@ import { YakMark } from './YakMark'
 /** Search and Yak, over the bottom of Home and Orders. */
 export function SearchBar() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [query, setQuery] = useState('')
   return (
     <FloatingBar>
@@ -33,7 +34,11 @@ export function SearchBar() {
             onValueChange={setQuery}
           />
           <InputGroup.Addon align="inline-end">
-            <Button size="small" appearance="secondary" render={<RouterLink to="/soon/yak" />}>
+            <Button
+              size="small"
+              appearance="secondary"
+              render={<RouterLink to="/yak" state={{ back: pathname }} />}
+            >
               <YakMark />
               Yak
             </Button>

@@ -121,5 +121,31 @@ and Refund confirmed (`40006624:6783`).
     it. The receipt shows the refund and links to it.
 29. **The photo goes nowhere.** It is checked for type and size, then forgotten, so it has to be added
     again after going back from Refund.
-30. **Three of the four answers are written here**; the file writes only the first. Chat with Yak says
-    it isn't built.
+30. **Three of the four answers are written here**; the file writes only the first.
+
+## Slice 5 — Yak (2026-12-22)
+
+Yak (`40006545:1449`), the only frame there is: one question already answered. `#/yak?ask=…` opens
+the chat with a question asked, so `#/yak?ask=High-protein, under $15, fast.` is the frame.
+
+### Open: library or file changes worth making
+
+31. **A sent bubble can't be seen on the canvas.** Its fill is `Surface/Background Subtle`, which is the
+    canvas color, and the file draws this chat straight on the canvas. The text reads as loose. Kept as
+    drawn; Chat's record says a log belongs on the primary surface.
+32. **The file and the apps' rule disagree on two things.** The frame has the thought row closed and the
+    person's photo beside their message; `apps/CLAUDE.md` wants the row open and no photo. The app
+    follows the rule.
+33. **Bowl & Barrel is 30 minutes away on Search and Category results, and 24 here.** The app uses 24,
+    since "all under 25 min" needs it.
+
+### Kept in the app
+
+34. **The answers are worked out, not generated** (`yak/replies.ts`): protein, price, time, diet and dish
+    words over 14 dishes, plus where an order is, reporting one and ordering it again. Anything else
+    gets a line on what Yak can do. "14 stores" is the file's number; the data has six.
+35. **When nothing fits, protein, time, dish and price give way in that order, and Yak says so.** A diet
+    never does. For allergies and anything else it has no data on, it says to ask the store.
+36. **The start screen, the second question, the "Next, I can" chips and the cart button are written
+    here.** The file draws only the first question of its two.
+37. **The chat lasts until a reload.** Adding a photo and voice input say they aren't built.
