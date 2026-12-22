@@ -12,6 +12,13 @@ export function useTitle(title?: string) {
   }, [title])
 }
 
+/**
+ * Where a screen's back button goes when more than one leads to it: the link
+ * says, as `state={{ back }}`, and one opened by its address uses `otherwise`.
+ */
+export const backFrom = (location: { state: unknown }, otherwise: string): string =>
+  (location.state as { back?: string } | null)?.back ?? otherwise
+
 /** For a control whose answer is drawn in Figma, or not drawn, but not built here. */
 export function useNotBuilt() {
   const { add } = useToast()

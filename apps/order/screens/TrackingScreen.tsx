@@ -125,7 +125,7 @@ function Tracking({ order }: { order: PlacedOrder }) {
         <Button
           appearance="overlay"
           size="large"
-          render={<RouterLink to="/soon/help" />}
+          render={<RouterLink to="/help" state={{ back: `/orders/${order.id}` }} />}
           className="absolute top-4 right-4"
         >
           Help

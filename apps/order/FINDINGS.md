@@ -93,3 +93,33 @@ Account (`40006547:1862`) and its Yet Pass member (`40006617:6603`), which `#/ac
 20. **Saved stores is Home with a Saved filter on** (`#/home?saved=1`). The file links to it from
     Account and draws no screen for it. The chip shows only while it is on.
 21. **Settings, editing the profile, payment methods and terms say they aren't built.** None is drawn.
+
+## Slice 4 — Help (2026-12-22)
+
+Help center (`40006624:6175`), Report an issue (`40006624:6420`), Choose a refund (`40006624:6634`)
+and Refund confirmed (`40006624:6783`).
+
+### Open: library or file changes worth making
+
+22. **A selected Radio in a container keeps its plain border in code.** The file draws the chosen one's
+    border in the primary color (Report an issue, Choose a refund); the code marks only the dial.
+23. **"Which items?" is drawn with `Questionnaire Item Checkbox`**, which in code lives inside a
+    Questionnaire. The app uses `Checkbox` with `inContainer`, so its label is semibold and a picked
+    row has no dark border.
+24. **A set of choices has no error message of its own.** `components/Problem.tsx` copies the look of
+    Field's, for Rate order and Report an issue.
+
+### Kept in the app
+
+25. **Yet Order credit is real.** The file says it is "ready to use on your next order", so checkout
+    takes it off the total by itself, in a row the Checkout frame does not draw.
+26. **A refund to the card can't pass what the card paid.** On an order credit mostly paid for, only
+    credit is offered.
+27. **A late order gets its delivery and service fees back**, and asks for no items. The file draws only
+    the missing-item refund.
+28. **An order can be refunded once, and only after it is delivered.** Until then, Help offers to track
+    it. The receipt shows the refund and links to it.
+29. **The photo goes nowhere.** It is checked for type and size, then forgotten, so it has to be added
+    again after going back from Refund.
+30. **Three of the four answers are written here**; the file writes only the first. Chat with Yak says
+    it isn't built.

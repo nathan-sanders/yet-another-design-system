@@ -26,6 +26,7 @@ function ReceiptPage({ order }: { order: PlacedOrder }) {
   const store = storeById(order.storeId)!
   const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
   const stage = stageAt(order.placedAt, now)
+  const refunded = useOrder().reports[order.id]?.refund !== undefined
   const at = stage === 'delivered' ? deliveredAt(order.placedAt) : order.placedAt
 
   return (
@@ -53,8 +54,17 @@ function ReceiptPage({ order }: { order: PlacedOrder }) {
         <Button size="large" onClick={() => reorder(order)}>
           Reorder
         </Button>
-        <Button size="large" appearance="secondary" render={<RouterLink to="/soon/help" />}>
-          Report an issue
+        <Button
+          size="large"
+          appearance="secondary"
+          render={
+            <RouterLink
+              to={stage === 'delivered' ? `/orders/${order.id}/issue` : '/help'}
+              state={{ back: `/orders/${order.id}/receipt` }}
+            />
+          }
+        >
+          {stage !== 'delivered' ? 'Get help' : refunded ? 'View refund' : 'Report an issue'}
         </Button>
       </Footer>
     </>

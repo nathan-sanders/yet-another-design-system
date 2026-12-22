@@ -8,6 +8,13 @@ import { useApplyAppearance } from './appearance'
 import { framed, tellHost } from './host'
 import { StatusBar } from './StatusBar'
 
+/** How far up a toast sits to clear the footer of each screen that has one. */
+const footers: [screens: RegExp, bottom: string][] = [
+  [/^\/orders\/.+\/(receipt|rate)$/, 'bottom-36'],
+  [/^\/(cart|checkout|item)/, 'bottom-32'],
+  [/^\/(help|orders\/.+\/(issue|refund))$/, 'bottom-24'],
+]
+
 /**
  * Yet Order is a phone app: every frame is 402 wide. A phone gets it edge to
  * edge, whatever its width; a wide screen gets it inside a drawn phone
@@ -18,11 +25,7 @@ export function OrderShell() {
   useApplyAppearance()
   const { pathname, search } = useLocation()
   // Toasts sit above the floating bar, or above the taller footer.
-  const bottom = /^\/orders\/.+\/(receipt|rate)/.test(pathname)
-    ? 'bottom-36'
-    : /^\/(cart|checkout|item)/.test(pathname)
-      ? 'bottom-32'
-      : 'bottom-18'
+  const bottom = footers.find(([screens]) => screens.test(pathname))?.[1] ?? 'bottom-18'
 
   useEffect(() => {
     tellHost({ hash: `#${pathname}${search}` })

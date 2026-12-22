@@ -19,6 +19,7 @@ import {
 import marcus from '../assets/people/marcus.jpg'
 import { Footer } from '../components/Footer'
 import { Photo } from '../components/Photo'
+import { Problem } from '../components/Problem'
 import { TopBar } from '../components/TopBar'
 import { itemById } from '../data/menu'
 import { photos } from '../data/photos'
@@ -141,9 +142,7 @@ function RatePage({ order }: { order: PlacedOrder }) {
             ))}
           </div>
           {missing ? (
-            <Text size="sm" role="alert" id={errorId} className="text-content-danger italic">
-              Choose Good or Not good to send your rating
-            </Text>
+            <Problem id={errorId}>Choose Good or Not good to send your rating</Problem>
           ) : null}
           {thumb ? (
             <>

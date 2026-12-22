@@ -25,6 +25,7 @@ export function Summary({ totals, showTotal }: { totals: Totals; showTotal?: boo
       ) : null}
       <Row label="Tax" value={money(totals.tax)} />
       <Row label="Tip" value={money(totals.tip)} />
+      {totals.credit ? <Row label="Yet Order credit" value={`−${money(totals.credit)}`} /> : null}
       {showTotal ? <Row label="Total" value={money(totals.total)} strong /> : null}
     </dl>
   )

@@ -6,12 +6,15 @@ import { Toast } from 'yet-another-design-system'
 import { AccountScreen } from './screens/AccountScreen'
 import { CartScreen } from './screens/CartScreen'
 import { CheckoutScreen } from './screens/CheckoutScreen'
+import { HelpScreen } from './screens/HelpScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { IssueScreen } from './screens/IssueScreen'
 import { ItemScreen } from './screens/ItemScreen'
 import { NotBuilt } from './screens/NotBuilt'
 import { OrdersScreen } from './screens/OrdersScreen'
 import { RateScreen } from './screens/RateScreen'
 import { ReceiptScreen } from './screens/ReceiptScreen'
+import { RefundedScreen, RefundScreen } from './screens/RefundScreen'
 import { StoreScreen } from './screens/StoreScreen'
 import { TrackingScreen } from './screens/TrackingScreen'
 import { OrderShell } from './shell/OrderShell'
@@ -35,6 +38,10 @@ const createRouter = () =>
         { path: 'orders/:orderId', element: <TrackingScreen /> },
         { path: 'orders/:orderId/receipt', element: <ReceiptScreen /> },
         { path: 'orders/:orderId/rate', element: <RateScreen /> },
+        { path: 'orders/:orderId/issue', element: <IssueScreen /> },
+        { path: 'orders/:orderId/refund', element: <RefundScreen /> },
+        { path: 'orders/:orderId/refunded', element: <RefundedScreen /> },
+        { path: 'help', element: <HelpScreen /> },
         { path: 'soon/:screen', element: <NotBuilt /> },
         { path: '*', element: <NotBuilt /> },
       ],
