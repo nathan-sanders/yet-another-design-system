@@ -74,7 +74,9 @@ Nathan's scroll prototype (claude.ai artifact `TTu51i12aXBnuN8Mw8wAxw`):
   masonry (2 under 720px), then the story and stats rise in. `blocks.tsx` holds the blocks: the
   Customize showcase's cards, built from real components at their 408px showcase width and scaled
   to the column. Each wears its own `data-neutral` / `data-primary-theme` / `data-radius` / `.dark`
-  (#432 made the first and third work on a section). A block is `inert` until it lands.
+  (#432 made the first and third work on a section). A block is `inert` until it lands. The dot
+  grid holds still in the viewport while the blocks arrive (CSS sticky, in a rail that starts a
+  viewport above the section), then leaves with the landed wall and fades as the section scrolls out.
 - `Bento.tsx` — the Figma `Bento` frame drawn at 1158 × 1072 and scaled to the page; three cards
   start as a small tilted deck and spread into the grid. Under 720px it is a plain stack, and each
   card rises in as it comes on screen, again each time it comes back (from 50px lower at 60% size,
