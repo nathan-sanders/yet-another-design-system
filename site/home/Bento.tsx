@@ -8,7 +8,7 @@ import {
   Sun,
 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 
 import { Mark } from '../../src/components/Chat/story-mark'
 import { Button } from '../../src/components/Button'
@@ -243,16 +243,20 @@ function BentoCard({
   )
 }
 
-/** A card's kicker, lead and Explore button, in the card's own foreground. */
+/**
+ * A card's kicker, lead and Explore link, in the card's own foreground. `to` is
+ * a page of this site; `href` leaves it. Three links on the page read
+ * "Explore", so each is named with its card.
+ */
 function CardHeading({
   title,
   lead,
-  onExplore,
+  to,
+  href,
 }: {
   title: string
   lead: string
-  onExplore: () => void
-}) {
+} & ({ to: string; href?: never } | { to?: never; href: string })) {
   return (
     <div className="flex max-w-135 flex-col items-start gap-4">
       <Heading level={2} size="2xl" weight="bold" color="inherit">
@@ -261,7 +265,13 @@ function CardHeading({
       <Text size="lg" color="inherit">
         {lead}
       </Text>
-      <Button appearance="secondary" endIcon={ArrowRight} onClick={onExplore}>
+      <Button
+        appearance="secondary"
+        endIcon={ArrowRight}
+        aria-label={`Explore: ${title}`}
+        href={href}
+        render={to === undefined ? undefined : <RouterLink to={to} />}
+      >
         Explore
       </Button>
     </div>
@@ -269,7 +279,6 @@ function CardHeading({
 }
 
 function AgentsCard(placed: Placed) {
-  const navigate = useNavigate()
   return (
     <BentoCard
       placed={placed}
@@ -278,7 +287,7 @@ function AgentsCard(placed: Placed) {
       <CardHeading
         title="Structured so your agent can build"
         lead="Token names say what they are for, every component shares one prop vocabulary, and the registry installs with one command."
-        onExplore={() => navigate('/docs/getting-started')}
+        to="/docs/getting-started"
       />
       {/* The file's `Floating Yak`: the composer, as an agent's prompt box.
           A picture of one, not a working one: `inert` keeps it out of the tab
@@ -335,7 +344,7 @@ function DemoCard(placed: Placed) {
         <CardHeading
           title="Three demo apps"
           lead="Each demo is built from the same components and tokens, so you can see the system under real product pressure."
-          onExplore={() => window.location.assign(APPS)}
+          href={APPS}
         />
       </div>
       {/* Centered and wider than the card, so it adds no width of its own
@@ -363,7 +372,6 @@ function DemoCard(placed: Placed) {
 }
 
 function ThemingCard(placed: Placed) {
-  const navigate = useNavigate()
   return (
     <BentoCard
       placed={placed}
@@ -372,7 +380,7 @@ function ThemingCard(placed: Placed) {
       <CardHeading
         title="Make it yours"
         lead="Pick a neutral, a primary color, a corner radius and light or dark. Each is a variable mode in Figma and a setting in code, so both re-brand together."
-        onExplore={() => navigate('/customize')}
+        to="/customize"
       />
       <div className="flex w-full items-end gap-4 group-data-narrow/bento:flex-col group-data-narrow/bento:items-start">
         <img
