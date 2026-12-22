@@ -16,7 +16,7 @@ export function Sheet({
 }) {
   return (
     <Drawer side="bottom" open={open} onOpenChange={onOpenChange}>
-      <Drawer.Popup className="mx-auto max-w-100.5">
+      <Drawer.Popup className="mx-auto max-w-120">
         <Drawer.Header>{title}</Drawer.Header>
         <Drawer.Body>{children}</Drawer.Body>
       </Drawer.Popup>

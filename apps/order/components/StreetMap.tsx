@@ -40,7 +40,7 @@ const down = Array.from({ length: 11 }, (_, i) => ({
 /**
  * A picture of a map: decorative, since every screen that shows it also says
  * the address and where the order is. It stays at the size it was drawn and is
- * cropped evenly on a phone narrower than the frame, so the pins stay put.
+ * centered, so a narrower phone crops it and a wider one sees more streets.
  */
 export function StreetMap({
   plan,
@@ -58,7 +58,7 @@ export function StreetMap({
         className="absolute left-1/2 h-(--map-h) w-(--map-w) -translate-x-1/2"
         style={{ '--map-w': `${size[0]}px`, '--map-h': `${size[1]}px` } as CSSProperties}
       >
-        <svg viewBox={`0 0 ${size[0]} ${size[1]}`} className="size-full">
+        <svg viewBox={`0 0 ${size[0]} ${size[1]}`} className="size-full overflow-visible">
           <g transform={`translate(${origin[0]} ${origin[1]}) rotate(14)`}>
             <g className="fill-decorative-green-background">
               {parks.map(([x, y, width, height]) => (

@@ -36,9 +36,10 @@ Cart / Empty (`40006607:3439`), Checkout (`40006474:2313`), and Order tracking i
 
 5. **An order on its way has a card on Home.** Not in the frame. Closing Order tracking leads Home,
    and with Orders not built the order would be unreachable. It goes when Orders lands.
-6. **The iPhone status bar is not drawn.** The frames include one; a real phone brings its own.
-7. **Wider than a phone, the app is a 402px column.** The file draws no desktop. Sheets and toasts
-   are portalled to the window, so they take the column's width themselves (`Sheet`, `OrderShell`).
+6. **The status bar shows only in the drawn phone** (7). A real phone brings its own.
+7. **On a wide screen the app runs inside a phone you can pick** (`shell/DeviceStage.tsx`), which the
+   file does not draw. The phone's screen is an `<iframe>` of this same page (`?framed`): a drawer, a
+   toast and `dvh` all go by the window, so a phone-sized box in the page would let them escape it.
 8. **Item's options are Radio and Checkbox, not Questionnaire Items.** The file draws them with
    Questionnaire Item, which in code belongs to a one-question-at-a-time flow. The parts match; the
    selected border does not (2).
