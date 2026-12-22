@@ -200,7 +200,7 @@ export interface LinkProps extends Omit<ComponentPropsWithRef<'a'>, 'color'> {
   newTabLabel?: string
   /**
    * Renders the link at 40% opacity, as a `<span>` with no `href`, so it is out
-   * of the tab order and does not navigate.
+   * of the tab order and does not navigate. `render` is dropped with it.
    */
   disabled?: boolean
   /**
@@ -226,6 +226,8 @@ export function Link({
   ...props
 }: LinkProps) {
   const arrowSize = size ? ARROW_SIZE[size] : DEFAULT_ARROW_SIZE
+
+  const resolvedTarget = external ? '_blank' : target
 
   // Merged rather than replaced, and de-duplicated, so a caller passing
   // rel="me" on an external link keeps it and still gets the safe tokens.
@@ -263,19 +265,29 @@ export function Link({
     </>
   )
 
+  // An anchor prop goes on only when there is one. An explicit undefined would
+  // overwrite the `href` a router link in `render` works out for itself. A
+  // disabled link takes none of them, because it is not an anchor.
+  const anchorProps = disabled
+    ? {}
+    : {
+        ...(href !== undefined && { href }),
+        ...(resolvedTarget !== undefined && { target: resolvedTarget }),
+        ...(resolvedRel !== undefined && { rel: resolvedRel }),
+      }
+
   return useRender({
-    render,
-    ref: ref as Ref<HTMLElement>,
     // A disabled link is not a link. <a> has no disabled attribute, and
     // pointer-events-none alone would leave it in the tab order, so this is
     // Breadcrumbs' answer: a <span>, which cannot be tabbed to or followed.
+    // `render` is dropped too, because a router link still follows its own `to`.
+    render: disabled ? undefined : render,
+    ref: ref as Ref<HTMLElement>,
     defaultTagName: disabled ? 'span' : 'a',
     props: {
       ...props,
       className: cn(link({ size, disabled }), className),
-      href: disabled ? undefined : href,
-      target: external ? '_blank' : target,
-      rel: resolvedRel,
+      ...anchorProps,
       // Not decoration. opacity-40 takes blue-700 below 4.5:1, and the story
       // suite runs axe as an error. WCAG 1.4.3 exempts inactive components and
       // axe implements that by walking up from the text looking for a disabled

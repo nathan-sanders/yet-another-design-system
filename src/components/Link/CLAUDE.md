@@ -35,6 +35,13 @@ alone leaves it in the tab order. Breadcrumbs' answer. **`aria-disabled` on it i
 decoration:** `opacity-40` measures **1.96:1** light and **2.07:1** dark, and axe only exempts
 it by walking up from the text looking for a disabled control or `aria-disabled` — Slider's
 bounds-label situation exactly.
+**Disabled drops `render` too (2026-12-21).** Until then a disabled router link was still an
+`<a href>`, because the router's own element replaced the `<span>` and kept following its `to`.
+`target` and `rel` go with it. The span has no `role="link"`, where Button's, NavItem's and
+ClickableCard's do: theirs can be named by `aria-label`, and this one should not be.
+**`href`, `target` and `rel` are set only when there is one.** An explicit `href: undefined`
+overwrites the one a router link in `render` works out for itself, when it is written
+`<a href={to} {...props} />`. `WithRender` holds both rules.
 **Twelfth Base UI component, and the first that is a hook rather than a component.** There is
 no Link primitive in Base UI, so this is a native `<a>` like Badge and Banner — but `useRender`
 (`@base-ui/react/use-render`) supplies `render` for router integration:

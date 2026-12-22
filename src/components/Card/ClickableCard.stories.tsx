@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, within } from 'storybook/test'
 import {
@@ -231,6 +232,70 @@ export const ElementTypes: Story = {
       </ClickableCard>
     </div>
   ),
+}
+
+/**
+ * Router integration. `render` hands the card to a router's own link, so it is
+ * an anchor and never carries a button's `type`. `RouterLink` below stands in
+ * for one: it takes its own `to` prop and renders the anchor.
+ *
+ * Disabled, `render` is dropped and the card is a `<span>`, as it is with
+ * `href`: a router link would still follow its own `to`.
+ */
+export const WithRender: Story = {
+  parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    // An anchor with no href has no link role, so finding it by role is also
+    // the check that it kept the href its router link worked out.
+    const link = canvas.getByRole('link', { name: /^Open mail/ })
+    await expect(link.tagName).toBe('A')
+    await expect(link).toHaveAttribute('href', '/mail/1')
+    await expect(link).not.toHaveAttribute('type')
+
+    // By role and name: the second is named only by its aria-label.
+    for (const name of [/^Archived mail/, 'Deleted mail']) {
+      const disabled = canvas.getByRole('link', { name })
+      await expect(disabled.tagName).toBe('SPAN')
+      for (const attribute of ['href', 'type', 'disabled']) {
+        await expect(disabled).not.toHaveAttribute(attribute)
+      }
+      await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+      await expect(disabled.tabIndex).toBe(-1)
+      await expect(getComputedStyle(disabled).opacity).toBe('0.4')
+    }
+  },
+  render: () => {
+    function RouterLink({ to, ...props }: { to: string } & ComponentPropsWithRef<'a'>) {
+      return <a href={to} {...props} />
+    }
+
+    return (
+      <div className="grid max-w-200 gap-3 sm:grid-cols-3">
+        <ClickableCard render={<RouterLink to="/mail/1" />}>
+          <Text weight="semibold" color="inherit">
+            Open mail
+          </Text>
+          <Text color="subtle">Renders the router's &lt;a&gt;.</Text>
+        </ClickableCard>
+        <ClickableCard disabled render={<RouterLink to="/mail/2" />}>
+          <Text weight="semibold" color="inherit">
+            Archived mail
+          </Text>
+          <Text color="subtle">Renders a &lt;span&gt;.</Text>
+        </ClickableCard>
+        <ClickableCard
+          disabled
+          aria-label="Deleted mail"
+          render={<RouterLink to="/mail/3" />}
+          className="items-center justify-center"
+        >
+          <Icon icon={Trash2} />
+        </ClickableCard>
+      </div>
+    )
+  },
 }
 
 /**

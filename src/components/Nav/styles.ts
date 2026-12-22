@@ -42,7 +42,6 @@ export const navItem = tv({
     // Not `focusRingUnhovered`: a nav item is a real tab stop, not a row that
     // takes focus because you pointed at it. The menu rule does not apply.
     ...focusRing,
-    'data-disabled:pointer-events-none data-disabled:opacity-40',
   ],
 
   variants: {
@@ -70,12 +69,22 @@ export const navItem = tv({
       true: 'w-10 justify-center',
       false: '',
     },
+    /**
+     * A flat 40%, as everywhere. A variant rather than a `disabled:` modifier,
+     * because a disabled link is a `<span>` with no native attribute to match:
+     * ClickableCard's shape, for its reason.
+     */
+    disabled: {
+      true: 'pointer-events-none opacity-40',
+      false: '',
+    },
   },
 
   defaultVariants: {
     size: 'default',
     selected: false,
     iconOnly: false,
+    disabled: false,
   },
 })
 

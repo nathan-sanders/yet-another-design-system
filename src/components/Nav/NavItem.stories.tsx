@@ -1,6 +1,7 @@
+import type { ComponentPropsWithRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, within } from 'storybook/test'
-import { Bell, CircleHelp, House, Inbox, Settings } from 'lucide-react'
+import { Bell, ChartColumn, CircleHelp, House, Inbox, Settings } from 'lucide-react'
 
 import { Avatar } from '../Avatar'
 import { Badge } from '../Badge'
@@ -156,10 +157,9 @@ export const Slots: Story = {
 }
 
 /**
- * As a link, as a button, and as neither — `render` takes the router link of
- * whatever framework is in front of it. `href` alone decides between `<a>` and
- * `<button>`; a disabled link becomes a `<span>`, because an `<a>` has no
- * disabled attribute and would otherwise stay in the tab order.
+ * As a link, as a button, and as neither. `href` or `render` makes it a link,
+ * anything else is a `<button>`; a disabled link becomes a `<span>`, because an
+ * `<a>` has no disabled attribute and would otherwise stay in the tab order.
  */
 export const Elements: Story = {
   parameters: { controls: { disable: true } },
@@ -176,6 +176,86 @@ export const Elements: Story = {
       </NavItem>
     </div>
   ),
+}
+
+/**
+ * Router integration. `render` hands the row to a router's own link, so it is
+ * an anchor and never carries a button's `type`. `RouterLink` below stands in
+ * for one: it takes its own `to` prop and renders the anchor.
+ *
+ * Disabled, `render` is dropped and the row is a `<span role="link">`, as it is
+ * with `href`: a router link would still follow its own `to`. The role is what
+ * lets an icon-only or collapsed row keep its `aria-label`, which a bare span
+ * may not carry. A disabled button keeps its element, at the same 40%.
+ */
+export const WithRender: Story = {
+  parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    // An anchor with no href has no link role, so finding these by role is
+    // also the check that each one kept the href its router link worked out.
+    for (const [name, href] of [
+      ['Inbox', '/inbox'],
+      ['Home', '/home'],
+    ]) {
+      const link = canvas.getByRole('link', { name })
+      await expect(link.tagName).toBe('A')
+      await expect(link).toHaveAttribute('href', href)
+      await expect(link).not.toHaveAttribute('type')
+    }
+
+    // A labeled row, an icon-only one, and one on the collapsed rail, whose
+    // label has become its aria-label.
+    for (const name of ['Reports', 'Help', 'Alerts']) {
+      const disabled = canvas.getByRole('link', { name })
+      await expect(disabled.tagName).toBe('SPAN')
+      for (const attribute of ['href', 'type', 'disabled']) {
+        await expect(disabled).not.toHaveAttribute(attribute)
+      }
+      await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+      await expect(disabled.tabIndex).toBe(-1)
+      await expect(getComputedStyle(disabled).opacity).toBe('0.4')
+    }
+
+    const button = canvas.getByRole('button', { name: 'Settings' })
+    await expect(button).toBeDisabled()
+    await expect(button).toHaveAttribute('type', 'button')
+    await expect(getComputedStyle(button).opacity).toBe('0.4')
+  },
+  render: () => {
+    function RouterLink({ to, ...props }: { to: string } & ComponentPropsWithRef<'a'>) {
+      return <a href={to} {...props} />
+    }
+
+    return (
+      <div className="flex flex-col gap-2">
+        <NavItem startIcon={Inbox} render={<RouterLink to="/inbox" />}>
+          Inbox
+        </NavItem>
+        <NavItem startIcon={ChartColumn} disabled render={<RouterLink to="/reports" />}>
+          Reports
+        </NavItem>
+        <NavItem
+          startIcon={CircleHelp}
+          aria-label="Help"
+          disabled
+          render={<RouterLink to="/help" />}
+        />
+        <NavItem startIcon={Settings} disabled>
+          Settings
+        </NavItem>
+        <SideNav aria-label="Collapsed" collapsed>
+          <NavItem startIcon={House} render={<RouterLink to="/home" />}>
+            Home
+          </NavItem>
+          <NavItem startIcon={Bell} disabled render={<RouterLink to="/alerts" />}>
+            Alerts
+          </NavItem>
+        </SideNav>
+      </div>
+    )
+  },
 }
 
 /**
