@@ -10,18 +10,19 @@ import { money } from '../state/pricing'
 import { useAddToCart } from '../state/useAddToCart'
 import { Photo } from './Photo'
 
+const onPhoto = 'absolute right-2 bottom-2 z-10'
+
 /** The pill on a photo: a plus, or how many are already in the cart. */
-function AddButton({ item }: { item: MenuItem }) {
+export function AddButton({ item, className }: { item: MenuItem; className?: string }) {
   const { lines } = useOrder()
   const addToCart = useAddToCart()
   const count = lines.filter((l) => l.itemId === item.id).reduce((n, l) => n + l.quantity, 0)
-  const place = 'absolute right-2 bottom-2 z-10'
   return count > 0 ? (
     <Button
       size="small"
       aria-label={`Add another ${item.name}, ${count} in cart`}
       onClick={() => addToCart(item)}
-      className={place}
+      className={className}
     >
       {count}×
     </Button>
@@ -32,7 +33,7 @@ function AddButton({ item }: { item: MenuItem }) {
       startIcon={Plus}
       aria-label={`Add ${item.name}`}
       onClick={() => addToCart(item)}
-      className={place}
+      className={className}
     />
   )
 }
@@ -54,7 +55,7 @@ export function ItemCard({ item }: { item: MenuItem }) {
     <li className="relative flex min-w-0 flex-col gap-2">
       <div className="relative">
         <Photo src={item.photo} className="h-36" />
-        <AddButton item={item} />
+        <AddButton item={item} className={onPhoto} />
       </div>
       <div className="flex flex-col">
         <ItemLink item={item} className="text-base font-bold" />
@@ -89,7 +90,7 @@ export function ItemRow({ item }: { item: MenuItem }) {
       </div>
       <div className="relative">
         <Photo src={item.photo} className="size-22" />
-        <AddButton item={item} />
+        <AddButton item={item} className={onPhoto} />
       </div>
     </li>
   )
@@ -101,7 +102,7 @@ export function ItemTile({ item }: { item: MenuItem }) {
     <li className="relative flex w-28 shrink-0 flex-col gap-1">
       <div className="relative">
         <Photo src={item.photo} className="h-24" />
-        <AddButton item={item} />
+        <AddButton item={item} className={onPhoto} />
       </div>
       <div className="flex flex-col">
         <ItemLink item={item} className="max-w-full truncate text-sm font-semibold" />

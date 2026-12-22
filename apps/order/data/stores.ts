@@ -65,7 +65,27 @@ export const stores: Store[] = [
   },
 ]
 
-export const storeById = (id: string | undefined) => stores.find((s) => s.id === id)
+/**
+ * Bowl & Barrel, which Search and Category results draw (`40006545:1198`) and
+ * Home does not. They put it 30 minutes away; Yak's screen says 24, and its
+ * "all under 25 min" needs that.
+ */
+const furtherStores: Store[] = [
+  {
+    id: 'bowl-and-barrel',
+    name: 'Bowl & Barrel',
+    photo: photos.mealPrepBowls,
+    rating: 4.5,
+    reviews: '410+',
+    tags: ['Poke', 'Rice bowls', 'Asian'],
+    miles: 1.1,
+    minutes: 24,
+    deliveryFee: 149,
+  },
+]
+
+export const storeById = (id: string | undefined) =>
+  [...stores, ...furtherStores].find((s) => s.id === id)
 
 /** The cart holds one store's items, and Protein Plates is the one with a menu. */
 export const PROTEIN_PLATES = stores[0]!

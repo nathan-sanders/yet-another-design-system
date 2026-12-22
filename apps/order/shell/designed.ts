@@ -13,6 +13,5 @@ export const designed: Record<string, { title: string; node: string }> = {
   search: { title: 'Search', node: '40006545-1198' },
   savings: { title: 'Yet Pass savings', node: '40006617-5678' },
   welcome: { title: 'Welcome', node: '40006626-6533' },
-  yak: { title: 'Yak', node: '40006545-1449' },
   'yet-pass': { title: 'Yet Pass', node: '40006617-5265' },
 }

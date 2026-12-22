@@ -17,8 +17,10 @@ import { ReceiptScreen } from './screens/ReceiptScreen'
 import { RefundedScreen, RefundScreen } from './screens/RefundScreen'
 import { StoreScreen } from './screens/StoreScreen'
 import { TrackingScreen } from './screens/TrackingScreen'
+import { YakScreen } from './screens/YakScreen'
 import { OrderShell } from './shell/OrderShell'
 import { OrderProvider } from './state/OrderProvider'
+import { YakProvider } from './yak/YakProvider'
 
 // Hash routes, as in the other two apps: GitHub Pages has no server to send a
 // deep path back to this page.
@@ -42,6 +44,7 @@ const createRouter = () =>
         { path: 'orders/:orderId/refund', element: <RefundScreen /> },
         { path: 'orders/:orderId/refunded', element: <RefundedScreen /> },
         { path: 'help', element: <HelpScreen /> },
+        { path: 'yak', element: <YakScreen /> },
         { path: 'soon/:screen', element: <NotBuilt /> },
         { path: '*', element: <NotBuilt /> },
       ],
@@ -54,7 +57,9 @@ export function App() {
   return (
     <Toast.Provider>
       <OrderProvider>
-        <RouterProvider router={router} />
+        <YakProvider>
+          <RouterProvider router={router} />
+        </YakProvider>
       </OrderProvider>
     </Toast.Provider>
   )
