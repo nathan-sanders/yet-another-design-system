@@ -37,6 +37,9 @@ export const FREE_DELIVERY_AT: Cents = 3500
 export const money = (cents: Cents) =>
   `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
+/** "$0 delivery fee", without the cents it does not have. */
+export const feeLabel = (cents: number) => `${cents === 0 ? '$0' : money(cents)} delivery fee`
+
 export const defaultChoices = (item: MenuItem): Choices =>
   Object.fromEntries((item.groups ?? []).map((g) => [g.id, g.defaults]))
 

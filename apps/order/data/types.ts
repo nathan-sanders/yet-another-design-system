@@ -29,7 +29,7 @@ export interface Store {
   /** Amber for one that is running out of time. */
   badgeColor?: 'amber'
   offer?: string
-  /** Only a store with a menu opens; the others say so. */
+  /** Has a menu like Protein Plates'. Green Basket Market has aisles; the others say they have neither. */
   hasMenu?: boolean
 }
 
@@ -59,16 +59,23 @@ export interface OptionGroup {
 
 export type MenuSection = 'plates' | 'bowls' | 'sides' | 'drinks'
 
+export type Aisle = 'produce' | 'dairy' | 'bakery' | 'pantry' | 'frozen'
+
 export interface MenuItem {
   id: string
   name: string
   photo: string
   price: Cents
-  /** Absent on what only a past order holds: no menu lists it. */
+  /** Absent on what has no page of its own: everything but Protein Plates' menu. */
   section?: MenuSection
   /** Whose it is. Absent on Protein Plates' own menu. */
   storeId?: string
   featured?: boolean
+  /** Where Green Basket Market keeps it. */
+  aisle?: Aisle
+  /** What the price buys, for groceries: "each", "/ bunch". */
+  unit?: string
+  sale?: boolean
   description: string
   /** Share of thumbs up, and how many voted. */
   liked?: { percent: number; votes: number }

@@ -12,8 +12,8 @@ export function Message({
   children,
 }: {
   icon: LucideIcon
-  /** 2 where the screen already has its name at the top. */
-  level?: 1 | 2
+  /** 2 where the screen already has its name at the top, 3 inside a section with its own. */
+  level?: 1 | 2 | 3
   title: string
   body: string
   children?: ReactNode

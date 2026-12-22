@@ -3,7 +3,6 @@ export const FIGMA_FILE =
   'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
 
 export const designed: Record<string, { title: string; node: string }> = {
-  groceries: { title: 'Grocery store', node: '40006546-1652' },
   'group-order': { title: 'Group order', node: '40006614-4422' },
   savings: { title: 'Yet Pass savings', node: '40006617-5678' },
   welcome: { title: 'Welcome', node: '40006626-6533' },

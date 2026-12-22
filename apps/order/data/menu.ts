@@ -1,6 +1,6 @@
 import { photos } from './photos'
 import { storeById } from './stores'
-import type { Cents, MenuItem, MenuSection, OptionGroup } from './types'
+import type { Aisle, Cents, MenuItem, MenuSection, OptionGroup } from './types'
 
 /**
  * Protein Plates' menu: the six items on its Store screen (`40006472:2009`)
@@ -175,9 +175,10 @@ export const menu: MenuItem[] = [
   },
 ]
 
+const idOf = (name: string) => name.toLowerCase().replaceAll(' ', '-')
+
 /**
- * What the past orders and Yak's suggestions are made of (`40006546:1881`, `40006624:6000`). The
- * grocery prices are the grocery store's (`40006546:1652`) where it lists them.
+ * What the past orders and Yak's suggestions are made of (`40006546:1881`, `40006624:6000`).
  */
 const elsewhere: MenuItem[] = (
   [
@@ -185,27 +186,55 @@ const elsewhere: MenuItem[] = (
     ['wrap-and-roll', 'Sweet Potato Fries', 700, 'With chipotle mayo'],
     ['wrap-and-roll', 'Turkey Avocado Wrap', 1125, 'Roast turkey, avocado, greens'],
     ['bowl-and-barrel', 'Salmon Poke Bowl', 1400, 'Salmon, rice, edamame, spicy mayo'],
-    ['green-basket', 'Rainbow Chard', 299, '1 bunch'],
-    ['green-basket', 'Oat Milk', 549, '64 oz'],
-    ['green-basket', 'Sourdough', 899, '1 loaf'],
-    ['green-basket', 'Pineapple', 399, '1 each'],
-    ['green-basket', 'Sweet Corn', 89, '1 ear', photos.streetCorn],
-    ['green-basket', 'Celery Hearts', 219, '1 bag', photos.celerySalad],
-    ['green-basket', 'Mango Chunks', 549, '1 lb'],
-    ['green-basket', 'Cremini Mushrooms', 329, '8 oz'],
     ['corner-table', 'Flat White', 369, '8 oz, whole milk'],
     ['corner-table', 'Almond Croissant', 299, 'Baked this morning'],
-  ] satisfies [store: string, name: string, price: Cents, description: string, photo?: string][]
-).map(([storeId, name, price, description, photo]) => ({
-  id: name.toLowerCase().replaceAll(' ', '-'),
+  ] satisfies [store: string, name: string, price: Cents, description: string][]
+).map(([storeId, name, price, description]) => ({
+  id: idOf(name),
   storeId,
   name,
   price,
   description,
-  photo: photo ?? storeById(storeId)!.photo,
+  photo: storeById(storeId)!.photo,
 }))
 
-export const allItems = [...menu, ...elsewhere]
+/** Green Basket Market's (`40006546:1652`), and the two its past order adds: oat milk and sourdough. */
+const groceries: MenuItem[] = (
+  [
+    ['Rainbow Chard', 299, '/ bunch', '1 bunch', 'produce', photos.chardLeaves],
+    ['Seasonal Veggie Box', 1400, 'each', '1 box', 'produce', photos.freshVegetables],
+    ['Cremini Mushrooms', 329, '/ 8 oz', '8 oz', 'produce', photos.chefChopping],
+    ['Garden Salad Kit', 649, 'each', '1 kit', 'produce', photos.saladBowl],
+    ['Pineapple', 399, 'each', '1 each', 'produce', photos.pineappleSmoothies],
+    ['Sweet Corn', 89, 'each', '1 ear', 'produce', photos.streetCorn],
+    ['Celery Hearts', 219, '/ bag', '1 bag', 'produce', photos.celerySalad],
+    ['Oat Milk', 549, '/ 64 oz', '64 oz', 'dairy'],
+    ['Sourdough', 899, '/ loaf', '1 loaf', 'bakery'],
+    ['Mango Chunks', 549, '/ lb', '1 lb', 'frozen', photos.greenSmoothies],
+  ] satisfies [
+    name: string,
+    price: Cents,
+    unit: string,
+    description: string,
+    aisle: Aisle,
+    photo?: string,
+  ][]
+).map(([name, price, unit, description, aisle, photo]) => ({
+  id: idOf(name),
+  storeId: 'green-basket',
+  name,
+  price,
+  unit,
+  description,
+  aisle,
+  sale: name === 'Rainbow Chard',
+  photo: photo ?? storeById('green-basket')!.photo,
+}))
+
+export const allItems = [...menu, ...elsewhere, ...groceries]
+
+/** What a store other than Protein Plates sells, that the file names. */
+export const menuOf = (storeId: string) => allItems.filter((i) => i.storeId === storeId)
 
 export const itemById = (id: string | undefined) => allItems.find((item) => item.id === id)
 

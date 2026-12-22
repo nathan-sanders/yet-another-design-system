@@ -26,6 +26,7 @@ import { creditLeft, type Report } from './refunds'
 interface Saved {
   lines: CartLine[]
   utensils: boolean
+  substitutions: boolean
   tip: Tip
   pickup: boolean
   favorites: string[]
@@ -43,6 +44,7 @@ const KEY = 'yet-order'
 const EMPTY: Saved = {
   lines: [],
   utensils: false,
+  substitutions: true,
   tip: { kind: 'percent', percent: 15 },
   pickup: false,
   favorites: [],
@@ -151,6 +153,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       markRead: (ids) => setState((s) => ({ ...s, read: [...new Set([...s.read, ...ids])] })),
       setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
+      setSubstitutions: (substitutions) => patch({ substitutions }),
       setTip: (tip) => patch({ tip }),
       setPickup: (pickup) => patch({ pickup }),
       remember: (search) =>

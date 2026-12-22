@@ -15,7 +15,6 @@ import {
   Button,
   Heading,
   Icon,
-  Link,
   SegmentedControl,
   Tabs,
   Text,
@@ -28,13 +27,14 @@ import { ItemCard, ItemRow } from '../components/ItemCard'
 import { Photo } from '../components/Photo'
 import { Sheet } from '../components/Sheet'
 import { FavoriteButton, Rating } from '../components/StoreCard'
+import { GREEN_BASKET } from '../data/groceries'
 import { menu, sections } from '../data/menu'
 import { storeById } from '../data/stores'
 import type { Store } from '../data/types'
-import { designed, FIGMA_FILE } from '../shell/designed'
 import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
 import { money, SERVICE_RATE, SMALL_ORDER_FEE, SMALL_ORDER_MINIMUM } from '../state/pricing'
+import { GroceryPage } from './GroceryScreen'
 import { Message } from './Message'
 import { NotBuilt } from './NotBuilt'
 
@@ -43,7 +43,9 @@ const minimum = `$${SMALL_ORDER_MINIMUM / 100}`
 /** Store (`40006472:2009`), with its Pricing and fees sheet (`40006602:2467`). */
 export function StoreScreen() {
   const store = storeById(useParams().storeId)
-  return store ? <StorePage key={store.id} store={store} /> : <NotBuilt />
+  if (!store) return <NotBuilt />
+  if (store.id === GREEN_BASKET) return <GroceryPage store={store} />
+  return <StorePage key={store.id} store={store} />
 }
 
 function StorePage({ store }: { store: Store }) {
@@ -106,14 +108,9 @@ function StorePage({ store }: { store: Store }) {
             <Message
               icon={StoreIcon}
               title="No menu yet"
-              body={`Only Protein Plates has a menu in this demo, so ${store.name} can’t take an order.`}
+              body={`Only Protein Plates and Green Basket Market can take an order in this demo, so ${store.name} has nothing to show.`}
             >
               <Button render={<RouterLink to="/store/protein-plates" />}>See Protein Plates</Button>
-              {store.id === 'green-basket' ? (
-                <Link href={`${FIGMA_FILE}?node-id=${designed.groceries!.node}`} external>
-                  See the grocery design
-                </Link>
-              ) : null}
             </Message>
           )}
         </div>

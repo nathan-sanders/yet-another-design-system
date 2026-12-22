@@ -274,3 +274,28 @@ Notifications (`40006548:2090`), at `#/notifications`. `?show=` is `orders` or `
     has the cart's dot while something is unread; the frame draws the bell without one.
 73. **"Back in stock" is under Offers**, so that every row is in one of the two.
 74. **Account's two switches do not filter this list.** They are for push and text.
+
+## Slice 11 — Grocery store (2026-12-22)
+
+Grocery store (`40006546:1652`), at `#/store/green-basket`. `?aisle=`, `?q=` and `?all=` are its view.
+
+### Open: file changes worth making
+
+75. **Only Produce is stocked.** The file draws four things in it and nothing in the other four
+    aisles. The past grocery order fills in some: oat milk in Dairy and eggs, sourdough in Bakery,
+    mango in Frozen. Pantry is empty and says so. Each aisle needs a few products.
+76. **Oat Milk and Sourdough have no photo**, so they show the store's vegetables.
+77. **Substitutions stop at the switch.** It is remembered, and nothing is ever out of stock. The
+    file's Order tracking / Substitution sheet (`40006610:4193`) is what it leads to, not built.
+
+### Kept in the app
+
+78. **"See all" opens in place** and becomes "See fewer", one section at a time. The file draws no
+    screen for it to go to.
+79. **"Buy it again" is what you bought here**: the file's four first, then the rest, and anything
+    ordered since.
+80. **The search field searches this store**, by product or aisle, in place of the aisles. The
+    round button still searches every store.
+81. **Groceries have no page.** The Item screen is a dish's, with a base and a portion, so only the
+    pill on the photo takes a press.
+82. **Cart hides "Include utensils and napkins"** for a grocery order.
