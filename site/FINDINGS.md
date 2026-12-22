@@ -199,8 +199,10 @@ the records and comments that have drifted from the code. All open.
     outer shell into a column when a Panel sits anywhere in the page, and
     `max-md:has-data-mobile-nav:[&_[data-wide-nav]]:hidden` hides wide navs inside a preview. The
     site already has a MobileNav, which is the only reason it doesn't show.
+    _Fixed 2026-12-21 (#492)_: the rules read only what sits beside `AppShell.Page`.
 48. **A Nav bar previewed inside another AppShell reads that shell's context**, and there is no
     public way out: the Nav and TopBar pages import the unexported `AppShellContext` to reset it.
+    _Fixed 2026-12-21 (#492)_: a nav under `AppShell.Page` reads no shell; `NavDemo` resets nothing.
 49. **The color probe can't read `--nav-*` tokens**: `:root[data-nav-theme]` doesn't match inside
     the shadow root, so Light and Dark read the same. Nav measures the semantic tokens `canvas`
     aliases instead.

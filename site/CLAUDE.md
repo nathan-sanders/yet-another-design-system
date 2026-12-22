@@ -240,7 +240,7 @@ section (FINDINGS 51). Shared pieces they lean on:
 - `ComponentUsage`'s `folder` and `imports`, for a folder whose exports aren't named after it
   (Chat, Chart, Nav, Resize), and `note` for a second paragraph.
 - `LinkPlayground.tsx`'s `StayHere` cancels in-page link clicks in a preview; `NavPlayground.tsx`'s
-  `NavDemo` resets the AppShell context so a bar previews on its own (FINDINGS 48);
+  `NavDemo` does the same for nav previews (a nav inside `AppShell.Page` reads no shell, #492);
   `TreeMap.tsx`'s `PlateContrast` measures text on a translucent plate over each categorical color.
 - A family in one folder is one page: the playground drives the main part, and a Parts section
   lists the others' props.
