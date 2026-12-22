@@ -18,6 +18,7 @@ export interface Values {
   startIcon: string
   endIcon: string
   ariaLabel: string
+  href: string
   type: (typeof TYPES)[number]
   disabled: boolean
 }
@@ -29,6 +30,7 @@ export const DEFAULTS: Values = {
   startIcon: NONE,
   endIcon: NONE,
   ariaLabel: '',
+  href: '',
   type: 'button',
   disabled: false,
 }
@@ -47,7 +49,9 @@ export function buttonCode(values: Values) {
       values.startIcon !== NONE && `startIcon={${values.startIcon}}`,
       values.endIcon !== NONE && `endIcon={${values.endIcon}}`,
       values.ariaLabel && stringAttribute('aria-label', values.ariaLabel),
-      values.type !== DEFAULTS.type && `type="${values.type}"`,
+      values.href && stringAttribute('href', values.href),
+      // A link has no type, so Button leaves it off and the code does too.
+      !values.href && values.type !== DEFAULTS.type && `type="${values.type}"`,
       values.disabled && 'disabled',
     ],
     values.children ? textChildren(values.children) : undefined,

@@ -18,6 +18,12 @@ describe('buttonCode', () => {
     ).toBe('<Button appearance="secondary" type="submit" disabled>Button</Button>')
   })
 
+  it('drops type once an href makes it a link', () => {
+    expect(buttonCode({ ...DEFAULTS, href: '/start', type: 'submit' })).toBe(
+      '<Button href="/start">Button</Button>',
+    )
+  })
+
   it('self-closes an icon-only button and braces an awkward label', () => {
     expect(
       buttonCode({ ...DEFAULTS, children: '', startIcon: 'Plus', ariaLabel: 'Add "item"' }),

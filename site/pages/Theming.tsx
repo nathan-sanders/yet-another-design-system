@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link as RouterLink } from 'react-router'
 
 import { Button } from '../../src/components/Button'
 import { Code } from '../../src/components/Code'
@@ -92,7 +92,6 @@ function Choices({
 
 /** `Docs / Theming` (`40006679:125239`). */
 export function Theming() {
-  const navigate = useNavigate()
   const [neutral, setNeutral] = usePreview('data-neutral')
   const [primary, setPrimary] = usePreview('data-primary-theme')
   const [radius, setRadius] = usePreview('data-radius')
@@ -200,7 +199,7 @@ export function Theming() {
           Preview fonts, ramps, primary color and radius on real components, then copy theme.css.
         </Text>
         <div>
-          <Button onClick={() => navigate('/customize')}>Open Customize</Button>
+          <Button render={<RouterLink to="/customize" />}>Open Customize</Button>
         </div>
       </DocSection>
     </DocPage>

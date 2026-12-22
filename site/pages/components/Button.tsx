@@ -1,4 +1,5 @@
-import { Download, Ellipsis, Plus, Settings } from 'lucide-react'
+import { ArrowRight, Download, Ellipsis, Plus, Settings } from 'lucide-react'
+import { Link as RouterLink } from 'react-router'
 
 import { Button } from '../../../src/components/Button'
 import { Code } from '../../../src/components/Code'
@@ -10,6 +11,7 @@ import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
 import { TwoColumns } from '../../docs/TwoColumns'
 import { ButtonPlayground } from './ButtonPlayground'
+import { StayHere } from './LinkPlayground'
 
 const heroCode = `<Button>Primary</Button>
 <Button appearance="secondary">Secondary</Button>
@@ -32,6 +34,15 @@ const sizesCode = `<Button size="small">Small</Button>
 const statesCode = `{/* Hover and focus are the browser's: there is no prop for them. */}
 <Button>Default</Button>
 <Button disabled>Disabled</Button>`
+
+const linksCode = `<Button href="/start">Get started</Button>
+<Button
+  appearance="secondary"
+  endIcon={ArrowRight}
+  render={<RouterLink to="/docs/components/link" />}
+>
+  Go to Link
+</Button>`
 
 interface Contrast {
   appearance: string
@@ -118,7 +129,8 @@ function Overview() {
         <ComponentUsage key="usage" name="Button" registry="button">
           Button triggers an immediate action or submits a form. Use it for the actions on a page,
           and let its appearance carry the hierarchy so a user can tell the primary action from the
-          rest. For navigating between pages, use Link.
+          rest. One that goes to another page takes an <Code>href</Code> and renders a real link.
+          For a link inside a sentence, use Link.
         </ComponentUsage>,
         <DocSection key="examples" id="examples" title="Examples">
           <Text>Common configurations, variations and states.</Text>
@@ -193,6 +205,37 @@ function Overview() {
                 }
               />
             </Example>
+            <Example
+              id="example-links"
+              title="Button — Links"
+              subtitle="A button that goes somewhere is an anchor"
+            >
+              <ExampleCard
+                storybook="components-button--as-link"
+                code={linksCode}
+                description={
+                  <>
+                    <Code>href</Code> renders an <Code>{'<a>'}</Code> in the button’s clothes, so it
+                    can be middle-clicked and opened in a new tab. <Code>render</Code> takes your
+                    router’s link instead. The second one is live: it opens Link’s page.
+                  </>
+                }
+                preview={
+                  <>
+                    <StayHere>
+                      <Button href="/start">Get started</Button>
+                    </StayHere>
+                    <Button
+                      appearance="secondary"
+                      endIcon={ArrowRight}
+                      render={<RouterLink to="/docs/components/link" />}
+                    >
+                      Go to Link
+                    </Button>
+                  </>
+                }
+              />
+            </Example>
           </div>
         </DocSection>,
         <DocSection key="anatomy" id="anatomy" title="Anatomy">
@@ -224,7 +267,7 @@ function Overview() {
             },
             {
               kind: 'dont',
-              text: 'Do not use a button to navigate. A link belongs in an anchor, which is what the Link component is for.',
+              text: 'Do not navigate from onClick. Pass href, or render a router link, so the button is an anchor people can open in a new tab.',
             },
             {
               kind: 'dont',
@@ -247,14 +290,15 @@ function Accessibility() {
       {[
         <DocSection key="keyboard" id="keyboard" title="Keyboard">
           <Text>
-            It is a native button, so the browser handles every key. Nothing here is custom.
+            It is a native button, or a native link with an <Code>href</Code>, so the browser
+            handles every key. Nothing here is custom.
           </Text>
           <TwoColumns
             label="Keyboard"
             head={['Key', 'Action']}
             rows={[
               ['Enter', 'Activates the button.'],
-              ['Space', 'Activates the button.'],
+              ['Space', 'Activates the button. On a link it scrolls the page, as on any link.'],
               ['Tab', 'Moves focus to the next control. A disabled button is skipped.'],
             ]}
           />
@@ -268,7 +312,8 @@ function Accessibility() {
               [
                 'Role',
                 <>
-                  A native <Code>{'<button>'}</Code>, announced as a button with no ARIA added.
+                  A native <Code>{'<button>'}</Code>, announced as a button with no ARIA added. With
+                  an <Code>href</Code> it is a native <Code>{'<a>'}</Code>, announced as a link.
                 </>,
               ],
               [
@@ -280,7 +325,10 @@ function Accessibility() {
               ],
               [
                 'Disabled',
-                'The native disabled attribute. Announced as unavailable and skipped by Tab.',
+                <>
+                  The native disabled attribute, or <Code>aria-disabled</Code> on a link. Announced
+                  as unavailable and skipped by Tab either way.
+                </>,
               ],
               [
                 'Type',

@@ -5,7 +5,8 @@ fixes go in their own PR.
 
 1. **Button has no link form.** Theming's "Open Customize" is a primary Button in Figma, but it
    navigates, and Button renders only a `<button>` (no `href`, no `render`). It is wired with
-   `navigate()` for now, which gives up middle-click and "open in new tab". Open.
+   `navigate()` for now, which gives up middle-click and "open in new tab". _Fixed 2026-12-21
+   (#502)_: `href` renders an `<a>` and `render` takes a router link, and the site's buttons use them.
 2. **Token has no pressed look.** Theming's ramp, color and radius tokens are toggles, and the
    pressed one carries `aria-pressed` on its `Token.Action` button, but nothing shows it: the
    only sign of the pick is the code sample under the row and the page itself. Figma draws no
@@ -31,7 +32,7 @@ fixes go in their own PR.
    only wants a track draws a value box too; the Delivery settings block turns it off and puts the
    value in its own row, as the showcase does. Fine as a default, but worth knowing. Open.
 9. **Button still has no link form** (see 1): the bento's three Explore buttons navigate with
-   `navigate()` / `location.assign`, so they can't be middle-clicked. Open.
+   `navigate()` / `location.assign`, so they can't be middle-clicked. _Fixed 2026-12-21 (#502)_.
 10. **Button's `startIcon` takes Lucide icons only.** The hero's "Open the Figma file" and "Browse
     the Storybook" carry brand glyphs (Figma, Storybook), which aren't Lucide, so they go in the
     children instead. They render the same, since Button's gap spaces children, but the icon-only
