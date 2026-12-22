@@ -261,6 +261,9 @@ export const NonModal: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Open non-modal' }))
     const dialog = await within(document.body).findByRole('dialog')
     await waitFor(() => expect(dialog).toBeVisible())
+    // Base UI focuses the popup a frame after it opens and never cancels that
+    // frame, so a click outside that beats it has its focus taken back.
+    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement))
 
     await step('no scrim, nothing inert', async () => {
       await expect(canvasElement.closest('[aria-hidden="true"]')).toBeNull()
