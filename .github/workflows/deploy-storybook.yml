@@ -35,7 +35,7 @@ jobs:
 
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v5
@@ -93,5 +93,26 @@ jobs:
         with:
           path: _site
 
+      # deploy-pages looks the artifact up once, under a second after the upload,
+      # and GitHub's list often doesn't have it yet: "No artifacts named
+      # "github-pages" were found". So give the list a moment, and if the deploy
+      # still fails (that, or an id-token timeout), try once more in this run.
+      # Re-running the job instead would upload a second artifact, which
+      # deploy-pages refuses.
+      - name: Let the artifact list catch up
+        run: sleep 15
+
       - id: deployment
+        name: Deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before trying again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      # No continue-on-error here: if this one fails too, so does the run.
+      - id: retry
+        name: Deploy, second try
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
