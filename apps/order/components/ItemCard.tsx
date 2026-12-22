@@ -38,10 +38,19 @@ export function AddButton({ item, className }: { item: MenuItem; className?: str
   )
 }
 
-function ItemLink({ item, className }: { item: MenuItem; className: string }) {
+export function ItemLink({
+  item,
+  className,
+  onClick,
+}: {
+  item: MenuItem
+  className: string
+  onClick?: () => void
+}) {
   return (
     <Link
       to={`/item/${item.id}`}
+      onClick={onClick}
       className={cn('self-start rounded-sm after:absolute after:inset-0', className, ...focusRing)}
     >
       {item.name}

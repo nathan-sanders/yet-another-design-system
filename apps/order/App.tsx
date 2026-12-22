@@ -15,6 +15,7 @@ import { OrdersScreen } from './screens/OrdersScreen'
 import { RateScreen } from './screens/RateScreen'
 import { ReceiptScreen } from './screens/ReceiptScreen'
 import { RefundedScreen, RefundScreen } from './screens/RefundScreen'
+import { SearchScreen } from './screens/SearchScreen'
 import { StoreScreen } from './screens/StoreScreen'
 import { TrackingScreen } from './screens/TrackingScreen'
 import { YakScreen } from './screens/YakScreen'
@@ -31,6 +32,7 @@ const createRouter = () =>
       children: [
         { index: true, element: <Navigate to="/home" replace /> },
         { path: 'home', element: <HomeScreen /> },
+        { path: 'search', element: <SearchScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
         { path: 'item/:itemId', element: <ItemScreen /> },
         { path: 'account', element: <AccountScreen /> },

@@ -10,6 +10,8 @@ export interface Store {
   reviews: string
   /** What it serves, for the line under its name on the Store screen. */
   tags: string[]
+  /** More of it, which only Search has the room to say. */
+  alsoServes?: string[]
   miles: number
   minutes: number
   deliveryFee: Cents

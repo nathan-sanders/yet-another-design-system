@@ -122,9 +122,11 @@ function StorePage({ store }: { store: Store }) {
               appearance="secondary"
               size="large"
               startIcon={Search}
-              aria-label={`Search ${store.name}`}
+              aria-label="Search stores and dishes"
               className="w-10 px-0 shadow-low"
-              render={<RouterLink to="/soon/search" />}
+              render={
+                <RouterLink to="/search" state={{ back: `/store/${store.id}`, focus: true }} />
+              }
             />
             {count > 0 ? (
               <Button

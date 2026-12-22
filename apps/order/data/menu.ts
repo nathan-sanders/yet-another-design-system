@@ -205,8 +205,9 @@ const elsewhere: MenuItem[] = (
   photo: photo ?? storeById(storeId)!.photo,
 }))
 
-export const itemById = (id: string | undefined) =>
-  menu.find((item) => item.id === id) ?? elsewhere.find((item) => item.id === id)
+export const allItems = [...menu, ...elsewhere]
+
+export const itemById = (id: string | undefined) => allItems.find((item) => item.id === id)
 
 /** Where the last word of its name does not say what it is: "Sorry about the flat white". */
 const shortNames: Record<string, string> = {

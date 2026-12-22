@@ -26,6 +26,7 @@ interface Saved {
   utensils: boolean
   tip: Tip
   favorites: string[]
+  searches: string[]
   orders: PlacedOrder[]
   ratings: Record<string, Rating>
   reports: Record<string, Report>
@@ -38,6 +39,8 @@ const EMPTY: Saved = {
   utensils: false,
   tip: { kind: 'percent', percent: 15 },
   favorites: [],
+  // The file's three (`40006545:1198`), as its past orders are there from the start.
+  searches: ['grain bowl', 'oat milk', 'tacos'],
   orders: [],
   ratings: {},
   reports: {},
@@ -122,6 +125,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
       setTip: (tip) => patch({ tip }),
+      remember: (search) =>
+        setState((s) => {
+          const term = search.toLowerCase()
+          return { ...s, searches: [term, ...s.searches.filter((x) => x !== term)].slice(0, 5) }
+        }),
+      forget: (search) =>
+        setState((s) => ({ ...s, searches: s.searches.filter((x) => x !== search) })),
       toggleFavorite: (id) =>
         setState((s) => ({
           ...s,

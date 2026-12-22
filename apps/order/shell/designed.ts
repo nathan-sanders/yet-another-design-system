@@ -10,7 +10,6 @@ export const designed: Record<string, { title: string; node: string }> = {
   'group-order': { title: 'Group order', node: '40006614-4422' },
   notifications: { title: 'Notifications', node: '40006548-2090' },
   pickup: { title: 'Pickup', node: '40006548-2587' },
-  search: { title: 'Search', node: '40006545-1198' },
   savings: { title: 'Yet Pass savings', node: '40006617-5678' },
   welcome: { title: 'Welcome', node: '40006626-6533' },
   'yet-pass': { title: 'Yet Pass', node: '40006617-5265' },
