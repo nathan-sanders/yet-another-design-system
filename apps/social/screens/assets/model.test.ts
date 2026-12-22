@@ -172,6 +172,11 @@ describe('what a card says', () => {
 })
 
 describe('the seed', () => {
+  it('gives every seeded asset its own id', () => {
+    const ids = seedAssets.map((a) => a.id)
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([])
+  })
+
   it('puts every seeded asset in a folder that exists, or the root', () => {
     for (const a of seedAssets) {
       if (a.folderId !== null) expect(folders.some((f) => f.id === a.folderId)).toBe(true)
