@@ -97,12 +97,18 @@ and is a white block on the canvas: check what is behind it.
   canvas, and it is also the file independently reaching the conclusion this library reached ten
   components ago about `overflow-clip`. Do not port the geometry.
 - **`overflow-clip` is not ported** — the eleventh time, and the first where the file half agrees.
-- **The element follows the value.** `href` → `<a>`, otherwise `<button type="button">`, `render` →
-  anything. `useRender`'s `defaultTagName`, which is Link's mechanism.
+- **The element follows the value.** `href` → `<a>`, `render` → your router's link, otherwise
+  `<button type="button">`. `useRender`'s `defaultTagName`, which is Link's mechanism. **`render`
+  counts as a link**, so the element gets no `type` and no `disabled` attribute; until 2026-12-21
+  only `href` did, and a router link came out as `<a type="button">`. `href` is set only when there is
+  one, because an explicit undefined overwrites the one a router link works out for itself.
 - **A disabled link is a `<span>`.** `<a>` has no `disabled` attribute and `pointer-events-none`
   alone leaves it tabbable. Link's answer, Breadcrumbs' before it. **`aria-disabled` on it is not
   decoration:** `opacity-40` puts the text below 4.5:1 and axe only exempts an inactive component by
-  walking up from the text looking for a disabled control or `aria-disabled`.
+  walking up from the text looking for a disabled control or `aria-disabled`. **`render` is dropped
+  when disabled**, since a router link would still follow its own `to`, and the span keeps
+  `role="link"`, because a card can be named by `aria-label` and axe rejects one on a bare span.
+  `WithRender` holds all of this.
 - **`disabled` is a variant, not Button's `disabled:` modifier**, because only one of the two
   element paths can carry the native attribute.
 - **`selected` is `aria-current`, not `aria-pressed`.** This is "the one you are viewing" — a

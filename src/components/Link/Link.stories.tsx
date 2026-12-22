@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 
 import { Link } from './Link'
 import { Tooltip } from '../Tooltip'
@@ -291,9 +292,33 @@ export const InlineLink: Story = {
  *
  * `RouterLink` below stands in for a Next.js or TanStack Router link: it takes
  * its own `to` prop and renders the anchor.
+ *
+ * Disabled, `render` is dropped and the link is a `<span>`, as it is with
+ * `href`: a router link would still follow its own `to`.
  */
 export const WithRender: Story = {
   parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    // An anchor with no href has no link role, so finding these by role is
+    // also the check that each one kept the href its router link worked out.
+    await expect(canvas.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    const external = canvas.getByRole('link', { name: /^Changelog/ })
+    await expect(external).toHaveAttribute('href', '/changelog')
+    await expect(external).toHaveAttribute('target', '_blank')
+
+    for (const name of ['Roadmap', 'Status']) {
+      const disabled = canvas.getByText(name).closest('[aria-disabled="true"]') as HTMLElement
+      await expect(disabled.tagName).toBe('SPAN')
+      for (const attribute of ['href', 'target', 'rel']) {
+        await expect(disabled).not.toHaveAttribute(attribute)
+      }
+      await expect(disabled.tabIndex).toBe(-1)
+      await expect(getComputedStyle(disabled).opacity).toBe('0.4')
+    }
+    await expect(canvas.getAllByRole('link')).toHaveLength(2)
+  },
   render: () => {
     function RouterLink({ to, ...props }: { to: string } & ComponentPropsWithRef<'a'>) {
       return <a href={to} {...props} />
@@ -306,6 +331,12 @@ export const WithRender: Story = {
         </Link>
         <Link size="base" external render={<RouterLink to="/changelog" />}>
           Changelog
+        </Link>
+        <Link size="base" disabled render={<RouterLink to="/roadmap" />}>
+          Roadmap
+        </Link>
+        <Link size="base" external disabled render={<RouterLink to="/status" />}>
+          Status
         </Link>
       </div>
     )

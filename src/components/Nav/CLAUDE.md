@@ -713,6 +713,25 @@ bare label. An explicit `aria-label` gains it too. Name computation may put a sp
 in the expanded case ("Inbox , new"), harmless when read aloud; `NewIndicatorName` matches either.
 Site FINDINGS 34.
 
+## A router link in `render` is a link (2026-12-21)
+
+Only `href` used to count as one, so `render={<RouterLink to="/x" />}` came out as
+`<a type="button">`, and with `disabled` it was still an `<a href>` that could be tabbed to and
+followed. Now `href` or `render` makes the item a link, the rule Button, Link and `ClickableCard`
+share, and `WithRender` holds it:
+
+- **Disabled, `render` is dropped** and the item is a `<span role="link" aria-disabled>`. The role is
+  there for the icon-only and collapsed items, which are named by `aria-label`; axe rejects one on a
+  bare span.
+- **`href` is set only when there is one.** An explicit undefined overwrites the one a router link
+  works out for itself.
+- **`disabled` is a recipe variant.** The 40% was keyed on `data-disabled`, which nothing sets on a
+  plain item, so a disabled item of any kind drew at full strength. Base UI's triggers pass
+  `disabled` as well as `data-disabled`, so the variant covers `SideNav.Group` too.
+
+`SideNav.Group` is the other way round and did not change: it puts a `NavItem` inside Base UI's
+`render`, and passes the item neither `href` nor `render`, so its triggers stay buttons.
+
 ## Best practices
 
 Mirrored from the **Best practices** block on `↪ Navigation` (`40004487:28041`) in Figma.
