@@ -48,7 +48,9 @@ const settle = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 /
  * into a masonry grid, then the story and the numbers rise in beneath them.
  *
  * The wall pins (sticky inside the shell's `<main>`) for a viewport and a
- * bit of scroll while it plays. With reduced motion it is simply the end
+ * bit of scroll while it plays. The dot grid holds still in the viewport the
+ * whole time, from the moment the section appears, so only the blocks move;
+ * once they have landed it travels with them, and fades as the section leaves. With reduced motion it is simply the end
  * state, unpinned. A block is `inert` until it has landed, so focus never
  * reaches one in flight.
  */
@@ -61,6 +63,7 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
   const section = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const dotsRail = useRef<HTMLDivElement>(null)
   const dots = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const tags = useRef<(HTMLSpanElement | null)[]>([])
@@ -97,12 +100,19 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
       card.inert = !landed
       tags.current[i]?.toggleAttribute('data-landed', p > start + 0.3)
     })
-    if (dots.current) dots.current.style.opacity = String(clamp((p - 0.04) / 0.36))
+    if (dots.current && section.current) {
+      const fadeIn = clamp((p - 0.04) / 0.36)
+      // Out as the section's bottom edge climbs from low in the viewport to
+      // its upper third, so the grid is gone before the bento takes over.
+      const bottom = section.current.getBoundingClientRect().bottom - viewportTop()
+      const fadeOut = reduce ? 1 : clamp((bottom / L.viewport - 0.35) / 0.55)
+      dots.current.style.opacity = String(Math.min(fadeIn, fadeOut))
+    }
   }
 
   const measure = () => {
     const el = section.current
-    if (!el || !stage.current || !track.current) return
+    if (!el || !stage.current || !track.current || !dotsRail.current || !dots.current) return
     const width = el.clientWidth
     const viewport = viewportHeight()
     const narrow = width < 720
@@ -123,6 +133,13 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
     const run = reduce ? 0 : Math.max(viewport * 1.7, 900)
     stage.current.style.height = `${stageHeight}px`
     track.current.style.height = `${stageHeight + run}px`
+    // The grid sticks inside a rail that starts a viewport above the section,
+    // so it is already stuck when the section scrolls into view (the section
+    // clips the part above it). It sticks PIN above the scroller's padding,
+    // which would otherwise show as a bare strip, and this height runs it out
+    // of rail at the scroll position where the wall unpins.
+    dotsRail.current.style.top = `${reduce ? 0 : -viewport - PIN}px`
+    dots.current.style.height = reduce ? '100%' : `${el.offsetHeight - run + PIN * 2}px`
     slots.forEach((slot, i) => {
       const tag = tags.current[i]
       if (tag) tag.style.transform = `translate(${slot.x}px, ${slot.y + slot.h + 10}px)`
@@ -154,6 +171,17 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce])
 
+  // The run, the arc and the grid's rail all come from the viewport's height,
+  // which can change without the section changing size.
+  useEffect(() => {
+    const el = scroller?.current
+    if (!el) return
+    const observer = new ResizeObserver(() => measure())
+    observer.observe(el)
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scroller, reduce])
+
   useScrollFrame(draw)
 
   // The story rises in once, when a fifth of it is on screen.
@@ -183,15 +211,17 @@ export function HowItWasBuilt({ stats }: { stats: readonly { value: number; labe
   return (
     <section ref={section} aria-labelledby="how-it-was-built" className="relative overflow-clip">
       {/* The dot grid the blocks land on, fading in as they arrive. */}
-      <div
-        ref={dots}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0"
-        style={{
-          backgroundImage: 'radial-gradient(var(--color-surface-border) 1px, transparent 1.3px)',
-          backgroundSize: '22px 22px',
-        }}
-      />
+      <div ref={dotsRail} aria-hidden className="pointer-events-none absolute inset-0">
+        <div
+          ref={dots}
+          className="sticky opacity-0"
+          style={{
+            top: -PIN,
+            backgroundImage: 'radial-gradient(var(--color-surface-border) 1px, transparent 1.3px)',
+            backgroundSize: '22px 22px',
+          }}
+        />
+      </div>
       <div ref={track} className="relative">
         <div ref={stage} className="sticky" style={{ top: PIN }}>
           <ul aria-label="Eight blocks built from YADS components, each in its own theme">
