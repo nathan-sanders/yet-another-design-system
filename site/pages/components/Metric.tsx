@@ -4,6 +4,7 @@ import { sentiment } from '../../../src/components/Chart'
 import { Metric, MetricCard, MetricGrid, TrendBadge } from '../../../src/components/Metric'
 import { Spark } from '../../../src/components/Spark'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { ContrastTable } from '../../docs/ContrastTable'
 import { DocSection, Sections } from '../../docs/DocPage'
@@ -250,6 +251,55 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Format the value before you pass it. The component prints what it is given.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Set <Code>goodDirection="down"</Code> when a rise is bad news: churn, cost, load
+                  time. The color changes sides, and the arrow still says what the number did.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: 'Put metric cards on a primary surface, such as inside a Content Block. A card is the same color as the canvas, so there it disappears.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Lay a row of cards out in a <Code>MetricGrid</Code>. On a phone it keeps two
+                  across, where a Bento Grid would stack them.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: (
+                <>
+                  Don’t put a <Code>MetricCard</Code> in the middle of a Donut or a Gauge. Use{' '}
+                  <Code>Metric</Code>, which has no surface of its own.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: (
+                <>
+                  Don’t put an <Code>area</Code> spark beside the number. The fill is louder than
+                  the value; use a line.
+                </>
+              ),
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

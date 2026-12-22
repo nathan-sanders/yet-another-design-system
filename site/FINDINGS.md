@@ -106,7 +106,9 @@ fixes go in their own PR.
     `src/components/Radial/CLAUDE.md` has no `## Best practices` section, so its story's docs block
     (and the Storybook MCP) carries the data-viz family's rules from Chart instead. The doc site
     shows the frame's four. Either those four go into the record (and the component index is
-    rebuilt), or the frame takes the family's. Nathan's call. Open.
+    rebuilt), or the frame takes the family's. Nathan's call.
+    _Fixed 2026-12-21 (#494)_: the four are in the record, and its story docs show them and the
+    family's.
 
 ## Component pages (2026-12-21)
 
@@ -217,6 +219,9 @@ the records and comments that have drifted from the code. All open.
     Radial (Donut, Gauge, HeatMap, Metric, Radar, Sankey, Spark, TreeMap, LineSeries, AreaSeries,
     VerticalBar, StackedBar, Scatter). Their pages leave the section out; the Chart page carries the
     family's rules. Same question as 25.
+    _Fixed 2026-12-21 (#494)_: all fourteen records have them, and each page shows its record's.
+    ProgressBar's were in its Figma block all along; one said to pass no value for an indeterminate
+    bar, where the code wants `null`, and is corrected in both.
 52. **Best practices that no longer hold or break the spelling rule**: Chat's "Do not natively
     `disable` a button inside the composer" (Input/styles.ts now fades only on a disabled `input` or
     `textarea`; Figma `40004252:16306` too); Calendar's last Don't says "grey"; TopBar's say "centre"

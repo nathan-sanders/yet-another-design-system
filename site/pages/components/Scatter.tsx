@@ -2,6 +2,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Scatter } from '../../../src/components/Scatter'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { ContrastTable } from '../../docs/ContrastTable'
 import { DocSection, Sections } from '../../docs/DocPage'
@@ -199,6 +200,52 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it to ask whether two measures move together, one mark per observation.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Say what the axes measure in the title around it. <Code>xLabel</Code> and{' '}
+                  <Code>yLabel</Code> reach the tooltip and the hidden table, and only the quadrant
+                  form draws them on the plot.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Give a point a <Code>label</Code> when it has a name. It becomes the tooltip’s
+                  heading.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Use <Code>quadrant</Code> when the question is which side of a threshold something
+                  falls on. Set its <Code>x</Code> and <Code>y</Code> when the threshold isn’t the
+                  middle.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when every point shares the same dates. That is a Line Series with its points on.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t try to show a third measure. Every mark is the same size, and size is not something this chart encodes.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

@@ -2,6 +2,7 @@ import { AreaSeries } from '../../../src/components/AreaSeries'
 import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -210,6 +211,36 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for an amount over time. The fill says how much, where a line says what level.',
+            },
+            {
+              kind: 'do',
+              text: 'Order the series largest first when the fill is solid. The array is the paint order, back to front, and a solid area hides whatever is behind it.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Use <Code>fill="gradient"</Code> when no area should hide another. The fill fades
+                  out, and the edge carries the series color.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use solid areas for series that cross. No order keeps both in view, and two lines can cross and stay readable.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t expect the areas to add up. They sit in front of each other, not on top; for parts of a real total, stack a Vertical Bar.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

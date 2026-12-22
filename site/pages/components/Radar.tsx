@@ -2,6 +2,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Radar } from '../../../src/components/Radar'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -144,6 +145,40 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it to compare the shape of a few series across the same five or six dimensions.',
+            },
+            {
+              kind: 'do',
+              text: 'Put every dimension on the same scale. They share one, so a dimension counted in thousands flattens one scored out of ten.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Leave <Code>showScale</Code> off unless the numbers matter. The shape is the
+                  message, and the scale runs through the middle of it.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t go past about four series. The shapes overlap in every direction, and it turns into a knot.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t go past about eight dimensions. The outline approaches a circle, and the dimensions stop being distinguishable.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when exact values are the point. Use a Horizontal Bar, where every value starts from one baseline.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

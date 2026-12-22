@@ -4,6 +4,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Gauge } from '../../../src/components/Gauge'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -196,6 +197,36 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for how far along one thing is: a budget spent, a quota filled, a score out of a maximum.',
+            },
+            {
+              kind: 'do',
+              text: 'Give what is left a row of its own. The slices always fill the arch, so without it any amount draws as full.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Put the figure in <Code>center</Code>. It sits under the arch, where the eye lands
+                  first.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it to compare parts. Half a circle gives every slice half the arc a Donut would.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it for a task that is still running. A Progress Bar announces its value and can say that the end isn’t known.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

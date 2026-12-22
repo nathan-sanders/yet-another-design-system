@@ -5,6 +5,7 @@ import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Table, pixel, proportional, type TableColumn } from '../../../src/components/Table'
 import { Text } from '../../../src/components/Text'
 import { TreeMap } from '../../../src/components/TreeMap'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { formatRatio } from '../../docs/contrast'
 import { DocSection, Sections } from '../../docs/DocPage'
@@ -220,6 +221,31 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for parts of a whole when there are too many for a Donut and a few of them dominate.',
+            },
+            {
+              kind: 'do',
+              text: 'Group the tiles by what the color should say. A group shares one hue, and the legend names the groups.',
+            },
+            {
+              kind: 'do',
+              text: 'Keep tile names short. A name that doesn’t fit its tile is dropped, and stays in the tooltip and the hidden table.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when two close values have to be told apart. Areas are harder to compare than lengths; use a Horizontal Bar.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t turn the legend off. The tiles carry their own names, and nothing else on the chart names the groups.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

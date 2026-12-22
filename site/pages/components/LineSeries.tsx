@@ -4,6 +4,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { LineSeries } from '../../../src/components/LineSeries'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -278,6 +279,45 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for a level that moves over time. When the amount itself is the story, Area Series says how much.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Mark a target or a prior period with <Code>benchmark</Code>. It takes the neutral
+                  gray and a dashed line, and every real series keeps its color.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Turn <Code>showPoints</Code> off past about forty points a series. The markers
+                  merge into a band, and the line’s shape still does the work.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: 'Leave a missing reading out of its row. The line breaks at the gap, where a zero would draw a drop that never happened.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t join categories that have no order. A line between two products claims there is something in between; use a Vertical Bar.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t dash a series that was measured. A dash says projection or benchmark, and it has to keep meaning that.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )
