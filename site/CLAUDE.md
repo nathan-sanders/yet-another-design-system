@@ -23,6 +23,9 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 - `main.tsx` — the router. `written` maps a path to its page. A Components or Data Viz entry
   loads lazily from `pages/components/{title}.tsx`, which exports `{title}Page`, so the 75 of them
   stay out of the first load. Any entry with neither renders `pages/NotWritten.tsx`.
+- `shell/loadPage.ts` — loads those files. A deploy deletes the old hashed names, so a tab opened
+  before it gets a 404 for any page it has not opened yet; this reloads the site once at the page
+  being opened. If that fails too, `pages/PageError.tsx` shows inside the shell.
 - `shell/` — `SiteShell` (contained AppShell, the rail, the top bar's search and theme switch),
   `SiteSearch`, `Logo`, `BrandIcons` (GitHub, Figma, Storybook glyphs from the file's Brand Icons).
   `hashScroll.ts` lands a `#heading` in the address on its heading inside `<main>`, on a fresh load

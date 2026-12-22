@@ -13,6 +13,7 @@ import { GettingStarted } from './pages/GettingStarted'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { NotWritten } from './pages/NotWritten'
+import { PageError } from './pages/PageError'
 import { Customize } from './pages/Customize'
 import { Theming } from './pages/Theming'
 import { YetOrder } from './pages/YetOrder'
@@ -25,6 +26,7 @@ import { Radius } from './pages/foundations/Radius'
 import { Spacing } from './pages/foundations/Spacing'
 import { Typography } from './pages/foundations/Typography'
 import { ChoosingAChart } from './pages/ChoosingAChart'
+import { loadPage } from './shell/loadPage'
 import { SiteShell } from './shell/SiteShell'
 
 /** The pages written so far, besides the component pages below. */
@@ -60,8 +62,21 @@ function componentRoute(page: SitePage) {
   if (!page.group || page.group === 'Foundations' || !file) return null
   return {
     path: page.path,
-    lazy: async () => ({ Component: (await file())[`${page.title}Page`] }),
+    lazy: async () => {
+      const module = await loadPage(file, page.path, () => destination(page.path))
+      return { Component: module[`${page.title}Page`] }
+    },
   }
+}
+
+/**
+ * The URL the router is on its way to, with its search and hash. Null when that
+ * is no longer `path`, because the reader clicked something else meanwhile.
+ */
+function destination(path: string) {
+  // On a first load nothing is navigating, and the address bar has it.
+  const { pathname, search, hash } = router.state.navigation.location ?? window.location
+  return pathname.replace(/(.)\/$/, '$1') === path ? pathname + search + hash : null
 }
 
 // Real paths (`/docs/theming`), not the apps' `#/` hashes: the build writes an
@@ -70,15 +85,21 @@ const router = createBrowserRouter([
   {
     element: <SiteShell />,
     children: [
-      ...pages.map((page) => {
-        const Page = written[page.path]
-        if (!Page) {
-          const lazy = componentRoute(page)
-          if (lazy) return lazy
-        }
-        return { path: page.path, element: Page ? <Page /> : <NotWritten page={page} /> }
-      }),
-      { path: '*', element: <NotFound /> },
+      {
+        // Its own route, so an error replaces the page and leaves the shell up.
+        errorElement: <PageError />,
+        children: [
+          ...pages.map((page) => {
+            const Page = written[page.path]
+            if (!Page) {
+              const lazy = componentRoute(page)
+              if (lazy) return lazy
+            }
+            return { path: page.path, element: Page ? <Page /> : <NotWritten page={page} /> }
+          }),
+          { path: '*', element: <NotFound /> },
+        ],
+      },
     ],
   },
 ])
