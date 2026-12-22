@@ -21,6 +21,7 @@ import {
   union,
   type PropRow,
 } from '../../docs/Playground'
+import { StayHere } from './LinkPlayground'
 import { APPEARANCES, DEFAULTS, NONE, SIZES, TYPES, buttonCode, type Values } from './buttonCode'
 
 /** The glyphs the icon controls offer: a few a button really reaches for. */
@@ -56,6 +57,7 @@ export function ButtonPlayground() {
     startIcon: ICONS[values.startIcon],
     endIcon: ICONS[values.endIcon],
     'aria-label': values.ariaLabel || undefined,
+    href: values.href || undefined,
     type: values.type,
     disabled: values.disabled,
     children: values.children || undefined,
@@ -137,9 +139,20 @@ export function ButtonPlayground() {
       ),
     },
     {
+      name: 'href',
+      type: 'string',
+      description: (
+        <>
+          Where the button goes. Makes it an <Code>{'<a>'}</Code>, so it can be middle-clicked and
+          opened in a new tab.
+        </>
+      ),
+      control: <TextControl label="href" value={values.href} onChange={set('href')} />,
+    },
+    {
       name: 'type',
       type: union(TYPES),
-      description: 'Defaults to button, so it never submits a form by accident.',
+      description: 'Defaults to button, so it never submits a form by accident. Ignored on a link.',
       control: (
         <ChoiceControl label="type" value={values.type} options={TYPES} onChange={set('type')} />
       ),
@@ -147,7 +160,12 @@ export function ButtonPlayground() {
     {
       name: 'disabled',
       type: 'boolean',
-      description: 'The native attribute. Takes it out of the tab order and fades it to 40%.',
+      description: (
+        <>
+          Takes it out of the tab order and fades it to 40%. The native attribute on a button; a
+          link becomes a <Code>{'<span>'}</Code> with no <Code>href</Code>.
+        </>
+      ),
       control: (
         <ToggleControl label="disabled" checked={values.disabled} onChange={set('disabled')} />
       ),
@@ -156,13 +174,19 @@ export function ButtonPlayground() {
 
   return (
     <Playground
-      preview={<Button {...props} />}
+      preview={
+        <StayHere>
+          <Button {...props} />
+        </StayHere>
+      }
       code={buttonCode(values)}
       rows={rows}
       note={
         <>
           Every other native <Code>{'<button>'}</Code> attribute passes through, including{' '}
-          <Code>onClick</Code>, <Code>className</Code> and <Code>ref</Code>.
+          <Code>onClick</Code>, <Code>className</Code> and <Code>ref</Code>. A link also takes{' '}
+          <Code>target</Code>, <Code>rel</Code> and <Code>download</Code>, and <Code>render</Code>{' '}
+          swaps in your router’s link: <Code>{'render={<RouterLink to="/start" />}'}</Code>.
         </>
       }
     />

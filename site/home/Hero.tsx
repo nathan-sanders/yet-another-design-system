@@ -86,22 +86,13 @@ export function Hero() {
             Agent built.
           </Heading>
           <div className="flex flex-wrap justify-center gap-3">
-            {/* Button has no link form yet (site/FINDINGS.md 1), and its
-              startIcon takes Lucide icons only, so the brand glyph goes in
-              its children. */}
-            <Button
-              appearance="secondary"
-              size="large"
-              onClick={() => window.location.assign(FIGMA_COMMUNITY)}
-            >
+            {/* startIcon takes Lucide icons only, so the brand glyph goes in
+              the children (site/FINDINGS.md 10). */}
+            <Button appearance="secondary" size="large" href={FIGMA_COMMUNITY}>
               <FigmaIcon />
               Open the Figma file
             </Button>
-            <Button
-              appearance="secondary"
-              size="large"
-              onClick={() => window.location.assign(STORYBOOK)}
-            >
+            <Button appearance="secondary" size="large" href={STORYBOOK}>
               <StorybookIcon />
               Browse the Storybook
             </Button>
