@@ -351,6 +351,10 @@ export const PointClick: Story = {
     })
 
     await step('Enter on the focused chart opens the day the tooltip is on', async () => {
+      // Recharts holds the click's pointer move for a frame and does not cancel it
+      // when the pointer leaves, so a late one would put the hovered day back.
+      // Frames run in the order they were asked for, so this one comes after it.
+      await new Promise((resolve) => requestAnimationFrame(resolve))
       await userEvent.unhover(canvasElement.querySelector('.recharts-surface')!)
       canvasElement.querySelector<SVGElement>('.recharts-surface')!.focus()
       await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}')

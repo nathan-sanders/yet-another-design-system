@@ -5,6 +5,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Select } from './Select'
 import { Field } from '../Field'
 import { Text } from '../Text'
+import { settled } from '../story-motion'
 
 const sizes = ['small', 'default', 'large'] as const
 
@@ -445,5 +446,7 @@ export const WrappedItems: Story = {
     await userEvent.click(page.getByRole('option', { name: 'Fuji' }))
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(trigger).toHaveTextContent('Gala+1 more'))
+    // axe runs next, and must not meet the popup half gone.
+    await settled(() => expect(page.queryByRole('listbox')).toBeNull())
   },
 }
