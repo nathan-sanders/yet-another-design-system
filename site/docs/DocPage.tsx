@@ -122,7 +122,9 @@ export function DocSection({
   children: ReactNode
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
+    // Unnamed on purpose: a name makes a section a landmark, which would nest a
+    // preview's own landmarks in it and share its name with the table inside.
+    <section className="flex flex-col gap-3">
       <Heading
         id={id}
         data-outline-label={outlineLabel}
@@ -141,7 +143,8 @@ export function DocSection({
 /**
  * A boxed aside with a label: the file's `_Best Practice Guidance` block,
  * which the Getting started and Theming frames use for a rule of thumb (a
- * neutral badge) and for a warning (an amber one).
+ * neutral badge) and for a warning (an amber one). A note, not an `<aside>`,
+ * which is for what sits beside the page rather than in it.
  */
 export function Callout({
   label,
@@ -153,9 +156,12 @@ export function Callout({
   children: ReactNode
 }) {
   return (
-    <aside className="flex flex-col items-start gap-2 rounded-lg border border-surface-border bg-surface-background-subtle p-4">
+    <div
+      role="note"
+      className="flex flex-col items-start gap-2 rounded-lg border border-surface-border bg-surface-background-subtle p-4"
+    >
       <Badge color={color}>{label}</Badge>
       <Text>{children}</Text>
-    </aside>
+    </div>
   )
 }

@@ -57,7 +57,7 @@ const ICON_ITEMS = [
 const containerCode = jsxBlock('Accordion', ['container={false}'], ITEMS_CODE)
 const multipleCode = jsxBlock(
   'Accordion',
-  ['multiple', `defaultValue={['shipping', 'returns']}`],
+  ['multiple', `defaultValue={['returns', 'payment']}`],
   ITEMS_CODE,
 )
 
@@ -194,7 +194,7 @@ function Overview() {
                 description="By default opening one section closes the last, which suits someone looking for one answer. multiple lets any number stand open, for comparing sections."
                 preview={
                   <div className={frame}>
-                    <Accordion multiple defaultValue={['shipping', 'returns']}>
+                    <Accordion multiple defaultValue={['returns', 'payment']}>
                       <Items />
                     </Accordion>
                   </div>

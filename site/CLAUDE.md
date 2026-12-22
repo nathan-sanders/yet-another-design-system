@@ -250,8 +250,14 @@ are that chart's alone; the family's are on the Chart page. Shared pieces they l
 - A family in one folder is one page: the playground drives the main part, and a Parts section
   lists the others' props.
 
-Overlays preview as a trigger that opens the real thing, never held open. A preview that holds a
-`<main>` or `<aside>` landmark is drawn `inert` (FINDINGS 38).
+Overlays preview as a trigger that opens the real thing, never held open.
+
+**Previews hold real landmarks, so nothing around them may be one (FINDINGS 38).** `DocSection` and
+`Example` are `<section>`s with no name, because a named section is a landmark: it nested a Panel's
+`<aside>` one level too deep, and shared its name with the Table inside it. An `<aside>` or a `<nav>`
+straight inside the site's `<main>` is allowed. Two landmarks of one kind on a page need two names,
+so the site's own bars are "Site" and a page's demos are named apart. Only a preview with a `<main>`
+(AppShell) is drawn `inert`, since a page has one.
 
 ### Button
 

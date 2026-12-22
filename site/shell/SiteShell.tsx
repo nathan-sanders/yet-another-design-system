@@ -185,7 +185,8 @@ function Shell() {
       frame={customizing ? settings.frame : true}
     >
       <SideNav
-        aria-label="Main"
+        // Not "Main", which is what the Nav and AppShell pages' previews are named.
+        aria-label="Site"
         logo={<HomeLogo />}
         utilities={utilities}
         floating={customizing && settings.navFloating ? true : undefined}
@@ -239,7 +240,7 @@ function Shell() {
 
       {/* The theme switch stays in the top bar, which a phone keeps, so the bar
         here does not repeat it. */}
-      <MobileNav aria-label="Main" logo={<HomeLogo />}>
+      <MobileNav aria-label="Site" logo={<HomeLogo />}>
         {sections}
         <SideNav.Section header="Elsewhere">{utilities}</SideNav.Section>
       </MobileNav>

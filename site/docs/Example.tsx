@@ -105,7 +105,8 @@ export function Example({
   children: ReactNode
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
+    // Unnamed, as DocSection is: a named one is a landmark around the preview.
+    <section className="flex flex-col gap-3">
       <div className="flex flex-col">
         <Heading id={id} level={3} size="base" weight="bold" className="scroll-mt-4">
           {title}
