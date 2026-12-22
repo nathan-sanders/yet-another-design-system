@@ -8,15 +8,13 @@ import {
   MapPin,
   Pizza,
   Salad,
-  Search,
   ShoppingBasket,
   ShoppingCart,
   SlidersHorizontal,
   Star,
   Tag,
 } from 'lucide-react'
-import { useState } from 'react'
-import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
+import { Link as RouterLink, useSearchParams } from 'react-router'
 
 import {
   Avatar,
@@ -25,18 +23,16 @@ import {
   ClickableCard,
   Heading,
   Icon,
-  InputGroup,
   NavItem,
   Text,
 } from 'yet-another-design-system'
 
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
-import { FloatingBar } from '../components/Footer'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
+import { SearchBar } from '../components/SearchBar'
 import { StoreCard } from '../components/StoreCard'
-import { YakMark } from '../components/YakMark'
 import { photos } from '../data/photos'
 import { fastestStores, stores } from '../data/stores'
 import type { Store } from '../data/types'
@@ -84,8 +80,6 @@ export function HomeScreen() {
   useTitle()
   const { count } = useOrder()
   const [params, setParams] = useSearchParams()
-  const navigate = useNavigate()
-  const [query, setQuery] = useState('')
 
   const active = filters.filter((f) => params.has(f.id))
   const shown = stores.filter((s) => active.every((f) => f.test(s)))
@@ -265,47 +259,18 @@ export function HomeScreen() {
         </section>
       </main>
 
-      <FloatingBar>
-        <form
-          role="search"
-          className="w-full"
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (query.trim()) navigate('/soon/search')
-          }}
-        >
-          <InputGroup size="large" ring="input" className="shadow-medium">
-            <InputGroup.Addon align="inline-start">
-              <Icon icon={Search} />
-            </InputGroup.Addon>
-            <InputGroup.Input
-              type="search"
-              aria-label="Search stores and dishes"
-              placeholder="Looking for something sweet?"
-              value={query}
-              onValueChange={setQuery}
-            />
-            <InputGroup.Addon align="inline-end">
-              <Button size="small" appearance="secondary" render={<RouterLink to="/soon/yak" />}>
-                <YakMark />
-                Yak
-              </Button>
-            </InputGroup.Addon>
-          </InputGroup>
-        </form>
-      </FloatingBar>
+      <SearchBar />
     </>
   )
 }
 
 /**
- * The way back to an order on its way. Not in the frame: without it, closing
- * Order tracking would leave the order unreachable until Orders is built
- * (FINDINGS 5).
+ * The way back to an order on its way. Not in the frame: the file reaches
+ * Orders through Account, which is not built (FINDINGS 5).
  */
 function ActiveOrder() {
   const { orders } = useOrder()
-  const now = useNow(orders.length > 0)
+  const now = useNow(orders.some((o) => stageAt(o.placedAt, Date.now()) !== 'delivered'))
   const order = orders.find((o) => stageAt(o.placedAt, now) !== 'delivered')
   if (!order) return null
   return (

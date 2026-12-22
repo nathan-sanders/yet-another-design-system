@@ -32,7 +32,8 @@ const storePath = `/store/${PROTEIN_PLATES.id}`
 /** Item (`40006473:2002`). */
 export function ItemScreen() {
   const item = itemById(useParams().itemId)
-  return item ? <ItemPage key={item.id} item={item} /> : <NotBuilt />
+  // What only a past order holds has no page of its own.
+  return item?.section ? <ItemPage key={item.id} item={item} /> : <NotBuilt />
 }
 
 function ItemPage({ item }: { item: MenuItem }) {

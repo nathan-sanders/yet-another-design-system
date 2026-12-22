@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { arrivalWindow, deliveredTime, STAGE_MS, stageAt } from './tracking'
+import { arrivalWindow, clock, deliveredAt, minutesTaken, STAGE_MS, stageAt } from './tracking'
 
 const at = (h: number, m: number) => new Date(2026, 10, 12, h, m).getTime()
 
@@ -16,7 +16,8 @@ describe('tracking', () => {
 
   it("states the file's times", () => {
     expect(arrivalWindow(at(19, 13))).toBe('7:35–7:45 PM')
-    expect(deliveredTime(at(19, 13))).toBe('7:41 PM')
+    expect(clock(deliveredAt(at(19, 13)))).toBe('7:41 PM')
+    expect(minutesTaken(at(19, 13))).toBe(28)
   })
 
   it('names both halves of the day when the window crosses noon', () => {

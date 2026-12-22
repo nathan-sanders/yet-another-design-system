@@ -51,7 +51,10 @@ export interface MenuItem {
   name: string
   photo: string
   price: Cents
-  section: MenuSection
+  /** Absent on what only a past order holds: no menu lists it. */
+  section?: MenuSection
+  /** Whose it is. Absent on Protein Plates' own menu. */
+  storeId?: string
   featured?: boolean
   description: string
   /** Share of thumbs up, and how many voted. */

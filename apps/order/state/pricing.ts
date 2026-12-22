@@ -1,5 +1,6 @@
 import { itemById } from '../data/menu'
-import type { Cents, MenuItem, Nutrition, Option } from '../data/types'
+import { PROTEIN_PLATES, storeById } from '../data/stores'
+import type { Cents, MenuItem, Nutrition, Option, Store } from '../data/types'
 
 /** Which options are picked, by group. */
 export type Choices = Record<string, string[]>
@@ -74,6 +75,38 @@ export const lineId = (line: Omit<CartLine, 'id' | 'quantity'>) =>
     line.instructions?.trim() ?? '',
   ])
 
+const storeOfItem = (itemId: string): Store =>
+  storeById(itemById(itemId)?.storeId) ?? PROTEIN_PLATES
+
+/** Whose cart it is. An empty one is Protein Plates', which has the menu. */
+export const storeOf = (lines: Pick<CartLine, 'itemId'>[]): Store =>
+  lines[0] ? storeOfItem(lines[0].itemId) : PROTEIN_PLATES
+
+/** A cart holds one store's items, so one from another store starts it over. */
+export const startsOver = (lines: CartLine[], itemId: string) =>
+  lines.length > 0 && storeOf(lines) !== storeOfItem(itemId)
+
+/** On to the end, or in at `index`; more of the same is one row. */
+export function withLine(
+  lines: CartLine[],
+  line: Omit<CartLine, 'id'>,
+  index = lines.length,
+): CartLine[] {
+  const id = lineId(line)
+  if (startsOver(lines, line.itemId)) return [{ ...line, id }]
+  return lines.some((l) => l.id === id)
+    ? lines.map((l) => (l.id === id ? { ...l, quantity: l.quantity + line.quantity } : l))
+    : lines.toSpliced(index, 0, { ...line, id })
+}
+
+/** "Rainbow Chard · Oat Milk · Sourdough and 8 more", counting items, not rows. */
+export function namesOf(lines: CartLine[], shown = 3): string {
+  const named = lines.slice(0, shown)
+  const more = itemCount(lines.slice(shown))
+  const names = named.map((l) => itemById(l.itemId)!.name).join(' · ')
+  return more > 0 ? `${names} and ${more} more` : names
+}
+
 /** The gray line under an item's name in the cart. */
 export function lineSummary(line: CartLine): string {
   const item = itemById(line.itemId)!
@@ -119,3 +152,10 @@ export function totalsOf(lines: CartLine[], storeFee: Cents, tip: Tip): Totals {
     total: subtotal + deliveryFee + serviceFee + smallOrderFee + tax + tipAmount,
   }
 }
+
+/** The bill after something was added to the tip, from Rate order. */
+export const withExtraTip = (totals: Totals, extra: Cents): Totals => ({
+  ...totals,
+  tip: totals.tip + extra,
+  total: totals.total + extra,
+})

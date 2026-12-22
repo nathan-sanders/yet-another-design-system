@@ -1,6 +1,6 @@
 import { createContext, use } from 'react'
 
-import type { Cents } from '../data/types'
+import type { Cents, Store } from '../data/types'
 import type { CartLine, Tip, Totals } from './pricing'
 
 export interface PlacedOrder {
@@ -12,24 +12,50 @@ export interface PlacedOrder {
   payment: string
 }
 
+export type Thumb = 'up' | 'down'
+
+export interface Rating {
+  store: Thumb
+  tags: string[]
+  /** By item id. Rating them is optional, and so is the courier. */
+  items: Record<string, Thumb>
+  courier?: Thumb
+  note: string
+  /** Everything added to the tip after the order arrived. */
+  extraTip: Cents
+}
+
 export interface OrderState {
   lines: CartLine[]
   count: number
-  /** On to the end of the cart, or back at `index` for an undone removal. */
+  /** Whose items they are. */
+  store: Store
+  /**
+   * On to the end of the cart, or back at `index` for an undone removal. An
+   * item from another store starts the cart over.
+   */
   add: (line: Omit<CartLine, 'id'>, index?: number) => void
   /** Undoes one `add`, and leaves whatever was added since. */
   takeBack: (line: Omit<CartLine, 'id'>) => void
+  /** Everything in a past order, on to the cart by the same rule. */
+  reorder: (order: PlacedOrder) => void
+  /** Puts a cart back as it was, for an undo. */
+  restore: (lines: CartLine[]) => void
   setQuantity: (lineId: string, quantity: number) => void
   utensils: boolean
   setUtensils: (on: boolean) => void
   tip: Tip
   setTip: (tip: Tip) => void
-  totals: (storeFee: Cents) => Totals
+  totals: Totals
   favorites: string[]
   toggleFavorite: (storeId: string) => void
+  /** Placed here and in the past, newest first, with any later tip in the bill. */
   orders: PlacedOrder[]
   /** Empties the cart into an order and returns its id. */
-  place: (storeId: string, storeFee: Cents, payment: string) => string
+  place: (payment: string) => string
+  /** By order id. */
+  ratings: Record<string, Rating>
+  rate: (orderId: string, rating: Rating) => void
 }
 
 export const OrderContext = createContext<OrderState | null>(null)

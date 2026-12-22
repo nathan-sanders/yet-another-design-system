@@ -6,11 +6,14 @@ import { Heading, Icon, Text } from 'yet-another-design-system'
 /** The middle of a screen with nothing on it, as Cart / Empty draws it (`40006607:3439`). */
 export function Message({
   icon,
+  level = 1,
   title,
   body,
   children,
 }: {
   icon: LucideIcon
+  /** 2 where the screen already has its name at the top. */
+  level?: 1 | 2
   title: string
   body: string
   children?: ReactNode
@@ -21,7 +24,7 @@ export function Message({
         <Icon icon={icon} size="large" />
       </span>
       <div className="flex flex-col gap-1">
-        <Heading level={1} size="lg" weight="bold">
+        <Heading level={level} size="lg" weight="bold">
           {title}
         </Heading>
         <Text color="subtle">{body}</Text>

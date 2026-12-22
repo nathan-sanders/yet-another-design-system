@@ -19,12 +19,9 @@ import { DetailRow } from '../components/DetailRow'
 import { Footer } from '../components/Footer'
 import { Pin, StreetMap } from '../components/StreetMap'
 import { Summary } from '../components/Summary'
-import { PROTEIN_PLATES } from '../data/stores'
 import { useNotBuilt, useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
 import { countLabel, money } from '../state/pricing'
-
-const store = PROTEIN_PLATES
 
 const payments = [
   { id: 'apple-pay', label: 'Apple Pay', detail: 'Pay with Face ID' },
@@ -36,7 +33,7 @@ const TIPS = [10, 15, 20]
 /** Checkout (`40006474:2313`). */
 export function CheckoutScreen() {
   useTitle('Checkout')
-  const { count, totals, tip, setTip, place } = useOrder()
+  const { count, store, totals: sums, tip, setTip, place } = useOrder()
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
@@ -45,7 +42,6 @@ export function CheckoutScreen() {
   const [placed, setPlaced] = useState(false)
   const [timeId, paymentId, tipId] = [useId(), useId(), useId()]
   const window = `${store.minutes}–${store.minutes + 10} min`
-  const sums = totals(store.deliveryFee)
 
   if (count === 0) return placed ? null : <Navigate to="/cart" replace />
 
@@ -53,7 +49,7 @@ export function CheckoutScreen() {
     setPlaced(true)
     // An Undo still up from the cart would start a new one behind the order.
     closeToasts()
-    const id = place(store.id, store.deliveryFee, payments.find((p) => p.id === payment)!.label)
+    const id = place(payments.find((p) => p.id === payment)!.label)
     navigate(`/orders/${id}`, { replace: true })
   }
 

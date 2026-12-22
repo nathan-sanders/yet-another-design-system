@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { history } from '../data/history'
 import { itemById, menu } from '../data/menu'
 import {
   defaultChoices,
@@ -7,9 +8,12 @@ import {
   lineId,
   lineSummary,
   money,
+  namesOf,
   nutritionOf,
+  storeOf,
   totalsOf,
   unitPrice,
+  withLine,
   type CartLine,
 } from './pricing'
 
@@ -91,5 +95,36 @@ describe('an item', () => {
         for (const id of group.defaults) expect(group.options.some((o) => o.id === id)).toBe(true)
       }
     }
+  })
+})
+
+describe('past orders', () => {
+  it("come to the file's totals", () => {
+    expect(history.map((o) => [money(o.totals.total), itemCount(o.lines)])).toEqual([
+      ['$28.14', 2],
+      ['$46.80', 11],
+      ['$9.75', 2],
+    ])
+    const { subtotal, deliveryFee, serviceFee, tax, tip } = history[0]!.totals
+    expect([subtotal, deliveryFee, serviceFee, tax, tip]).toEqual([2100, 49, 124, 215, 326])
+  })
+
+  it('name what was in them as the file does', () => {
+    expect(history.map((o) => namesOf(o.lines))).toEqual([
+      'Chicken Caesar Wrap · Sweet Potato Fries',
+      'Rainbow Chard · Oat Milk · Sourdough and 8 more',
+      'Flat White · Almond Croissant',
+    ])
+  })
+})
+
+describe('a cart holds one store', () => {
+  it('adds more of the same store, and starts over for another', () => {
+    const wraps = history[0]!.lines
+    const again = wraps.reduce((lines, l) => withLine(lines, l), wraps)
+    expect(again.map((l) => l.quantity)).toEqual([2, 2])
+    const over = wraps.reduce((lines, l) => withLine(lines, l), cart)
+    expect(over).toEqual(wraps)
+    expect(storeOf(over).name).toBe('Wrap & Roll')
   })
 })

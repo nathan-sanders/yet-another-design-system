@@ -1,5 +1,6 @@
 import cafeInterior from '../assets/photos/cafe-interior.jpg'
 import celerySalad from '../assets/photos/celery-salad.jpg'
+import deliveredBox from '../assets/photos/delivered-box.jpg'
 import freshVegetables from '../assets/photos/fresh-vegetables.jpg'
 import grainBowl from '../assets/photos/grain-bowl.jpg'
 import greenSmoothies from '../assets/photos/green-smoothies.jpg'
@@ -15,6 +16,7 @@ import wraps from '../assets/photos/wraps.jpg'
 export const photos = {
   cafeInterior,
   celerySalad,
+  deliveredBox,
   freshVegetables,
   grainBowl,
   greenSmoothies,
