@@ -30,12 +30,6 @@ export function NotBuilt() {
           title={known.title}
           body="This screen is designed, but it isn’t built yet."
         >
-          {/* Account is where the file keeps the way to Orders. */}
-          {screen === 'account' ? (
-            <Button size="large" render={<RouterLink to="/orders" />}>
-              Your orders
-            </Button>
-          ) : null}
           <Link href={`${FIGMA_FILE}?node-id=${known.node}`} external>
             See the design
           </Link>

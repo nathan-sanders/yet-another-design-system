@@ -3,7 +3,8 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 
 import { cn, Toast } from 'yet-another-design-system'
 
-import { useDocumentTheme } from '../../shared/theme'
+import { NewCartDialog } from '../components/NewCartDialog'
+import { useApplyAppearance } from './appearance'
 import { framed, tellHost } from './host'
 import { StatusBar } from './StatusBar'
 
@@ -14,7 +15,7 @@ import { StatusBar } from './StatusBar'
  * away as they should. The 480px cap is for a phone on its side.
  */
 export function OrderShell() {
-  useDocumentTheme({ storageKey: 'yet-order-theme' })
+  useApplyAppearance()
   const { pathname, search } = useLocation()
   // Toasts sit above the floating bar, or above the taller footer.
   const bottom = /^\/orders\/.+\/(receipt|rate)/.test(pathname)
@@ -37,10 +38,14 @@ export function OrderShell() {
     <div className="min-h-dvh bg-surface-canvas font-sans text-base text-content-primary">
       <div className="mx-auto flex min-h-dvh max-w-120 flex-col pt-[env(safe-area-inset-top)]">
         {framed ? <StatusBar /> : null}
-        <Outlet />
+        <NewCartDialog>
+          <Outlet />
+        </NewCartDialog>
       </div>
       <Toast.Viewport
         position="bottom-center"
+        // It is "Notifications" by default, which Account has a section called.
+        aria-label="Messages"
         className={cn('w-full max-w-[min(calc(100vw-2rem),28rem)]', bottom)}
       />
       <ScrollRestoration />

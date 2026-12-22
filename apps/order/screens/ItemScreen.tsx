@@ -48,15 +48,17 @@ function ItemPage({ item }: { item: MenuItem }) {
   const nutrition = nutritionOf(item, choices, portion)
 
   const submit = () => {
-    addToCart(item, {
+    const line = {
       quantity,
       choices,
       portion: item.portions ? portion : undefined,
       instructions: instructions.trim() || undefined,
+    }
+    addToCart(item, line, () => {
+      // Back where they were in the menu or the cart; a link straight here has no "back".
+      if (key === 'default') navigate(storePath, { replace: true })
+      else navigate(-1)
     })
-    // Back where they were in the menu or the cart; a link straight here has no "back".
-    if (key === 'default') navigate(storePath, { replace: true })
-    else navigate(-1)
   }
 
   return (

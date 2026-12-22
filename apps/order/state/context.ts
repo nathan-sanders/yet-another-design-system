@@ -25,6 +25,12 @@ export interface Rating {
   extraTip: Cents
 }
 
+/** Account's two notification switches. */
+export interface Alerts {
+  orders: boolean
+  deals: boolean
+}
+
 export interface OrderState {
   lines: CartLine[]
   count: number
@@ -56,6 +62,8 @@ export interface OrderState {
   /** By order id. */
   ratings: Record<string, Rating>
   rate: (orderId: string, rating: Rating) => void
+  alerts: Alerts
+  setAlerts: (alerts: Alerts) => void
 }
 
 export const OrderContext = createContext<OrderState | null>(null)

@@ -2,7 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { history } from '../data/history'
 import { itemById } from '../data/menu'
-import { OrderContext, type OrderState, type PlacedOrder, type Rating } from './context'
+import {
+  OrderContext,
+  type Alerts,
+  type OrderState,
+  type PlacedOrder,
+  type Rating,
+} from './context'
 import {
   itemCount,
   lineId,
@@ -21,6 +27,7 @@ interface Saved {
   favorites: string[]
   orders: PlacedOrder[]
   ratings: Record<string, Rating>
+  alerts: Alerts
 }
 
 const KEY = 'yet-order'
@@ -31,6 +38,7 @@ const EMPTY: Saved = {
   favorites: [],
   orders: [],
   ratings: {},
+  alerts: { orders: true, deals: false },
 }
 
 /** Survives a reload. A line whose item has left the menu is dropped. */
@@ -101,6 +109,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
               ? s.lines.map((l) => (l.id === id ? { ...l, quantity } : l))
               : s.lines.filter((l) => l.id !== id),
         })),
+      setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
       setTip: (tip) => patch({ tip }),
       toggleFavorite: (id) =>

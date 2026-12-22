@@ -3,6 +3,7 @@ import { createHashRouter, Navigate, RouterProvider } from 'react-router'
 
 import { Toast } from 'yet-another-design-system'
 
+import { AccountScreen } from './screens/AccountScreen'
 import { CartScreen } from './screens/CartScreen'
 import { CheckoutScreen } from './screens/CheckoutScreen'
 import { HomeScreen } from './screens/HomeScreen'
@@ -27,6 +28,7 @@ const createRouter = () =>
         { path: 'home', element: <HomeScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
         { path: 'item/:itemId', element: <ItemScreen /> },
+        { path: 'account', element: <AccountScreen /> },
         { path: 'cart', element: <CartScreen /> },
         { path: 'checkout', element: <CheckoutScreen /> },
         { path: 'orders', element: <OrdersScreen /> },

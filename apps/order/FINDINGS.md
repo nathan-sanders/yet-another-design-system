@@ -34,9 +34,8 @@ Cart / Empty (`40006607:3439`), Checkout (`40006474:2313`), and Order tracking i
 
 ### Kept in the app
 
-5. **An order on its way has a card on Home, and Account's page links to Orders.** The file reaches
-   Orders through Account, which is not built. The card was to go when Orders landed, and stays
-   until Account does: without it the way back to a live order is two screens deep.
+5. **Closed in slice 3: an order on its way had a card on Home.** It stood in for Account, where the
+   file keeps the way to Orders.
 6. **The status bar shows only in the drawn phone** (7). A real phone brings its own.
 7. **On a wide screen the app runs inside a phone you can pick** (`shell/DeviceStage.tsx`), which the
    file does not draw. The phone's screen is an `<iframe>` of this same page (`?framed`): a drawer, a
@@ -72,9 +71,25 @@ and Rate order (`40006547:2105`).
 15. **The three past orders are always there** (`data/history.ts`), dated back from today. Their bills
     are worked out from their items and land on the file's totals. So the empty state never comes up
     by itself: `#/orders?empty` shows it.
-16. **A cart holds one store.** Reordering from Wrap & Roll made a second store's cart possible, which
-    the file does not draw. Something from another store starts the cart over, and the toast says so
-    with an Undo.
+16. **A cart holds one store.** Adding from another asks first, with the file's "Start a new cart?"
+    dialog (`40006602:2889`, `components/NewCartDialog.tsx`). Slice 2 first shipped a toast with an
+    Undo, having missed that frame.
 17. **Rate order starts blank.** The frame shows it filled in. Only the store's thumb is required, "Not
     good" has tags of its own, and a tip added here shows on the receipt.
 18. **The chevron on a past order goes to the store**, as Cart's does. The receipt has its own button.
+
+## Slice 3 — Account (2026-12-22)
+
+Account (`40006547:1862`) and its Yet Pass member (`40006617:6603`), which `#/account?member` shows.
+
+### Open: library or file changes worth making
+
+19. **`useDocumentTheme` in `apps/shared` has no "system".** It saves the theme it starts with, so an
+    app that uses it never follows the system again. Account's Appearance has all three, so the app
+    has its own (`shell/appearance.ts`). The other apps would want it as soon as they offer a third.
+
+### Kept in the app
+
+20. **Saved stores is Home with a Saved filter on** (`#/home?saved=1`). The file links to it from
+    Account and draws no screen for it. The chip shows only while it is on.
+21. **Settings, editing the profile, payment methods and terms say they aren't built.** None is drawn.
