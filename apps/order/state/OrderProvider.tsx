@@ -4,6 +4,7 @@ import { savedAddresses, type Address } from '../data/addresses'
 import { history } from '../data/history'
 import { itemById } from '../data/menu'
 import {
+  collects,
   OrderContext,
   type Alerts,
   type OrderState,
@@ -26,6 +27,7 @@ interface Saved {
   lines: CartLine[]
   utensils: boolean
   tip: Tip
+  pickup: boolean
   favorites: string[]
   searches: string[]
   orders: PlacedOrder[]
@@ -41,6 +43,7 @@ const EMPTY: Saved = {
   lines: [],
   utensils: false,
   tip: { kind: 'percent', percent: 15 },
+  pickup: false,
   favorites: [],
   // The file's three (`40006545:1198`), as its past orders are there from the start.
   searches: ['grain bowl', 'oat milk', 'tacos'],
@@ -84,7 +87,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     const store = storeOf(state.lines)
     const totals = totalsOf(
       state.lines,
-      store.deliveryFee,
+      collects(state, store) ? 0 : store.deliveryFee,
       state.tip,
       creditLeft(state.orders, state.reports),
     )
@@ -146,6 +149,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
       setTip: (tip) => patch({ tip }),
+      setPickup: (pickup) => patch({ pickup }),
       remember: (search) =>
         setState((s) => {
           const term = search.toLowerCase()

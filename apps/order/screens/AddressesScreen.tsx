@@ -1,6 +1,6 @@
 import { MapPin, Plus, X } from 'lucide-react'
 import { useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 
 import { Autocomplete, Banner, Button, cn, Heading, useToast } from 'yet-another-design-system'
 
@@ -143,7 +143,19 @@ export function AddressesScreen() {
         </form>
 
         {tooFar ? (
-          <Banner type="danger" title="We don’t deliver here yet">
+          <Banner
+            type="danger"
+            title="We don’t deliver here yet"
+            action={
+              <Button
+                size="small"
+                appearance="overlay"
+                render={<Link to="/pickup" state={{ back: `/addresses?${params}` }} />}
+              >
+                See pickup
+              </Button>
+            }
+          >
             Try a different address, or switch to pickup.
           </Banner>
         ) : (

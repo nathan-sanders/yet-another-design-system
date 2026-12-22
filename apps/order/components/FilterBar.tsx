@@ -248,7 +248,8 @@ function Steps({
   )
 }
 
-function Actions({
+/** Reset, and a Show that counts: under every sheet that filters. */
+export function Actions({
   count,
   onReset,
   onShow,

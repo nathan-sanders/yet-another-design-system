@@ -8,7 +8,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useState } from 'react'
-import { Link as RouterLink, useParams, useSearchParams } from 'react-router'
+import { Link as RouterLink, useLocation, useParams, useSearchParams } from 'react-router'
 
 import {
   Banner,
@@ -32,8 +32,8 @@ import { menu, sections } from '../data/menu'
 import { storeById } from '../data/stores'
 import type { Store } from '../data/types'
 import { designed, FIGMA_FILE } from '../shell/designed'
-import { useNotBuilt, useTitle } from '../shell/hooks'
-import { useOrder } from '../state/context'
+import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
+import { collects, useOrder } from '../state/context'
 import { money, SERVICE_RATE, SMALL_ORDER_FEE, SMALL_ORDER_MINIMUM } from '../state/pricing'
 import { Message } from './Message'
 import { NotBuilt } from './NotBuilt'
@@ -50,6 +50,8 @@ function StorePage({ store }: { store: Store }) {
   useTitle(store.name)
   const { count } = useOrder()
   const notBuilt = useNotBuilt()
+  // Pickup sends people here and wants them back.
+  const back = backFrom(useLocation(), '/home')
   const [feesOpen, setFeesOpen] = useState(false)
 
   return (
@@ -61,8 +63,8 @@ function StorePage({ store }: { store: Store }) {
             appearance="overlay"
             size="large"
             startIcon={ArrowLeft}
-            aria-label="Back to Home"
-            render={<RouterLink to="/home" />}
+            aria-label={back === '/home' ? 'Back to Home' : 'Back'}
+            render={<RouterLink to={back} />}
             className="absolute top-4 left-4"
           />
           <div className="absolute top-4 right-4 flex gap-2 [&>button]:static">
@@ -148,13 +150,14 @@ function StorePage({ store }: { store: Store }) {
 }
 
 function Menu({ store }: { store: Store }) {
+  const order = useOrder()
   const [params, setParams] = useSearchParams()
   const tab = sections.some((s) => s.id === params.get('tab')) ? params.get('tab')! : 'featured'
 
   return (
     <>
       <div className="flex items-center justify-between">
-        <DeliveryControl />
+        <DeliveryControl store={store} />
         <Button
           appearance="secondary"
           startIcon={Users}
@@ -165,11 +168,19 @@ function Menu({ store }: { store: Store }) {
       </div>
 
       <Facts
-        facts={[
-          { label: 'Delivery fee', value: money(store.deliveryFee) },
-          { label: 'Delivery time', value: `${store.minutes}–${store.minutes + 10} min` },
-          { label: 'Minimum', value: minimum },
-        ]}
+        facts={
+          store.pickup && collects(order, store)
+            ? [
+                { label: 'Pickup fee', value: '$0' },
+                { label: 'Ready in', value: `${store.pickup.ready} min` },
+                { label: 'Walk', value: `${store.pickup.walk} min` },
+              ]
+            : [
+                { label: 'Delivery fee', value: money(store.deliveryFee) },
+                { label: 'Delivery time', value: `${store.minutes}–${store.minutes + 10} min` },
+                { label: 'Minimum', value: minimum },
+              ]
+        }
       />
 
       <Tabs
@@ -230,19 +241,19 @@ function Section({ id, label }: { id: string; label: string }) {
   )
 }
 
-/** Delivery or Pickup, on Store and Cart. Pickup is a flow of its own, not built here. */
-export function DeliveryControl() {
-  const notBuilt = useNotBuilt()
+/** Delivery or Pickup, on Store and Cart. */
+export function DeliveryControl({ store }: { store: Store }) {
+  const order = useOrder()
   return (
     <SegmentedControl
       aria-label="How to get it"
-      value="delivery"
-      onValueChange={(value) => {
-        if (value === 'pickup') notBuilt('Pickup')
-      }}
+      value={collects(order, store) ? 'pickup' : 'delivery'}
+      onValueChange={(value) => order.setPickup(value === 'pickup')}
     >
       <SegmentedControl.Item value="delivery">Delivery</SegmentedControl.Item>
-      <SegmentedControl.Item value="pickup">Pickup</SegmentedControl.Item>
+      <SegmentedControl.Item value="pickup" disabled={!store.pickup}>
+        Pickup
+      </SegmentedControl.Item>
     </SegmentedControl>
   )
 }

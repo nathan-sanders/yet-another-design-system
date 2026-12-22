@@ -1,4 +1,4 @@
-import { ArrowLeft, DoorOpen, Lock, MapPin, Phone } from 'lucide-react'
+import { ArrowLeft, DoorOpen, DraftingCompass, Lock, MapPin, Phone } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link as RouterLink, Navigate, useNavigate } from 'react-router'
 
@@ -19,9 +19,11 @@ import { DetailRow } from '../components/DetailRow'
 import { Footer } from '../components/Footer'
 import { Pin, StreetMap } from '../components/StreetMap'
 import { Summary } from '../components/Summary'
+import { TopBar } from '../components/TopBar'
 import { useNotBuilt, useTitle } from '../shell/hooks'
-import { useOrder } from '../state/context'
+import { collects, useOrder } from '../state/context'
 import { countLabel, money } from '../state/pricing'
+import { Message } from './Message'
 
 const payments = [
   { id: 'apple-pay', label: 'Apple Pay', detail: 'Pay with Face ID' },
@@ -33,7 +35,8 @@ const TIPS = [10, 15, 20]
 /** Checkout (`40006474:2313`). */
 export function CheckoutScreen() {
   useTitle('Checkout')
-  const { count, store, totals: sums, tip, setTip, place, deliverTo } = useOrder()
+  const order = useOrder()
+  const { count, store, totals: sums, tip, setTip, place, deliverTo } = order
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
@@ -44,6 +47,23 @@ export function CheckoutScreen() {
   const window = `${store.minutes}–${store.minutes + 10} min`
 
   if (count === 0) return placed ? null : <Navigate to="/cart" replace />
+
+  if (collects(order, store))
+    return (
+      <main className="flex flex-1 flex-col px-4 pt-2">
+        <TopBar title="Checkout" to="/cart" back="Back to the cart" />
+        <Message
+          icon={DraftingCompass}
+          level={2}
+          title="No pickup checkout yet"
+          body={`It hasn’t been designed. You can have this order delivered to ${deliverTo.street} instead.`}
+        >
+          <Button size="large" onClick={() => order.setPickup(false)}>
+            Switch to delivery
+          </Button>
+        </Message>
+      </main>
+    )
 
   const submit = () => {
     setPlaced(true)

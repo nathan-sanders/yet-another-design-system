@@ -225,3 +225,28 @@ Addresses (`40006548:2229`), Out of range (`40006608:4025`) and Home's Address s
 58. **An order keeps the address it was sent to.** Changing yours later leaves its receipt alone.
 59. **Account lists every saved address**, where its frame has two of the three.
 60. **Stores, distances and times do not change with the address.**
+
+## Slice 9 — Pickup (2026-12-22)
+
+Pickup (`40006548:2587`), at `#/pickup`. `?store=` puts another store on the map.
+
+### Open: file changes worth making
+
+61. **Nothing after the cart is drawn for pickup.** The switch on Store and Cart is, so it works and
+    is remembered: no delivery fee, and "Ready in" for the delivery time. Checkout then says pickup
+    has not been designed and offers delivery. It needs a checkout without an address, a courier or
+    a tip, and a tracking screen that ends at the counter.
+62. **Cuisine's choices are not drawn.** They open in a sheet that works as Price does (50).
+63. **Open now has nothing to hide.** Every store in the data is open, so turning it off changes
+    nothing. The file's Store / Closed is not built.
+
+### Kept in the app
+
+64. **Six stores, for the frame's six pins.** It lists three of them; the others' walking and waiting
+    times, and which pin is whose, were decided here. Green Basket Market is not one, so its Pickup
+    segment is off.
+65. **The pins are buttons.** The store on the map leads the list, as the frame's does. The arrow
+    button goes back to the nearest one, and does not ask the browser where you are.
+66. **Out of range links to Pickup** with a "See pickup" button its frame does not have, since its
+    words offer it.
+67. **At 360px "min walk" can wrap** on to a second line in a row. The frame is 402 wide.

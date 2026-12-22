@@ -118,7 +118,7 @@ export function HomeScreen() {
                 <Button
                   appearance="secondary"
                   startIcon={Footprints}
-                  render={<RouterLink to="/soon/pickup" />}
+                  render={<RouterLink to="/pickup" />}
                 >
                   Pickup
                 </Button>

@@ -20,7 +20,7 @@ import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { itemById, suggested } from '../data/menu'
 import { useTitle } from '../shell/hooks'
-import { useOrder } from '../state/context'
+import { collects, useOrder } from '../state/context'
 import {
   countLabel,
   FREE_DELIVERY_AT,
@@ -35,7 +35,8 @@ import { DeliveryControl } from './StoreScreen'
 /** Cart (`40006473:2364`) and Cart / Empty (`40006607:3439`). */
 export function CartScreen() {
   useTitle('Cart')
-  const { lines, count, store, totals, utensils, setUtensils } = useOrder()
+  const order = useOrder()
+  const { lines, count, store, totals, utensils, setUtensils } = order
   const { subtotal, deliveryFee } = totals
   const storePath = `/store/${store.id}`
 
@@ -50,7 +51,7 @@ export function CartScreen() {
             aria-label={`Close the cart and go back to ${store.name}`}
             render={<RouterLink to={storePath} />}
           />
-          <DeliveryControl />
+          <DeliveryControl store={store} />
           <Button
             appearance="ghost"
             size="large"
@@ -79,7 +80,10 @@ export function CartScreen() {
                   {store.name}
                 </Heading>
                 <Text size="sm" color="subtle">
-                  {countLabel(count)} · Arrives in {store.minutes}–{store.minutes + 10} min
+                  {countLabel(count)} ·{' '}
+                  {store.pickup && collects(order, store)
+                    ? `Ready in ${store.pickup.ready} min`
+                    : `Arrives in ${store.minutes}–${store.minutes + 10} min`}
                 </Text>
               </div>
               <Button
