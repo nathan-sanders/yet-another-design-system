@@ -5,6 +5,7 @@ import { Toast } from 'yet-another-design-system'
 
 import { AccountScreen } from './screens/AccountScreen'
 import { CartScreen } from './screens/CartScreen'
+import { CategoryScreen } from './screens/CategoryScreen'
 import { CheckoutScreen } from './screens/CheckoutScreen'
 import { HelpScreen } from './screens/HelpScreen'
 import { HomeScreen } from './screens/HomeScreen'
@@ -32,6 +33,7 @@ const createRouter = () =>
       children: [
         { index: true, element: <Navigate to="/home" replace /> },
         { path: 'home', element: <HomeScreen /> },
+        { path: 'category/:category', element: <CategoryScreen /> },
         { path: 'search', element: <SearchScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
         { path: 'item/:itemId', element: <ItemScreen /> },

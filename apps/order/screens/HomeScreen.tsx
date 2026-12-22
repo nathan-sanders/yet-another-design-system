@@ -1,51 +1,23 @@
-import {
-  Beef,
-  Bell,
-  ChevronDown,
-  Coffee,
-  Footprints,
-  Heart,
-  MapPin,
-  Pizza,
-  Salad,
-  ShoppingBasket,
-  ShoppingCart,
-  SlidersHorizontal,
-  Star,
-  Tag,
-} from 'lucide-react'
+import { Bell, ChevronDown, Footprints, Heart, MapPin, ShoppingCart } from 'lucide-react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
 import { Avatar, Button, Card, Heading, Icon, NavItem, Text } from 'yet-another-design-system'
 
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
+import { Chip, FilterBar } from '../components/FilterBar'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { SearchBar } from '../components/SearchBar'
 import { StoreCard } from '../components/StoreCard'
+import { categories } from '../data/categories'
+import { applyFilters, isFiltered, resultsLabel } from '../data/filters'
 import { photos } from '../data/photos'
-import { fastestStores, stores } from '../data/stores'
-import type { Store } from '../data/types'
+import { everyStore, fastestStores, stores } from '../data/stores'
 import { useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
 import { countLabel } from '../state/pricing'
-
-const categories = [
-  { label: 'Healthy', icon: Salad },
-  { label: 'Pizza', icon: Pizza },
-  { label: 'Burgers', icon: Beef },
-  { label: 'Coffee', icon: Coffee },
-  { label: 'Grocery', icon: ShoppingBasket },
-]
-
-/** The three filters the five stores can answer. Each is `?name` in the address. */
-const filters: { id: string; label: string; icon?: typeof Tag; test: (store: Store) => boolean }[] =
-  [
-    { id: 'deals', label: 'Deals', icon: Tag, test: (s) => s.offer !== undefined },
-    { id: 'rating', label: 'Over 4.5', icon: Star, test: (s) => s.rating > 4.5 },
-    { id: 'fast', label: 'Under 30 min', test: (s) => s.minutes < 30 },
-  ]
+import { useStoreFilters } from '../state/useStoreFilters'
 
 const promotions = [
   {
@@ -69,35 +41,15 @@ export function HomeScreen() {
   useTitle()
   const { count, favorites } = useOrder()
   const [params, setParams] = useSearchParams()
+  const storeFilters = useStoreFilters()
 
   // Saved stores on Account leads here. Its chip shows only while it is on, to be let go.
   const saved = params.has('saved')
-  const chips = saved
-    ? [
-        {
-          id: 'saved',
-          label: 'Saved',
-          icon: Heart,
-          test: (s: Store) => favorites.includes(s.id),
-        },
-        ...filters,
-      ]
-    : filters
-  const active = chips.filter((f) => params.has(f.id))
-  const shown = stores.filter((s) => active.every((f) => f.test(s)))
+  const pool = saved ? everyStore.filter((s) => favorites.includes(s.id)) : everyStore
+  const filtering = saved || isFiltered(storeFilters.filters)
+  const shown = applyFilters(pool, storeFilters.filters)
   // The frame's two big cards come first; the quick ones have their own row above.
   const unfiltered = stores.filter((s) => s.badge !== undefined)
-
-  const toggle = (id: string) =>
-    setParams(
-      (now) => {
-        const next = new URLSearchParams(now)
-        if (next.has(id)) next.delete(id)
-        else next.set(id, '1')
-        return next
-      },
-      { replace: true, preventScrollReset: true },
-    )
 
   return (
     <>
@@ -137,10 +89,10 @@ export function HomeScreen() {
         </div>
 
         <ul aria-label="Categories" className="flex justify-between">
-          {categories.map(({ label, icon }) => (
-            <li key={label}>
+          {categories.map(({ id, label, icon }) => (
+            <li key={id}>
               <RouterLink
-                to="/soon/category"
+                to={`/category/${id}`}
                 className={[
                   'group flex w-14 flex-col items-center gap-2 rounded-container-outer text-sm',
                   ...focusRing,
@@ -155,48 +107,43 @@ export function HomeScreen() {
           ))}
         </ul>
 
-        <Scroller label="Filters" gap="gap-2">
-          <li>
-            <Button
-              appearance="secondary"
-              startIcon={SlidersHorizontal}
-              aria-label="Filter and sort"
-              render={<RouterLink to="/soon/filters" />}
-            />
-          </li>
-          <li>
-            <Button
-              appearance="secondary"
-              startIcon={Footprints}
-              render={<RouterLink to="/soon/pickup" />}
-            >
-              Pickup
-            </Button>
-          </li>
-          {chips.map((f) => (
-            <li key={f.id} className="shrink-0">
-              <Button
-                appearance={params.has(f.id) ? 'primary' : 'secondary'}
-                startIcon={f.icon}
-                aria-pressed={params.has(f.id)}
-                onClick={() => toggle(f.id)}
-              >
-                {f.label}
-              </Button>
-            </li>
-          ))}
-          <li>
-            <Button
-              appearance="secondary"
-              endIcon={ChevronDown}
-              render={<RouterLink to="/soon/filters" />}
-            >
-              Price
-            </Button>
-          </li>
-        </Scroller>
+        <FilterBar
+          stores={pool}
+          filters={storeFilters}
+          before={
+            <>
+              <li>
+                <Button
+                  appearance="secondary"
+                  startIcon={Footprints}
+                  render={<RouterLink to="/soon/pickup" />}
+                >
+                  Pickup
+                </Button>
+              </li>
+              {saved ? (
+                <Chip
+                  on
+                  icon={Heart}
+                  onClick={() =>
+                    setParams(
+                      (now) => {
+                        const next = new URLSearchParams(now)
+                        next.delete('saved')
+                        return next
+                      },
+                      { replace: true, preventScrollReset: true },
+                    )
+                  }
+                >
+                  Saved
+                </Chip>
+              ) : null}
+            </>
+          }
+        />
 
-        {active.length === 0 ? (
+        {!filtering ? (
           <>
             <Scroller label="Promotions">
               {promotions.map((p) => (
@@ -227,7 +174,7 @@ export function HomeScreen() {
                   Fastest near you
                 </Heading>
                 <RouterLink
-                  to="/soon/category"
+                  to="/category/all?sort=fastest"
                   aria-label="See all of the fastest near you"
                   className={['rounded-sm font-semibold text-(--order-offer)', ...focusRing].join(
                     ' ',
@@ -246,16 +193,23 @@ export function HomeScreen() {
         ) : null}
 
         <section aria-labelledby="all" className="flex flex-col gap-5">
-          <Heading level={2} size="lg" weight="bold" id="all">
-            {active.length > 0
-              ? `${shown.length} ${shown.length === 1 ? 'store' : 'stores'}`
-              : 'All stores'}
-          </Heading>
+          <div className="flex items-center justify-between">
+            <Heading level={2} size="lg" weight="bold" id="all">
+              {filtering ? resultsLabel(shown.length) : 'All stores'}
+            </Heading>
+            {filtering ? (
+              <Button size="small" appearance="secondary" onClick={storeFilters.reset}>
+                Reset
+              </Button>
+            ) : null}
+          </div>
           {saved && favorites.length === 0 ? (
             <Text color="subtle">Press the heart on a store to save it here.</Text>
+          ) : shown.length === 0 && filtering ? (
+            <Text color="subtle">Nothing fits all of that. Turn off a filter, or reset them.</Text>
           ) : null}
           <ul className="flex flex-col gap-5">
-            {(active.length > 0 ? shown : unfiltered).map((s) => (
+            {(filtering ? shown : unfiltered).map((s) => (
               <StoreCard key={s.id} store={s} />
             ))}
           </ul>

@@ -11,6 +11,8 @@ export const stores: Store[] = [
     reviews: '1,200+',
     tags: ['Bowls', 'Healthy'],
     alsoServes: ['Salads'],
+    categories: ['healthy'],
+    price: 'mid',
     miles: 0.6,
     minutes: 20,
     deliveryFee: 99,
@@ -26,6 +28,8 @@ export const stores: Store[] = [
     reviews: '640+',
     tags: ['Grocery'],
     alsoServes: ['Produce'],
+    categories: ['grocery'],
+    price: 'low',
     miles: 1.2,
     minutes: 35,
     deliveryFee: 299,
@@ -39,6 +43,8 @@ export const stores: Store[] = [
     rating: 4.7,
     reviews: '900+',
     tags: ['Coffee', 'Bakery'],
+    categories: ['coffee'],
+    price: 'low',
     miles: 0.3,
     minutes: 12,
     deliveryFee: 0,
@@ -50,6 +56,7 @@ export const stores: Store[] = [
     rating: 4.6,
     reviews: '2,400+',
     tags: ['Wraps'],
+    price: 'mid',
     miles: 0.5,
     minutes: 15,
     deliveryFee: 49,
@@ -61,6 +68,7 @@ export const stores: Store[] = [
     rating: 4.9,
     reviews: '300+',
     tags: ['Dessert'],
+    price: 'low',
     miles: 0.8,
     minutes: 18,
     deliveryFee: 149,
@@ -68,9 +76,9 @@ export const stores: Store[] = [
 ]
 
 /**
- * Bowl & Barrel, which Search and Category results draw (`40006545:1198`) and
- * Home does not. They put it 30 minutes away; Yak's screen says 24, and its
- * "all under 25 min" needs that.
+ * The two that Category results draws (`40006548:2404`) and Home does not. It
+ * puts Bowl & Barrel 30 minutes away, as Search does; Yak's screen says 24, and
+ * its "all under 25 min" needs that.
  */
 const furtherStores: Store[] = [
   {
@@ -80,9 +88,27 @@ const furtherStores: Store[] = [
     rating: 4.5,
     reviews: '410+',
     tags: ['Poke', 'Rice bowls', 'Asian'],
+    categories: ['healthy'],
+    price: 'mid',
     miles: 1.1,
     minutes: 24,
     deliveryFee: 149,
+  },
+  {
+    id: 'fresh-fork',
+    name: 'Fresh Fork Salads',
+    photo: photos.saladBowl,
+    rating: 4.6,
+    reviews: '780+',
+    tags: ['Salads', 'Healthy'],
+    categories: ['healthy'],
+    price: 'mid',
+    miles: 1.4,
+    minutes: 35,
+    deliveryFee: 0,
+    badge: 'Closes at 9 PM',
+    badgeColor: 'amber',
+    offer: 'Free item on $25+',
   },
 ]
 

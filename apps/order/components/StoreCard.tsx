@@ -50,7 +50,9 @@ export function StoreCard({ store, compact = false }: { store: Store; compact?: 
       <div className="relative [&>button]:top-2 [&>button]:right-2">
         <Photo src={store.photo} className={compact ? 'h-32' : 'h-42'} />
         {!compact && store.badge ? (
-          <Badge className="absolute top-3 left-3">{store.badge}</Badge>
+          <Badge color={store.badgeColor} className="absolute top-3 left-3">
+            {store.badge}
+          </Badge>
         ) : null}
         <FavoriteButton store={store} size="small" />
       </div>

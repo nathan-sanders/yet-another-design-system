@@ -1,4 +1,5 @@
 import { ArrowLeft, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { Button, Heading } from 'yet-another-design-system'
@@ -9,12 +10,15 @@ export function TopBar({
   to,
   back,
   icon = ArrowLeft,
+  children,
 }: {
   title: string
   to: string
   /** The button's name: where it goes. */
   back: string
   icon?: LucideIcon
+  /** A button at the far end. */
+  children?: ReactNode
 }) {
   return (
     <div className="flex items-center gap-2">
@@ -25,9 +29,10 @@ export function TopBar({
         aria-label={back}
         render={<Link to={to} />}
       />
-      <Heading level={1} size="lg" weight="bold">
+      <Heading level={1} size="lg" weight="bold" className="flex-1">
         {title}
       </Heading>
+      {children}
     </div>
   )
 }
