@@ -10,6 +10,7 @@ import { Input } from '../Input'
 import { Menu } from '../Menu'
 import { Dialog } from './Dialog'
 import { Text } from '../Text'
+import { settled as motionEnded } from '../story-motion'
 
 /**
  * **Dialog**: a modal surface that blocks the page.
@@ -197,6 +198,8 @@ export const Scrollable: Story = {
     // `scale` never touches — a rect read mid-transition is 95% of it.
     expect(dialog.offsetHeight).toBe(window.innerHeight - 32)
     await userEvent.keyboard('{Escape}')
+    // axe runs next, and must not meet the dialog half gone.
+    await motionEnded(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
   },
   render: () => (
     <Dialog>

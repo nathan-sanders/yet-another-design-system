@@ -180,6 +180,8 @@ export const Typing: Story = {
     await userEvent.clear(input)
     await userEvent.tab()
     await waitFor(() => expect(canvas.getByTestId('value')).toHaveTextContent('—'))
+    // axe runs next, and must not meet the panel half gone.
+    await settled(() => expect(within(document.body).queryByRole('dialog')).toBeNull())
   },
 }
 
@@ -267,6 +269,8 @@ export const StartAndEnd: Story = {
 
     await userEvent.type(end, '10/1/2026{Enter}')
     await waitFor(() => expect(end).toHaveValue(''))
+    // axe runs next, and must not meet the panel half gone.
+    await settled(() => expect(page.queryByRole('dialog', { name: 'Choose date' })).toBeNull())
   },
 }
 

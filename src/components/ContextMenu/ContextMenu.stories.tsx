@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ComponentPropsWithRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   Archive,
   ClipboardPaste,
@@ -167,7 +167,8 @@ export const Open: Story = {
     await userEvent.pointer({ target: trigger, keys: '[MouseRight]' })
     // The popup is portalled to <body>, so it is not inside the canvas element.
     const menu = await within(document.body).findByRole('menu')
-    await expect(menu).toBeVisible()
+    // It is inserted with its starting style, opacity 0, and drops it a frame later.
+    await waitFor(() => expect(menu).toBeVisible())
 
     // Pointing at a row focuses it. That is the mechanism behind the ring bug:
     // Chrome calls this scripted focus `:focus-visible`, because a right-click
