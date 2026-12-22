@@ -12,6 +12,7 @@ import { MIN_COLUMN_WIDTH, pixel, proportional } from './widths'
 import { Text } from '../Text'
 import { cn } from '../../lib/cn'
 import { focusRing } from '../../lib/focus'
+import { settled } from '../story-motion'
 
 interface Row extends Record<string, unknown> {
   id: string
@@ -549,6 +550,9 @@ export const Selection: Story = {
       // Order, in either theme: hover departs from a plain row, and a selected
       // row departs further. A distance, because the direction differs — in
       // dark the hover is a step darker and the selection wash a step lighter.
+      // Alice was cleared a moment ago, and read mid-fade she is still the
+      // selected color, which leaves nothing for a selected row to depart from.
+      await settled()
       const plain = getComputedStyle(plainRow).backgroundColor
       const departure = (color: string) => Math.abs(lightness(color, surface) - lightness(plain, surface))
       await expect(departure(subtle)).toBeGreaterThan(0)
