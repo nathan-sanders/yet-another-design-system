@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { Fragment, useRef } from 'react'
-import { Link as RouterLink, useParams } from 'react-router'
+import { Link as RouterLink, useLocation, useParams } from 'react-router'
 
 import { Avatar, Button, Card, cn, Heading, OTPInput, Text } from 'yet-another-design-system'
 
@@ -19,11 +19,12 @@ import marcus from '../assets/people/marcus.jpg'
 import { OrderBill } from '../components/OrderBill'
 import { Pin, StopCircle, StreetMap } from '../components/StreetMap'
 import { storeById } from '../data/stores'
-import { useNotBuilt, useTitle } from '../shell/hooks'
+import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
 import { useOrder, type PlacedOrder } from '../state/context'
 import {
   arrivalWindow,
   clock,
+  COURIER,
   deliveredAt,
   stageAt,
   stageInfo,
@@ -32,7 +33,6 @@ import {
 import { useNow } from '../state/useNow'
 import { NotBuilt } from './NotBuilt'
 
-const COURIER = 'Marcus'
 const CODE = '4816'
 
 const stops = [
@@ -90,6 +90,8 @@ export function TrackingScreen() {
 
 function Tracking({ order }: { order: PlacedOrder }) {
   const notBuilt = useNotBuilt()
+  const location = useLocation()
+  const back = backFrom(location, '/home')
   const details = useRef<HTMLElement>(null)
   const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
   const stage = stageAt(order.placedAt, now)
@@ -118,8 +120,8 @@ function Tracking({ order }: { order: PlacedOrder }) {
           appearance="overlay"
           size="large"
           startIcon={X}
-          aria-label="Close and go to Home"
-          render={<RouterLink to="/home" />}
+          aria-label={back === '/home' ? 'Close and go to Home' : 'Close'}
+          render={<RouterLink to={back} />}
           className="absolute top-4 left-4"
         />
         <Button

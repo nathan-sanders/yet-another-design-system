@@ -17,6 +17,7 @@ import { photos } from '../data/photos'
 import { everyStore, fastestStores, stores } from '../data/stores'
 import { useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
+import { useNotifications } from '../state/useNotifications'
 import { countLabel } from '../state/pricing'
 import { useStoreFilters } from '../state/useStoreFilters'
 
@@ -41,6 +42,7 @@ const promotions = [
 export function HomeScreen() {
   useTitle()
   const { count, favorites, deliverTo } = useOrder()
+  const { anyUnread } = useNotifications()
   const [params, setParams] = useSearchParams()
   const storeFilters = useStoreFilters()
 
@@ -78,8 +80,9 @@ export function HomeScreen() {
           <NavItem
             startIcon={Bell}
             aria-label="Notifications"
+            newIndicator={anyUnread}
             className="size-10 justify-center rounded-full bg-surface-canvas-overlay"
-            render={<RouterLink to="/soon/notifications" />}
+            render={<RouterLink to="/notifications" />}
           />
           <NavItem
             startIcon={ShoppingCart}

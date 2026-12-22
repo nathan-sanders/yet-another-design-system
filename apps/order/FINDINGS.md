@@ -250,3 +250,27 @@ Pickup (`40006548:2587`), at `#/pickup`. `?store=` puts another store on the map
 66. **Out of range links to Pickup** with a "See pickup" button its frame does not have, since its
     words offer it.
 67. **At 360px "min walk" can wrap** on to a second line in a row. The frame is 402 wide.
+
+## Slice 10 — Notifications (2026-12-22)
+
+Notifications (`40006548:2090`), at `#/notifications`. `?show=` is `orders` or `offers`.
+
+### Open: file changes worth making
+
+68. **The offer is not on its store.** The file's row says 20% off at Wrap & Roll, and no frame of
+    that store shows an offer, so pressing it opens a store without one. Give the store the offer,
+    or point the row at Protein Plates, which has it.
+69. **The $4.25 refund matches no order.** Nothing in the file's past orders costs that, so its row
+    is the one that opens nothing.
+
+### Kept in the app
+
+70. **Your own orders write their rows.** The file's two unread ones appear when an order is placed
+    and picked up, then a third when it is delivered. A refund adds one too. "Almost there" adds
+    none, as none is drawn. The clock times are the real half hour, not the demo's quicker one.
+71. **Green means unread**, along with the bold title and the dot, since the file's two green icons
+    are its two unread rows. Opening a row reads it.
+72. **"Mark all read" turns off with nothing unread**, and focus moves to the first row. Home's bell
+    has the cart's dot while something is unread; the frame draws the bell without one.
+73. **"Back in stock" is under Offers**, so that every row is in one of the two.
+74. **Account's two switches do not filter this list.** They are for push and text.

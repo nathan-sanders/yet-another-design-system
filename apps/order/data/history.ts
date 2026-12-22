@@ -4,8 +4,8 @@ import { storeById } from './stores'
 
 const DAY = 86_400_000
 
-/** A lunchtime, `days` ago. */
-function ago(days: number, hours: number, minutes: number) {
+/** A time of day, `days` ago. */
+export function ago(days: number, hours: number, minutes: number) {
   const date = new Date(Date.now() - days * DAY)
   return date.setHours(hours, minutes, 0, 0)
 }

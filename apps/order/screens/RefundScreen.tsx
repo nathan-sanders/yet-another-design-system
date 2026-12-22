@@ -1,12 +1,12 @@
 import { ArrowLeft, CircleCheck } from 'lucide-react'
 import { useId, useState } from 'react'
-import { Link as RouterLink, Navigate, useNavigate, useParams } from 'react-router'
+import { Link as RouterLink, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 
 import { Button, Card, Heading, Radio, Text } from 'yet-another-design-system'
 
 import { Footer } from '../components/Footer'
 import { TopBar } from '../components/TopBar'
-import { useTitle } from '../shell/hooks'
+import { backFrom, useTitle } from '../shell/hooks'
 import { useOrder, type PlacedOrder } from '../state/context'
 import { money } from '../state/pricing'
 import { apology, reasons, refundRows, type Report } from '../state/refunds'
@@ -42,7 +42,7 @@ function RefundPage({ order, report }: { order: PlacedOrder; report: Report }) {
   const [to, setTo] = useState<'payment' | 'credit'>(pastCharge ? 'credit' : 'payment')
 
   const submit = () => {
-    save(order.id, { ...report, refund: { to, amount } })
+    save(order.id, { ...report, refund: { to, amount, at: Date.now() } })
     navigate(`/orders/${order.id}/refunded`, { replace: true })
   }
 
@@ -122,6 +122,7 @@ export function RefundedScreen() {
   const credit = report?.refund?.to === 'credit'
   const title = credit ? 'Credit added' : 'Refund on the way'
   useTitle(title)
+  const back = backFrom(useLocation(), `/orders/${order?.id}/receipt`)
   if (!order) return <NotBuilt />
   if (!report?.refund) return <Navigate to={`/orders/${order.id}/issue`} replace />
   const amount = money(report.refund.amount)
@@ -133,8 +134,8 @@ export function RefundedScreen() {
           appearance="ghost"
           size="large"
           startIcon={ArrowLeft}
-          aria-label="Go to the receipt"
-          render={<RouterLink to={`/orders/${order.id}/receipt`} />}
+          aria-label={back.endsWith('/receipt') ? 'Go to the receipt' : 'Back'}
+          render={<RouterLink to={back} />}
         />
       </div>
       <Message

@@ -5,7 +5,6 @@ export const FIGMA_FILE =
 export const designed: Record<string, { title: string; node: string }> = {
   groceries: { title: 'Grocery store', node: '40006546-1652' },
   'group-order': { title: 'Group order', node: '40006614-4422' },
-  notifications: { title: 'Notifications', node: '40006548-2090' },
   savings: { title: 'Yet Pass savings', node: '40006617-5678' },
   welcome: { title: 'Welcome', node: '40006626-6533' },
   'yet-pass': { title: 'Yet Pass', node: '40006617-5265' },

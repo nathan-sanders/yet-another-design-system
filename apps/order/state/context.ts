@@ -83,6 +83,9 @@ export interface OrderState {
   /** Changes the one with its id, or adds it: last, or at `index` for an undone removal. */
   saveAddress: (address: Address, index?: number) => void
   removeAddress: (id: string) => void
+  /** Ids of the notifications opened, or marked read. */
+  read: string[]
+  markRead: (ids: string[]) => void
   alerts: Alerts
   setAlerts: (alerts: Alerts) => void
 }
