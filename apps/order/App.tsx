@@ -14,6 +14,7 @@ import { IssueScreen } from './screens/IssueScreen'
 import { ItemScreen } from './screens/ItemScreen'
 import { NotBuilt } from './screens/NotBuilt'
 import { OrdersScreen } from './screens/OrdersScreen'
+import { PickupScreen } from './screens/PickupScreen'
 import { RateScreen } from './screens/RateScreen'
 import { ReceiptScreen } from './screens/ReceiptScreen'
 import { RefundedScreen, RefundScreen } from './screens/RefundScreen'
@@ -36,6 +37,7 @@ const createRouter = () =>
         { path: 'home', element: <HomeScreen /> },
         { path: 'category/:category', element: <CategoryScreen /> },
         { path: 'addresses', element: <AddressesScreen /> },
+        { path: 'pickup', element: <PickupScreen /> },
         { path: 'search', element: <SearchScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
         { path: 'item/:itemId', element: <ItemScreen /> },

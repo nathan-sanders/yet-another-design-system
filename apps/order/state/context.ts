@@ -57,6 +57,9 @@ export interface OrderState {
   tip: Tip
   setTip: (tip: Tip) => void
   totals: Totals
+  /** Collected rather than delivered. Only at a store that does it: ask `collects`. */
+  pickup: boolean
+  setPickup: (on: boolean) => void
   favorites: string[]
   toggleFavorite: (storeId: string) => void
   /** Recent searches, newest first. */
@@ -83,6 +86,10 @@ export interface OrderState {
   alerts: Alerts
   setAlerts: (alerts: Alerts) => void
 }
+
+/** Whether an order from this store would be collected. */
+export const collects = (order: { pickup: boolean }, store: Store): boolean =>
+  order.pickup && store.pickup !== undefined
 
 export const OrderContext = createContext<OrderState | null>(null)
 

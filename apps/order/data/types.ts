@@ -15,6 +15,11 @@ export interface Store {
   miles: number
   minutes: number
   deliveryFee: Cents
+  /**
+   * For a store that hands orders over the counter: minutes on foot, minutes to
+   * make, and the middle of its pin on Pickup's map.
+   */
+  pickup?: { walk: number; ready: number; at: [x: number, y: number] }
   /** Which of Home's categories it is in. */
   categories?: string[]
   /** What most of it costs: under $10, or $10 to $15. */

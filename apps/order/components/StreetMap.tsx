@@ -35,10 +35,20 @@ const plans = {
       [555, 192, 120, 70],
     ],
   },
+  /** Pickup, 402 × 340 (`40006548:2587`). */
+  pickup: {
+    size: [402, 340],
+    origin: [-241, -238],
+    extent: [965, 884],
+    parks: [
+      [362, 323, 150, 96],
+      [603, 510, 120, 70],
+    ],
+  },
 } as const
 
 /** Every third street across and every second one down is an avenue. */
-const across = Array.from({ length: 11 }, (_, i) => ({
+const across = Array.from({ length: 14 }, (_, i) => ({
   at: 40 + i * 64,
   width: i % 3 === 0 ? 12 : 6,
 }))
@@ -48,8 +58,8 @@ const down = Array.from({ length: 11 }, (_, i) => ({
 }))
 
 /**
- * A picture of a map: decorative, since every screen that shows it also says
- * the address and where the order is. It stays at the size it was drawn and is
+ * A picture of a map: the streets are decorative, since every screen that shows
+ * them also says the address and where things are. What is put on it may not be. It stays at the size it was drawn and is
  * centered, so a narrower phone crops it and a wider one sees more streets.
  */
 export function StreetMap({
@@ -63,12 +73,16 @@ export function StreetMap({
 }) {
   const { size, origin, extent, parks } = plans[plan]
   return (
-    <div aria-hidden className={cn('relative overflow-clip bg-surface-border', className)}>
+    <div className={cn('relative overflow-clip bg-surface-border', className)}>
       <div
         className="absolute left-1/2 h-(--map-h) w-(--map-w) -translate-x-1/2"
         style={{ '--map-w': `${size[0]}px`, '--map-h': `${size[1]}px` } as CSSProperties}
       >
-        <svg viewBox={`0 0 ${size[0]} ${size[1]}`} className="size-full overflow-visible">
+        <svg
+          aria-hidden
+          viewBox={`0 0 ${size[0]} ${size[1]}`}
+          className="size-full overflow-visible"
+        >
           <g transform={`translate(${origin[0]} ${origin[1]}) rotate(14)`}>
             <g className="fill-decorative-green-background">
               {parks.map(([x, y, width, height]) => (
