@@ -1,5 +1,7 @@
+import type { ComponentPropsWithRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight, Download, Plus } from 'lucide-react'
+import { expect, within } from 'storybook/test'
 
 import { Button } from './Button'
 
@@ -24,8 +26,8 @@ const sizes = ['small', 'default', 'large'] as const
  *
  * **Don't**
  *
- * - Do not use a button to navigate. A link belongs in an anchor, which is what the Link component
- *   is for.
+ * - Do not navigate from onClick. Pass href, or render a router link, so the button is an anchor
+ *   people can open in a new tab.
  * - Do not lean on destructive alone to signal danger. The label itself has to say what will
  *   happen.
  * - Do not reach past the default size. Small is for fitting inside something, large is for a
@@ -192,3 +194,81 @@ export const IconOnly: Story = {
   ),
 }
 
+/**
+ * A button that goes somewhere is an `<a>`. Pass `href`, and it can be
+ * middle-clicked, opened in a new tab, and announced as a link, while looking
+ * exactly like the button beside it. `render` takes a router's own link;
+ * `RouterLink` below stands in for one.
+ *
+ * Disabled, it becomes a `<span>` with no `href`, since an anchor has no
+ * `disabled` attribute.
+ */
+export const AsLink: Story = {
+  parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    // An anchor with no href has no link role, so finding these by role is
+    // also the check that each one kept its href.
+    const link = canvas.getByRole('link', { name: 'Get started' })
+    await expect(link.tagName).toBe('A')
+    await expect(link).toHaveAttribute('href', '#start')
+    await expect(link).not.toHaveAttribute('type')
+    await expect(canvas.getByRole('link', { name: 'Read the docs' })).toHaveAttribute(
+      'href',
+      '#docs',
+    )
+    await expect(canvas.getByRole('link', { name: 'Download the report' })).toHaveAttribute(
+      'download',
+      'report.csv',
+    )
+
+    // Same recipe, same box: a link is the size of the button it stands beside.
+    const button = canvas.getByRole('button', { name: 'Get started' })
+    await expect(button).toHaveAttribute('type', 'button')
+    await expect(link.getBoundingClientRect().width).toBe(button.getBoundingClientRect().width)
+    await expect(link.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height)
+
+    // Neither disabled form can be followed or tabbed to, the router one included.
+    for (const name of ['Not open yet', 'Next page']) {
+      const disabled = canvas.getByRole('link', { name })
+      await expect(disabled.tagName).toBe('SPAN')
+      await expect(disabled).not.toHaveAttribute('href')
+      await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+      await expect(disabled.tabIndex).toBe(-1)
+      await expect(getComputedStyle(disabled).opacity).toBe('0.4')
+    }
+  },
+  render: () => {
+    function RouterLink({ to, ...props }: { to: string } & ComponentPropsWithRef<'a'>) {
+      return <a href={to} {...props} />
+    }
+
+    return (
+      <div className="flex flex-wrap items-center gap-4">
+        <Button>Get started</Button>
+        <Button href="#start">Get started</Button>
+        <Button appearance="secondary" endIcon={ArrowRight} render={<RouterLink to="#docs" />}>
+          Read the docs
+        </Button>
+        <Button
+          appearance="ghost"
+          startIcon={Download}
+          aria-label="Download the report"
+          href="data:text/csv,Region%2CReach"
+          download="report.csv"
+        />
+        <Button href="#soon" disabled>
+          Not open yet
+        </Button>
+        <Button
+          appearance="secondary"
+          startIcon={ArrowRight}
+          aria-label="Next page"
+          render={<RouterLink to="#next" />}
+          disabled
+        />
+      </div>
+    )
+  },
+}
