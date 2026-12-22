@@ -2,7 +2,6 @@ import {
   Bike,
   ChefHat,
   ChevronDown,
-  CreditCard,
   House,
   MessageCircle,
   Phone,
@@ -14,27 +13,22 @@ import {
 import { Fragment, useRef } from 'react'
 import { Link as RouterLink, useParams } from 'react-router'
 
-import {
-  Avatar,
-  Button,
-  Card,
-  cn,
-  Divider,
-  Heading,
-  OTPInput,
-  Text,
-} from 'yet-another-design-system'
+import { Avatar, Button, Card, cn, Heading, OTPInput, Text } from 'yet-another-design-system'
 
 import marcus from '../assets/people/marcus.jpg'
-import { DetailRow } from '../components/DetailRow'
+import { OrderBill } from '../components/OrderBill'
 import { Pin, StopCircle, StreetMap } from '../components/StreetMap'
-import { Summary } from '../components/Summary'
-import { itemById } from '../data/menu'
 import { storeById } from '../data/stores'
 import { useNotBuilt, useTitle } from '../shell/hooks'
 import { useOrder, type PlacedOrder } from '../state/context'
-import { countLabel, itemCount, linePrice, money } from '../state/pricing'
-import { arrivalWindow, deliveredTime, stageAt, type Stage } from '../state/tracking'
+import {
+  arrivalWindow,
+  clock,
+  deliveredAt,
+  stageAt,
+  stageInfo,
+  type Stage,
+} from '../state/tracking'
 import { useNow } from '../state/useNow'
 import { NotBuilt } from './NotBuilt'
 
@@ -57,7 +51,6 @@ const stages: Record<
   {
     title: string
     note: (store: string) => string
-    done: number
     /** Where the bike is on the map. Delivered draws none. */
     bike?: [x: number, y: number]
   }
@@ -65,31 +58,27 @@ const stages: Record<
   preparing: {
     title: 'Preparing your order',
     note: (store) => `${store} is preparing your order.`,
-    done: 2,
     bike: [176, 150],
   },
   'on-the-way': {
     title: `${COURIER} is on the way`,
     note: () => `${COURIER} picked up your order and is heading to you.`,
-    done: 3,
     bike: [128, 176],
   },
   arriving: {
     title: 'Almost there',
     note: () => `${COURIER} is around the corner. Have your hand-off code ready.`,
-    done: 3,
     bike: [106, 186],
   },
   delivered: {
     title: 'Delivered',
     note: () => `${COURIER} left your order at your door.`,
-    done: 4,
   },
 }
 
 function arrivalOf(stage: Stage, placedAt: number): [lead: string, time: string] {
   if (stage === 'arriving') return ['Arriving in', '2 min']
-  if (stage === 'delivered') return ['Delivered at', deliveredTime(placedAt)]
+  if (stage === 'delivered') return ['Delivered at', clock(deliveredAt(placedAt))]
   return ['Arriving', arrivalWindow(placedAt)]
 }
 
@@ -104,7 +93,8 @@ function Tracking({ order }: { order: PlacedOrder }) {
   const details = useRef<HTMLElement>(null)
   const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
   const stage = stageAt(order.placedAt, now)
-  const { title, note, done, bike } = stages[stage]
+  const { title, note, bike } = stages[stage]
+  const done = stageInfo[stage].step
   const [lead, time] = arrivalOf(stage, order.placedAt)
   const store = storeById(order.storeId)!
   const delivered = stage === 'delivered'
@@ -187,7 +177,7 @@ function Tracking({ order }: { order: PlacedOrder }) {
               <Button
                 appearance="secondary"
                 startIcon={Star}
-                render={<RouterLink to="/soon/rate" />}
+                render={<RouterLink to={`/orders/${order.id}/rate`} />}
               >
                 Rate order
               </Button>
@@ -251,34 +241,7 @@ function Tracking({ order }: { order: PlacedOrder }) {
           aria-labelledby="order-details"
           className="flex scroll-mt-4 flex-col gap-3 outline-none"
         >
-          <div className="flex items-center justify-between">
-            <Heading level={2} size="lg" weight="semibold" id="order-details">
-              {store.name}
-            </Heading>
-            <Text color="subtle">{countLabel(itemCount(order.lines))}</Text>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {order.lines.map((line) => (
-              <li key={line.id} className="flex justify-between gap-4">
-                <span>
-                  {line.quantity}× {itemById(line.itemId)!.name}
-                </span>
-                <span>{money(linePrice(line))}</span>
-              </li>
-            ))}
-          </ul>
-          <Divider />
-          <Summary totals={order.totals} showTotal />
-          <Divider />
-          <ul className="flex flex-col">
-            <DetailRow
-              icon={CreditCard}
-              title="Payment"
-              detail={order.payment}
-              value={money(order.totals.total)}
-            />
-            <DetailRow icon={House} title="123 Penny Lane" detail="Leave it at my door" />
-          </ul>
+          <OrderBill order={order} heading={store.name} headingId="order-details" />
         </section>
       </div>
     </main>

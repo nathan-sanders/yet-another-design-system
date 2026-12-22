@@ -1,5 +1,6 @@
 import { photos } from './photos'
-import type { MenuItem, MenuSection, OptionGroup } from './types'
+import { storeById } from './stores'
+import type { Cents, MenuItem, MenuSection, OptionGroup } from './types'
 
 /**
  * Protein Plates' menu: the six items on its Store screen (`40006472:2009`)
@@ -174,7 +175,36 @@ export const menu: MenuItem[] = [
   },
 ]
 
-export const itemById = (id: string | undefined) => menu.find((item) => item.id === id)
+/**
+ * What the past orders are made of (`40006546:1881`, `40006624:6000`). The
+ * grocery prices are the grocery store's (`40006546:1652`) where it lists them.
+ */
+const elsewhere: MenuItem[] = (
+  [
+    ['wrap-and-roll', 'Chicken Caesar Wrap', 1400, 'Grilled chicken, romaine, parmesan'],
+    ['wrap-and-roll', 'Sweet Potato Fries', 700, 'With chipotle mayo'],
+    ['green-basket', 'Rainbow Chard', 299, '1 bunch'],
+    ['green-basket', 'Oat Milk', 549, '64 oz'],
+    ['green-basket', 'Sourdough', 899, '1 loaf'],
+    ['green-basket', 'Pineapple', 399, '1 each'],
+    ['green-basket', 'Sweet Corn', 89, '1 ear', photos.streetCorn],
+    ['green-basket', 'Celery Hearts', 219, '1 bag', photos.celerySalad],
+    ['green-basket', 'Mango Chunks', 549, '1 lb'],
+    ['green-basket', 'Cremini Mushrooms', 329, '8 oz'],
+    ['corner-table', 'Flat White', 369, '8 oz, whole milk'],
+    ['corner-table', 'Almond Croissant', 299, 'Baked this morning'],
+  ] satisfies [store: string, name: string, price: Cents, description: string, photo?: string][]
+).map(([storeId, name, price, description, photo]) => ({
+  id: name.toLowerCase().replaceAll(' ', '-'),
+  storeId,
+  name,
+  price,
+  description,
+  photo: photo ?? storeById(storeId)!.photo,
+}))
+
+export const itemById = (id: string | undefined) =>
+  menu.find((item) => item.id === id) ?? elsewhere.find((item) => item.id === id)
 
 export const sections: { id: MenuSection; label: string }[] = [
   { id: 'plates', label: 'Plates' },

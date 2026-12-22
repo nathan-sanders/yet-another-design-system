@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
+import { history } from '../data/history'
 import { itemById } from '../data/menu'
-import { OrderContext, type OrderState, type PlacedOrder } from './context'
-import { itemCount, lineId, totalsOf, type CartLine, type Tip } from './pricing'
+import { OrderContext, type OrderState, type PlacedOrder, type Rating } from './context'
+import {
+  itemCount,
+  lineId,
+  storeOf,
+  totalsOf,
+  withExtraTip,
+  withLine,
+  type CartLine,
+  type Tip,
+} from './pricing'
 
 interface Saved {
   lines: CartLine[]
@@ -10,6 +20,7 @@ interface Saved {
   tip: Tip
   favorites: string[]
   orders: PlacedOrder[]
+  ratings: Record<string, Rating>
 }
 
 const KEY = 'yet-order'
@@ -19,6 +30,7 @@ const EMPTY: Saved = {
   tip: { kind: 'percent', percent: 15 },
   favorites: [],
   orders: [],
+  ratings: {},
 }
 
 /** Survives a reload. A line whose item has left the menu is dropped. */
@@ -50,22 +62,28 @@ export function OrderProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<OrderState>(() => {
     const patch = (change: Partial<Saved>) => setState((s) => ({ ...s, ...change }))
+    const store = storeOf(state.lines)
+    const totals = totalsOf(state.lines, store.deliveryFee, state.tip)
     return {
       ...state,
       count: itemCount(state.lines),
-      add: (line, index) =>
-        setState((s) => {
-          const id = lineId(line)
-          const existing = s.lines.some((l) => l.id === id)
-          return {
-            ...s,
-            lines: existing
-              ? s.lines.map((l) =>
-                  l.id === id ? { ...l, quantity: l.quantity + line.quantity } : l,
-                )
-              : s.lines.toSpliced(index ?? s.lines.length, 0, { ...line, id }),
-          }
-        }),
+      store,
+      totals,
+      orders: [...state.orders, ...history]
+        .sort((a, b) => b.placedAt - a.placedAt)
+        .map((o) => ({
+          ...o,
+          totals: withExtraTip(o.totals, state.ratings[o.id]?.extraTip ?? 0),
+        })),
+      add: (line, index) => setState((s) => ({ ...s, lines: withLine(s.lines, line, index) })),
+      reorder: (order) =>
+        setState((s) => ({
+          ...s,
+          lines: order.lines.reduce((lines, line) => withLine(lines, line), s.lines),
+        })),
+      restore: (lines) => patch({ lines }),
+      rate: (orderId, rating) =>
+        setState((s) => ({ ...s, ratings: { ...s.ratings, [orderId]: rating } })),
       takeBack: (line) =>
         setState((s) => ({
           ...s,
@@ -85,7 +103,6 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         })),
       setUtensils: (utensils) => patch({ utensils }),
       setTip: (tip) => patch({ tip }),
-      totals: (storeFee) => totalsOf(state.lines, storeFee, state.tip),
       toggleFavorite: (id) =>
         setState((s) => ({
           ...s,
@@ -93,14 +110,14 @@ export function OrderProvider({ children }: { children: ReactNode }) {
             ? s.favorites.filter((f) => f !== id)
             : [...s.favorites, id],
         })),
-      place: (storeId, storeFee, payment) => {
+      place: (payment) => {
         const placedAt = Date.now()
         const order: PlacedOrder = {
           id: placedAt.toString(36),
-          storeId,
+          storeId: store.id,
           placedAt,
           lines: state.lines,
-          totals: totalsOf(state.lines, storeFee, state.tip),
+          totals,
           payment,
         }
         setState((s) => ({

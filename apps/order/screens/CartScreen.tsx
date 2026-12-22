@@ -19,7 +19,6 @@ import { ItemTile } from '../components/ItemCard'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { itemById, suggested } from '../data/menu'
-import { PROTEIN_PLATES } from '../data/stores'
 import { useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
 import {
@@ -33,14 +32,12 @@ import {
 import { Message } from './Message'
 import { DeliveryControl } from './StoreScreen'
 
-const store = PROTEIN_PLATES
-const storePath = `/store/${store.id}`
-
 /** Cart (`40006473:2364`) and Cart / Empty (`40006607:3439`). */
 export function CartScreen() {
   useTitle('Cart')
-  const { lines, count, totals, utensils, setUtensils } = useOrder()
-  const { subtotal, deliveryFee } = totals(store.deliveryFee)
+  const { lines, count, store, totals, utensils, setUtensils } = useOrder()
+  const { subtotal, deliveryFee } = totals
+  const storePath = `/store/${store.id}`
 
   return (
     <>
@@ -108,16 +105,18 @@ export function CartScreen() {
               Add more items
             </Button>
 
-            <section className="flex flex-col gap-5">
-              <Heading level={2} size="lg" weight="bold">
-                Complement your cart
-              </Heading>
-              <Scroller label="Complement your cart">
-                {suggested.map((item) => (
-                  <ItemTile key={item.id} item={item} />
-                ))}
-              </Scroller>
-            </section>
+            {store.hasMenu ? (
+              <section className="flex flex-col gap-5">
+                <Heading level={2} size="lg" weight="bold">
+                  Complement your cart
+                </Heading>
+                <Scroller label="Complement your cart">
+                  {suggested.map((item) => (
+                    <ItemTile key={item.id} item={item} />
+                  ))}
+                </Scroller>
+              </section>
+            ) : null}
 
             <Switch
               label="Include utensils and napkins"

@@ -34,8 +34,9 @@ Cart / Empty (`40006607:3439`), Checkout (`40006474:2313`), and Order tracking i
 
 ### Kept in the app
 
-5. **An order on its way has a card on Home.** Not in the frame. Closing Order tracking leads Home,
-   and with Orders not built the order would be unreachable. It goes when Orders lands.
+5. **An order on its way has a card on Home, and Account's page links to Orders.** The file reaches
+   Orders through Account, which is not built. The card was to go when Orders landed, and stays
+   until Account does: without it the way back to a live order is two screens deep.
 6. **The status bar shows only in the drawn phone** (7). A real phone brings its own.
 7. **On a wide screen the app runs inside a phone you can pick** (`shell/DeviceStage.tsx`), which the
    file does not draw. The phone's screen is an `<iframe>` of this same page (`?framed`): a drawer, a
@@ -52,3 +53,28 @@ Cart / Empty (`40006607:3439`), Checkout (`40006474:2313`), and Order tracking i
     visitor sees all four. The clock times on screen are the real half hour, so "Delivered at" is
     ahead of the clock.
 12. **The cart starts empty.** The frames show it with three items already in it.
+
+## Slice 2 — Orders, Receipt and Rate order (2026-12-22)
+
+Orders (`40006546:1881`) and Orders / Empty (`40006607:3570`), Orders / Receipt (`40006624:6000`)
+and Rate order (`40006547:2105`).
+
+### Open: library or file changes worth making
+
+13. **The file and the code disagree on `ProgressBar`'s fill.** Orders draws it in
+    `Data Viz/Categorical/Benchmark`; the code fills it with the primary color. The same split as 2.
+14. **There is no toggle button.** Good / Not good, the tags and every pair of thumbs are Buttons that
+    swap Primary for Secondary with `aria-pressed`, as Home's filters are. Four uses in one app make
+    a case for a `pressed` prop on Button, or a component.
+
+### Kept in the app
+
+15. **The three past orders are always there** (`data/history.ts`), dated back from today. Their bills
+    are worked out from their items and land on the file's totals. So the empty state never comes up
+    by itself: `#/orders?empty` shows it.
+16. **A cart holds one store.** Reordering from Wrap & Roll made a second store's cart possible, which
+    the file does not draw. Something from another store starts the cart over, and the toast says so
+    with an Undo.
+17. **Rate order starts blank.** The frame shows it filled in. Only the store's thumb is required, "Not
+    good" has tags of its own, and a tip added here shows on the receipt.
+18. **The chevron on a past order goes to the store**, as Cart's does. The receipt has its own button.

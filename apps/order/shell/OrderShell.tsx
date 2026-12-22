@@ -17,7 +17,11 @@ export function OrderShell() {
   useDocumentTheme({ storageKey: 'yet-order-theme' })
   const { pathname, search } = useLocation()
   // Toasts sit above the floating bar, or above the taller footer.
-  const tallFooter = /^\/(cart|checkout|item)/.test(pathname)
+  const bottom = /^\/orders\/.+\/(receipt|rate)/.test(pathname)
+    ? 'bottom-36'
+    : /^\/(cart|checkout|item)/.test(pathname)
+      ? 'bottom-32'
+      : 'bottom-18'
 
   useEffect(() => {
     tellHost({ hash: `#${pathname}${search}` })
@@ -37,10 +41,7 @@ export function OrderShell() {
       </div>
       <Toast.Viewport
         position="bottom-center"
-        className={cn(
-          'w-full max-w-[min(calc(100vw-2rem),28rem)]',
-          tallFooter ? 'bottom-32' : 'bottom-18',
-        )}
+        className={cn('w-full max-w-[min(calc(100vw-2rem),28rem)]', bottom)}
       />
       <ScrollRestoration />
     </div>
