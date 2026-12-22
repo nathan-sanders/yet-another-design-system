@@ -2,6 +2,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { HeatMap } from '../../../src/components/HeatMap'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -191,6 +192,50 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for how much across two dimensions at once, such as day by hour.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Pass <Code>null</Code> for a cell with no measurement. It is drawn as a gap, where
+                  a zero would claim that something was measured.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Set the same <Code>min</Code> and <Code>max</Code> on two heat maps that will be
+                  compared. Each one otherwise scales its color to its own data.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Use <Code>columnLabelEvery</Code> when the columns are narrow. The tooltip and the
+                  hidden table keep every name.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it for kinds of thing. Color here is one hue getting stronger, which says more or less and never which.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when exact values are the point. Color gives the pattern, and the number is only in the tooltip and the hidden table.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

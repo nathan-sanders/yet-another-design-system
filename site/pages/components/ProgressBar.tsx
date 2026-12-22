@@ -1,6 +1,7 @@
 import { Code } from '../../../src/components/Code'
 import { ProgressBar } from '../../../src/components/ProgressBar'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { ContrastTable, type ContrastPair } from '../../docs/ContrastTable'
 import { DocSection, Sections } from '../../docs/DocPage'
@@ -230,6 +231,64 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Use a determinate bar when you know how much work there is, and pass{' '}
+                  <Code>null</Code> as the value when you do not — the bar then sweeps instead of
+                  filling.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Always give it a label, even a hidden one. A screen reader has nothing else to
+                  announce, and the types will not compile without either a <Code>label</Code> or an{' '}
+                  <Code>aria-label</Code>.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: 'Keep the default color for ordinary progress. Reach for a severity only when the number itself is the news, as with a quota nearly spent.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Turn the value on when the exact figure matters, and let <Code>format</Code> print
+                  it in whatever the task counts in — gigabytes, seats, pages.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: 'Use a mark for a target the reader is working toward: a free-tier ceiling, a goal, the point a download becomes playable.',
+            },
+            {
+              kind: 'dont',
+              text: 'Do not put text or icons inside the bar. The label and the value sit above it, where they can be read at any width.',
+            },
+            {
+              kind: 'dont',
+              text: 'Do not use one for something instantaneous. A bar that appears and vanishes reads as a glitch, not as progress.',
+            },
+            {
+              kind: 'dont',
+              text: 'Do not stack several bars for one operation. Use one bar and say more in its label.',
+            },
+            {
+              kind: 'dont',
+              text: 'Do not expect it to turn green on its own at 100%. A quota reaching full is bad news, so the color is the caller’s decision, not the component’s.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

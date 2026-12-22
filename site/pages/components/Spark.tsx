@@ -3,6 +3,7 @@ import { CodeBlock } from '../../../src/components/CodeBlock'
 import { categorical, sentiment } from '../../../src/components/Chart'
 import { Spark } from '../../../src/components/Spark'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -187,6 +188,45 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Set it beside the number it explains and pass <Code>decorative</Code>. The text
+                  already says the trend, and announcing the shape repeats it less clearly.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Give it a <Code>label</Code> when it is the only thing carrying the trend.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Use <Code>type="line"</Code> beside a number, and save <Code>area</Code> for a
+                  spark that stands alone. A fill competes with the number.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t plot two series. At this size they are two lines a few pixels apart; use a chart with an axis.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it where someone needs to read a value. It has no axis, no tooltip and no hidden table.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

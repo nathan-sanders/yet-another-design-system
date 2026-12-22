@@ -232,8 +232,8 @@ children go in as they are, and each panel divides its own sections with `Sectio
 Only Button and Radial have Figma frames. Every other component and chart page (2026-12-21) was
 written in code from the same template, at Nathan's call: the frames defined the template, so the
 rest need no frames of their own. Their copy comes from each component's record, source and
-stories, and Best practices are the record's word for word; a record without them gets no
-section (FINDINGS 51). Shared pieces they lean on:
+stories, and Best practices are the record's word for word. A chart's page shows the rules that
+are that chart's alone; the family's are on the Chart page. Shared pieces they lean on:
 
 - `docs/jsxCode.ts` — `jsxBlock` (an element with JSX children, indented) and `typedNumber` (a
   text control read as a number, or left out) beside `jsxElement`.
@@ -263,7 +263,7 @@ rounds to hex, the code is oklch), and every claim in the Measured against colum
 after Usage. Chart previews sit on `surface="primary"`, white as the frames and the chart stories
 draw them, not the recessed gray a control gets. The data is the frame's five teams
 (`radialCode.ts`, the stories' `radialData(5)`); the playground's `rolloutAll` adds three for a
-long legend. Best practices are the frame's four, which Radial's record doesn't have (FINDINGS 25).
+long legend. Best practices are the frame's four, which are Radial's record's too.
 
 ## Choosing a chart
 

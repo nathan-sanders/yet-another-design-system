@@ -3,6 +3,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { StackedBar } from '../../../src/components/StackedBar'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -236,6 +237,55 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for one breakdown read at a glance, in a table cell, a card or a row of text.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Pass <Code>decorative</Code> when the figures are in text beside it, and a{' '}
+                  <Code>label</Code> when they are not. The label is read out with every part and
+                  its share.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Keep an empty part in <Code>segments</Code>. It isn’t drawn, but it holds its
+                  color, so the parts after it don’t change theirs.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Save <Code>color</Code> for parts that are a scale, such as health or status.
+                  Plain categories keep the default, so two bars on a page agree.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it for one task moving toward done. That is a Progress Bar.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when the exact comparison between rows is the point. It has no axis; use a Horizontal Bar.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t rely on it to give a value. It has no hover and no tooltip, so the figures have to be beside it.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

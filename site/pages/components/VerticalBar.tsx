@@ -2,6 +2,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Text } from '../../../src/components/Text'
 import { VerticalBar } from '../../../src/components/VerticalBar'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -216,6 +217,41 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for an amount per period, or per category with a short name. A name that needs room wants a Horizontal Bar.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Set <Code>stacked</Code> only when the parts add up to a real total. The tooltip
+                  gains a Total row with it.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Turn on <Code>accessibilityOverlay</Code> when a series is yellow, or another
+                  color that is hard to find on the page. It outlines every bar.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t stack to save width. Stacking invents a total, and the reader will try to read it.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t group more than a few series. They all share one category’s width, so every series added makes every bar thinner.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

@@ -2,6 +2,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Sankey } from '../../../src/components/Sankey'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -151,6 +152,36 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for where a quantity went, from one stage to the next, such as a signup funnel.',
+            },
+            {
+              kind: 'do',
+              text: 'List the nodes in the order the colors and the legend should follow. The chart sets their vertical order itself, to keep crossings few.',
+            },
+            {
+              kind: 'do',
+              text: 'Keep the legend on where the chart can get narrow. A node’s name is dropped when it has no room, and the legend still has it.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t go past twelve nodes. Color runs out and the rest turn gray; group the small paths into Other first.',
+            },
+            {
+              kind: 'dont',
+              text: (
+                <>
+                  Don’t send a flow to its own node, or to one that isn’t in <Code>nodes</Code>.
+                  Neither is drawn.
+                </>
+              ),
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )

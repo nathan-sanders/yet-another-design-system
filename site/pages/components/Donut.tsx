@@ -4,6 +4,7 @@ import { Code } from '../../../src/components/Code'
 import { CodeBlock } from '../../../src/components/CodeBlock'
 import { Donut } from '../../../src/components/Donut'
 import { Text } from '../../../src/components/Text'
+import { BestPractices } from '../../docs/BestPractices'
 import { ComponentPage, ComponentUsage } from '../../docs/ComponentPage'
 import { DocSection, Sections } from '../../docs/DocPage'
 import { Example, ExampleCard } from '../../docs/Example'
@@ -217,6 +218,41 @@ function Overview() {
             ]}
           />
         </DocSection>,
+        <BestPractices
+          key="best-practices"
+          practices={[
+            {
+              kind: 'do',
+              text: 'Use it for parts of one whole, up to about six slices. Past that, group the small ones into Other, or use a Horizontal Bar.',
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Put the total in <Code>center</Code>, usually as a Metric. It is the one figure
+                  the slices can’t show.
+                </>
+              ),
+            },
+            {
+              kind: 'do',
+              text: (
+                <>
+                  Save <Code>colorKey</Code> for slices that are a scale of their own, such as
+                  sentiment. Otherwise color comes from position, so two charts agree.
+                </>
+              ),
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it when two close values have to be told apart. Arcs are harder to compare than bars on one baseline.',
+            },
+            {
+              kind: 'dont',
+              text: 'Don’t use it for values that don’t add up to one whole. The ring always closes, so it shows shares either way.',
+            },
+          ]}
+        />,
       ]}
     </Sections>
   )
