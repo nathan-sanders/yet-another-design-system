@@ -248,7 +248,7 @@ function Overview() {
                         action: { label: 'Retry' },
                       }}
                     />
-                    <Toast.Viewport />
+                    <Toast.Viewport aria-label="Failure notifications" />
                   </Toast.Provider>
                 }
               />

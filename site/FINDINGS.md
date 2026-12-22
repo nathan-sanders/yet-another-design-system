@@ -171,6 +171,10 @@ the records and comments that have drifted from the code. All open.
 38. **Landmarks inside previews.** `AppShell.Content` is always `<main>` and Panel always `<aside>`,
     with no `render`, so a shell or panel shown inside a page nests landmarks (axe flags
     `landmark-complementary-is-top-level`). AppShell's previews are drawn `inert` for this.
+    _Fixed 2026-12-21_, in the site and not the library: axe allows an `<aside>` in a `<main>`, and
+    what it flagged was the site's own named `<section>`s around each example. They are unnamed now,
+    and demos that shared a landmark name (Nav, Panel, Toast, Accordion) have their own. AppShell's
+    previews stay `inert`: a page has one `<main>`.
 39. **Carousel smooth-scrolls under reduced motion**: `scrollTo` passes `behavior: 'smooth'`, which
     overrides the track's `motion-reduce:scroll-auto` (CSSOM). Not measured. _Fixed 2026-12-21 (#485)_: no
     `behavior` is passed, so the track's own applies.

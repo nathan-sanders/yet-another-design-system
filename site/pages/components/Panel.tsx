@@ -73,9 +73,11 @@ const stackedCode = `<Panel aria-label="Details" open={open} onOpenChange={setOp
 /** The playground's panel on its own state, closed to start. */
 function DetailsDemo({ resizable = false }: { resizable?: boolean }) {
   const [open, setOpen] = useState(false)
+  // A panel is a landmark, and each one open on this page needs its own name.
+  const label = resizable ? 'Resizable details' : 'Details'
   return (
-    <PreviewShell open={open} onOpenChange={setOpen}>
-      <Panel aria-label="Details" open={open} onOpenChange={setOpen} resizable={resizable}>
+    <PreviewShell label={label} open={open} onOpenChange={setOpen}>
+      <Panel aria-label={label} open={open} onOpenChange={setOpen} resizable={resizable}>
         <Panel.Header icon={Info}>Details</Panel.Header>
         <DetailsBody />
       </Panel>
@@ -111,8 +113,8 @@ function StackDemo() {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
   return (
-    <PreviewShell open={open} onOpenChange={setOpen}>
-      <Panel aria-label="Details" open={open} onOpenChange={setOpen}>
+    <PreviewShell label="Stacked details" open={open} onOpenChange={setOpen}>
+      <Panel aria-label="Stacked details" open={open} onOpenChange={setOpen}>
         <Panel.Header icon={Info}>Details</Panel.Header>
         <Panel.Body className="flex flex-col gap-4">
           <Field label="Owner">

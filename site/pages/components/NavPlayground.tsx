@@ -43,7 +43,8 @@ import { typedNumber } from '../../docs/jsxCode'
  * does not have, so a click on a link is stopped in the capture phase, and the
  * bars' own handlers (a flyout or sheet closing as you pick a row) still run.
  * The site's own `AppShell` needs no reset: a nav inside `AppShell.Page` reads
- * no shell (FINDINGS 48).
+ * no shell (FINDINGS 48). Each bar on a page is a landmark, so the previews
+ * name theirs apart ("Main, top bar") where the code beside them says "Main".
  */
 export function NavDemo({ children, className }: { children: ReactNode; className?: string }) {
   return (

@@ -192,7 +192,7 @@ function Overview() {
                 preview={
                   <NavDemo className="h-120">
                     <SideNav
-                      aria-label="Main"
+                      aria-label="Main, collapsed"
                       logo={<Logo />}
                       utilities={<RailUtilities />}
                       defaultCollapsed
@@ -211,7 +211,7 @@ function Overview() {
                 preview={
                   <NavDemo className="w-full">
                     <TopNav
-                      aria-label="Main"
+                      aria-label="Main, top bar"
                       logo={<Logo />}
                       utilities={
                         <>
@@ -245,7 +245,7 @@ function Overview() {
                     <Phone>
                       {(frame) => (
                         <MobileNav
-                          aria-label="Main"
+                          aria-label="Main, phone bar"
                           logo={<Logo />}
                           utilities={notifications}
                           container={frame}
@@ -471,7 +471,7 @@ function ResponsivePreview() {
     <NavDemo className="w-full">
       <div ref={setFrame} className="relative min-h-18 w-full transform-gpu">
         <ResponsiveNav
-          aria-label="Main"
+          aria-label="Main, responsive"
           logo={<Logo />}
           utilities={notifications}
           container={frame}
