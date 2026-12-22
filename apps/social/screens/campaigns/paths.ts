@@ -1,3 +1,5 @@
+import { fromParam } from '../../../shared/from'
+
 /** The campaign page's tabs (`40006129:38303` and its siblings), in the file's order. */
 export type CampaignTab = 'overview' | 'plan' | 'ideas' | 'creators' | 'assets' | 'measure'
 
@@ -35,8 +37,6 @@ export function campaignTab(params: URLSearchParams): CampaignTab {
 
 /** Where Back goes: the page it came from, or the list. Never another campaign. */
 export function campaignFrom(params: URLSearchParams): string {
-  const from = params.get('from')
-  return from && from.startsWith('/') && !from.startsWith('/plan/campaigns/')
-    ? from
-    : CAMPAIGNS_LIST
+  const from = fromParam(params)
+  return from && !from.startsWith('/plan/campaigns/') ? from : CAMPAIGNS_LIST
 }

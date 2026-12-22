@@ -1,3 +1,5 @@
+import { fromParam } from '../../../shared/from'
+
 /** The detail sections. Overview is the panel's first tab and the full view's left column. */
 export type DetailTab = 'overview' | 'audience' | 'content' | 'similar'
 
@@ -29,8 +31,6 @@ export function fullViewTab(params: URLSearchParams): FullViewTab {
 
 /** Where the full view goes back to: the page it came from, or Creators. */
 export function creatorFrom(params: URLSearchParams): string {
-  const from = params.get('from')
-  return from && from.startsWith('/') && !from.startsWith('/plan/creators/')
-    ? from
-    : '/plan/creators'
+  const from = fromParam(params)
+  return from && !from.startsWith('/plan/creators/') ? from : '/plan/creators'
 }

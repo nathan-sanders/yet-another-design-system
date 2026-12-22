@@ -1,3 +1,4 @@
+import { fromParam } from '../../../shared/from'
 import { fromISODate, toISODate } from '../../data/dates'
 import { defaultTimeOn } from '../calendar/drag'
 import type { ScheduleAt } from '../calendar/scheduleState'
@@ -70,6 +71,6 @@ export function parseCompose(params: URLSearchParams, now = new Date()): Compose
 
 /** Where the composer goes back to: the page it came from, or the calendar. */
 export function composeFrom(params: URLSearchParams): string {
-  const from = params.get('from')
-  return from && from.startsWith('/') && !from.startsWith(COMPOSE_PATH) ? from : DEFAULT_FROM
+  const from = fromParam(params)
+  return from && !from.startsWith(COMPOSE_PATH) ? from : DEFAULT_FROM
 }
