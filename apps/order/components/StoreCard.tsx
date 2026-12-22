@@ -6,11 +6,8 @@ import { Badge, Button, cn, Icon, Text } from 'yet-another-design-system'
 import { focusRing } from '../../../src/lib/focus'
 import type { Store } from '../data/types'
 import { useOrder } from '../state/context'
-import { money } from '../state/pricing'
+import { feeLabel } from '../state/pricing'
 import { Photo } from './Photo'
-
-/** "$0 delivery fee", without the cents it does not have. */
-const feeLabel = (cents: number) => `${cents === 0 ? '$0' : money(cents)} delivery fee`
 
 export function Rating({ store, children }: { store: Store; children: string }) {
   return (
@@ -23,18 +20,27 @@ export function Rating({ store, children }: { store: Store; children: string }) 
   )
 }
 
-export function FavoriteButton({ store, size }: { store: Store; size?: 'small' | 'large' }) {
+export function FavoriteButton({
+  store,
+  size,
+  appearance = 'overlay',
+}: {
+  store: Store
+  size?: 'small' | 'large'
+  /** On a photo, where it is placed by its corner, or in a bar. */
+  appearance?: 'overlay' | 'ghost'
+}) {
   const { favorites, toggleFavorite } = useOrder()
   const on = favorites.includes(store.id)
   return (
     <Button
-      appearance="overlay"
+      appearance={appearance}
       size={size}
       startIcon={Heart}
       aria-label={`Favorite ${store.name}`}
       aria-pressed={on}
       onClick={() => toggleFavorite(store.id)}
-      className={cn('absolute z-10', on && '[&_svg]:fill-current')}
+      className={cn(appearance === 'overlay' && 'absolute z-10', on && '[&_svg]:fill-current')}
     />
   )
 }

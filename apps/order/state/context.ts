@@ -54,6 +54,9 @@ export interface OrderState {
   setQuantity: (lineId: string, quantity: number) => void
   utensils: boolean
   setUtensils: (on: boolean) => void
+  /** Whether a grocery shopper may swap what is out of stock. */
+  substitutions: boolean
+  setSubstitutions: (on: boolean) => void
   tip: Tip
   setTip: (tip: Tip) => void
   totals: Totals

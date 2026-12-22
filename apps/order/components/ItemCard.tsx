@@ -1,7 +1,7 @@
 import { Plus, ThumbsUp } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { Button, cn, Icon, Text } from 'yet-another-design-system'
+import { Badge, Button, cn, Icon, Text } from 'yet-another-design-system'
 
 import { focusRing } from '../../../src/lib/focus'
 import type { MenuItem } from '../data/types'
@@ -117,6 +117,34 @@ export function ItemTile({ item }: { item: MenuItem }) {
         <ItemLink item={item} className="max-w-full truncate text-sm font-semibold" />
         <Text size="sm" color="subtle">
           {money(item.price)}
+        </Text>
+      </div>
+    </li>
+  )
+}
+
+/**
+ * A grocery (`40006546:1652`): 112px wide in "Buy it again", half the grid in an
+ * aisle. It has no page, so only the pill on the photo takes a press.
+ */
+export function ProductTile({ item, compact = false }: { item: MenuItem; compact?: boolean }) {
+  return (
+    <li className={cn('flex min-w-0 flex-col', compact ? 'w-28 shrink-0 gap-1.5' : 'gap-2')}>
+      <div className="relative">
+        <Photo src={item.photo} className={compact ? 'h-24' : 'h-36'} />
+        {item.sale ? (
+          <Badge color="red" className="absolute top-2 left-2">
+            Sale
+          </Badge>
+        ) : null}
+        <AddButton item={item} className={onPhoto} />
+      </div>
+      <div>
+        <Text size={compact ? 'sm' : 'base'} weight="semibold">
+          {item.name}
+        </Text>
+        <Text size="sm" color="subtle">
+          {money(item.price)} {item.unit}
         </Text>
       </div>
     </li>

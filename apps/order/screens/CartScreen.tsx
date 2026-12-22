@@ -18,6 +18,7 @@ import { Footer } from '../components/Footer'
 import { ItemTile } from '../components/ItemCard'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
+import { GREEN_BASKET } from '../data/groceries'
 import { itemById, suggested } from '../data/menu'
 import { useTitle } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
@@ -122,11 +123,14 @@ export function CartScreen() {
               </section>
             ) : null}
 
-            <Switch
-              label="Include utensils and napkins"
-              checked={utensils}
-              onCheckedChange={setUtensils}
-            />
+            {/* Nobody needs a fork for a bag of celery. */}
+            {store.id === GREEN_BASKET ? null : (
+              <Switch
+                label="Include utensils and napkins"
+                checked={utensils}
+                onCheckedChange={setUtensils}
+              />
+            )}
 
             {deliveryFee > 0 ? (
               <Banner
