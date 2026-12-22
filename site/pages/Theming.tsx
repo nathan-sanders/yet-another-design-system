@@ -116,10 +116,11 @@ export function Theming() {
         <CodeBlock code="python3 generate.py" language="bash" languageLabel={false} />
         <Text>
           In a project that uses YADS, <Code>theme.css</Code> came from the registry. Add it again
-          to pick up token changes:
+          to pick up token changes. <Code>-y</Code> skips the CLI's prompt, which cancels by
+          default, and <Code>--overwrite</Code> replaces the file:
         </Text>
         <CodeBlock
-          code="npx shadcn@latest add @yads/theme --overwrite"
+          code="npx shadcn@latest add @yads/theme -y --overwrite"
           language="bash"
           languageLabel={false}
         />

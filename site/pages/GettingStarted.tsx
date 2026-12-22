@@ -14,7 +14,7 @@ const componentsJson = `{
   }
 }`
 
-const add = `npx shadcn@latest add @yads/theme           # theme.css: every token, light and dark
+const add = `npx shadcn@latest add @yads/theme -y        # theme.css: every token, light and dark
 npx shadcn@latest add @yads/button @yads/radial`
 
 const usage = `import { Button } from "@/components/Button"`
@@ -49,6 +49,11 @@ export function GettingStarted() {
           pieces it depends on, so Radial also brings the shared chart parts.
         </Text>
         <CodeBlock code={add} language="bash" languageLabel={false} />
+        <Text>
+          The <Code>-y</Code> answers a prompt: the CLI warns that any theme may overwrite your
+          styles, and its default answer cancels the install. This one writes only{' '}
+          <Code>theme.css</Code> and adds its two fonts to your dependencies.
+        </Text>
         <Text>
           The theme brings its own Tailwind import, so it is the only line your stylesheet needs.
         </Text>

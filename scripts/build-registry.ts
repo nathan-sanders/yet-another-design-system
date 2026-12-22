@@ -198,7 +198,7 @@ export function buildRegistry(root: string = process.cwd()): Registry {
     title: 'Theme',
     description:
       'Every YADS token — primitives, semantic colors for light and dark, type, spacing, radius, ' +
-      'shadows and motion — as one generated theme.css. Re-add with --overwrite to pick up token changes.',
+      'shadows and motion — as one generated theme.css. Re-add with -y --overwrite to pick up token changes.',
     dependencies: [
       `@fontsource/inter@${versions['@fontsource/inter']}`,
       `@fontsource-variable/geist-mono@${versions['@fontsource-variable/geist-mono']}`,

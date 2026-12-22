@@ -56,8 +56,11 @@ or written by hand).
 2. Add the theme — every token, light and dark — and make it your stylesheet's only line:
 
    ```bash
-   npx shadcn@latest add @yads/theme
+   npx shadcn@latest add @yads/theme -y
    ```
+
+   `-y` answers the CLI's prompt, which warns that any theme may overwrite your styles and cancels
+   by default. This one writes only `theme.css` and adds its two fonts to your dependencies.
 
    ```css
    /* src/index.css — the whole file, in place of @import "tailwindcss" */
@@ -78,7 +81,7 @@ or written by hand).
    import '@fontsource-variable/geist-mono'
    ```
 
-   Re-run with `--overwrite` to pick up token changes.
+   Re-run with `-y --overwrite` to pick up token changes.
 
 3. Add components. Each lands in its own folder and brings the YADS parts it uses:
 
