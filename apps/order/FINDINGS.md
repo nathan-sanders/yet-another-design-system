@@ -370,11 +370,15 @@ Welcome (`40006626:6533`), Phone number (`40006626:6642`), Verify code (`4000662
 (`40006626:6866`), Preferences (`40006626:6997`) and Notifications (`40006626:7189`). Sign out leads
 to Welcome, and with it nothing in the app is "designed, but not built": `NotBuilt` is `NotFound`.
 
+### Fixed in the library
+
+102. **An invalid `OTPInput` standing alone is not red once it is filled.** *Fixed in #526.*
+     `data-filled:border-*` came after `aria-invalid:border-*` in the stylesheet and won, so a wrong
+     code was only ever gray. The filled border now steps aside on an invalid slot, and Verify code
+     passes `invalid` with no class of its own.
+
 ### Open: library or file changes worth making
 
-102. **An invalid `OTPInput` standing alone is not red once it is filled.** `data-filled:border-*`
-     comes after `aria-invalid:border-*` in the stylesheet and wins, so a wrong code is only ever
-     gray. The app sets the two together; the fix belongs in `OTPInput`'s slot styles.
 103. **"You can change it in Account" had nowhere to go.** Account draws no dietary preferences. It has
      a row for them, in the look of its others, and a sheet with the same five.
 104. **The hero is a small photo.** The file's own fill is 316 × 476, stretched to 402 wide.
