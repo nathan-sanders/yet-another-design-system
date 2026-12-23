@@ -62,6 +62,13 @@ turned red (the AllVariants story's Invalid column passed it anyway). And it wro
 invalid. Now the border keys on `aria-invalid` too, and the key is spread only when `invalid` is set.
 The `InvalidState` story pins both. Input does not share the trap: Form's stories check its
 `aria-invalid` inside an invalid Field. Found writing the doc site's OTPInput page (site FINDINGS 29).
+**Invalid beats filled, and the filled border has to say so (2026-12-23).** `data-filled:` and
+`aria-invalid:` have the same specificity, and Tailwind writes the `data-*` rule later, so a
+standalone invalid row went gray as soon as it held digits, which is when a code is usually wrong.
+The filled border now carries `not-data-invalid:not-aria-invalid:`, so it doesn't apply to an invalid
+slot at all and the order of the stylesheet stops mattering. The earlier `InvalidState` story only
+drew empty rows, which is why it passed; it now draws each way empty and filled. Found building Yet
+Order's onboarding (order FINDINGS 102).
 Left out: a `groups` prop, a `separator` prop, and any per-slot API. `mask`, `validationType`,
 `autoSubmit`, `normalizeValue`, `onValueInvalid` and the rest arrive through the `Omit<…Root>`
 extend.
