@@ -9,7 +9,7 @@ const THINKING_MS = 1600
 
 /** One conversation for the app, so going to a dish and back keeps it. A reload starts over. */
 export function YakProvider({ children }: { children: ReactNode }) {
-  const { orders, reports } = useOrder()
+  const { orders, reports, diets } = useOrder()
   const [turns, setTurns] = useState<Turn[]>([])
   const nextId = useRef(1)
   const timer = useRef<number>(undefined)
@@ -39,7 +39,8 @@ export function YakProvider({ children }: { children: ReactNode }) {
         ),
       )
     }
-    const replyNow = (prompt: string) => replyTo(prompt, { orders, reports, now: Date.now() })
+    const replyNow = (prompt: string) =>
+      replyTo(prompt, { orders, reports, diets, now: Date.now() })
     const thinking = turns.some((t) => t.state === 'thinking')
     return {
       turns,
@@ -75,7 +76,7 @@ export function YakProvider({ children }: { children: ReactNode }) {
         setTurns([])
       },
     }
-  }, [turns, orders, reports])
+  }, [turns, orders, reports, diets])
 
   return <YakChatContext value={chat}>{children}</YakChatContext>
 }

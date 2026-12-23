@@ -40,7 +40,7 @@ const TIPS = [10, 15, 20]
 export function CheckoutScreen() {
   useTitle('Checkout')
   const order = useOrder()
-  const { count, group, people, store, totals: sums, tip, setTip, place, deliverTo } = order
+  const { count, group, people, store, totals: sums, tip, setTip, place, deliverTo, phone } = order
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
@@ -160,7 +160,7 @@ export function CheckoutScreen() {
             />
             <DetailRow
               icon={Phone}
-              title="(312) 555-0142"
+              title={phone}
               onClick={() => notBuilt('Changing your number')}
             />
           </ul>

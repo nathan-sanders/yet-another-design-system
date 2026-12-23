@@ -22,7 +22,7 @@ import { useOrder, type PlacedOrder } from '../state/context'
 import { countLabel, itemCount, linePrice, money } from '../state/pricing'
 import { reasons, type Reason } from '../state/refunds'
 import { dayLabel, deliveredAt, stageAt } from '../state/tracking'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 const NOTE_MAX = 280
 const PHOTO_MAX = 10 * 1024 * 1024
@@ -32,7 +32,7 @@ export function IssueScreen() {
   const { orderId } = useParams()
   const { orders, reports } = useOrder()
   const order = orders.find((o) => o.id === orderId)
-  if (!order) return <NotBuilt />
+  if (!order) return <NotFound />
   if (stageAt(order.placedAt, Date.now()) !== 'delivered')
     return <Navigate to={`/orders/${order.id}`} replace />
   if (reports[order.id]?.refund) return <Navigate to={`/orders/${order.id}/refunded`} replace />

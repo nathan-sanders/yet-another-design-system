@@ -1,5 +1,6 @@
 import type { QuestionnaireAnswers } from 'yet-another-design-system'
 
+import { dietsLabel } from '../data/diets'
 import { itemById, menu } from '../data/menu'
 import { PROTEIN_PLATES, storeById } from '../data/stores'
 import type { Cents, MenuItem, Store } from '../data/types'
@@ -182,6 +183,9 @@ export function badgeOf(itemId: string, wants: Wants): string | undefined {
   return wants.diets[0] && dietLabels[wants.diets[0]]
 }
 
+const UNCHECKED =
+  'I can only check for dairy and meat. For an allergy or anything else, ask the store before you order.'
+
 export function dishReply(asked: Wants, narrow: boolean): Reply {
   let wants = asked
   let found = matches(wants)
@@ -218,10 +222,7 @@ export function dishReply(asked: Wants, narrow: boolean): Reply {
             `Nothing has all of that, so I let go of ${dropped.join(' and ')}. ${counts[n]} close ${n > 1 ? 'ones' : 'one'}${time}.`,
           ]
         : [`${counts[n]} good ${n > 1 ? 'fits' : 'fit'}${time}.`]
-  if (asked.uncheckable)
-    text.push(
-      'I can only check for dairy and meat. For an allergy or anything else, ask the store before you order.',
-    )
+  if (asked.uncheckable) text.push(UNCHECKED)
 
   return {
     summary: `Checked ${NEARBY} stores near you`,
@@ -262,10 +263,12 @@ export function narrowed(wants: Wants, answers: QuestionnaireAnswers): Reply {
 interface Known {
   orders: PlacedOrder[]
   reports: Record<string, Report>
+  /** Their dietary preferences, which no reply goes against. */
+  diets?: string[]
   now: number
 }
 
-export function replyTo(prompt: string, { orders, reports, now }: Known): Reply {
+export function replyTo(prompt: string, { orders, reports, diets = [], now }: Known): Reply {
   const text = prompt.toLowerCase()
   const live = (o: PlacedOrder) => stageAt(o.placedAt, now) !== 'delivered'
   const delivered = orders.find((o) => !live(o))
@@ -322,20 +325,39 @@ export function replyTo(prompt: string, { orders, reports, now }: Known): Reply 
     }
 
   const wants = read(prompt)
-  if (asksForFood(wants)) return dishReply(wants, true)
+  const preferred = read(diets.join(' '))
+  const minding = (tools: string[]) =>
+    diets.length > 0 ? [`Read your preferences: ${dietsLabel(diets)}`, ...tools] : tools
+  if (asksForFood(wants)) {
+    const reply = dishReply(
+      {
+        ...wants,
+        diets: [...new Set([...wants.diets, ...preferred.diets])],
+        uncheckable: wants.uncheckable ?? preferred.uncheckable,
+      },
+      true,
+    )
+    return { ...reply, tools: minding(reply.tools) }
+  }
   // What Search sends here when it has nothing.
   const [, sought] = /^find me (.+?)[.?!]*$/i.exec(prompt.trim()) ?? []
   if (sought)
     return {
       summary: `Checked ${NEARBY} stores near you`,
-      tools: [`Searched ${NEARBY} stores near you`, `Looked for “${sought}”`],
-      text: [`I couldn’t find ${sought} near you either. These are the best liked dishes nearby.`],
+      tools: minding([`Searched ${NEARBY} stores near you`, `Looked for “${sought}”`]),
+      text: [
+        `I couldn’t find ${sought} near you either. These are the best liked dishes nearby.`,
+        ...(preferred.uncheckable ? [UNCHECKED] : []),
+      ],
       dishes: menu
         .filter((i) => i.liked)
+        .filter((i) =>
+          preferred.diets.every((d) => dishes.find((x) => x.itemId === i.id)?.diets.includes(d)),
+        )
         .toSorted((a, b) => b.liked!.percent - a.liked!.percent)
         .slice(0, 3)
         .map((i) => i.id),
-      wants: { diets: [], words: [] },
+      wants: { diets: preferred.diets, uncheckable: preferred.uncheckable, words: [] },
       followUps: [FILE_QUESTION, 'Something sweet'],
     }
 

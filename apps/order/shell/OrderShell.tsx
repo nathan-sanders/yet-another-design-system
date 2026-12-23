@@ -13,6 +13,8 @@ const footers: [screens: RegExp, bottom: string][] = [
   [/^\/orders\/.+\/(receipt|rate)$/, 'bottom-36'],
   [/^\/yak$/, 'bottom-36'],
   [/^\/(cart|checkout|item)/, 'bottom-32'],
+  [/^\/welcome\/code$/, 'bottom-24'],
+  [/^\/welcome/, 'bottom-36'],
   [/^\/(help|orders\/.+\/(issue|refund))$/, 'bottom-24'],
 ]
 

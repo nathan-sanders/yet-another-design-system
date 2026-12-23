@@ -117,6 +117,12 @@ export interface OrderState {
   /** Ids of the notifications opened, or marked read. */
   read: string[]
   markRead: (ids: string[]) => void
+  /** Your mobile number. */
+  phone: string
+  setPhone: (phone: string) => void
+  /** What you don't eat, as onboarding lists it. */
+  diets: string[]
+  setDiets: (diets: string[]) => void
   alerts: Alerts
   setAlerts: (alerts: Alerts) => void
 }

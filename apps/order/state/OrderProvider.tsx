@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { savedAddresses, type Address } from '../data/addresses'
 import { history } from '../data/history'
 import { itemById } from '../data/menu'
+import { PHONE } from '../data/phone'
 import {
   collects,
   OrderContext,
@@ -48,6 +49,8 @@ interface Saved {
   ratings: Record<string, Rating>
   reports: Record<string, Report>
   read: string[]
+  phone: string
+  diets: string[]
   alerts: Alerts
   addresses: Address[]
   deliverToId: string
@@ -69,6 +72,8 @@ const EMPTY: Saved = {
   ratings: {},
   reports: {},
   read: [],
+  phone: PHONE,
+  diets: [],
   alerts: { orders: true, deals: false },
   addresses: savedAddresses,
   deliverToId: savedAddresses[0].id,
@@ -223,6 +228,8 @@ export function OrderProvider({ children }: { children: ReactNode }) {
               : s.lines.filter((l) => l.id !== id),
         })),
       markRead: (ids) => setState((s) => ({ ...s, read: [...new Set([...s.read, ...ids])] })),
+      setPhone: (phone) => patch({ phone }),
+      setDiets: (diets) => patch({ diets }),
       setAlerts: (alerts) => patch({ alerts }),
       setUtensils: (utensils) => patch({ utensils }),
       setSubstitutions: (substitutions) => patch({ substitutions }),

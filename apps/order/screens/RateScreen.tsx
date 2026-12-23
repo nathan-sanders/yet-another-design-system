@@ -28,7 +28,7 @@ import { backFrom, useTitle } from '../shell/hooks'
 import { useOrder, type PlacedOrder, type Thumb } from '../state/context'
 import { money } from '../state/pricing'
 import { clock, deliveredAt, minutesTaken, stageAt } from '../state/tracking'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 /** The file draws the tags for a good order; the others answer the other thumb. */
 const tagsFor: Record<Thumb, { question: string; tags: string[] }> = {
@@ -48,7 +48,7 @@ const NOTE_MAX = 280
 export function RateScreen() {
   const { orderId } = useParams()
   const order = useOrder().orders.find((o) => o.id === orderId)
-  if (!order) return <NotBuilt />
+  if (!order) return <NotFound />
   if (stageAt(order.placedAt, Date.now()) !== 'delivered')
     return <Navigate to={`/orders/${order.id}`} replace />
   return <RatePage key={order.id} order={order} />

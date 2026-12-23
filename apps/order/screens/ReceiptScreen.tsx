@@ -11,13 +11,13 @@ import { useOrder, type PlacedOrder } from '../state/context'
 import { clock, dayLabel, deliveredAt, stageAt, stageInfo } from '../state/tracking'
 import { useNow } from '../state/useNow'
 import { useReorder } from '../state/useReorder'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 /** Orders / Receipt (`40006624:6000`). */
 export function ReceiptScreen() {
   const { orderId } = useParams()
   const order = useOrder().orders.find((o) => o.id === orderId)
-  return order ? <ReceiptPage order={order} /> : <NotBuilt />
+  return order ? <ReceiptPage order={order} /> : <NotFound />
 }
 
 function ReceiptPage({ order }: { order: PlacedOrder }) {

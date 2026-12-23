@@ -11,8 +11,8 @@ Library fixes land as their own small PRs to `src/`, never mixed into an app PR.
 From the Figma page **↪ Yet Order** (`40006451:113441`): Home (`40006472:1716`), Store
 (`40006472:2009`) with its fees sheet and toast, Item (`40006473:2002`), Cart (`40006473:2364`) and
 Cart / Empty (`40006607:3439`), Checkout (`40006474:2313`), and Order tracking in its four stages
-(`40006474:2611`, `40006625:6278`, `40006625:6448`, `40006625:6618`). Every other destination is a
-"designed, but it isn't built yet" page that links its frame (`shell/designed.ts`).
+(`40006474:2611`, `40006625:6278`, `40006625:6448`, `40006625:6618`). Every other destination was a
+"designed, but it isn't built yet" page that linked its frame, until Slice 14 built the last of them.
 
 ### Open: library or file changes worth making
 
@@ -363,3 +363,35 @@ its cart (`40006614:5162`) and Split the bill (`40006614:5348`).
 100.  **Only Protein Plates has group orders**, being the store with a full menu. An item from another
       store asks before it ends the group.
 101.  **Your credit comes off your own part** of the bill, never the others'.
+
+## Slice 14 — Onboarding (2026-12-23)
+
+Welcome (`40006626:6533`), Phone number (`40006626:6642`), Verify code (`40006626:6755`), Location
+(`40006626:6866`), Preferences (`40006626:6997`) and Notifications (`40006626:7189`). Sign out leads
+to Welcome, and with it nothing in the app is "designed, but not built": `NotBuilt` is `NotFound`.
+
+### Open: library or file changes worth making
+
+102. **An invalid `OTPInput` standing alone is not red once it is filled.** `data-filled:border-*`
+     comes after `aria-invalid:border-*` in the stylesheet and wins, so a wrong code is only ever
+     gray. The app sets the two together; the fix belongs in `OTPInput`'s slot styles.
+103. **"You can change it in Account" had nowhere to go.** Account draws no dietary preferences. It has
+     a row for them, in the look of its others, and a sheet with the same five.
+104. **The hero is a small photo.** The file's own fill is 316 × 476, stretched to 402 wide.
+105. **Nothing draws a wrong number, a wrong code, or Resend code once the wait is over.** The words are
+     this app's.
+106. **Preferences uses `Checkbox` in its container**, white with a quiet border. The file borrows
+     Questionnaire's row, which only exists inside a Questionnaire.
+
+### Kept in the app
+
+107. **The text arrives as a message in the app**, with "Fill in", and says no real one is sent. Any
+     other code is wrong. "I already have an account" takes the same two steps and goes Home.
+108. **Signing out clears nothing.** It is a demo, and every address still opens. The app also still
+     starts on Home, not here.
+109. **Neither permission is asked for.** Use my location is the demo's W Fulton St, as on Addresses, and
+     the notifications answer is Account's Order updates switch.
+110. **Nothing is ticked to begin with.** The file's Vegetarian and Gluten-free are its example.
+111. **Yak keeps to the preferences.** It can check vegetarian, vegan's half of it and dairy-free; for
+     gluten-free and halal it says to ask the store.
+112. **A saved address typed again is used**, where Addresses would call it a mistake.
