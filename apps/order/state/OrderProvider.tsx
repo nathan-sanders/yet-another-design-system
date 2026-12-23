@@ -109,7 +109,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       ...state,
       pass,
       join: (plan) => patch({ pass: { plan, since: Date.now(), trial: true } }),
-      joinLongAgo: () => patch({ pass: longtimeMember(Date.now()) }),
+      // Changes nothing for who already is one: Account calls it from an effect.
+      joinLongAgo: () =>
+        setState((s) =>
+          s.pass?.longtime && s.pass.endsAt === undefined
+            ? s
+            : { ...s, pass: longtimeMember(Date.now()) },
+        ),
       cancelPass: () =>
         setState((s) => ({
           ...s,
