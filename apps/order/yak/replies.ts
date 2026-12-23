@@ -270,7 +270,7 @@ interface Known {
 
 export function replyTo(prompt: string, { orders, reports, diets = [], now }: Known): Reply {
   const text = prompt.toLowerCase()
-  const live = (o: PlacedOrder) => stageAt(o.placedAt, now) !== 'delivered'
+  const live = (o: PlacedOrder) => stageAt(o, now) !== 'delivered'
   const delivered = orders.find((o) => !live(o))
   const about = (o: PlacedOrder) => `your ${storeById(o.storeId)!.name} order`
   const looked = { summary: 'Checked your orders', tools: ['Read your recent orders'] }
@@ -317,8 +317,8 @@ export function replyTo(prompt: string, { orders, reports, diets = [], now }: Kn
       ...looked,
       text: [
         live(latest)
-          ? `It’s on its way through. ${about(latest).replace('your', 'Your')} should arrive ${arrivalWindow(latest.placedAt)}.`
-          : `Nothing is on its way. ${about(latest).replace('your', 'Your')} arrived ${dayLabel(deliveredAt(latest.placedAt))} at ${clock(deliveredAt(latest.placedAt))}.`,
+          ? `It’s on its way through. ${about(latest).replace('your', 'Your')} should arrive ${arrivalWindow(latest)}.`
+          : `Nothing is on its way. ${about(latest).replace('your', 'Your')} arrived ${dayLabel(deliveredAt(latest))} at ${clock(deliveredAt(latest))}.`,
       ],
       order: { id: latest.id, action: live(latest) ? 'track' : 'receipt' },
       followUps: live(latest) ? ['Something sweet'] : [MISSING, USUAL],

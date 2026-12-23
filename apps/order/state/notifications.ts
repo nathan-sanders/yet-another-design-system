@@ -1,5 +1,6 @@
 import {
   Bike,
+  CalendarClock,
   ChefHat,
   CircleCheck,
   Receipt,
@@ -8,12 +9,23 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { GREEN_BASKET } from '../data/groceries'
 import { ago, history } from '../data/history'
 import { storeById } from '../data/stores'
 import type { PlacedOrder, Rating } from './context'
 import { money } from './pricing'
 import type { Reason, Report } from './refunds'
-import { arrivalWindow, COURIER, deliveredAt, pickedUpAt, STAGE_MS, stageAt } from './tracking'
+import { questionOf } from './swap'
+import {
+  arrivalWindow,
+  COURIER,
+  deliveredAt,
+  pickedUpAt,
+  runsFrom,
+  STAGE_MS,
+  stageAt,
+  startOf,
+} from './tracking'
 
 export interface Notification {
   id: string
@@ -43,7 +55,7 @@ const deliveredNote = (order: PlacedOrder, rated: boolean): Notification => ({
   icon: CircleCheck,
   title: 'Order delivered',
   body: `Your ${storeById(order.storeId)!.name} order arrived.${rated ? '' : ' How was it?'}`,
-  at: deliveredAt(order.placedAt),
+  at: deliveredAt(order),
   to: `/orders/${order.id}/${rated ? 'receipt' : 'rate'}`,
 })
 
@@ -51,36 +63,64 @@ const deliveredNote = (order: PlacedOrder, rated: boolean): Notification => ({
 function orderNotes(order: PlacedOrder, rated: boolean, now: number): Happened[] {
   const store = storeById(order.storeId)!.name
   const to = `/orders/${order.id}`
-  const steps: [step: number, Notification][] = [
+  const grocery = order.storeId === GREEN_BASKET
+  const question = questionOf(order)
+  const [start, runs] = [startOf(order), runsFrom(order)]
+  const steps: [happened: number, Notification][] = [
     [
-      0,
+      start,
       {
         id: `${order.id}-preparing`,
         kind: 'orders',
         icon: ChefHat,
-        title: `${store} is preparing your order`,
-        body: `Arriving ${arrivalWindow(order.placedAt)}.`,
-        at: order.placedAt,
+        title: grocery ? `${COURIER} is shopping at ${store}` : `${store} is preparing your order`,
+        body: `Arriving ${arrivalWindow(order, now)}.`,
+        at: start,
         to,
       },
     ],
     [
-      1,
+      runs + STAGE_MS,
       {
         id: `${order.id}-on-the-way`,
         kind: 'orders',
         icon: Bike,
         title: 'Your order is on the way',
         body: `${COURIER} picked up your order from ${store}.`,
-        at: pickedUpAt(order.placedAt),
+        at: pickedUpAt(order),
         to,
       },
     ],
-    [3, deliveredNote(order, rated)],
+    [runs + 3 * STAGE_MS, deliveredNote(order, rated)],
   ]
-  return steps
-    .map(([step, note]) => ({ ...note, happened: order.placedAt + step * STAGE_MS }))
-    .filter((n) => n.happened <= now)
+  if (order.scheduledFor !== undefined)
+    steps.push([
+      order.placedAt,
+      {
+        id: `${order.id}-scheduled`,
+        kind: 'orders',
+        icon: CalendarClock,
+        title: 'Order scheduled',
+        body: `${store} will bring it ${arrivalWindow(order, now)}.`,
+        at: order.placedAt,
+        to,
+      },
+    ])
+  if (question)
+    steps.push([
+      // Just after the one that says he started.
+      start + 1,
+      {
+        id: `${order.id}-swap`,
+        kind: 'orders',
+        icon: ShoppingBasket,
+        title: `${question.out.name} is out of stock`,
+        body: `${COURIER} picked ${question.instead.name}. Is that OK?`,
+        at: start,
+        to: `${to}?sheet=substitution`,
+      },
+    ])
+  return steps.map(([happened, note]) => ({ ...note, happened })).filter((n) => n.happened <= now)
 }
 
 function refundNote(order: PlacedOrder, { reason, lines, refund }: Report): Happened[] {
@@ -144,8 +184,7 @@ function drawn(ratings: Record<string, Rating>, now: number): Happened[] {
 
 const isPast = (order: PlacedOrder) => history.some((o) => o.id === order.id)
 
-export const isLive = (order: PlacedOrder, now: number) =>
-  stageAt(order.placedAt, now) !== 'delivered'
+export const isLive = (order: PlacedOrder, now: number) => stageAt(order, now) !== 'delivered'
 
 /** Every notification, newest first, and which of them start out unread: this visitor's own. */
 export function notificationsFor(

@@ -372,7 +372,7 @@ to Welcome, and with it nothing in the app is "designed, but not built": `NotBui
 
 ### Fixed in the library
 
-102. **An invalid `OTPInput` standing alone is not red once it is filled.** *Fixed in #526.*
+102. **An invalid `OTPInput` standing alone is not red once it is filled.** _Fixed in #526._
      `data-filled:border-*` came after `aria-invalid:border-*` in the stylesheet and won, so a wrong
      code was only ever gray. The filled border now steps aside on an invalid slot, and Verify code
      passes `invalid` with no class of its own.
@@ -399,3 +399,45 @@ to Welcome, and with it nothing in the app is "designed, but not built": `NotBui
 111. **Yak keeps to the preferences.** It can check vegetarian, vegan's half of it and dairy-free; for
      gluten-free and halal it says to ask the store.
 112. **A saved address typed again is used**, where Addresses would call it a mistake.
+
+## Slice 15 — The states left (2026-12-23)
+
+Home / Loading (`40006610:4467`), Store / Closed (`40006608:3542`), Item / Sold out (`40006608:3706`),
+Checkout / Schedule ahead sheet (`40006603:3392`), Checkout / Payment declined (`40006608:4178`), and
+Order tracking's Running late (`40006608:4387`), Substitution sheet (`40006610:4193`) and Lock screen
+Live Activity (`40006625:6808`). With these, every frame of the page is built.
+
+| State            | Link                                              | And in the app                         |
+| ---------------- | ------------------------------------------------- | -------------------------------------- |
+| Loading          | `#/home?loading`                                  | For a moment as it starts              |
+| Closed           | `#/store/protein-plates?closed`                   |                                        |
+| Sold out         | `#/item/grilled-chicken-plate?soldout`            |                                        |
+| Schedule ahead   | `#/checkout?sheet=schedule`, with a cart          | Checkout › Schedule ahead              |
+| Payment declined | `#/checkout?declined=visa`, with a cart           | Pay with the Visa                      |
+| Running late     | `#/orders/running-late`                           |                                        |
+| Substitution     | `#/orders/substitution?sheet=substitution`        | Order Rainbow Chard and something else |
+| Lock screen      | `#/orders/on-the-way/lock-screen`, or any order's |                                        |
+
+### Open: library or file changes worth making
+
+113. **The Substitution sheet lies over another store's order.** The page behind it is Green Basket's,
+     and its bill is Protein Plates'. The app shows a basket with the chard in it.
+114. **Nothing draws an order that is only scheduled**, or the way back to a time already picked. It is
+     "Order scheduled" with one stop done and no courier, and "Change time" in place of the minutes.
+115. **Nothing draws a substitution left unanswered.** A Banner on the order says Marcus is waiting, with
+     Review, and Notifications has it too.
+
+### Kept in the app
+
+116. **The Visa is always declined**, so there is a way to see it. Nothing is picked afterwards, as drawn,
+     and Place order asks for a way to pay.
+117. **Closed and sold out last until a reload.** They come only from their links, since a store that
+     closed by the clock would shut the demo half of every day. Closed reaches Cart and Checkout,
+     where only a scheduled time is left; sold out takes the plus off the menu.
+118. **Times are half hours from 10:30 AM to 10 PM**, for both stores. The first is at least 30 minutes
+     off, which is how the file gets from 7:13 to 8:00.
+119. **A scheduled order waits for real.** It starts 20 minutes before its time and then goes through its
+     stages at the demo's pace.
+120. **A question stops the order** until it is answered. Only the price of the item moves, as the
+     sheet says; tax, tip and fees stay.
+121. **The skeleton is for show**: the stores are in the page already. It shows for 0.8 seconds, once.

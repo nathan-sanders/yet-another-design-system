@@ -7,7 +7,7 @@ import {
   Store as StoreIcon,
   Users,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link as RouterLink, useLocation, useParams, useSearchParams } from 'react-router'
 
 import {
@@ -30,6 +30,7 @@ import { Sheet } from '../components/Sheet'
 import { FavoriteButton, Rating } from '../components/StoreCard'
 import { GREEN_BASKET } from '../data/groceries'
 import { menu, sections } from '../data/menu'
+import { OPENS_AT } from '../data/schedule'
 import { storeById } from '../data/stores'
 import type { Store } from '../data/types'
 import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
@@ -154,12 +155,23 @@ function StorePage({ store }: { store: Store }) {
 
 function Menu({ store }: { store: Store }) {
   const order = useOrder()
+  const { closed, close } = order
   const setGroupSheet = useGroupSheet()[1]
   const [params, setParams] = useSearchParams()
+  // Store / Closed (`40006608:3542`). Remembered, so Cart and Checkout know it too.
+  const nowClosed = params.has('closed')
+  useEffect(() => {
+    if (nowClosed && !closed) close()
+  }, [nowClosed, closed, close])
   const tab = sections.some((s) => s.id === params.get('tab')) ? params.get('tab')! : 'featured'
 
   return (
     <>
+      {closed ? (
+        <Banner type="warning" title="Closed right now">
+          Opens tomorrow at {OPENS_AT}. You can still schedule an order for then.
+        </Banner>
+      ) : null}
       {order.group ? (
         <GroupBanner group={order.group} onInvite={() => setGroupSheet('invite')} />
       ) : null}
@@ -179,12 +191,16 @@ function Menu({ store }: { store: Store }) {
           store.pickup && collects(order, store)
             ? [
                 { label: 'Pickup fee', value: '$0' },
-                { label: 'Ready in', value: `${store.pickup.ready} min` },
+                closed
+                  ? { label: 'Opens tomorrow', value: OPENS_AT }
+                  : { label: 'Ready in', value: `${store.pickup.ready} min` },
                 { label: 'Walk', value: `${store.pickup.walk} min` },
               ]
             : [
                 { label: 'Delivery fee', value: money(store.deliveryFee) },
-                { label: 'Delivery time', value: `${store.minutes}–${store.minutes + 10} min` },
+                closed
+                  ? { label: 'Opens tomorrow', value: OPENS_AT }
+                  : { label: 'Delivery time', value: `${store.minutes}–${store.minutes + 10} min` },
                 { label: 'Minimum', value: minimum },
               ]
         }

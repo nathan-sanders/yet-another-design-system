@@ -202,6 +202,7 @@ const elsewhere: MenuItem[] = (
 const groceries: MenuItem[] = (
   [
     ['Rainbow Chard', 299, '/ bunch', '1 bunch', 'produce', photos.chardLeaves],
+    ['Organic Rainbow Chard', 349, '/ bunch', '1 bunch', 'produce', photos.chardLeaves],
     ['Seasonal Veggie Box', 1400, 'each', '1 box', 'produce', photos.freshVegetables],
     ['Cremini Mushrooms', 329, '/ 8 oz', '8 oz', 'produce', photos.chefChopping],
     ['Garden Salad Kit', 649, 'each', '1 kit', 'produce', photos.saladBowl],
@@ -228,13 +229,15 @@ const groceries: MenuItem[] = (
   description,
   aisle,
   sale: name === 'Rainbow Chard',
+  unlisted: name === 'Organic Rainbow Chard',
   photo: photo ?? storeById('green-basket')!.photo,
 }))
 
 export const allItems = [...menu, ...elsewhere, ...groceries]
 
 /** What a store other than Protein Plates sells, that the file names. */
-export const menuOf = (storeId: string) => allItems.filter((i) => i.storeId === storeId)
+export const menuOf = (storeId: string) =>
+  allItems.filter((i) => i.storeId === storeId && !i.unlisted)
 
 export const itemById = (id: string | undefined) => allItems.find((item) => item.id === id)
 

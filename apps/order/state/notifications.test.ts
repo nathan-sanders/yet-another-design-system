@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 
 import { history } from '../data/history'
 import type { PlacedOrder } from './context'
+import { demoOrder } from './demoOrders'
 import { earlierLabel, isToday, notificationsFor } from './notifications'
 import type { Report } from './refunds'
 import { STAGE_MS } from './tracking'
@@ -29,6 +30,20 @@ it('adds one as an order reaches each step', () => {
   expect(mine(1)).toEqual(['Your order is on the way', preparing])
   expect(mine(2)).toEqual(['Your order is on the way', preparing])
   expect(mine(3)).toEqual(['Order delivered', 'Your order is on the way', preparing])
+})
+
+it('says an order is scheduled, and nothing more until it starts', () => {
+  const later = { ...placed, scheduledFor: now + 60 * 60_000 }
+  expect(titles([later]).slice(0, -4)).toEqual(['Order scheduled'])
+  expect(titles([later], now + 41 * 60_000).slice(0, -4)).toContain('Order delivered')
+})
+
+it('asks about a substitution, and waits there', () => {
+  const order = { ...demoOrder('substitution', now)!, held: undefined }
+  expect(titles([order], now + 40 * STAGE_MS).slice(0, -4)).toEqual([
+    'Rainbow Chard is out of stock',
+    'Marcus is shopping at Green Basket Market',
+  ])
 })
 
 it('adds a refund, in the words of where it went', () => {

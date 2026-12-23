@@ -98,9 +98,9 @@ const actions = {
 export function OrderCard({ order: { id, action } }: { order: NonNullable<Reply['order']> }) {
   const order = useOrder().orders.find((o) => o.id === id)
   const reorder = useReorder()
-  const now = useNow(order !== undefined && stageAt(order.placedAt, Date.now()) !== 'delivered')
+  const now = useNow(order !== undefined && stageAt(order, Date.now()) !== 'delivered')
   if (!order) return null
-  const stage = stageInfo[stageAt(order.placedAt, now)]
+  const stage = stageInfo[stageAt(order, now)]
   return (
     <Card>
       <div className="flex flex-col items-start gap-3">

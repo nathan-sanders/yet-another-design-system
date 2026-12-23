@@ -21,7 +21,7 @@ export function OrdersScreen() {
   const [params] = useSearchParams()
   const { orders: all } = useOrder()
   const orders = params.has('empty') ? [] : all
-  const isActive = (o: PlacedOrder, at: number) => stageAt(o.placedAt, at) !== 'delivered'
+  const isActive = (o: PlacedOrder, at: number) => stageAt(o, at) !== 'delivered'
   const now = useNow(orders.some((o) => isActive(o, Date.now())))
   const active = orders.filter((o) => isActive(o, now))
   const past = orders.filter((o) => !isActive(o, now))
@@ -80,7 +80,7 @@ export function OrdersScreen() {
 
 function ActiveOrder({ order, now }: { order: PlacedOrder; now: number }) {
   const store = storeById(order.storeId)!
-  const { label, color, step } = stageInfo[stageAt(order.placedAt, now)]
+  const { label, color, step } = stageInfo[stageAt(order, now)]
   return (
     <Card className="gap-3">
       <div className="flex items-center gap-3">
@@ -94,7 +94,7 @@ function ActiveOrder({ order, now }: { order: PlacedOrder; now: number }) {
         <Badge color={color}>{label}</Badge>
       </div>
       <ProgressBar
-        label={`Arriving ${arrivalWindow(order.placedAt)}`}
+        label={`Arriving ${arrivalWindow(order)}`}
         value={step}
         max={STEPS}
         valueLabel

@@ -24,10 +24,10 @@ function ReceiptPage({ order }: { order: PlacedOrder }) {
   useTitle('Receipt')
   const reorder = useReorder()
   const store = storeById(order.storeId)!
-  const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
-  const stage = stageAt(order.placedAt, now)
+  const now = useNow(stageAt(order, Date.now()) !== 'delivered')
+  const stage = stageAt(order, now)
   const refunded = useOrder().reports[order.id]?.refund !== undefined
-  const at = stage === 'delivered' ? deliveredAt(order.placedAt) : order.placedAt
+  const at = stage === 'delivered' ? deliveredAt(order) : order.placedAt
 
   return (
     <>

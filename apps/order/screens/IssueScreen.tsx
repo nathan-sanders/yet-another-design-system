@@ -33,7 +33,7 @@ export function IssueScreen() {
   const { orders, reports } = useOrder()
   const order = orders.find((o) => o.id === orderId)
   if (!order) return <NotFound />
-  if (stageAt(order.placedAt, Date.now()) !== 'delivered')
+  if (stageAt(order, Date.now()) !== 'delivered')
     return <Navigate to={`/orders/${order.id}`} replace />
   if (reports[order.id]?.refund) return <Navigate to={`/orders/${order.id}/refunded`} replace />
   return <IssuePage key={order.id} order={order} />
@@ -80,8 +80,8 @@ function IssuePage({ order }: { order: PlacedOrder }) {
         <div>
           <Text weight="semibold">{storeById(order.storeId)!.name}</Text>
           <Text size="sm" color="subtle">
-            Delivered {dayLabel(deliveredAt(order.placedAt))} · {countLabel(itemCount(order.lines))}{' '}
-            · {money(order.totals.total)}
+            Delivered {dayLabel(deliveredAt(order))} · {countLabel(itemCount(order.lines))} ·{' '}
+            {money(order.totals.total)}
           </Text>
         </div>
 

@@ -76,6 +76,8 @@ export interface MenuItem {
   /** What the price buys, for groceries: "each", "/ bunch". */
   unit?: string
   sale?: boolean
+  /** Only ever a shopper's pick for something else, so no aisle shows it. */
+  unlisted?: boolean
   description: string
   /** Share of thumbs up, and how many voted. */
   liked?: { percent: number; votes: number }
