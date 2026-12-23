@@ -34,6 +34,13 @@ export const SMALL_ORDER_MINIMUM: Cents = 1200
 export const SMALL_ORDER_FEE: Cents = 200
 export const FREE_DELIVERY_AT: Cents = 3500
 
+/**
+ * Yet Pass (`40006617:5265`): $0 delivery "on orders over $12", which are also the
+ * "eligible" ones for a reduced service fee. The file gives no rate; half is this app's.
+ */
+export const PASS_MINIMUM: Cents = 1200
+export const PASS_SERVICE_RATE = SERVICE_RATE / 2
+
 export const money = (cents: Cents) =>
   `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
@@ -126,6 +133,8 @@ export const linePrice = (line: CartLine): Cents =>
 
 export const itemCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.quantity, 0)
 
+export const countOrders = (n: number) => (n === 1 ? 'order' : `${n} orders`)
+
 export const countLabel = (n: number) => `${n} ${n === 1 ? 'item' : 'items'}`
 
 export interface Totals {
@@ -138,6 +147,8 @@ export interface Totals {
   /** Yet Order credit taken off the total, when there is any. */
   credit?: Cents
   total: Cents
+  /** What Yet Pass took off the two fees, on an order it covered. */
+  pass?: { delivery: Cents; service: Cents }
 }
 
 export function totalsOf(
@@ -145,10 +156,14 @@ export function totalsOf(
   storeFee: Cents,
   tip: Tip,
   creditLeft: Cents = 0,
+  member = false,
 ): Totals {
   const subtotal = lines.reduce((sum, l) => sum + linePrice(l), 0)
-  const deliveryFee = subtotal >= FREE_DELIVERY_AT ? 0 : storeFee
-  const serviceFee = Math.round(subtotal * SERVICE_RATE)
+  const covered = member && subtotal >= PASS_MINIMUM
+  const usualDelivery = subtotal >= FREE_DELIVERY_AT ? 0 : storeFee
+  const usualService = Math.round(subtotal * SERVICE_RATE)
+  const deliveryFee = covered ? 0 : usualDelivery
+  const serviceFee = covered ? Math.round(subtotal * PASS_SERVICE_RATE) : usualService
   const smallOrderFee = subtotal < SMALL_ORDER_MINIMUM ? SMALL_ORDER_FEE : 0
   const tax = Math.round(subtotal * TAX_RATE)
   const tipAmount = tip.kind === 'percent' ? Math.round((subtotal * tip.percent) / 100) : tip.amount
@@ -163,6 +178,7 @@ export function totalsOf(
     tip: tipAmount,
     credit,
     total: before - credit,
+    ...(covered ? { pass: { delivery: usualDelivery, service: usualService - serviceFee } } : {}),
   }
 }
 

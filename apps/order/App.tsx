@@ -15,10 +15,12 @@ import { ItemScreen } from './screens/ItemScreen'
 import { NotBuilt } from './screens/NotBuilt'
 import { OrdersScreen } from './screens/OrdersScreen'
 import { NotificationsScreen } from './screens/NotificationsScreen'
+import { PassScreen } from './screens/PassScreen'
 import { PickupScreen } from './screens/PickupScreen'
 import { RateScreen } from './screens/RateScreen'
 import { ReceiptScreen } from './screens/ReceiptScreen'
 import { RefundedScreen, RefundScreen } from './screens/RefundScreen'
+import { SavingsScreen } from './screens/SavingsScreen'
 import { SearchScreen } from './screens/SearchScreen'
 import { StoreScreen } from './screens/StoreScreen'
 import { TrackingScreen } from './screens/TrackingScreen'
@@ -39,6 +41,8 @@ const createRouter = () =>
         { path: 'category/:category', element: <CategoryScreen /> },
         { path: 'addresses', element: <AddressesScreen /> },
         { path: 'notifications', element: <NotificationsScreen /> },
+        { path: 'yet-pass', element: <PassScreen /> },
+        { path: 'yet-pass/savings', element: <SavingsScreen /> },
         { path: 'pickup', element: <PickupScreen /> },
         { path: 'search', element: <SearchScreen /> },
         { path: 'store/:storeId', element: <StoreScreen /> },
