@@ -299,3 +299,37 @@ Grocery store (`40006546:1652`), at `#/store/green-basket`. `?aisle=`, `?q=` and
 81. **Groceries have no page.** The Item screen is a dish's, with a base and a portion, so only the
     pill on the photo takes a press.
 82. **Cart hides "Include utensils and napkins"** for a grocery order.
+
+## Slice 12 — Yet Pass (2026-12-22)
+
+Plans (`40006617:5265`), Savings (`40006617:5678`), the cancel dialog (`40006617:6503`) and the
+member's Account (`40006617:6603`). The membership is real: joining takes the fees off the next
+order, and Savings adds up the orders placed since. `#/account?member` makes you the file's member,
+with its $86.40.
+
+### Open: library or file changes worth making
+
+83. **A chart cannot say its values are money.** `ChartTooltip` takes a `formatValue`, and
+    `VerticalBar` and `Donut` do not pass one through, so the tooltip and the hidden table read
+    "18.2". Their labels say dollars meanwhile.
+84. **The file's numbers are not this app's.** Plans says "$11.20 on your last 5 orders"; there are
+    three past orders, so the card works its own out. "Since June" is five months back from today.
+85. **"Lower service fees" has no rate.** Half (2.95%) is this app's, on the orders over $12 that get
+    $0 delivery. The bill has no line for what the membership took off; the file draws none.
+86. **Nothing draws the days between.** A free trial, a canceled membership still running, and a
+    member with no orders yet are this app's: "Free until", "Ends … won’t renew", and "Nothing saved
+    yet". Changing the plan or how it is paid for has no design, and the row says so.
+87. **Member-only deals have no design** past the benefit's line, so a new member's stay at 0.
+
+### Kept in the app
+
+88. **The gear opens a menu with "Cancel membership".** The file draws the gear and the dialog and
+    not what is between them. Once canceled, it offers "Keep Yet Pass".
+89. **The four numbers are a `Metric` in a `Card`.** `MetricCard` has the canvas's color and
+    disappears on it, as its own rules say; the file draws it there. The label wraps on a narrow
+    phone instead of being cut.
+90. **The key under the charts is the app's** (`components/PassParts.tsx`). `Donut` puts its legend
+    above, and `ChartLegend` alone draws line markers; the file has color swatches, below.
+91. **The bars have an axis**, which the file leaves off.
+92. **Store cards still show the store's own delivery fee** to a member, since a small order pays it.
+    The fees sheet says what the membership changes.

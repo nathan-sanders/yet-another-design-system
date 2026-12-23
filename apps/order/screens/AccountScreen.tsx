@@ -8,6 +8,7 @@ import {
   Receipt,
   Settings,
 } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
 import {
@@ -30,13 +31,25 @@ import { TopBar } from '../components/TopBar'
 import { useAppearance, type Appearance } from '../shell/appearance'
 import { useNotBuilt, useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
+import { monthName, savingsOf } from '../state/pass'
+import { money } from '../state/pricing'
 
-/** Account (`40006547:1862`), and with `?member` its Yet Pass member (`40006617:6603`). */
+/**
+ * Account (`40006547:1862`), and its Yet Pass member (`40006617:6603`). `?member`
+ * makes you the file's, with months of savings.
+ */
 export function AccountScreen() {
   useTitle('Account')
-  const member = useSearchParams()[0].has('member')
   const notBuilt = useNotBuilt()
-  const { alerts, setAlerts, addresses, deliverTo } = useOrder()
+  const { alerts, setAlerts, addresses, deliverTo, orders, pass, joinLongAgo } = useOrder()
+  const [params, setParams] = useSearchParams()
+  const asked = params.has('member')
+  useEffect(() => {
+    if (!asked) return
+    joinLongAgo()
+    setParams({}, { replace: true })
+  }, [asked, joinLongAgo, setParams])
+  const saved = pass ? savingsOf(pass, orders, Date.now()).total : 0
   const [appearance, setAppearance] = useAppearance()
 
   return (
@@ -109,18 +122,20 @@ export function AccountScreen() {
       <Card emphasis="accent" className="flex-row items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           <Heading level={2} size="lg" weight="semibold" color="inherit">
-            {member ? 'Yet Pass member' : 'Yet Pass'}
+            {pass ? 'Yet Pass member' : 'Yet Pass'}
           </Heading>
           <Text size="sm" color="inherit">
-            {member ? 'You’ve saved $86.40 since June.' : '$0 delivery fees on orders over $12.'}
+            {pass && saved > 0
+              ? `You’ve saved ${money(saved)} since ${monthName(pass.since)}.`
+              : '$0 delivery fees on orders over $12.'}
           </Text>
         </div>
         <Button
           appearance="secondary"
           className="shrink-0"
-          render={<RouterLink to={member ? '/soon/savings' : '/soon/yet-pass'} />}
+          render={<RouterLink to={pass ? '/yet-pass/savings' : '/yet-pass'} />}
         >
-          {member ? 'View savings' : 'Try it free'}
+          {pass ? 'View savings' : 'Try it free'}
         </Button>
       </Card>
 

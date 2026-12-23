@@ -28,6 +28,7 @@ import {
   linePrice,
   lineSummary,
   money,
+  PASS_MINIMUM,
   type CartLine,
 } from '../state/pricing'
 import { Message } from './Message'
@@ -135,7 +136,7 @@ export function CartScreen() {
             {deliveryFee > 0 ? (
               <Banner
                 type="info"
-                title={`Add ${money(FREE_DELIVERY_AT - subtotal)} more for a $0 delivery fee`}
+                title={`Add ${money((order.pass ? PASS_MINIMUM : FREE_DELIVERY_AT) - subtotal)} more for a $0 delivery fee`}
               />
             ) : null}
 

@@ -264,6 +264,7 @@ function FeesSheet({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
+  const { pass } = useOrder()
   const fees = [
     {
       name: 'Delivery fee',
@@ -306,7 +307,11 @@ function FeesSheet({
         </ul>
         <Banner
           type="info"
-          title={`Yet Pass members pay a $0 delivery fee on orders over ${minimum}.`}
+          title={
+            pass
+              ? `With Yet Pass, orders over ${minimum} have a $0 delivery fee and half the service fee.`
+              : `Yet Pass members pay a $0 delivery fee on orders over ${minimum}.`
+          }
         />
         <Button size="large" onClick={() => onOpenChange(false)}>
           Got it

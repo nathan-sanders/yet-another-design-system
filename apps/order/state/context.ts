@@ -2,6 +2,7 @@ import { createContext, use } from 'react'
 
 import type { Address } from '../data/addresses'
 import type { Cents, Store } from '../data/types'
+import type { Pass, PlanId } from './pass'
 import type { CartLine, Tip, Totals } from './pricing'
 import type { Report } from './refunds'
 
@@ -60,6 +61,15 @@ export interface OrderState {
   tip: Tip
   setTip: (tip: Tip) => void
   totals: Totals
+  /** Yet Pass, while there is one. A canceled one counts until it ends. */
+  pass: Pass | null
+  /** On the free trial. */
+  join: (plan: PlanId) => void
+  /** The file's member, who has had it for months. */
+  joinLongAgo: () => void
+  cancelPass: () => void
+  /** Takes a cancellation back. */
+  keepPass: () => void
   /** Collected rather than delivered. Only at a store that does it: ask `collects`. */
   pickup: boolean
   setPickup: (on: boolean) => void

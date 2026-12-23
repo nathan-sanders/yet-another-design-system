@@ -22,6 +22,7 @@ import {
   type Tip,
 } from './pricing'
 import { creditLeft, type Report } from './refunds'
+import { isActive, longtimeMember, renewsAt, type Pass } from './pass'
 
 interface Saved {
   lines: CartLine[]
@@ -29,6 +30,7 @@ interface Saved {
   substitutions: boolean
   tip: Tip
   pickup: boolean
+  pass: Pass | null
   favorites: string[]
   searches: string[]
   orders: PlacedOrder[]
@@ -47,6 +49,7 @@ const EMPTY: Saved = {
   substitutions: true,
   tip: { kind: 'percent', percent: 15 },
   pickup: false,
+  pass: null,
   favorites: [],
   // The file's three (`40006545:1198`), as its past orders are there from the start.
   searches: ['grain bowl', 'oat milk', 'tacos'],
@@ -89,11 +92,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const value = useMemo<OrderState>(() => {
     const patch = (change: Partial<Saved>) => setState((s) => ({ ...s, ...change }))
     const store = storeOf(state.lines)
+    const pass = isActive(state.pass, Date.now()) ? state.pass : null
     const totals = totalsOf(
       state.lines,
       collects(state, store) ? 0 : store.deliveryFee,
       state.tip,
       creditLeft(state.orders, state.reports),
+      pass !== null,
     )
     // Removing the one in use falls back to the first, and the last cannot be removed.
     const deliverTo =
@@ -102,6 +107,15 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       savedAddresses[0]
     return {
       ...state,
+      pass,
+      join: (plan) => patch({ pass: { plan, since: Date.now(), trial: true } }),
+      joinLongAgo: () => patch({ pass: longtimeMember(Date.now()) }),
+      cancelPass: () =>
+        setState((s) => ({
+          ...s,
+          pass: s.pass && { ...s.pass, endsAt: renewsAt(s.pass, Date.now()) },
+        })),
+      keepPass: () => setState((s) => ({ ...s, pass: s.pass && { ...s.pass, endsAt: undefined } })),
       deliverTo,
       setDeliverTo: (deliverToId) => patch({ deliverToId }),
       saveAddress: (address, index) =>
