@@ -2,6 +2,7 @@ import { createContext, use } from 'react'
 
 import type { Address } from '../data/addresses'
 import type { Cents, Store } from '../data/types'
+import type { Group, Person, Split } from './group'
 import type { Pass, PlanId } from './pass'
 import type { CartLine, Tip, Totals } from './pricing'
 import type { Report } from './refunds'
@@ -13,6 +14,8 @@ export interface PlacedOrder {
   lines: CartLine[]
   totals: Totals
   payment: string
+  /** Who it was split with, on a group order. */
+  group?: { split: Split; shares: { name: string; pays: Cents }[] }
   /** Where it went, as it was then. */
   address?: Address
 }
@@ -37,8 +40,23 @@ export interface Alerts {
 }
 
 export interface OrderState {
+  /** Yours. In a group order the others' are theirs, in `people`. */
   lines: CartLine[]
+  /** Everything in the cart, whoever added it. */
+  allLines: CartLine[]
   count: number
+  group: Group | null
+  /** Everyone in the group order, you first. Nobody without one. */
+  people: Person[]
+  /** From the store the cart is at. */
+  startGroup: (split: Split, minutes: number) => void
+  /** Sends the others away with their items. Yours stay. */
+  endGroup: () => void
+  setSplit: (split: Split) => void
+  /** Asks the others for their part of the total as it is now. */
+  requestPayments: () => void
+  /** Changes what somebody else has in it. */
+  setGuestLines: (personId: string, lines: CartLine[]) => void
   /** Whose items they are. */
   store: Store
   /**
@@ -50,8 +68,8 @@ export interface OrderState {
   takeBack: (line: Omit<CartLine, 'id'>) => void
   /** Everything in a past order, on to the cart by the same rule. */
   reorder: (order: PlacedOrder) => void
-  /** Puts a cart back as it was, for an undo. */
-  restore: (lines: CartLine[]) => void
+  /** Puts a cart back as it was, and the group with it, for an undo. */
+  restore: (lines: CartLine[], group: Group | null) => void
   setQuantity: (lineId: string, quantity: number) => void
   utensils: boolean
   setUtensils: (on: boolean) => void

@@ -5,6 +5,7 @@ import { Link as RouterLink } from 'react-router'
 import {
   Banner,
   Button,
+  cn,
   Field,
   Heading,
   Input,
@@ -15,13 +16,16 @@ import {
 } from 'yet-another-design-system'
 
 import { Footer } from '../components/Footer'
+import { GroupSheet } from '../components/GroupSheets'
 import { ItemTile } from '../components/ItemCard'
+import { PersonRow, StatusBadge } from '../components/PersonRow'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { GREEN_BASKET } from '../data/groceries'
 import { itemById, suggested } from '../data/menu'
-import { useTitle } from '../shell/hooks'
+import { useNotBuilt, useTitle } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
+import { HOST, subtotalFor, type Person } from '../state/group'
 import {
   countLabel,
   FREE_DELIVERY_AT,
@@ -31,15 +35,25 @@ import {
   PASS_MINIMUM,
   type CartLine,
 } from '../state/pricing'
+import { clock } from '../state/tracking'
+import { useGroupSheet } from '../state/useGroupSheet'
+import { useNow } from '../state/useNow'
 import { Message } from './Message'
 import { DeliveryControl } from './StoreScreen'
 
-/** Cart (`40006473:2364`) and Cart / Empty (`40006607:3439`). */
+/** Cart (`40006473:2364`), Cart / Empty (`40006607:3439`) and Cart / Group order (`40006614:5162`). */
 export function CartScreen() {
   useTitle('Cart')
   const order = useOrder()
-  const { lines, count, store, totals, utensils, setUtensils } = order
+  const { lines, count, group, people, store, totals, utensils, setUtensils } = order
   const { subtotal, deliveryFee } = totals
+  const setGroupSheet = useGroupSheet()[1]
+  const notBuilt = useNotBuilt()
+  const closed = useNow(group !== null) >= (group?.closesAt ?? Infinity)
+  const arrives =
+    store.pickup && collects(order, store)
+      ? `Ready in ${store.pickup.ready} min`
+      : `Arrives in ${store.minutes}–${store.minutes + 10} min`
   const storePath = `/store/${store.id}`
 
   return (
@@ -58,12 +72,16 @@ export function CartScreen() {
             appearance="ghost"
             size="large"
             startIcon={UserPlus}
-            aria-label="Start a group order"
-            render={<RouterLink to="/soon/group-order" />}
+            aria-label={group ? 'Invite people' : 'Start a group order'}
+            onClick={() =>
+              store.hasMenu
+                ? setGroupSheet(group ? 'invite' : 'start')
+                : notBuilt(`A group order from ${store.name}`)
+            }
           />
         </div>
 
-        {count === 0 ? (
+        {count === 0 && !group ? (
           <Message
             icon={ShoppingBasket}
             title="Your cart is empty"
@@ -82,10 +100,9 @@ export function CartScreen() {
                   {store.name}
                 </Heading>
                 <Text size="sm" color="subtle">
-                  {countLabel(count)} ·{' '}
-                  {store.pickup && collects(order, store)
-                    ? `Ready in ${store.pickup.ready} min`
-                    : `Arrives in ${store.minutes}–${store.minutes + 10} min`}
+                  {group
+                    ? `Group order · ${people.length} people · ${closed ? 'closed' : 'closes'} ${clock(group.closesAt)}`
+                    : `${countLabel(count)} · ${arrives}`}
                 </Text>
               </div>
               <Button
@@ -96,11 +113,15 @@ export function CartScreen() {
               />
             </div>
 
-            <ul aria-label="Items" className="flex flex-col">
-              {lines.map((line, index) => (
-                <Line key={line.id} line={line} index={index} />
-              ))}
-            </ul>
+            {group ? (
+              <ul aria-label="Everyone’s items" className="flex flex-col">
+                {people.map((person) => (
+                  <PersonItems key={person.id} person={person} />
+                ))}
+              </ul>
+            ) : (
+              <Items label="Items" lines={lines} />
+            )}
 
             <Button
               appearance="secondary"
@@ -133,7 +154,7 @@ export function CartScreen() {
               />
             )}
 
-            {deliveryFee > 0 ? (
+            {deliveryFee > 0 && count > 0 ? (
               <Banner
                 type="info"
                 title={`Add ${money((order.pass ? PASS_MINIMUM : FREE_DELIVERY_AT) - subtotal)} more for a $0 delivery fee`}
@@ -156,23 +177,77 @@ export function CartScreen() {
           </Button>
         </Footer>
       ) : null}
+      {store.hasMenu ? <GroupSheet /> : null}
     </>
   )
 }
 
-function Line({ line, index }: { line: CartLine; index: number }) {
-  const { setQuantity, add } = useOrder()
+/** One person's part of a group cart (`40006614:5162`). */
+function PersonItems({ person }: { person: Person }) {
+  return (
+    <li className="flex flex-col gap-4 border-t border-surface-border py-4 first:border-t-0 first:pt-0 last:pb-0">
+      <PersonRow person={person}>
+        <StatusBadge person={person} />
+        {person.lines.length > 0 ? (
+          <Text weight="semibold">{money(subtotalFor(person))}</Text>
+        ) : null}
+      </PersonRow>
+      {person.lines.length > 0 ? (
+        <Items
+          label={person.id === HOST ? 'Your items' : `${person.name}’s items`}
+          lines={person.lines}
+          guest={person.id === HOST ? undefined : person}
+          // Lines are between people here, not between what one of them has.
+          className="gap-4 *:border-0 *:py-0"
+        />
+      ) : null}
+    </li>
+  )
+}
+
+function Items({
+  label,
+  lines,
+  guest,
+  className,
+}: {
+  label: string
+  lines: CartLine[]
+  guest?: Person
+  className?: string
+}) {
+  return (
+    <ul aria-label={label} className={cn('flex flex-col', className)}>
+      {lines.map((line, index) => (
+        <Line key={line.id} line={line} index={index} guest={guest} />
+      ))}
+    </ul>
+  )
+}
+
+function Line({ line, index, guest }: { line: CartLine; index: number; guest?: Person }) {
+  const { setQuantity, add, setGuestLines } = useOrder()
   const toast = useToast()
   const item = itemById(line.itemId)!
 
   const change = (quantity: number | null) => {
     if (quantity === null) return
-    setQuantity(line.id, quantity)
+    if (guest) {
+      setGuestLines(
+        guest.id,
+        guest.lines
+          .map((l) => (l.id === line.id ? { ...l, quantity } : l))
+          .filter((l) => l.quantity > 0),
+      )
+    } else setQuantity(line.id, quantity)
     if (quantity === 0) {
       toast.add({
         title: 'Removed from cart',
         description: item.name,
-        action: { label: 'Undo', onClick: () => add(line, index) },
+        action: {
+          label: 'Undo',
+          onClick: () => (guest ? setGuestLines(guest.id, guest.lines) : add(line, index)),
+        },
       })
     }
   }
@@ -188,7 +263,7 @@ function Line({ line, index }: { line: CartLine; index: number }) {
         <Text size="sm">{money(linePrice(line))}</Text>
       </div>
       <NumberInput
-        aria-label={`Quantity of ${item.name}`}
+        aria-label={`Quantity of ${guest ? `${guest.short}’s ` : ''}${item.name}`}
         min={0}
         max={20}
         value={line.quantity}

@@ -333,3 +333,33 @@ with its $86.40.
 91. **The bars have an axis**, which the file leaves off.
 92. **Store cards still show the store's own delivery fee** to a member, since a small order pays it.
     The fees sheet says what the membership changes.
+
+## Slice 13 — Group order (2026-12-23)
+
+Start (`40006614:4422`) and Invite (`40006614:4675`) sheets, Store in a group order (`40006614:4937`),
+its cart (`40006614:5162`) and Split the bill (`40006614:5348`).
+
+### Open: file changes worth making
+
+93. **The file's bill charges delivery on $44.75.** Its own cart says delivery is free from $35, so
+    its $59.67 should be $58.69. The way it splits is right and is what the app does: your own items,
+    an equal share of the rest, and the odd cents to the host.
+94. **Nothing leads to Split the bill.** The file draws it over Checkout with no way in. Checkout has
+    a row for it, and Place order opens it until payments have been asked for. A total that changes
+    after that is asked for again.
+95. **Nothing ends a group order, or shows one ending.** Invite has "End group order", which keeps
+    your own items. Past its closing time it says "closed", and an hour later it is gone.
+96. **A placed group order has no design.** The bill on tracking and the receipt has one row more, with
+    what each person paid.
+
+### Kept in the app
+
+97. **Priya and Devon come by themselves.** Nobody is on the other end of the link: Priya is done after
+    12 seconds and Devon after 45, as a demo order is delivered in under a minute.
+98. **One sheet, from Start to Invite.** Two drawers, one opening as the other closed, left the first
+    in the page when the second was closed quickly.
+99. **Copy answers on the button.** A toast would cover "Share link" under it. Sharing copies too,
+    since there is nothing to share to.
+100.  **Only Protein Plates has group orders**, being the store with a full menu. An item from another
+      store asks before it ends the group.
+101.  **Your credit comes off your own part** of the bill, never the others'.

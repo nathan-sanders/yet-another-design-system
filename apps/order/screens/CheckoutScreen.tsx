@@ -1,8 +1,9 @@
-import { ArrowLeft, DoorOpen, DraftingCompass, Lock, MapPin, Phone } from 'lucide-react'
+import { ArrowLeft, DoorOpen, DraftingCompass, Lock, MapPin, Phone, Users } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link as RouterLink, Navigate, useNavigate } from 'react-router'
 
 import {
+  Banner,
   Button,
   Field,
   Heading,
@@ -17,12 +18,15 @@ import {
 import { focusRing } from '../../../src/lib/focus'
 import { DetailRow } from '../components/DetailRow'
 import { Footer } from '../components/Footer'
+import { SplitSheet } from '../components/GroupSheets'
 import { Pin, StreetMap } from '../components/StreetMap'
 import { Summary } from '../components/Summary'
 import { TopBar } from '../components/TopBar'
-import { useNotBuilt, useTitle } from '../shell/hooks'
+import { useNotBuilt, useTitle, useSheetParam } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
+import { canSplit, groupNews, hostPays } from '../state/group'
 import { countLabel, money } from '../state/pricing'
+import { useSettled } from '../state/useSettled'
 import { Message } from './Message'
 
 const payments = [
@@ -36,13 +40,15 @@ const TIPS = [10, 15, 20]
 export function CheckoutScreen() {
   useTitle('Checkout')
   const order = useOrder()
-  const { count, store, totals: sums, tip, setTip, place, deliverTo } = order
+  const { count, group, people, store, totals: sums, tip, setTip, place, deliverTo } = order
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
   const [payment, setPayment] = useState(payments[0]!.id)
   // Placing empties the cart a moment before the next screen is up.
   const [placed, setPlaced] = useState(false)
+  const [sheet, setSheet] = useSheetParam<'split'>('sheet')
+  const settled = useSettled()
   const [timeId, paymentId, tipId] = [useId(), useId(), useId()]
   const window = `${store.minutes}–${store.minutes + 10} min`
 
@@ -65,7 +71,14 @@ export function CheckoutScreen() {
       </main>
     )
 
+  const waiting = people.filter((p) => p.status && p.status !== 'done')
+  const yours = group ? hostPays(people, sums, group.split) : sums.total
   const submit = () => {
+    // Asked for before the order goes in, so everyone has seen their part.
+    if (!settled) {
+      setSheet('split')
+      return
+    }
     setPlaced(true)
     // An Undo still up from the cart would start a new one behind the order.
     closeToasts()
@@ -230,6 +243,25 @@ export function CheckoutScreen() {
             </RouterLink>
           </div>
           <Summary totals={sums} />
+          {group && canSplit(people) ? (
+            <ul className="flex flex-col pt-2">
+              <DetailRow
+                icon={Users}
+                title="Split the bill"
+                detail={
+                  group.split === 'host'
+                    ? 'You’re paying for everyone'
+                    : `You pay ${money(yours)} · ${settled ? 'payments requested' : 'payments not requested yet'}`
+                }
+                onClick={() => setSheet('split')}
+              />
+            </ul>
+          ) : null}
+          {waiting.length > 0 ? (
+            <Banner type="info" title={groupNews(waiting)}>
+              The order goes without what they haven’t added.
+            </Banner>
+          ) : null}
         </section>
       </main>
 
@@ -242,6 +274,11 @@ export function CheckoutScreen() {
           Place order
         </Button>
       </Footer>
+
+      <SplitSheet
+        open={sheet === 'split'}
+        onOpenChange={(open) => setSheet(open ? 'split' : null)}
+      />
     </>
   )
 }

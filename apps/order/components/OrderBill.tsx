@@ -1,4 +1,4 @@
-import { CreditCard, Undo2 } from 'lucide-react'
+import { CreditCard, Undo2, Users } from 'lucide-react'
 
 import { Divider, Heading, Text } from 'yet-another-design-system'
 
@@ -50,6 +50,17 @@ export function OrderBill({
           detail={order.payment}
           value={money(order.totals.total)}
         />
+        {order.group ? (
+          <DetailRow
+            icon={Users}
+            title="Group order"
+            detail={
+              order.group.split === 'host'
+                ? 'You paid for everyone'
+                : order.group.shares.map((s) => `${s.name} ${money(s.pays)}`).join(' · ')
+            }
+          />
+        ) : null}
         {refund ? (
           <DetailRow
             icon={Undo2}

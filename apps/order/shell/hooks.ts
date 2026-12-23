@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
 
 import { useToast } from 'yet-another-design-system'
 
@@ -30,4 +31,26 @@ export function useNotBuilt() {
       }),
     [add],
   )
+}
+
+/** The sheet the address keeps open, as `?group=start`. Closing it leaves no step in the history. */
+export function useSheetParam<T extends string>(
+  name: string,
+): [value: T | null, setValue: (value: T | null) => void] {
+  const [params, setParams] = useSearchParams()
+  const { state } = useLocation()
+  const setValue = useCallback(
+    (value: T | null) =>
+      setParams(
+        (now) => {
+          const next = new URLSearchParams(now)
+          if (value) next.set(name, value)
+          else next.delete(name)
+          return next
+        },
+        { replace: true, preventScrollReset: true, state },
+      ),
+    [name, setParams, state],
+  )
+  return [params.get(name) as T | null, setValue]
 }
