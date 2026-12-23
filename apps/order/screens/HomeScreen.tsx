@@ -1,4 +1,5 @@
 import { Bell, ChevronDown, Footprints, Heart, MapPin, ShoppingCart } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
 import { Avatar, Button, Card, Heading, Icon, NavItem, Text } from 'yet-another-design-system'
@@ -7,6 +8,7 @@ import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
 import { DeliverToSheet } from '../components/DeliverToSheet'
 import { Chip, FilterBar } from '../components/FilterBar'
+import { HomeSkeleton } from '../components/HomeSkeleton'
 import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { SearchBar } from '../components/SearchBar'
@@ -38,6 +40,24 @@ const promotions = [
   },
 ]
 
+// The stores are in the page already, so this is for show: once, as the app starts.
+let started = false
+const LOADING_MS = 800
+
+/** Home / Loading (`40006610:4467`), which `?loading` holds. */
+function useLoading(held: boolean) {
+  const [done, setDone] = useState(started)
+  useEffect(() => {
+    if (done) return
+    const id = setTimeout(() => {
+      started = true
+      setDone(true)
+    }, LOADING_MS)
+    return () => clearTimeout(id)
+  }, [done])
+  return held || !done
+}
+
 /** Home (`40006472:1716`). */
 export function HomeScreen() {
   useTitle()
@@ -45,6 +65,7 @@ export function HomeScreen() {
   const { anyUnread } = useNotifications()
   const [params, setParams] = useSearchParams()
   const storeFilters = useStoreFilters()
+  const loading = useLoading(params.has('loading'))
 
   // Saved stores on Account leads here. Its chip shows only while it is on, to be let go.
   const saved = params.has('saved')
@@ -93,132 +114,145 @@ export function HomeScreen() {
           />
         </div>
 
-        <ul aria-label="Categories" className="flex justify-between">
-          {categories.map(({ id, label, icon }) => (
-            <li key={id}>
-              <RouterLink
-                to={`/category/${id}`}
-                className={[
-                  'group flex w-14 flex-col items-center gap-2 rounded-container-outer text-sm',
-                  ...focusRing,
-                ].join(' ')}
-              >
-                <span className="flex size-14 items-center justify-center rounded-container-outer border border-surface-border bg-surface-background-primary group-hover:bg-surface-background-subtle">
-                  <Icon icon={icon} size="x-large" />
-                </span>
-                {label}
-              </RouterLink>
-            </li>
-          ))}
-        </ul>
-
-        <FilterBar
-          stores={pool}
-          filters={storeFilters}
-          before={
-            <>
-              <li>
-                <Button
-                  appearance="secondary"
-                  startIcon={Footprints}
-                  render={<RouterLink to="/pickup" />}
-                >
-                  Pickup
-                </Button>
-              </li>
-              {saved ? (
-                <Chip
-                  on
-                  icon={Heart}
-                  onClick={() =>
-                    setParams(
-                      (now) => {
-                        const next = new URLSearchParams(now)
-                        next.delete('saved')
-                        return next
-                      },
-                      { replace: true, preventScrollReset: true },
-                    )
-                  }
-                >
-                  Saved
-                </Chip>
-              ) : null}
-            </>
-          }
-        />
-
-        {!filtering ? (
+        {loading ? (
+          <HomeSkeleton />
+        ) : (
           <>
-            <Scroller label="Promotions">
-              {promotions.map((p) => (
-                <li key={p.title} className="flex w-77.5 shrink-0">
-                  <Card emphasis="accent" className="w-full flex-row justify-between gap-3">
-                    <div className="flex flex-col items-start gap-2">
-                      <div>
-                        <Heading level={2} size="lg" weight="semibold" color="inherit">
-                          {p.title}
-                        </Heading>
-                        <Text size="sm" color="inherit">
-                          {p.body}
-                        </Text>
-                      </div>
-                      <Button size="small" appearance="secondary" render={<RouterLink to={p.to} />}>
-                        {p.action}
-                      </Button>
-                    </div>
-                    <Photo src={p.photo} className="size-22 shrink-0" />
-                  </Card>
+            <ul aria-label="Categories" className="flex justify-between">
+              {categories.map(({ id, label, icon }) => (
+                <li key={id}>
+                  <RouterLink
+                    to={`/category/${id}`}
+                    className={[
+                      'group flex w-14 flex-col items-center gap-2 rounded-container-outer text-sm',
+                      ...focusRing,
+                    ].join(' ')}
+                  >
+                    <span className="flex size-14 items-center justify-center rounded-container-outer border border-surface-border bg-surface-background-primary group-hover:bg-surface-background-subtle">
+                      <Icon icon={icon} size="x-large" />
+                    </span>
+                    {label}
+                  </RouterLink>
                 </li>
               ))}
-            </Scroller>
+            </ul>
 
-            <section aria-labelledby="fastest" className="flex flex-col gap-5">
+            <FilterBar
+              stores={pool}
+              filters={storeFilters}
+              before={
+                <>
+                  <li>
+                    <Button
+                      appearance="secondary"
+                      startIcon={Footprints}
+                      render={<RouterLink to="/pickup" />}
+                    >
+                      Pickup
+                    </Button>
+                  </li>
+                  {saved ? (
+                    <Chip
+                      on
+                      icon={Heart}
+                      onClick={() =>
+                        setParams(
+                          (now) => {
+                            const next = new URLSearchParams(now)
+                            next.delete('saved')
+                            return next
+                          },
+                          { replace: true, preventScrollReset: true },
+                        )
+                      }
+                    >
+                      Saved
+                    </Chip>
+                  ) : null}
+                </>
+              }
+            />
+
+            {!filtering ? (
+              <>
+                <Scroller label="Promotions">
+                  {promotions.map((p) => (
+                    <li key={p.title} className="flex w-77.5 shrink-0">
+                      <Card emphasis="accent" className="w-full flex-row justify-between gap-3">
+                        <div className="flex flex-col items-start gap-2">
+                          <div>
+                            <Heading level={2} size="lg" weight="semibold" color="inherit">
+                              {p.title}
+                            </Heading>
+                            <Text size="sm" color="inherit">
+                              {p.body}
+                            </Text>
+                          </div>
+                          <Button
+                            size="small"
+                            appearance="secondary"
+                            render={<RouterLink to={p.to} />}
+                          >
+                            {p.action}
+                          </Button>
+                        </div>
+                        <Photo src={p.photo} className="size-22 shrink-0" />
+                      </Card>
+                    </li>
+                  ))}
+                </Scroller>
+
+                <section aria-labelledby="fastest" className="flex flex-col gap-5">
+                  <div className="flex items-center justify-between">
+                    <Heading level={2} size="lg" weight="bold" id="fastest">
+                      Fastest near you
+                    </Heading>
+                    <RouterLink
+                      to="/category/all?sort=fastest"
+                      aria-label="See all of the fastest near you"
+                      className={[
+                        'rounded-sm font-semibold text-(--order-offer)',
+                        ...focusRing,
+                      ].join(' ')}
+                    >
+                      See all
+                    </RouterLink>
+                  </div>
+                  <Scroller label="Fastest near you">
+                    {fastestStores.map((s) => (
+                      <StoreCard key={s.id} store={s} compact />
+                    ))}
+                  </Scroller>
+                </section>
+              </>
+            ) : null}
+
+            <section aria-labelledby="all" className="flex flex-col gap-5">
               <div className="flex items-center justify-between">
-                <Heading level={2} size="lg" weight="bold" id="fastest">
-                  Fastest near you
+                <Heading level={2} size="lg" weight="bold" id="all">
+                  {filtering ? resultsLabel(shown.length) : 'All stores'}
                 </Heading>
-                <RouterLink
-                  to="/category/all?sort=fastest"
-                  aria-label="See all of the fastest near you"
-                  className={['rounded-sm font-semibold text-(--order-offer)', ...focusRing].join(
-                    ' ',
-                  )}
-                >
-                  See all
-                </RouterLink>
+                {filtering ? (
+                  <Button size="small" appearance="secondary" onClick={storeFilters.reset}>
+                    Reset
+                  </Button>
+                ) : null}
               </div>
-              <Scroller label="Fastest near you">
-                {fastestStores.map((s) => (
-                  <StoreCard key={s.id} store={s} compact />
+              {saved && favorites.length === 0 ? (
+                <Text color="subtle">Press the heart on a store to save it here.</Text>
+              ) : shown.length === 0 && filtering ? (
+                <Text color="subtle">
+                  Nothing fits all of that. Turn off a filter, or reset them.
+                </Text>
+              ) : null}
+              <ul className="flex flex-col gap-5">
+                {(filtering ? shown : unfiltered).map((s) => (
+                  <StoreCard key={s.id} store={s} />
                 ))}
-              </Scroller>
+              </ul>
             </section>
           </>
-        ) : null}
-
-        <section aria-labelledby="all" className="flex flex-col gap-5">
-          <div className="flex items-center justify-between">
-            <Heading level={2} size="lg" weight="bold" id="all">
-              {filtering ? resultsLabel(shown.length) : 'All stores'}
-            </Heading>
-            {filtering ? (
-              <Button size="small" appearance="secondary" onClick={storeFilters.reset}>
-                Reset
-              </Button>
-            ) : null}
-          </div>
-          {saved && favorites.length === 0 ? (
-            <Text color="subtle">Press the heart on a store to save it here.</Text>
-          ) : shown.length === 0 && filtering ? (
-            <Text color="subtle">Nothing fits all of that. Turn off a filter, or reset them.</Text>
-          ) : null}
-          <ul className="flex flex-col gap-5">
-            {(filtering ? shown : unfiltered).map((s) => (
-              <StoreCard key={s.id} store={s} />
-            ))}
-          </ul>
-        </section>
+        )}
       </main>
 
       <DeliverToSheet

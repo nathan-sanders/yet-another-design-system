@@ -49,7 +49,7 @@ export function RateScreen() {
   const { orderId } = useParams()
   const order = useOrder().orders.find((o) => o.id === orderId)
   if (!order) return <NotFound />
-  if (stageAt(order.placedAt, Date.now()) !== 'delivered')
+  if (stageAt(order, Date.now()) !== 'delivered')
     return <Navigate to={`/orders/${order.id}`} replace />
   return <RatePage key={order.id} order={order} />
 }
@@ -115,7 +115,7 @@ function RatePage({ order }: { order: PlacedOrder }) {
         <div className="relative">
           <Photo src={photos.deliveredBox} className="h-45" />
           <Badge color="green" className="absolute top-3 left-3">
-            Delivered {clock(deliveredAt(order.placedAt))}
+            Delivered {clock(deliveredAt(order))}
           </Badge>
         </div>
 
@@ -205,7 +205,7 @@ function RatePage({ order }: { order: PlacedOrder }) {
           <div className="min-w-0 flex-1">
             <Text weight="semibold">Marcus B.</Text>
             <Text size="sm" color="subtle">
-              Delivered in {minutesTaken(order.placedAt)} min
+              Delivered in {minutesTaken(order)} min
             </Text>
           </div>
           <Thumbs of="Marcus" size="large" value={courier} onChange={setCourier} />

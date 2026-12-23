@@ -104,8 +104,8 @@ export function HelpScreen() {
 function LastOrder() {
   const { orders, reports } = useOrder()
   const order = orders[0]!
-  const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
-  const live = stageAt(order.placedAt, now) !== 'delivered'
+  const now = useNow(stageAt(order, Date.now()) !== 'delivered')
+  const live = stageAt(order, now) !== 'delivered'
   const refunded = reports[order.id]?.refund !== undefined
   return (
     <section aria-labelledby="last-order" className="flex flex-col gap-3">

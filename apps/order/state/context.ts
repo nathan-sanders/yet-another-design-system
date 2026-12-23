@@ -6,6 +6,8 @@ import type { Group, Person, Split } from './group'
 import type { Pass, PlanId } from './pass'
 import type { CartLine, Tip, Totals } from './pricing'
 import type { Report } from './refunds'
+import type { Swap } from './swap'
+import type { Stage } from './tracking'
 
 export interface PlacedOrder {
   id: string
@@ -18,6 +20,14 @@ export interface PlacedOrder {
   group?: { split: Split; shares: { name: string; pays: Cents }[] }
   /** Where it went, as it was then. */
   address?: Address
+  /** When the half hour it was scheduled for starts. */
+  scheduledFor?: number
+  /** Something was out of stock, and the shopper asked about it. */
+  swap?: Swap
+  /** Minutes behind. */
+  late?: number
+  /** Stands still at this stage, for a link that shows it. */
+  held?: Stage
 }
 
 export type Thumb = 'up' | 'down'
@@ -76,6 +86,14 @@ export interface OrderState {
   /** Whether a grocery shopper may swap what is out of stock. */
   substitutions: boolean
   setSubstitutions: (on: boolean) => void
+  /** The start of the half hour to deliver in, for as long as it can be made. */
+  scheduledFor: number | null
+  setScheduledFor: (slot: number | null) => void
+  /** Whether Protein Plates is closed, and which items are sold out: until a reload. */
+  closed: boolean
+  close: () => void
+  soldOut: string[]
+  sellOut: (itemId: string) => void
   tip: Tip
   setTip: (tip: Tip) => void
   totals: Totals
@@ -101,6 +119,7 @@ export interface OrderState {
   orders: PlacedOrder[]
   /** Empties the cart into an order and returns its id. */
   place: (payment: string) => string
+  answerSwap: (orderId: string, answer: NonNullable<Swap['answer']>) => void
   /** By order id. */
   ratings: Record<string, Rating>
   rate: (orderId: string, rating: Rating) => void

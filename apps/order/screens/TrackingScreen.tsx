@@ -1,106 +1,86 @@
-import {
-  Bike,
-  ChefHat,
-  ChevronDown,
-  House,
-  MessageCircle,
-  Phone,
-  Plus,
-  Star,
-  Store,
-  X,
-} from 'lucide-react'
-import { Fragment, useRef } from 'react'
+import { Bike, ChevronDown, House, MessageCircle, Phone, Plus, Star, Store, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link as RouterLink, useLocation, useParams } from 'react-router'
 
-import { Avatar, Button, Card, cn, Heading, OTPInput, Text } from 'yet-another-design-system'
+import {
+  Avatar,
+  Banner,
+  Button,
+  Card,
+  Heading,
+  OTPInput,
+  Text,
+  useToast,
+} from 'yet-another-design-system'
 
 import marcus from '../assets/people/marcus.jpg'
 import { OrderBill } from '../components/OrderBill'
-import { Pin, StopCircle, StreetMap } from '../components/StreetMap'
+import { OrderProgress } from '../components/OrderProgress'
+import { Pin, StreetMap } from '../components/StreetMap'
+import { SwapSheet } from '../components/SwapSheet'
 import { storeById } from '../data/stores'
-import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
-import { useOrder, type PlacedOrder } from '../state/context'
-import {
-  arrivalWindow,
-  clock,
-  COURIER,
-  deliveredAt,
-  stageAt,
-  stageInfo,
-  type Stage,
-} from '../state/tracking'
+import { backFrom, useNotBuilt, useSheetParam, useTitle } from '../shell/hooks'
+import type { PlacedOrder } from '../state/context'
+import { arrivalOf, statusOf } from '../state/status'
+import { questionOf, type Swap } from '../state/swap'
+import { arrivalWindow, COURIER, stageAt, stageInfo, type Stage } from '../state/tracking'
 import { useNow } from '../state/useNow'
+import { useOrderAt } from '../state/useOrderAt'
 import { NotFound } from './NotFound'
 
 const CODE = '4816'
 
-const stops = [
-  { icon: Store, label: 'Order placed' },
-  { icon: ChefHat, label: 'Preparing' },
-  { icon: Bike, label: 'On the way' },
-  { icon: House, label: 'Delivered' },
-]
-
-/**
- * The file's four frames: Order tracking (`40006474:2611`), On the way
- * (`40006625:6278`), Arriving (`40006625:6448`) and Delivered (`40006625:6618`).
- */
-const stages: Record<
-  Stage,
-  {
-    title: string
-    note: (store: string) => string
-    /** Where the bike is on the map. Delivered draws none. */
-    bike?: [x: number, y: number]
-  }
-> = {
-  preparing: {
-    title: 'Preparing your order',
-    note: (store) => `${store} is preparing your order.`,
-    bike: [176, 150],
-  },
-  'on-the-way': {
-    title: `${COURIER} is on the way`,
-    note: () => `${COURIER} picked up your order and is heading to you.`,
-    bike: [128, 176],
-  },
-  arriving: {
-    title: 'Almost there',
-    note: () => `${COURIER} is around the corner. Have your hand-off code ready.`,
-    bike: [106, 186],
-  },
-  delivered: {
-    title: 'Delivered',
-    note: () => `${COURIER} left your order at your door.`,
-  },
-}
-
-function arrivalOf(stage: Stage, placedAt: number): [lead: string, time: string] {
-  if (stage === 'arriving') return ['Arriving in', '2 min']
-  if (stage === 'delivered') return ['Delivered at', clock(deliveredAt(placedAt))]
-  return ['Arriving', arrivalWindow(placedAt)]
+/** Where the bike is on the map, once there is one and until it has arrived. */
+const bikes: Partial<Record<Stage, [x: number, y: number]>> = {
+  preparing: [176, 150],
+  'on-the-way': [128, 176],
+  arriving: [106, 186],
 }
 
 export function TrackingScreen() {
-  const { orderId } = useParams()
-  const order = useOrder().orders.find((o) => o.id === orderId)
-  return order ? <Tracking key={order.id} order={order} /> : <NotFound />
+  const { order, answerSwap } = useOrderAt(useParams().orderId)
+  return order ? <Tracking key={order.id} order={order} onAnswer={answerSwap} /> : <NotFound />
 }
 
-function Tracking({ order }: { order: PlacedOrder }) {
+function Tracking({
+  order,
+  onAnswer,
+}: {
+  order: PlacedOrder
+  onAnswer: (answer: NonNullable<Swap['answer']>) => void
+}) {
   const notBuilt = useNotBuilt()
+  const toast = useToast()
   const location = useLocation()
   const back = backFrom(location, '/home')
   const details = useRef<HTMLElement>(null)
-  const now = useNow(stageAt(order.placedAt, Date.now()) !== 'delivered')
-  const stage = stageAt(order.placedAt, now)
-  const { title, note, bike } = stages[stage]
+  const now = useNow(stageAt(order, Date.now()) !== 'delivered')
+  const stage = stageAt(order, now)
+  const { title, note } = statusOf(order, stage)
+  const bike = bikes[stage]
   const done = stageInfo[stage].step
-  const [lead, time] = arrivalOf(stage, order.placedAt)
+  const [lead, time] = arrivalOf(order, stage)
   const store = storeById(order.storeId)!
   const delivered = stage === 'delivered'
   useTitle(title)
+
+  // The shopper asks a moment after they start, and again whoever comes back without an answer.
+  const [sheet, setSheet] = useSheetParam<'substitution'>('sheet')
+  const question = stage === 'preparing' ? questionOf(order) : undefined
+  const asking = question !== undefined
+  const asked = sheet === 'substitution'
+  const [seen, setSeen] = useState(asked)
+  useEffect(() => {
+    if (!asking || seen) return
+    const id = setTimeout(() => {
+      setSeen(true)
+      setSheet('substitution')
+    }, 2500)
+    return () => clearTimeout(id)
+  }, [asking, seen, setSheet])
+  // Kept while the sheet closes over it.
+  const [last, setLast] = useState(question)
+  if (question && question.out !== last?.out) setLast(question)
 
   const showDetails = () => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -135,6 +115,24 @@ function Tracking({ order }: { order: PlacedOrder }) {
       </div>
 
       <div className="flex flex-col gap-6 px-4 pt-5 pb-6">
+        {order.late && !delivered ? (
+          <Banner type="warning" title={`Running about ${order.late} minutes late`}>
+            {store.name} is busier than usual. Your new arrival time is {arrivalWindow(order)}.
+          </Banner>
+        ) : null}
+        {question && seen && !asked ? (
+          <Banner
+            type="info"
+            title={`${question.out.name} is out of stock`}
+            action={
+              <Button size="small" appearance="overlay" onClick={() => setSheet('substitution')}>
+                Review
+              </Button>
+            }
+          >
+            {COURIER} is waiting to hear about a replacement.
+          </Banner>
+        ) : null}
         <section className="flex flex-col gap-3">
           <div role="status">
             <Heading level={1} size="2xl" weight="bold">
@@ -144,32 +142,9 @@ function Tracking({ order }: { order: PlacedOrder }) {
               {lead} <span className="font-semibold text-content-primary">{time}</span>
             </Text>
           </div>
-          <ol aria-label="Progress" className="flex items-center gap-1.5">
-            {stops.map(({ icon, label }, i) => (
-              <Fragment key={label}>
-                <li
-                  aria-current={i === done - 1 ? 'step' : undefined}
-                  className={cn('flex items-center gap-1.5', i > 0 && 'flex-1')}
-                >
-                  {i > 0 ? (
-                    <span
-                      className={cn(
-                        'h-1 flex-1 rounded-full transition-colors duration-medium ease-standard',
-                        i < done ? 'bg-action-primary-background' : 'bg-surface-border',
-                      )}
-                    />
-                  ) : null}
-                  <StopCircle icon={icon} done={i < done} />
-                  <span className="sr-only">
-                    {label}
-                    {i < done ? ', done' : ''}
-                  </span>
-                </li>
-              </Fragment>
-            ))}
-          </ol>
+          <OrderProgress done={done} />
           <Text size="sm" color="subtle">
-            {note(store.name)}
+            {note}
           </Text>
           <div className="flex gap-2">
             <Button appearance="secondary" endIcon={ChevronDown} onClick={showDetails}>
@@ -195,29 +170,32 @@ function Tracking({ order }: { order: PlacedOrder }) {
           </div>
         </section>
 
-        <Card className="flex-row items-center gap-3">
-          <Avatar size="large" src={marcus} alt="" />
-          <div className="min-w-0 flex-1">
-            <Text weight="semibold">Marcus B.</Text>
-            <Text size="sm" color="subtle">
-              Your courier · 4.9 rating
-            </Text>
-          </div>
-          <Button
-            appearance="secondary"
-            size="large"
-            startIcon={MessageCircle}
-            aria-label={`Message ${COURIER}`}
-            onClick={() => notBuilt('Messaging')}
-          />
-          <Button
-            appearance="secondary"
-            size="large"
-            startIcon={Phone}
-            aria-label={`Call ${COURIER}`}
-            onClick={() => notBuilt('Calling')}
-          />
-        </Card>
+        {/* Nobody has it yet while it is only scheduled. */}
+        {stage === 'scheduled' ? null : (
+          <Card className="flex-row items-center gap-3">
+            <Avatar size="large" src={marcus} alt="" />
+            <div className="min-w-0 flex-1">
+              <Text weight="semibold">Marcus B.</Text>
+              <Text size="sm" color="subtle">
+                Your courier · 4.9 rating
+              </Text>
+            </div>
+            <Button
+              appearance="secondary"
+              size="large"
+              startIcon={MessageCircle}
+              aria-label={`Message ${COURIER}`}
+              onClick={() => notBuilt('Messaging')}
+            />
+            <Button
+              appearance="secondary"
+              size="large"
+              startIcon={Phone}
+              aria-label={`Call ${COURIER}`}
+              onClick={() => notBuilt('Calling')}
+            />
+          </Card>
+        )}
 
         {delivered ? null : (
           <section className="flex flex-col gap-2">
@@ -246,6 +224,25 @@ function Tracking({ order }: { order: PlacedOrder }) {
           <OrderBill order={order} heading={store.name} headingId="order-details" />
         </section>
       </div>
+
+      {last ? (
+        <SwapSheet
+          question={last}
+          open={asked && asking}
+          onOpenChange={(open) => setSheet(open ? 'substitution' : null)}
+          onAnswer={(answer) => {
+            setSheet(null)
+            onAnswer(answer)
+            toast.add({
+              title: answer === 'approved' ? 'Replacement approved' : 'Item refunded',
+              description:
+                answer === 'approved'
+                  ? `${COURIER} is adding ${last.instead.name}.`
+                  : `${last.out.name} is off your order and your bill.`,
+            })
+          }}
+        />
+      ) : null}
     </main>
   )
 }

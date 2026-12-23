@@ -21,7 +21,7 @@ export function Facts({
               i > 0 && 'border-l border-dashed border-surface-border-emphasized pl-4',
             )}
           >
-            <dt className="text-sm text-content-subtle">{label}</dt>
+            <dt className="text-sm whitespace-nowrap text-content-subtle">{label}</dt>
             <dd className={cn('font-semibold whitespace-nowrap', large ? 'text-xl' : 'text-base')}>
               {value}
             </dd>

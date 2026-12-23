@@ -23,6 +23,7 @@ import { Photo } from '../components/Photo'
 import { Scroller } from '../components/Scroller'
 import { GREEN_BASKET } from '../data/groceries'
 import { itemById, suggested } from '../data/menu'
+import { OPENS_AT, slotLabel } from '../data/schedule'
 import { useNotBuilt, useTitle } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
 import { HOST, subtotalFor, type Person } from '../state/group'
@@ -53,7 +54,11 @@ export function CartScreen() {
   const arrives =
     store.pickup && collects(order, store)
       ? `Ready in ${store.pickup.ready} min`
-      : `Arrives in ${store.minutes}–${store.minutes + 10} min`
+      : order.scheduledFor
+        ? `Arrives ${slotLabel(order.scheduledFor, Date.now())}`
+        : order.closed && store.hasMenu
+          ? `Opens tomorrow at ${OPENS_AT}`
+          : `Arrives in ${store.minutes}–${store.minutes + 10} min`
   const storePath = `/store/${store.id}`
 
   return (

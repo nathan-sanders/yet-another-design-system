@@ -12,11 +12,17 @@ import { Photo } from './Photo'
 
 const onPhoto = 'absolute right-2 bottom-2 z-10'
 
-/** The pill on a photo: a plus, or how many are already in the cart. */
+/** The pill on a photo: a plus, how many are already in the cart, or that there are none left. */
 export function AddButton({ item, className }: { item: MenuItem; className?: string }) {
-  const { allLines } = useOrder()
+  const { allLines, soldOut } = useOrder()
   const addToCart = useAddToCart()
   const count = allLines.filter((l) => l.itemId === item.id).reduce((n, l) => n + l.quantity, 0)
+  if (soldOut.includes(item.id))
+    return (
+      <Badge color="red" className={className}>
+        Sold out
+      </Badge>
+    )
   return count > 0 ? (
     <Button
       size="small"

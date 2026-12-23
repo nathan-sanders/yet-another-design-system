@@ -1,9 +1,16 @@
 import { X } from 'lucide-react'
-import { useId, useState } from 'react'
-import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router'
+import { useEffect, useId, useState } from 'react'
+import {
+  Link as RouterLink,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router'
 
 import {
   Badge,
+  Banner,
   Button,
   Checkbox,
   Field,
@@ -20,9 +27,11 @@ import { Footer } from '../components/Footer'
 import { Liked } from '../components/ItemCard'
 import { Photo } from '../components/Photo'
 import { itemById } from '../data/menu'
+import { OPENS_AT } from '../data/schedule'
 import { PROTEIN_PLATES } from '../data/stores'
 import type { MenuItem, Option, OptionGroup } from '../data/types'
 import { useTitle } from '../shell/hooks'
+import { useOrder } from '../state/context'
 import { defaultChoices, money, nutritionOf, PORTION, unitPrice } from '../state/pricing'
 import { useAddToCart } from '../state/useAddToCart'
 import { NotFound } from './NotFound'
@@ -46,6 +55,14 @@ function ItemPage({ item }: { item: MenuItem }) {
   const [instructions, setInstructions] = useState('')
   const [quantity, setQuantity] = useState(1)
   const nutrition = nutritionOf(item, choices, portion)
+
+  // Item / Sold out (`40006608:3706`). Remembered, so the menu says so too.
+  const { soldOut, sellOut } = useOrder()
+  const out = soldOut.includes(item.id)
+  const nowOut = useSearchParams()[0].has('soldout')
+  useEffect(() => {
+    if (nowOut && !out) sellOut(item.id)
+  }, [nowOut, out, sellOut, item.id])
 
   const submit = () => {
     const line = {
@@ -77,6 +94,11 @@ function ItemPage({ item }: { item: MenuItem }) {
         </div>
         <div className="flex flex-col gap-6 px-4 pt-4 pb-6">
           <div className="flex flex-col">
+            {out ? (
+              <Badge color="red" className="mb-1 self-start">
+                Sold out
+              </Badge>
+            ) : null}
             <Heading level={1} size="2xl" weight="bold">
               {item.name}
             </Heading>
@@ -88,6 +110,12 @@ function ItemPage({ item }: { item: MenuItem }) {
             </Text>
             <Text color="subtle">{item.description}</Text>
           </div>
+
+          {out ? (
+            <Banner type="warning" title="Sold out for today">
+              {PROTEIN_PLATES.name} restocks this at {OPENS_AT} tomorrow.
+            </Banner>
+          ) : null}
 
           {item.groups?.map((group) => (
             <Choices
@@ -144,11 +172,12 @@ function ItemPage({ item }: { item: MenuItem }) {
           min={1}
           max={20}
           value={quantity}
+          disabled={out}
           onValueChange={(next) => setQuantity(next ?? 1)}
           className="w-30 shrink-0"
         />
-        <Button size="large" className="flex-1" onClick={submit}>
-          Add to cart · {money(unitPrice(item, choices) * quantity)}
+        <Button size="large" className="flex-1" disabled={out} onClick={submit}>
+          {out ? 'Sold out' : `Add to cart · ${money(unitPrice(item, choices) * quantity)}`}
         </Button>
       </Footer>
     </>

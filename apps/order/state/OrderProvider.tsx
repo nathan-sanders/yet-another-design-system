@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { savedAddresses, type Address } from '../data/addresses'
 import { history } from '../data/history'
 import { itemById } from '../data/menu'
+import { canStillMake } from '../data/schedule'
 import { PHONE } from '../data/phone'
 import {
   collects,
@@ -33,6 +34,7 @@ import {
   type Group,
 } from './group'
 import { creditLeft, type Report } from './refunds'
+import { answered, swapFor } from './swap'
 import { isActive, longtimeMember, renewsAt, type Pass } from './pass'
 
 interface Saved {
@@ -40,6 +42,7 @@ interface Saved {
   group: Group | null
   utensils: boolean
   substitutions: boolean
+  scheduledFor: number | null
   tip: Tip
   pickup: boolean
   pass: Pass | null
@@ -62,6 +65,7 @@ const EMPTY: Saved = {
   group: null,
   utensils: false,
   substitutions: true,
+  scheduledFor: null,
   tip: { kind: 'percent', percent: 15 },
   pickup: false,
   pass: null,
@@ -104,6 +108,9 @@ const adding = (s: Saved, line: Omit<CartLine, 'id'>, index?: number): Saved =>
 /** The cart and the orders placed from it: the one thing every screen shares. */
 export function OrderProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(load)
+  // Two links show these. Not saved, so a reload opens the store again.
+  const [closed, setClosed] = useState(false)
+  const [soldOut, setSoldOut] = useState<string[]>([])
 
   useEffect(() => {
     try {
@@ -147,8 +154,23 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       state.addresses.find((a) => a.id === state.deliverToId) ??
       state.addresses[0] ??
       savedAddresses[0]
+    const scheduledFor =
+      state.scheduledFor && canStillMake(state.scheduledFor, Date.now()) ? state.scheduledFor : null
     return {
       ...state,
+      scheduledFor,
+      setScheduledFor: (slot) => patch({ scheduledFor: slot }),
+      closed,
+      close: () => setClosed(true),
+      soldOut,
+      sellOut: (id) => setSoldOut((now) => (now.includes(id) ? now : [...now, id])),
+      answerSwap: (orderId, answer) => {
+        const at = Date.now()
+        setState((s) => ({
+          ...s,
+          orders: s.orders.map((o) => (o.id === orderId ? answered(o, answer, at) : o)),
+        }))
+      },
       pass,
       join: (plan) => patch({ pass: { plan, since: Date.now(), trial: true } }),
       // Changes nothing for who already is one: Account calls it from an effect.
@@ -251,12 +273,15 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         })),
       place: (payment) => {
         const placedAt = Date.now()
+        // Two people's same dish is one row of the bill.
+        const lines = allLines.reduce<CartLine[]>((all, line) => withLine(all, line), [])
         const order: PlacedOrder = {
           id: placedAt.toString(36),
           storeId: store.id,
           placedAt,
-          // Two people's same dish is one row of the bill.
-          lines: allLines.reduce<CartLine[]>((lines, line) => withLine(lines, line), []),
+          lines,
+          swap: swapFor(store.id, lines, state.substitutions),
+          ...(scheduledFor ? { scheduledFor } : {}),
           totals,
           payment,
           address: deliverTo,
@@ -278,12 +303,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
           group: null,
           utensils: false,
           tip: EMPTY.tip,
+          scheduledFor: null,
           orders: [order, ...s.orders],
         }))
         return order.id
       },
     }
-  }, [state, group, now])
+  }, [state, group, now, closed, soldOut])
 
   return <OrderContext value={value}>{children}</OrderContext>
 }

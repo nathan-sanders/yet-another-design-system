@@ -1,5 +1,5 @@
 import { ArrowLeft, DoorOpen, DraftingCompass, Lock, MapPin, Phone, Users } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Link as RouterLink, Navigate, useNavigate } from 'react-router'
 
 import {
@@ -19,9 +19,12 @@ import { focusRing } from '../../../src/lib/focus'
 import { DetailRow } from '../components/DetailRow'
 import { Footer } from '../components/Footer'
 import { SplitSheet } from '../components/GroupSheets'
+import { Problem } from '../components/Problem'
+import { ScheduleSheet } from '../components/ScheduleSheet'
 import { Pin, StreetMap } from '../components/StreetMap'
 import { Summary } from '../components/Summary'
 import { TopBar } from '../components/TopBar'
+import { OPENS_AT, slotLabel } from '../data/schedule'
 import { useNotBuilt, useTitle, useSheetParam } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
 import { canSplit, groupNews, hostPays } from '../state/group'
@@ -44,13 +47,22 @@ export function CheckoutScreen() {
   const navigate = useNavigate()
   const notBuilt = useNotBuilt()
   const { close: closeToasts } = useToast()
-  const [payment, setPayment] = useState(payments[0]!.id)
+  // Checkout / Payment declined (`40006608:4178`): the Visa always is, so there is a way to see it.
+  const [declined, setDeclined] = useSheetParam<'visa'>('declined')
+  const [tries, setTries] = useState(0)
+  const [payment, setPayment] = useState(declined ? '' : payments[0]!.id)
+  const [unpaid, setUnpaid] = useState(false)
+  const paymentList = useRef<HTMLElement>(null)
   // Placing empties the cart a moment before the next screen is up.
   const [placed, setPlaced] = useState(false)
-  const [sheet, setSheet] = useSheetParam<'split'>('sheet')
+  const [sheet, setSheet] = useSheetParam<'split' | 'schedule'>('sheet')
   const settled = useSettled()
-  const [timeId, paymentId, tipId] = [useId(), useId(), useId()]
-  const window = `${store.minutes}–${store.minutes + 10} min`
+  const [timeId, paymentId, tipId, unpaidId] = [useId(), useId(), useId(), useId()]
+  const soon = `${store.minutes}–${store.minutes + 10} min`
+  // The grocery store keeps its own hours, and this is not one of them.
+  const closed = order.closed && store.hasMenu === true
+  const { scheduledFor } = order
+  const slot = scheduledFor && slotLabel(scheduledFor, Date.now())
 
   if (count === 0) return placed ? null : <Navigate to="/cart" replace />
 
@@ -73,10 +85,32 @@ export function CheckoutScreen() {
 
   const waiting = people.filter((p) => p.status && p.status !== 'done')
   const yours = group ? hostPays(people, sums, group.split) : sums.total
+  const openSchedule = () => {
+    // One from adding the last item would lie over the times.
+    closeToasts()
+    setSheet('schedule')
+  }
   const submit = () => {
     // Asked for before the order goes in, so everyone has seen their part.
     if (!settled) {
       setSheet('split')
+      return
+    }
+    if (closed && !scheduledFor) {
+      openSchedule()
+      return
+    }
+    if (!payment) {
+      setUnpaid(true)
+      paymentList.current?.querySelector<HTMLElement>('[role=radio]')?.focus()
+      return
+    }
+    if (payment === 'visa') {
+      setDeclined('visa')
+      setTries((n) => n + 1)
+      setPayment('')
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
       return
     }
     setPlaced(true)
@@ -107,6 +141,14 @@ export function CheckoutScreen() {
           </div>
         </div>
 
+        {declined ? (
+          // A new one each time, so it is read out each time.
+          <Banner key={tries} type="danger" title="Your card was declined">
+            Visa ending in 4417 didn’t go through. Choose another way to pay, then place your order
+            again.
+          </Banner>
+        ) : null}
+
         <div className="relative">
           <StreetMap plan="checkout" className="h-33 rounded-container-inner">
             <Pin icon={MapPin} x={167} y={28} />
@@ -126,20 +168,34 @@ export function CheckoutScreen() {
             <Heading level={2} size="lg" weight="semibold" id={timeId}>
               Delivery time
             </Heading>
-            <Text color="subtle">{window}</Text>
+            {slot ? (
+              <Button size="small" appearance="secondary" onClick={openSchedule}>
+                Change time
+              </Button>
+            ) : (
+              <Text color="subtle">{closed ? `Opens tomorrow at ${OPENS_AT}` : soon}</Text>
+            )}
           </div>
           <Radio.Group
             aria-labelledby={timeId}
             orientation="horizontal"
-            value="standard"
-            onValueChange={() => notBuilt('Scheduling ahead')}
+            value={slot || sheet === 'schedule' ? 'scheduled' : closed ? '' : 'standard'}
+            onValueChange={(next) =>
+              next === 'scheduled' ? openSchedule() : order.setScheduledFor(null)
+            }
             className="flex-nowrap *:min-w-0 *:flex-1"
           >
-            <Radio value="standard" label="Standard" description={window} inContainer />
+            <Radio
+              value="standard"
+              label="Standard"
+              description={closed ? 'Closed right now' : soon}
+              disabled={closed}
+              inContainer
+            />
             <Radio
               value="scheduled"
               label="Schedule ahead"
-              description="Choose a time"
+              description={slot || 'Choose a time'}
               inContainer
             />
           </Radio.Group>
@@ -170,22 +226,36 @@ export function CheckoutScreen() {
           <TextArea rows={3} placeholder="Gate code, buzzer, where to leave it" />
         </Field>
 
-        <section className="flex flex-col gap-2">
+        <section ref={paymentList} className="flex scroll-mt-4 flex-col gap-2">
           <Heading level={2} size="lg" weight="semibold" id={paymentId}>
             Payment
           </Heading>
           <Radio.Group
             aria-labelledby={paymentId}
+            aria-describedby={unpaid ? unpaidId : undefined}
             value={payment}
-            onValueChange={(next) =>
-              next === 'new' ? notBuilt('Adding a card') : setPayment(next)
-            }
+            onValueChange={(next) => {
+              if (next === 'new') {
+                notBuilt('Adding a card')
+                return
+              }
+              setPayment(next)
+              setUnpaid(false)
+            }}
           >
             {payments.map((p) => (
-              <Radio key={p.id} value={p.id} label={p.label} description={p.detail} inContainer />
+              <Radio
+                key={p.id}
+                value={p.id}
+                label={p.label}
+                description={p.id === declined ? 'Declined. Try another way to pay.' : p.detail}
+                invalid={p.id === declined}
+                inContainer
+              />
             ))}
             <Radio value="new" label="Add a new card" description="Credit or debit" inContainer />
           </Radio.Group>
+          {unpaid ? <Problem id={unpaidId}>Choose a way to pay.</Problem> : null}
         </section>
 
         <section className="flex flex-col gap-2">
@@ -275,6 +345,11 @@ export function CheckoutScreen() {
         </Button>
       </Footer>
 
+      <ScheduleSheet
+        open={sheet === 'schedule'}
+        closed={closed}
+        onOpenChange={(open) => setSheet(open ? 'schedule' : null)}
+      />
       <SplitSheet
         open={sheet === 'split'}
         onOpenChange={(open) => setSheet(open ? 'split' : null)}

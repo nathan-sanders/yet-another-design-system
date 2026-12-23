@@ -12,6 +12,7 @@ import { HelpScreen } from './screens/HelpScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { IssueScreen } from './screens/IssueScreen'
 import { ItemScreen } from './screens/ItemScreen'
+import { LockScreen } from './screens/LockScreen'
 import { NotFound } from './screens/NotFound'
 import {
   AskNotificationsScreen,
@@ -66,6 +67,7 @@ const createRouter = () =>
         { path: 'checkout', element: <CheckoutScreen /> },
         { path: 'orders', element: <OrdersScreen /> },
         { path: 'orders/:orderId', element: <TrackingScreen /> },
+        { path: 'orders/:orderId/lock-screen', element: <LockScreen /> },
         { path: 'orders/:orderId/receipt', element: <ReceiptScreen /> },
         { path: 'orders/:orderId/rate', element: <RateScreen /> },
         { path: 'orders/:orderId/issue', element: <IssueScreen /> },
