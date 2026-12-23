@@ -163,8 +163,6 @@ export function CodeScreen() {
           size="large"
           aria-label="6-digit code"
           invalid={wrong}
-          // A filled box keeps its own border over the red one (FINDINGS 102).
-          className="*:data-filled:aria-invalid:border-feedback-danger-highlight"
           value={code}
           onValueChange={(next) => {
             setCode(next)
