@@ -374,7 +374,8 @@ to Welcome, and with it nothing in the app is "designed, but not built": `NotBui
 
 102. **An invalid `OTPInput` standing alone is not red once it is filled.** `data-filled:border-*`
      comes after `aria-invalid:border-*` in the stylesheet and wins, so a wrong code is only ever
-     gray. The app sets the two together; the fix belongs in `OTPInput`'s slot styles.
+     gray. Fixed in the library (#526): the filled border now steps aside for an invalid box, and the
+     app's workaround is gone.
 103. **"You can change it in Account" had nowhere to go.** Account draws no dietary preferences. It has
      a row for them, in the look of its others, and a sheet with the same five.
 104. **The hero is a small photo.** The file's own fill is 316 × 476, stretched to 402 wide.
