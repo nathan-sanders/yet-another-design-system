@@ -10,6 +10,26 @@ const now = Date.now()
 const known = { orders: history, reports: {}, now }
 const ask = (prompt: string) => replyTo(prompt, known)
 
+describe('dietary preferences', () => {
+  const minding = (prompt: string, ...diets: string[]) => replyTo(prompt, { ...known, diets })
+  const dietsOf = (id: string) => dishes.find((d) => d.itemId === id)!.diets
+
+  it('keeps every suggestion to them', () => {
+    for (const prompt of [FILE_QUESTION, 'Something sweet', 'find me a lobster roll']) {
+      const reply = minding(prompt, 'Vegetarian')
+      expect(reply.dishes!.length).toBeGreaterThan(0)
+      for (const id of reply.dishes!) expect(dietsOf(id)).toContain('vegetarian')
+      expect(reply.tools[0]).toBe('Read your preferences: Vegetarian')
+    }
+  })
+
+  it('says what it cannot check', () => {
+    for (const diet of ['Vegan', 'Gluten-free', 'Halal'])
+      expect(minding(FILE_QUESTION, diet).text.join()).toContain('I can only check for dairy')
+    expect(minding(FILE_QUESTION, 'Dairy-free').text.join()).not.toContain('I can only check')
+  })
+})
+
 describe('finding a dish', () => {
   it("answers the file's question with the file's three", () => {
     const reply = ask(FILE_QUESTION)

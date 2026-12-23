@@ -11,7 +11,7 @@ import { useOrder, type PlacedOrder } from '../state/context'
 import { money } from '../state/pricing'
 import { apology, reasons, refundRows, type Report } from '../state/refunds'
 import { Message } from './Message'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 function useReport() {
   const { orderId } = useParams()
@@ -23,7 +23,7 @@ function useReport() {
 /** Help / Choose a refund (`40006624:6634`). It needs a report to go on. */
 export function RefundScreen() {
   const { order, report } = useReport()
-  if (!order) return <NotBuilt />
+  if (!order) return <NotFound />
   if (!report) return <Navigate to={`/orders/${order.id}/issue`} replace />
   if (report.refund) return <Navigate to={`/orders/${order.id}/refunded`} replace />
   return <RefundPage order={order} report={report} />
@@ -123,7 +123,7 @@ export function RefundedScreen() {
   const title = credit ? 'Credit added' : 'Refund on the way'
   useTitle(title)
   const back = backFrom(useLocation(), `/orders/${order?.id}/receipt`)
-  if (!order) return <NotBuilt />
+  if (!order) return <NotFound />
   if (!report?.refund) return <Navigate to={`/orders/${order.id}/issue`} replace />
   const amount = money(report.refund.amount)
 

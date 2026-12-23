@@ -25,7 +25,7 @@ import type { MenuItem, Option, OptionGroup } from '../data/types'
 import { useTitle } from '../shell/hooks'
 import { defaultChoices, money, nutritionOf, PORTION, unitPrice } from '../state/pricing'
 import { useAddToCart } from '../state/useAddToCart'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 const storePath = `/store/${PROTEIN_PLATES.id}`
 
@@ -33,7 +33,7 @@ const storePath = `/store/${PROTEIN_PLATES.id}`
 export function ItemScreen() {
   const item = itemById(useParams().itemId)
   // What only a past order holds has no page of its own.
-  return item?.section ? <ItemPage key={item.id} item={item} /> : <NotBuilt />
+  return item?.section ? <ItemPage key={item.id} item={item} /> : <NotFound />
 }
 
 function ItemPage({ item }: { item: MenuItem }) {

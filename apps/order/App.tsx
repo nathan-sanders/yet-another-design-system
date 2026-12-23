@@ -12,7 +12,15 @@ import { HelpScreen } from './screens/HelpScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { IssueScreen } from './screens/IssueScreen'
 import { ItemScreen } from './screens/ItemScreen'
-import { NotBuilt } from './screens/NotBuilt'
+import { NotFound } from './screens/NotFound'
+import {
+  AskNotificationsScreen,
+  CodeScreen,
+  LocationScreen,
+  PhoneScreen,
+  PreferencesScreen,
+  WelcomeScreen,
+} from './screens/OnboardingScreens'
 import { OrdersScreen } from './screens/OrdersScreen'
 import { NotificationsScreen } from './screens/NotificationsScreen'
 import { PassScreen } from './screens/PassScreen'
@@ -37,6 +45,12 @@ const createRouter = () =>
       element: <OrderShell />,
       children: [
         { index: true, element: <Navigate to="/home" replace /> },
+        { path: 'welcome', element: <WelcomeScreen /> },
+        { path: 'welcome/phone', element: <PhoneScreen /> },
+        { path: 'welcome/code', element: <CodeScreen /> },
+        { path: 'welcome/location', element: <LocationScreen /> },
+        { path: 'welcome/preferences', element: <PreferencesScreen /> },
+        { path: 'welcome/notifications', element: <AskNotificationsScreen /> },
         { path: 'home', element: <HomeScreen /> },
         { path: 'category/:category', element: <CategoryScreen /> },
         { path: 'addresses', element: <AddressesScreen /> },
@@ -59,8 +73,7 @@ const createRouter = () =>
         { path: 'orders/:orderId/refunded', element: <RefundedScreen /> },
         { path: 'help', element: <HelpScreen /> },
         { path: 'yak', element: <YakScreen /> },
-        { path: 'soon/:screen', element: <NotBuilt /> },
-        { path: '*', element: <NotBuilt /> },
+        { path: '*', element: <NotFound /> },
       ],
     },
   ])

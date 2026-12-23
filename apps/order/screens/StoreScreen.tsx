@@ -41,14 +41,14 @@ import { useGroupSheet } from '../state/useGroupSheet'
 import { useNow } from '../state/useNow'
 import { GroceryPage } from './GroceryScreen'
 import { Message } from './Message'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 const minimum = `$${SMALL_ORDER_MINIMUM / 100}`
 
 /** Store (`40006472:2009`), with its Pricing and fees sheet (`40006602:2467`). */
 export function StoreScreen() {
   const store = storeById(useParams().storeId)
-  if (!store) return <NotBuilt />
+  if (!store) return <NotFound />
   if (store.id === GREEN_BASKET) return <GroceryPage store={store} />
   return <StorePage key={store.id} store={store} />
 }

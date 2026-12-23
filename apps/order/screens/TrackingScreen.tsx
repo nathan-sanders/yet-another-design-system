@@ -31,7 +31,7 @@ import {
   type Stage,
 } from '../state/tracking'
 import { useNow } from '../state/useNow'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 const CODE = '4816'
 
@@ -85,7 +85,7 @@ function arrivalOf(stage: Stage, placedAt: number): [lead: string, time: string]
 export function TrackingScreen() {
   const { orderId } = useParams()
   const order = useOrder().orders.find((o) => o.id === orderId)
-  return order ? <Tracking key={order.id} order={order} /> : <NotBuilt />
+  return order ? <Tracking key={order.id} order={order} /> : <NotFound />
 }
 
 function Tracking({ order }: { order: PlacedOrder }) {

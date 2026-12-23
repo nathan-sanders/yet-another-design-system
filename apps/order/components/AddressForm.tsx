@@ -2,7 +2,15 @@ import { useRef, useState, type FormEvent } from 'react'
 
 import { Button, Field, Input, Radio } from 'yet-another-design-system'
 
-import { checkDraft, draftOf, dropOffs, type Address, type Draft } from '../data/addresses'
+import {
+  checkDraft,
+  draftOf,
+  dropOffs,
+  findAddress,
+  sameText,
+  type Address,
+  type Draft,
+} from '../data/addresses'
 
 /** A new address, or a saved one. Not drawn in the file; its words are the file's. */
 export function AddressForm({
@@ -10,6 +18,7 @@ export function AddressForm({
   prefill = '',
   saved,
   onSave,
+  onKnown,
   onRemove,
 }: {
   address?: Address
@@ -17,6 +26,8 @@ export function AddressForm({
   prefill?: string
   saved: Address[]
   onSave: (address: Address) => void
+  /** Takes a saved one that was typed again, which is a mistake otherwise. */
+  onKnown?: (address: Address) => void
   onRemove?: () => void
 }) {
   const [draft, setDraft] = useState<Draft>(
@@ -37,6 +48,11 @@ export function AddressForm({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
+    const found = onKnown && findAddress(draft.address)
+    const known =
+      found?.kind === 'here' &&
+      saved.find((a) => sameText(a.street, found.street) && sameText(a.unit, draft.unit))
+    if (known) return onKnown?.(known)
     const result = checkDraft(draft, address?.id ?? Date.now().toString(36), saved)
     if ('address' in result) return onSave(result.address)
     setErrors(result.errors)

@@ -6,6 +6,7 @@ import {
   MapPin,
   MessageCircle,
   Receipt,
+  Salad,
   Settings,
 } from 'lucide-react'
 import { useEffect } from 'react'
@@ -25,11 +26,14 @@ import {
 import { focusRing } from '../../../src/lib/focus'
 import nathan from '../assets/people/nathan.png'
 import { DetailRow } from '../components/DetailRow'
+import { DietChoices } from '../components/DietChoices'
 import { addressIcon, placeName } from '../data/addresses'
+import { dietsLabel } from '../data/diets'
 import { Scroller } from '../components/Scroller'
+import { Sheet } from '../components/Sheet'
 import { TopBar } from '../components/TopBar'
 import { useAppearance, type Appearance } from '../shell/appearance'
-import { useNotBuilt, useTitle } from '../shell/hooks'
+import { useNotBuilt, useSheetParam, useTitle } from '../shell/hooks'
 import { useOrder } from '../state/context'
 import { monthName, savingsOf } from '../state/pass'
 import { money } from '../state/pricing'
@@ -41,7 +45,9 @@ import { money } from '../state/pricing'
 export function AccountScreen() {
   useTitle('Account')
   const notBuilt = useNotBuilt()
-  const { alerts, setAlerts, addresses, deliverTo, orders, pass, joinLongAgo } = useOrder()
+  const { alerts, setAlerts, diets, setDiets, addresses, deliverTo, orders, pass, joinLongAgo } =
+    useOrder()
+  const [sheet, setSheet] = useSheetParam<'diets'>('sheet')
   const [params, setParams] = useSearchParams()
   const asked = params.has('member')
   useEffect(() => {
@@ -209,6 +215,12 @@ export function AccountScreen() {
           detail="Apple Pay, Visa ending in 4417"
           onClick={() => notBuilt('Payment methods')}
         />
+        <DetailRow
+          icon={Salad}
+          title="Dietary preferences"
+          detail={dietsLabel(diets) || 'None'}
+          onClick={() => setSheet('diets')}
+        />
         <DetailRow icon={MessageCircle} title="Get help" to="/help" />
         <DetailRow
           icon={FileText}
@@ -221,10 +233,18 @@ export function AccountScreen() {
         appearance="ghost"
         startIcon={LogOut}
         className="self-start"
-        render={<RouterLink to="/soon/welcome" />}
+        render={<RouterLink to="/welcome" />}
       >
         Sign out
       </Button>
+
+      <Sheet
+        title="Dietary preferences"
+        open={sheet === 'diets'}
+        onOpenChange={(open) => setSheet(open ? 'diets' : null)}
+      >
+        <DietChoices value={diets} onChange={setDiets} />
+      </Sheet>
     </main>
   )
 }

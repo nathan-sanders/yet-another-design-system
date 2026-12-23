@@ -12,7 +12,7 @@ import { applyFilters, isFiltered, resultsLabel } from '../data/filters'
 import { useNotBuilt, useTitle } from '../shell/hooks'
 import { useStoreFilters } from '../state/useStoreFilters'
 import { Message } from './Message'
-import { NotBuilt } from './NotBuilt'
+import { NotFound } from './NotFound'
 
 /**
  * Category results (`40006548:2404`). `#/category/healthy?rating=4.5` is the
@@ -21,7 +21,7 @@ import { NotBuilt } from './NotBuilt'
 export function CategoryScreen() {
   const { category } = useParams()
   const known = [...categories, ALL].find((c) => c.id === category)
-  return known ? <CategoryPage key={known.id} {...known} /> : <NotBuilt />
+  return known ? <CategoryPage key={known.id} {...known} /> : <NotFound />
 }
 
 function CategoryPage({ id, label }: { id: string; label: string }) {

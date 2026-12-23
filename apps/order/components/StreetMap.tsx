@@ -35,6 +35,16 @@ const plans = {
       [555, 192, 120, 70],
     ],
   },
+  /** Onboarding's Location, 370 × 220 (`40006626:6866`): the same corner of town, and more of it. */
+  location: {
+    size: [370, 220],
+    origin: [-222, -90],
+    extent: [888, 333],
+    parks: [
+      [333, 121, 150, 96],
+      [555, 192, 120, 70],
+    ],
+  },
   /** Pickup, 402 × 340 (`40006548:2587`). */
   pickup: {
     size: [402, 340],

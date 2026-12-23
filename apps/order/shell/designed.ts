@@ -1,7 +1,0 @@
-/** Screens drawn on Figma's `↪ Yet Order` page that this app does not build yet. */
-export const FIGMA_FILE =
-  'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
-
-export const designed: Record<string, { title: string; node: string }> = {
-  welcome: { title: 'Welcome', node: '40006626-6533' },
-}
