@@ -3,8 +3,9 @@ import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { AlertDialog, Button, useToast } from 'yet-another-design-system'
 
 import { useOrder } from '../state/context'
+import { clearsCart } from '../state/group'
 import { NewCartContext } from '../state/newCart'
-import { countLabel, startsOver, storeOf } from '../state/pricing'
+import { countLabel, storeOf } from '../state/pricing'
 
 /**
  * "Start a new cart?" (`40006602:2889`): a cart holds one store's items, so
@@ -12,7 +13,7 @@ import { countLabel, startsOver, storeOf } from '../state/pricing'
  * add.
  */
 export function NewCartDialog({ children }: { children: ReactNode }) {
-  const { lines, count, store } = useOrder()
+  const { lines, group, count, store } = useOrder()
   const { close: closeToasts } = useToast()
   const keep = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
@@ -21,18 +22,20 @@ export function NewCartDialog({ children }: { children: ReactNode }) {
 
   const confirm = useCallback(
     (itemId: string, go: () => void) => {
-      if (!startsOver(lines, itemId)) {
+      if (!clearsCart({ lines, group }, itemId)) {
         go()
         return
       }
       const next = storeOf([{ itemId }]).name
       setAsked({
-        text: `Your cart has ${countLabel(count)} from ${store.name}. Adding items from ${next} will clear it.`,
+        text: group
+          ? `Adding items from ${next} will end your group order from ${store.name} and clear everyone’s items.`
+          : `Your cart has ${countLabel(count)} from ${store.name}. Adding items from ${next} will clear it.`,
         go,
       })
       setOpen(true)
     },
-    [lines, count, store],
+    [lines, group, count, store],
   )
 
   return (

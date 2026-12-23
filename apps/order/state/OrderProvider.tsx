@@ -21,11 +21,22 @@ import {
   type CartLine,
   type Tip,
 } from './pricing'
+import {
+  canSplit,
+  clearsCart,
+  hostPays,
+  isOver,
+  nextChange,
+  peopleIn,
+  sharesOf,
+  type Group,
+} from './group'
 import { creditLeft, type Report } from './refunds'
 import { isActive, longtimeMember, renewsAt, type Pass } from './pass'
 
 interface Saved {
   lines: CartLine[]
+  group: Group | null
   utensils: boolean
   substitutions: boolean
   tip: Tip
@@ -45,6 +56,7 @@ interface Saved {
 const KEY = 'yet-order'
 const EMPTY: Saved = {
   lines: [],
+  group: null,
   utensils: false,
   substitutions: true,
   tip: { kind: 'percent', percent: 15 },
@@ -70,12 +82,19 @@ function load(): Saved {
     return {
       ...saved,
       lines: known(saved.lines),
+      group: saved.group && !isOver(saved.group, Date.now()) ? saved.group : null,
       orders: saved.orders.map((o) => ({ ...o, lines: known(o.lines) })),
     }
   } catch {
     return EMPTY
   }
 }
+
+/** On to the cart. What it clears takes the group with it. */
+const adding = (s: Saved, line: Omit<CartLine, 'id'>, index?: number): Saved =>
+  clearsCart(s, line.itemId)
+    ? { ...s, lines: withLine([], line), group: null }
+    : { ...s, lines: withLine(s.lines, line, index) }
 
 /** The cart and the orders placed from it: the one thing every screen shares. */
 export function OrderProvider({ children }: { children: ReactNode }) {
@@ -89,16 +108,34 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     }
   }, [state])
 
+  // The others in a group order do things by themselves, at times known from its start.
+  const { group } = state
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const next = group && nextChange(group, Math.max(now, group.startedAt))
+    if (!next) return
+    const id = setTimeout(() => setNow(Date.now()), Math.max(0, next - Date.now()) + 20)
+    return () => clearTimeout(id)
+  }, [group, now])
+
   const value = useMemo<OrderState>(() => {
     const patch = (change: Partial<Saved>) => setState((s) => ({ ...s, ...change }))
-    const store = storeOf(state.lines)
+    const people = group ? peopleIn(group, state.lines, now) : []
+    const allLines = group ? people.flatMap((p) => p.lines) : state.lines
+    const store = storeOf(allLines)
     const pass = isActive(state.pass, Date.now()) ? state.pass : null
-    const totals = totalsOf(
-      state.lines,
-      collects(state, store) ? 0 : store.deliveryFee,
-      state.tip,
-      creditLeft(state.orders, state.reports),
-      pass !== null,
+    const billFor = (credit: number) =>
+      totalsOf(
+        allLines,
+        collects(state, store) ? 0 : store.deliveryFee,
+        state.tip,
+        credit,
+        pass !== null,
+      )
+    const credit = creditLeft(state.orders, state.reports)
+    // Credit is the host's own, so it goes as far as their part of the bill.
+    const totals = billFor(
+      group ? Math.min(credit, hostPays(people, billFor(0), group.split)) : credit,
     )
     // Removing the one in use falls back to the first, and the last cannot be removed.
     const deliverTo =
@@ -133,7 +170,25 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         })),
       removeAddress: (id) =>
         setState((s) => ({ ...s, addresses: s.addresses.filter((a) => a.id !== id) })),
-      count: itemCount(state.lines),
+      allLines,
+      people,
+      startGroup: (split, minutes) => {
+        const startedAt = Date.now()
+        const closesAt = startedAt + minutes * 60_000
+        setNow(startedAt)
+        patch({ group: { storeId: store.id, startedAt, closesAt, split, edits: {} } })
+      },
+      endGroup: () => patch({ group: null }),
+      setSplit: (split) =>
+        setState((s) => ({ ...s, group: s.group && { ...s.group, split, requested: undefined } })),
+      requestPayments: () =>
+        setState((s) => ({ ...s, group: s.group && { ...s.group, requested: totals.total } })),
+      setGuestLines: (id, lines) =>
+        setState((s) => ({
+          ...s,
+          group: s.group && { ...s.group, edits: { ...s.group.edits, [id]: lines } },
+        })),
+      count: itemCount(allLines),
       store,
       totals,
       orders: [...state.orders, ...history]
@@ -142,13 +197,10 @@ export function OrderProvider({ children }: { children: ReactNode }) {
           ...o,
           totals: withExtraTip(o.totals, state.ratings[o.id]?.extraTip ?? 0),
         })),
-      add: (line, index) => setState((s) => ({ ...s, lines: withLine(s.lines, line, index) })),
+      add: (line, index) => setState((s) => adding(s, line, index)),
       reorder: (order) =>
-        setState((s) => ({
-          ...s,
-          lines: order.lines.reduce((lines, line) => withLine(lines, line), s.lines),
-        })),
-      restore: (lines) => patch({ lines }),
+        setState((s) => order.lines.reduce((cart, line) => adding(cart, line), s)),
+      restore: (lines, before) => patch({ lines, group: before }),
       rate: (orderId, rating) =>
         setState((s) => ({ ...s, ratings: { ...s.ratings, [orderId]: rating } })),
       report: (orderId, report) =>
@@ -196,14 +248,27 @@ export function OrderProvider({ children }: { children: ReactNode }) {
           id: placedAt.toString(36),
           storeId: store.id,
           placedAt,
-          lines: state.lines,
+          // Two people's same dish is one row of the bill.
+          lines: allLines.reduce<CartLine[]>((lines, line) => withLine(lines, line), []),
           totals,
           payment,
           address: deliverTo,
+          ...(group && canSplit(people)
+            ? {
+                group: {
+                  split: group.split,
+                  shares: sharesOf(people, totals, group.split).map(({ person, pays }) => ({
+                    name: person.name,
+                    pays,
+                  })),
+                },
+              }
+            : {}),
         }
         setState((s) => ({
           ...s,
           lines: [],
+          group: null,
           utensils: false,
           tip: EMPTY.tip,
           orders: [order, ...s.orders],
@@ -211,7 +276,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         return order.id
       },
     }
-  }, [state])
+  }, [state, group, now])
 
   return <OrderContext value={value}>{children}</OrderContext>
 }

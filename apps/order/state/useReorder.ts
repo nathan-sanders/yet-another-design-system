@@ -9,7 +9,7 @@ import { countLabel, itemCount } from './pricing'
 
 /** Puts a past order in the cart and goes there, with a way back. */
 export function useReorder() {
-  const { lines, reorder, restore } = useOrder()
+  const { lines, group, reorder, restore } = useOrder()
   const confirm = useConfirmNewCart()
   const toast = useToast()
   const navigate = useNavigate()
@@ -20,7 +20,7 @@ export function useReorder() {
       toast.add({
         title: 'Added to cart',
         description: `${countLabel(itemCount(order.lines))} from ${storeById(order.storeId)!.name}`,
-        action: { label: 'Undo', onClick: () => restore(lines) },
+        action: { label: 'Undo', onClick: () => restore(lines, group) },
       })
     })
 }

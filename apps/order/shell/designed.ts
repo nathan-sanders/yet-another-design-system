@@ -3,6 +3,5 @@ export const FIGMA_FILE =
   'https://www.figma.com/design/8bRBn0lf6TfPyFWR2XttDP/Yet-Another-Design-System'
 
 export const designed: Record<string, { title: string; node: string }> = {
-  'group-order': { title: 'Group order', node: '40006614-4422' },
   welcome: { title: 'Welcome', node: '40006626-6533' },
 }

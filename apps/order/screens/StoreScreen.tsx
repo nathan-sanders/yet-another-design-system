@@ -23,6 +23,7 @@ import {
 import { focusRing } from '../../../src/lib/focus'
 import { Facts } from '../components/Facts'
 import { FloatingBar } from '../components/Footer'
+import { GroupSheet } from '../components/GroupSheets'
 import { ItemCard, ItemRow } from '../components/ItemCard'
 import { Photo } from '../components/Photo'
 import { Sheet } from '../components/Sheet'
@@ -33,7 +34,11 @@ import { storeById } from '../data/stores'
 import type { Store } from '../data/types'
 import { backFrom, useNotBuilt, useTitle } from '../shell/hooks'
 import { collects, useOrder } from '../state/context'
+import { groupNews, type Group } from '../state/group'
 import { money, SERVICE_RATE, SMALL_ORDER_FEE, SMALL_ORDER_MINIMUM } from '../state/pricing'
+import { clock } from '../state/tracking'
+import { useGroupSheet } from '../state/useGroupSheet'
+import { useNow } from '../state/useNow'
 import { GroceryPage } from './GroceryScreen'
 import { Message } from './Message'
 import { NotBuilt } from './NotBuilt'
@@ -50,7 +55,7 @@ export function StoreScreen() {
 
 function StorePage({ store }: { store: Store }) {
   useTitle(store.name)
-  const { count } = useOrder()
+  const { count, group } = useOrder()
   const notBuilt = useNotBuilt()
   // Pickup sends people here and wants them back.
   const back = backFrom(useLocation(), '/home')
@@ -127,20 +132,21 @@ function StorePage({ store }: { store: Store }) {
                 <RouterLink to="/search" state={{ back: `/store/${store.id}`, focus: true }} />
               }
             />
-            {count > 0 ? (
+            {count > 0 || group ? (
               <Button
                 size="large"
                 startIcon={ShoppingCart}
                 render={<RouterLink to="/cart" />}
                 className="shadow-low"
               >
-                View Cart · {count}
+                {group ? 'Group cart' : 'View Cart'} · {count}
               </Button>
             ) : null}
           </FloatingBar>
         ) : null}
       </main>
 
+      {store.hasMenu ? <GroupSheet /> : null}
       <FeesSheet store={store} open={feesOpen} onOpenChange={setFeesOpen} />
     </>
   )
@@ -148,19 +154,23 @@ function StorePage({ store }: { store: Store }) {
 
 function Menu({ store }: { store: Store }) {
   const order = useOrder()
+  const setGroupSheet = useGroupSheet()[1]
   const [params, setParams] = useSearchParams()
   const tab = sections.some((s) => s.id === params.get('tab')) ? params.get('tab')! : 'featured'
 
   return (
     <>
+      {order.group ? (
+        <GroupBanner group={order.group} onInvite={() => setGroupSheet('invite')} />
+      ) : null}
       <div className="flex items-center justify-between">
         <DeliveryControl store={store} />
         <Button
           appearance="secondary"
           startIcon={Users}
-          render={<RouterLink to="/soon/group-order" />}
+          onClick={() => setGroupSheet(order.group ? 'invite' : 'start')}
         >
-          Group order
+          {order.group ? `Group · ${order.people.length}` : 'Group order'}
         </Button>
       </div>
 
@@ -218,6 +228,25 @@ function Menu({ store }: { store: Store }) {
         ))}
       </Tabs>
     </>
+  )
+}
+
+/** How the group order is going (`40006614:4937`). */
+function GroupBanner({ group, onInvite }: { group: Group; onInvite: () => void }) {
+  const { people } = useOrder()
+  const closed = useNow(true) >= group.closesAt
+  return (
+    <Banner
+      type="info"
+      title={`Group order · ${people.length} people`}
+      action={
+        <Button size="small" appearance="overlay" onClick={onInvite}>
+          Invite
+        </Button>
+      }
+    >
+      {groupNews(people)} Orders {closed ? 'closed' : 'close'} at {clock(group.closesAt)}.
+    </Banner>
   )
 }
 
