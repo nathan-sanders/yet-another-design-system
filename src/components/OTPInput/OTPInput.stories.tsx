@@ -240,34 +240,45 @@ export const Behavior: Story = {
  * Inside a Field, Base UI sets `aria-invalid` on each slot itself, and the
  * component must not write the key over it with `undefined`, or the boxes look
  * red but a screen reader never hears that the code is wrong.
+ *
+ * Each way is drawn empty and filled, because a wrong code is nearly always a
+ * whole one, and a filled box has a border of its own that must not win.
  */
 export const InvalidState: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
     <div className="flex flex-col items-start gap-6">
       <OTPInput {...args} invalid aria-label="Standalone code" />
+      <OTPInput {...args} invalid defaultValue="417293" aria-label="Filled standalone code" />
       <Field label="Code in a field" error="That code has expired">
         <OTPInput {...args} />
+      </Field>
+      <Field label="Filled code in a field" error="That code has expired">
+        <OTPInput {...args} defaultValue="417293" />
       </Field>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const slots = canvas.getAllByRole('textbox')
-    await expect(slots).toHaveLength(12)
+    await expect(slots).toHaveLength(24)
 
-    const standalone = slots.slice(0, 6)
-    const inField = slots.slice(6)
-    // Read the danger border off a slot that is known to be red: the Field's,
-    // whose `data-invalid` has always worked.
-    const danger = getComputedStyle(inField[1]).borderTopColor
+    // Read the danger color off the token, not off a slot, so the check can't
+    // pass by comparing one gray border with another.
+    const probe = document.createElement('span')
+    probe.style.color = 'var(--feedback-danger-highlight)'
+    canvasElement.append(probe)
+    const danger = getComputedStyle(probe).color
+    probe.remove()
 
-    for (const slot of standalone) {
+    for (const slot of slots) {
       await expect(slot).toHaveAttribute('aria-invalid', 'true')
       await expect(getComputedStyle(slot).borderTopColor).toBe(danger)
     }
-    for (const slot of inField) {
-      await expect(slot).toHaveAttribute('aria-invalid', 'true')
+
+    // Rows two and four are the filled ones.
+    for (const slot of [...slots.slice(6, 12), ...slots.slice(18)]) {
+      await expect(slot).toHaveAttribute('data-filled')
     }
   },
 }

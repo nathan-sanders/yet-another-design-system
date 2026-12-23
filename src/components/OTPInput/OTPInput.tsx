@@ -31,8 +31,10 @@ const slot = tv({
     ...focusRing,
     // `data-filled` is per slot — OTPFieldInputState redefines `filled` to mean
     // *this* box rather than the whole value, which is what lets a filled slot
-    // read stronger with no per-slot props.
-    'data-filled:border-input-border-hover',
+    // read stronger with no per-slot props. It steps aside when the slot is
+    // invalid: it ties with `aria-invalid:` on specificity and comes later in
+    // the stylesheet, so it used to turn a wrong code gray again.
+    'data-filled:not-data-invalid:not-aria-invalid:border-input-border-hover',
     // Invalid arrives two ways: `data-invalid` from a Field around it, and
     // `aria-invalid` from this component's own `invalid` prop standing alone.
     // Styling off the first only left a standalone invalid row gray.
