@@ -37,6 +37,41 @@ export const changeKinds: Record<
 
 export const releases: Release[] = [
   {
+    date: '2026-12-22',
+    title: 'Downloads that work like links',
+    summary: 'Download in Asset details is a real link.',
+    changes: [
+      {
+        kind: 'improved',
+        text: 'Download in Asset details is a link, so you can right-click it to save the file or copy its address.',
+        pr: 509,
+      },
+    ],
+  },
+  {
+    date: '2026-12-21',
+    title: 'Open pages in a new tab',
+    summary:
+      'Buttons that take you to another page are links now, and two problems with Back and the asset library are fixed.',
+    changes: [
+      {
+        kind: 'improved',
+        text: 'Buttons that take you to another page are links: middle-click or ⌘-click one to open it in a new tab.',
+        pr: 505,
+      },
+      {
+        kind: 'fixed',
+        text: 'The pineapple smoothie photo in the asset library opens its own details, not another file’s.',
+        pr: 506,
+      },
+      {
+        kind: 'fixed',
+        text: 'Back always stays inside Yet Social, whatever the link that brought you here says.',
+        pr: 507,
+      },
+    ],
+  },
+  {
     date: '2026-11-06',
     title: 'Clearer priority marks',
     summary: 'Ticket priority marks are a little larger and bolder, so the level is easier to read.',
