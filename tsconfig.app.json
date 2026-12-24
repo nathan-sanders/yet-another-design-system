@@ -25,5 +25,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "apps", "site"],
-  "exclude": ["apps/vite.config.ts", "site/vite.config.ts"]
+  "exclude": ["apps/vite.config.ts", "site/vite.config.ts", "site/plain/prerender.ts"]
 }

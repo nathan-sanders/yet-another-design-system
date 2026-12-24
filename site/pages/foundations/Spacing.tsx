@@ -153,7 +153,10 @@ export function Spacing() {
         <Text>
           The same three steps as the padding of a stack, which is all any layout in the library is.
         </Text>
-        <div className="flex flex-col gap-4 rounded-lg border border-surface-border bg-surface-background-primary p-6">
+        <div
+          data-demo
+          className="flex flex-col gap-4 rounded-lg border border-surface-border bg-surface-background-primary p-6"
+        >
           {STACKS.map((stack) => (
             <div key={stack.label} className="flex items-center gap-4">
               <Text mono color="subtle" className="w-14 shrink-0">

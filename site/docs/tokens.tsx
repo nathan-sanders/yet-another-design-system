@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 
 import { Table, proportional, pixel, type TableColumn } from '../../src/components/Table'
 import { Text } from '../../src/components/Text'
+import { usePlain } from './plain'
 import { cssName, useTokenValues, type Mode, type TokenValues } from './tokenValues'
 
 /**
@@ -60,7 +61,11 @@ export function TokenTable({ label, tokens }: { label: string; tokens: readonly 
     [values],
   )
   const data = useMemo(() => tokens.map((id) => ({ id })), [tokens])
-  return <Table label={label} columns={columns} data={data} idKey="id" />
+  // The values are read off the live tokens, so written out there are only names.
+  const plain = usePlain()
+  return (
+    <Table label={label} columns={plain ? columns.slice(0, 1) : columns} data={data} idKey="id" />
+  )
 }
 
 /** A token's Light then Dark chip, for a grid with no room for the hex. */
@@ -204,5 +209,14 @@ export function RampTable({ label, ramps }: { label: string; ramps: readonly Ram
     ],
     [values],
   )
-  return <Table label={label} columns={columns} data={ramps} idKey="name" verticalAlign="top" />
+  const plain = usePlain()
+  return (
+    <Table
+      label={label}
+      columns={plain ? columns.slice(0, 1) : columns}
+      data={ramps}
+      idKey="name"
+      verticalAlign="top"
+    />
+  )
 }

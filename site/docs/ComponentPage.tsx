@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { Code } from '../../src/components/Code'
@@ -7,6 +7,7 @@ import { Tabs } from '../../src/components/Tabs'
 import { Text } from '../../src/components/Text'
 import { DocPage, DocSection } from './DocPage'
 import { ThemeSetup } from './install'
+import { usePlain } from './plain'
 
 export interface ComponentTab {
   /** What `?tab=` reads. The first tab is the page with no `?tab=` at all. */
@@ -36,6 +37,7 @@ export function ComponentPage({
   source: string
   tabs: readonly ComponentTab[]
 }) {
+  const plain = usePlain()
   const [params, setParams] = useSearchParams()
   const asked = params.get('tab')
   const current = tabs.some((tab) => tab.value === asked) ? asked! : tabs[0].value
@@ -45,6 +47,17 @@ export function ComponentPage({
       replace: true,
       preventScrollReset: true,
     })
+
+  // Written out, the three tabs are one document, in order.
+  if (plain) {
+    return (
+      <DocPage title={title} meta={`yet-another-design-system · ${source}`}>
+        {tabs.map((tab) => (
+          <Fragment key={tab.value}>{tab.content}</Fragment>
+        ))}
+      </DocPage>
+    )
+  }
 
   return (
     <Tabs value={current} onValueChange={(value) => select(String(value))}>
@@ -113,7 +126,8 @@ export function ComponentUsage({
       />
       <Text>
         {name} paints with the theme's tokens. If you haven't yet, add them with{' '}
-        <Code>npx shadcn@latest add @yads/theme -y</Code>. The theme brings its own Tailwind, so its import is the only line your stylesheet needs.
+        <Code>npx shadcn@latest add @yads/theme -y</Code>. The theme brings its own Tailwind, so its
+        import is the only line your stylesheet needs.
       </Text>
       <ThemeSetup />
       <Text>

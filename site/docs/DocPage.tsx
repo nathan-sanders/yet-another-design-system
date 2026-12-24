@@ -5,6 +5,7 @@ import { Divider } from '../../src/components/Divider'
 import { Outline, useOutlineFromDOM } from '../../src/components/Outline'
 import { Heading, Text } from '../../src/components/Text'
 import { useShellScroll } from '../shell/scroll'
+import { usePlain } from './plain'
 
 /**
  * A docs page as the Doc site frames draw it: the article, at most 800 wide,
@@ -155,6 +156,13 @@ export function Callout({
   color?: BadgeProps['color']
   children: ReactNode
 }) {
+  if (usePlain()) {
+    return (
+      <p>
+        <strong>{label}:</strong> {children}
+      </p>
+    )
+  }
   return (
     <div
       role="note"

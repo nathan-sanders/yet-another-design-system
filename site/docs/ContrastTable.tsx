@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 
+import { Code } from '../../src/components/Code'
 import { Table, pixel, proportional, type TableColumn } from '../../src/components/Table'
 import { Text } from '../../src/components/Text'
 import { contrastRatio, formatRatio } from './contrast'
-import { useTokenValues, type Mode } from './tokenValues'
+import { usePlain } from './plain'
+import { cssName, useTokenValues, type Mode } from './tokenValues'
 
 /**
  * One row of a component's Color contrast table: a part, the two color tokens
@@ -56,6 +58,40 @@ export function ContrastTable({
     [pairs],
   )
   const values = useTokenValues(tokens)
+  const plain = usePlain()
+
+  // The ratios are measured in the browser, so written out the table says so,
+  // and names the two tokens and the minimum they have to clear.
+  if (plain) {
+    return (
+      <>
+        <Text>
+          The page shows each pair’s ratio, measured in the browser. These are the pairs and the
+          minimum each has to clear.
+        </Text>
+        <Table
+          label={label}
+          idKey="part"
+          data={pairs}
+          columns={[
+            { key: 'part', header: 'Part' },
+            {
+              key: 'foreground',
+              header: 'Foreground',
+              renderCell: (p) => <Code>{cssName(p.foreground)}</Code>,
+            },
+            {
+              key: 'background',
+              header: 'Background',
+              renderCell: (p) => <Code>{cssName(p.background)}</Code>,
+            },
+            { key: 'minimum', header: 'Minimum', renderCell: (p) => `${p.minimum ?? 4.5}:1` },
+            { key: 'against', header: 'Measured against' },
+          ]}
+        />
+      </>
+    )
+  }
 
   const data: Row[] = pairs.map((pair) => {
     const [light, dark] = MODES.map((mode) => {

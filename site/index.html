@@ -9,7 +9,31 @@
       content="Yet Another Design System: React components you copy into your project with the shadcn CLI, every token from Figma."
     />
     <title>Yet Another Design System</title>
+    <!-- The build writes each page's words into #root for a reader with no
+         JavaScript (plain/prerender.ts). With it, React draws the page, so they
+         stay hidden rather than flash first. -->
+    <style>
+      [data-js] [data-plain] {
+        display: none;
+      }
+      [data-plain] {
+        max-width: 50rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+      [data-plain] > * {
+        margin-block: 1rem;
+      }
+      [data-plain] :is(h1, h2, h3) {
+        font-weight: 700;
+      }
+      [data-plain] :is(pre, table) {
+        display: block;
+        overflow-x: auto;
+      }
+    </style>
     <script>
+      document.documentElement.dataset.js = ''
       // Before the custom domain, Storybook was the root of the site, so an old
       // story link (…github.io/yet-another-design-system/?path=/docs/…) now
       // lands here. Storybook's own query params mean it was one: send it on.

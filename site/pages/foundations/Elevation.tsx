@@ -145,7 +145,10 @@ export function Elevation() {
           The four heights, then the directional variants. Shown on the canvas surface, where
           floating things usually sit.
         </Text>
-        <div className="flex flex-col gap-12 rounded-lg border border-surface-border bg-surface-canvas p-8">
+        <div
+          data-demo
+          className="flex flex-col gap-12 rounded-lg border border-surface-border bg-surface-canvas p-8"
+        >
           {[HEIGHTS, DIRECTIONAL].map((row) => (
             <div key={row[0]} className="flex flex-wrap gap-6">
               {row.map((token) => (

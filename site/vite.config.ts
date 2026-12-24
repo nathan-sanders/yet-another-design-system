@@ -1,12 +1,10 @@
-import { copyFileSync, mkdirSync } from 'node:fs'
-import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-import { pagePaths } from './paths.ts'
+import { prerender } from './plain/prerender.ts'
 
 // The doc site, served at the root of https://yet-ds.com. Its own Vite project,
 // like `apps/`, with the library imported straight from `../src`.
@@ -19,21 +17,17 @@ const outDir = fileURLToPath(new URL('../dist-site', import.meta.url))
  * The site routes with real paths rather than the apps' `#/` hashes, but Pages
  * has no server to send an unknown path to the app: it serves `404.html` with
  * a 404 status. A copy of the built page in each page's folder means every
- * link works, a refresh works, and a search engine sees a 200. The copies are
- * identical; the router reads the path and renders the page.
+ * link works, a refresh works, and a search engine sees a 200. Each copy has
+ * its own title, description and words, and a Markdown file beside it, so a
+ * reader that runs no JavaScript gets the page too (`plain/prerender.ts`).
  */
 function pageFolders(): Plugin {
   return {
     name: 'yads-site-page-folders',
     apply: 'build',
-    closeBundle() {
-      const index = join(outDir, 'index.html')
-      for (const path of pagePaths) {
-        if (path === '/') continue
-        const dir = join(outDir, path)
-        mkdirSync(dir, { recursive: true })
-        copyFileSync(index, join(dir, 'index.html'))
-      }
+    async closeBundle() {
+      const count = await prerender({ configFile: fileURLToPath(import.meta.url), outDir })
+      this.info(`wrote ${count} pages, their Markdown, llms.txt and sitemap.xml`)
     },
   }
 }
