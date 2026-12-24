@@ -87,6 +87,9 @@ as Markdown at the same address plus `.md`, and `llms.txt` and `sitemap.xml`. `r
   people on is `moved` there, which keeps it out of the sitemap and search.
 - With JavaScript the words are hidden before the first paint (`data-js`, set in `index.html`), and
   React replaces them, so a reader never sees them flash.
+- **The design skill is served as it is in the repo**: the build copies `.claude/skills/yads-design`
+  to `/skills/yads-design/`. Build with an agent and `llms.txt` link to it (`DESIGN_SKILL` in
+  `paths.ts`), and `@yads/design-skill` installs the same files.
 - The files exist only in a build: `npm run site:build`, then `npm run site:preview`.
 
 `/docs/agents`, Build with an agent, has no Figma frame. Home's agent card leads to it.

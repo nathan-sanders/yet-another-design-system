@@ -68,6 +68,12 @@ task; Claude Code picks the skill from its description.
 
 They point into the records rather than repeat them, so a rule changes in one place.
 
+A fifth skill, **`yads-design`**, is for anyone using YADS: how to compose a screen that has no
+mockup. It is published, as the registry item `@yads/design-skill` and at
+`https://yet-ds.com/skills/yads-design/SKILL.md`, so it has to stand alone: no Figma ids, no paths
+into this repo, only links to the live site. After adding or removing one of its files, run
+`npm run registry`. In `apps/`, a Figma frame outranks it.
+
 `.claude/settings.json` pre-approves the commands that only read or rebuild the repo: lint,
 typecheck, build, the tests, the generators, prettier, and reading a PR. Anything that installs,
 pushes or merges still asks. Personal additions go in `.claude/settings.local.json`, which git

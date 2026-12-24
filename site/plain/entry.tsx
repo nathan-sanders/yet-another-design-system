@@ -2,7 +2,16 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 
 import { PlainContext } from '../docs/plain'
-import { APPS, FIGMA_COMMUNITY, GITHUB, pages, SITE, STORYBOOK, type SitePage } from '../paths'
+import {
+  APPS,
+  DESIGN_SKILL,
+  FIGMA_COMMUNITY,
+  GITHUB,
+  pages,
+  SITE,
+  STORYBOOK,
+  type SitePage,
+} from '../paths'
 import { componentFile, written } from '../written'
 import { parse } from './tree'
 import { blocksOf, plainText, toHtml, toMarkdown, type Block, type Inline } from './write'
@@ -123,6 +132,14 @@ function index(list: readonly { page: SitePage; description: string }[]): Block[
         ...text(', never a palette color, a hex or a '),
         { kind: 'code', text: 'dark:' },
         ...text(' color variant.'),
+      ],
+    },
+    {
+      kind: 'paragraph',
+      inline: [
+        ...text('To design a screen that has no mockup, read the '),
+        link('design skill', DESIGN_SKILL),
+        ...text(' first. It covers structure, hierarchy, density, choosing a pattern and wording.'),
       ],
     },
     ...section(

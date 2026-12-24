@@ -117,9 +117,8 @@ that is missing.
   "On track" is already green in the same list, Done is blue.
 - The word carries the meaning; the color repeats it.
 - A category (a project, a campaign) gets one color, shown as a small dot beside its name
-  everywhere it appears. Don't color the row or the text.
-  Any hue will do, even one a status uses: a category is a dot or a tile, a status is a pill with a
-  word in it.
+  everywhere it appears. Don't color the row or the text. Any hue will do, even one a status uses: a
+  category is a dot or a tile, a status is a pill with a word in it.
 - Pick the theme once, for the whole product, with the attributes on `<html>`. Yet Order is slate,
   green and round; Yet Project is dark. Neither changes a component.
 

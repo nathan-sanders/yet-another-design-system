@@ -97,6 +97,13 @@ or written by hand).
    `lib/cn.ts` and `lib/focus.ts`. Item names are the folder names in kebab case:
    `@yads/alert-dialog`, `@yads/otp-input`.
 
+4. If a coding agent designs your screens, add the design skill. It covers how to put the
+   components together when there is no mockup, and lands in `.claude/skills/yads-design`:
+
+   ```bash
+   npx shadcn@latest add @yads/design-skill
+   ```
+
 **How the registry is made.** `registry.json` is generated, never hand-edited:
 `scripts/build-registry.ts` follows every component's imports from its `index.ts`, so a file only
 a story uses never ships, and each item's YADS and npm dependencies are read off the code. Its

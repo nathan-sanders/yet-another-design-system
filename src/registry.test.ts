@@ -33,11 +33,19 @@ describe('registry.json', () => {
     expect(committed).toBe(serialize(buildRegistry(ROOT)))
   })
 
-  it('has one item per component folder, plus the theme', () => {
+  it('has one item per component folder, plus the theme and the design skill', () => {
     const registry = buildRegistry(ROOT)
     const names = registry.items.map((i) => i.name)
     expect(names[0]).toBe('theme')
     expect(new Set(names).size).toBe(names.length)
+  })
+
+  it('installs the whole design skill at the root of the project', () => {
+    const skill = buildRegistry(ROOT).items.find((i) => i.name === 'design-skill')
+    expect(skill?.files.map((f) => f.target)).toEqual([
+      '~/.claude/skills/yads-design/SKILL.md',
+      '~/.claude/skills/yads-design/references/recipes.md',
+    ])
   })
 
   it('names items the way the docs spell them', () => {

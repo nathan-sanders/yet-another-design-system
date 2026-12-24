@@ -4,7 +4,7 @@ import { Link } from '../../src/components/Link'
 import { Text } from '../../src/components/Text'
 import { BestPractices } from '../docs/BestPractices'
 import { Callout, DocPage, DocSection } from '../docs/DocPage'
-import { SITE } from '../paths'
+import { DESIGN_SKILL, SITE } from '../paths'
 
 const markdown = `${SITE}/llms.txt                          # every page, with a line on each
 ${SITE}/docs/components/button.md         # one page: props, examples, rules
@@ -35,7 +35,11 @@ Build UI with Yet Another Design System (YADS).
   \`font-medium\` paints nothing.
 - Body text is \`text-base\`, which is 14px. \`text-sm\` is 12px.
 - Icons are components from \`lucide-react\`.
-- Never edit \`styles/theme.css\`. It is generated.`
+- Never edit \`styles/theme.css\`. It is generated.
+- To design a screen that has no mockup, follow the yads-design skill first:
+  ${SITE}${DESIGN_SKILL}`
+
+const skill = `npx shadcn@latest add @yads/design-skill`
 
 const prompt = `Build a team settings page: a table of members with their role and status,
 an "Invite member" button that opens a dialog with an email field and a role
@@ -82,6 +86,20 @@ export function Agents() {
           If an agent picks a raw color, it hasn't found the token. Send it to the Color page before
           you fix the value by hand.
         </Callout>
+      </DocSection>
+
+      <DocSection id="teach-it-the-design" title="Teach it the design">
+        <Text>
+          The component pages say how each part works. The design skill says how to put them
+          together: what goes first, how dense a page is, which pattern fits, and how the words
+          read. It comes from the three demo apps, and it is for screens that have no mockup.
+        </Text>
+        <CodeBlock code={skill} language="bash" languageLabel={false} />
+        <Text>
+          This adds <Code>yads-design</Code> to <Code>.claude/skills</Code>, where Claude Code finds
+          it by itself. For another agent, move the folder to where it looks for skills, or give it
+          the address of <Link href={DESIGN_SKILL}>the skill file</Link>.
+        </Text>
       </DocSection>
 
       <DocSection id="ask-for-something" title="Ask for something">

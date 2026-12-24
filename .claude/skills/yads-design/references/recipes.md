@@ -7,8 +7,8 @@ Outlines to start from, each with a live example. Names in **bold** are YADS com
 - **AppShell** `page="contained"`: the nav sits on the canvas and the page is one bordered panel.
 - Nav, top to bottom: the logo, a primary "New", search or the assistant, the places, then theme,
   notifications and the person at the bottom.
-- **TopBar**, left: a `Heading level={1} size="base" weight="bold"`, then a **SegmentedControl** if the page has
-  views or slices. Right: ghost tools, the primary if there is one, and a ghost "More" (⋯) last.
+- **TopBar**, left: a `Heading level={1} size="base" weight="bold"`, then a **SegmentedControl** if
+  the page has views or slices. Right: ghost tools, the primary if there is one, and a ghost "More" (⋯) last.
 - On a page inside another, the left side is a ghost back arrow and **Breadcrumbs**.
 - The top bar is the only header. Don't repeat the title in the page.
 
@@ -52,8 +52,8 @@ Example: [a project](https://yet-ds.com/apps/project/#/projects/austin/overview)
 
 Example: [a project's board](https://yet-ds.com/apps/project/#/projects/austin/board)
 
-- Subtle columns with a title and a ghost "+". Cards use the default surface, with a tag, a title, then one line of
-  small facts: who, when, how many.
+- Subtle columns with a title and a ghost "+". Cards use the default surface, with a tag, a title,
+  then one line of small facts: who, when, how many.
 
 ## Web: home
 

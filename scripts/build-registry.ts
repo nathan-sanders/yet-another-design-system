@@ -31,6 +31,12 @@ export const NAMESPACE = '@yads'
 const HOMEPAGE = 'https://yet-ds.com/'
 
 /**
+ * The one skill that is for people using YADS rather than for this repo. It is
+ * an item too, so `shadcn add @yads/design-skill` puts it in their project.
+ */
+const DESIGN_SKILL = '.claude/skills/yads-design'
+
+/**
  * Packages a person's app already has. React is the host, not a dependency of
  * any one component, and adding it per component would let `shadcn add` try to
  * change the version they chose.
@@ -255,6 +261,27 @@ export function buildRegistry(root: string = process.cwd()): Registry {
     ],
   }
 
+  const designSkill: RegistryItem = {
+    name: 'design-skill',
+    type: 'registry:item',
+    title: 'Design skill',
+    description:
+      'An agent skill for designing a screen, page, dashboard or form with no mockup: structure, ' +
+      'hierarchy, density, choosing a pattern, and wording. Installs in .claude/skills.',
+    files: fs
+      .readdirSync(path.join(root, DESIGN_SKILL), { recursive: true, encoding: 'utf8' })
+      .map(posix)
+      .filter((file) => file.endsWith('.md'))
+      .sort()
+      .map((file) => ({
+        path: `${DESIGN_SKILL}/${file}`,
+        type: 'registry:file',
+        // `~/` is the project's root. Without it the CLI writes into src/,
+        // where no agent looks for skills.
+        target: `~/${DESIGN_SKILL}/${file}`,
+      })),
+  }
+
   const rest: RegistryItem[] = [...items.values()]
     .sort((a, b) => {
       // Components first, then the shared lib files they lean on.
@@ -300,7 +327,7 @@ export function buildRegistry(root: string = process.cwd()): Registry {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'yads',
     homepage: HOMEPAGE,
-    items: [theme, ...rest],
+    items: [theme, designSkill, ...rest],
   }
 }
 
@@ -313,7 +340,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const registry = buildRegistry()
   fs.writeFileSync(out, serialize(registry))
   const components = registry.items.filter((i) => i.type === 'registry:component').length
-  console.log(
-    `registry.json: theme, ${components} components, ${registry.items.length - components - 1} lib files`,
-  )
+  const libs = registry.items.filter((i) => i.type === 'registry:lib').length
+  console.log(`registry.json: theme, design skill, ${components} components, ${libs} lib files`)
 }
