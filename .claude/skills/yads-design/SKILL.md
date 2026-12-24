@@ -107,7 +107,8 @@ Undo beats asking first. Save the Alert Dialog for what can't be undone.
 
 **Say each thing once.** The nav holds places to go. If the page already groups its rows by Late, Going
 out and Coming back, the nav doesn't list them again. If every row in a group has the same status,
-the group's title says it and the rows don't need a badge.
+the group's title says it and the rows don't need a badge. Leave that cell blank; "—" is for a value
+that is missing.
 
 ## Color
 
@@ -117,6 +118,8 @@ the group's title says it and the rows don't need a badge.
 - The word carries the meaning; the color repeats it.
 - A category (a project, a campaign) gets one color, shown as a small dot beside its name
   everywhere it appears. Don't color the row or the text.
+  Any hue will do, even one a status uses: a category is a dot or a tile, a status is a pill with a
+  word in it.
 - Pick the theme once, for the whole product, with the attributes on `<html>`. Yet Order is slate,
   green and round; Yet Project is dark. Neither changes a component.
 
