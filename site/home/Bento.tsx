@@ -287,7 +287,7 @@ function AgentsCard(placed: Placed) {
       <CardHeading
         title="Structured so your agent can build"
         lead="Token names say what they are for, every component shares one prop vocabulary, and the registry installs with one command."
-        to="/docs/getting-started"
+        to="/docs/agents"
       />
       {/* The file's `Floating Yak`: the composer, as an agent's prompt box.
           A picture of one, not a working one: `inert` keeps it out of the tab

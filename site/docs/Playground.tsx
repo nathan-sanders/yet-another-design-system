@@ -8,6 +8,7 @@ import { Table, pixel, proportional, type TableColumn } from '../../src/componen
 import { Text } from '../../src/components/Text'
 import { DocSection } from './DocPage'
 import { LivePreview } from './Example'
+import { usePlain } from './plain'
 
 /** One row of a Properties tab's table: the prop, its type, what it does, and a control for it. */
 export interface PropRow {
@@ -79,17 +80,23 @@ export function Playground({
   nameWidth?: number
   typeWidth?: number
 }) {
+  const plain = usePlain()
+  const all = columns(nameWidth, typeWidth)
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-6">
-        <LivePreview surface={surface}>{preview}</LivePreview>
-        <CodeBlock code={code} language="tsx" languageLabel={false} />
-      </div>
+      {/* Written out, the starting code is the hero example again, and there is
+          nothing to change. */}
+      {!plain && (
+        <div className="flex flex-col gap-6">
+          <LivePreview surface={surface}>{preview}</LivePreview>
+          <CodeBlock code={code} language="tsx" languageLabel={false} />
+        </div>
+      )}
       <DocSection id="props" title="Props">
-        <Text>Change a value to update the preview and the code above.</Text>
+        {!plain && <Text>Change a value to update the preview and the code above.</Text>}
         <Table
           label="Props"
-          columns={columns(nameWidth, typeWidth)}
+          columns={plain ? all.filter((column) => column.key !== 'control') : all}
           data={rows}
           idKey="name"
           textOverflow="wrap"

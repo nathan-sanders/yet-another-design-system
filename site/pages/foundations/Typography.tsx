@@ -23,10 +23,10 @@ function Family({ token, name, mono }: { token: string; name: string; mono?: boo
         </Text>
       </div>
       {/* text-3xl brings Figma's −2% tracking, as text-3xl/normal and /mono regular carry. */}
-      <Text mono={mono} color="emphasized" className="text-3xl">
+      <Text data-demo mono={mono} color="emphasized" className="text-3xl">
         The quick brown fox jumps
       </Text>
-      <Text mono={mono} color="subtle">
+      <Text data-demo mono={mono} color="subtle">
         {GLYPHS}
       </Text>
     </div>
@@ -274,7 +274,7 @@ export function Typography() {
               verticalAlign="top"
             />
           </div>
-          <div className="@min-[494px]:hidden">
+          <div data-demo className="@min-[494px]:hidden">
             <Table
               label="Type scale"
               columns={FOLDED_SCALE_COLUMNS}
