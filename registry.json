@@ -1098,7 +1098,7 @@
       "name": "file-input",
       "type": "registry:component",
       "title": "FileInput",
-      "description": "Choose a file, by browsing or dropping.",
+      "description": "Choose a file to upload, by browsing or dropping.",
       "files": [
         {
           "path": "src/components/FileInput/FileInput.tsx",
@@ -2014,7 +2014,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "One value from a long list.",
+      "description": "A dropdown for picking one value from a long list.",
       "files": [
         {
           "path": "src/components/Select/Select.tsx",
@@ -2190,7 +2190,7 @@
       "name": "switch",
       "type": "registry:component",
       "title": "Switch",
-      "description": "A setting that applies at once.",
+      "description": "A toggle for a setting that applies at once.",
       "files": [
         {
           "path": "src/components/Switch/Switch.tsx",

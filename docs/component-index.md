@@ -323,7 +323,7 @@ Don't:
 - Do not add a second label to a Checkbox, Radio or Switch. Their own label is what makes the text clickable; the Field names the set above them.
 - Do not show a red message beside a neutral border. A message implies the field is invalid, and it should be marked as such.
 
-## FileInput — choose a file, by browsing or dropping
+## FileInput — choose a file to upload, by browsing or dropping
 
 `src/components/FileInput` · [record](../src/components/FileInput/CLAUDE.md)
 
@@ -638,7 +638,7 @@ Don't:
 - Do not put more than about five segments in one strip. Past that the labels shrink and it becomes a Select.
 - Do not leave it with nothing selected. A segmented control always has exactly one, which is why it is not a group of toggles.
 
-## Select — one value from a long list
+## Select — a dropdown for picking one value from a long list
 
 `src/components/Select` · [record](../src/components/Select/CLAUDE.md)
 
@@ -698,7 +698,7 @@ Don't:
 - Use more than 7 steps. Group related steps or split the flow.
 - Use it as navigation between unrelated pages. It is an ordered list of one flow, not a nav landmark.
 
-## Switch — a setting that applies at once
+## Switch — a toggle for a setting that applies at once
 
 `src/components/Switch` · [record](../src/components/Switch/CLAUDE.md)
 

@@ -60,7 +60,7 @@ const states = [
 ] as const
 
 /**
- * **FileInput**: choose a file, by browsing or dropping.
+ * **FileInput**: choose a file to upload, by browsing or dropping.
  *
  * Import it as the examples below do, `import { FileInput } from 'yet-another-design-system'`. In
  * this repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
@@ -90,7 +90,7 @@ const states = [
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/FileInput/CLAUDE.md`.
  *
- * @summary choose a file, by browsing or dropping
+ * @summary choose a file to upload, by browsing or dropping
  */
 const meta = {
   title: 'Components/FileInput',

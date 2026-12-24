@@ -34,7 +34,7 @@ const appleItems = apples.map(({ value, label }) => (
 ))
 
 /**
- * **Select**: one value from a long list.
+ * **Select**: a dropdown for picking one value from a long list.
  *
  * Import it as the examples below do, `import { Select } from 'yet-another-design-system'`. In this
  * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
@@ -61,7 +61,7 @@ const appleItems = apples.map(({ value, label }) => (
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/Select/CLAUDE.md`.
  *
- * @summary one value from a long list
+ * @summary a dropdown for picking one value from a long list
  */
 const meta = {
   title: 'Components/Select',
