@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Link as RouterLink, Outlet, useLocation } from 'react-router'
 import {
   ArrowUpRight,
+  Bot,
   Copy,
   ChartNoAxesColumnIncreasing,
   Diamond,
@@ -39,6 +40,7 @@ const icons: Record<string, LucideIcon> = {
   '/customize': Palette,
   '/docs/getting-started': Rocket,
   '/docs/theming': SwatchBook,
+  '/docs/agents': Bot,
 }
 
 const groups: { label: SiteGroup; icon: LucideIcon }[] = [
@@ -57,7 +59,7 @@ const external = <Icon icon={ArrowUpRight} size="small" />
  * light/dark switch.
  *
  * The rail is `Home` and `Customize`, then Docs (Getting started, Theming,
- * and the Foundations / Components / Data Viz groups), then Built with YADS,
+ * Build with an agent, and the Foundations / Components / Data Viz groups), then Built with YADS,
  * the mock apps, whose rows leave for `/apps/`.
  * GitHub, the Figma Community file and Storybook sit at the foot.
  */
@@ -138,6 +140,7 @@ function Shell() {
       <SideNav.Section header="Docs">
         {item('/docs/getting-started', 'Getting started', icons['/docs/getting-started'])}
         {item('/docs/theming', 'Theming', icons['/docs/theming'])}
+        {item('/docs/agents', 'Build with an agent', icons['/docs/agents'])}
         {groups.map(group)}
       </SideNav.Section>
       <SideNav.Section header="Built with YADS">

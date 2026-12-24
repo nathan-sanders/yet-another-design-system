@@ -140,7 +140,10 @@ export function Radius() {
           The same card, input and button in each mode. Each frame sets its own{' '}
           <Code>data-radius</Code>, the way it does on <Code>{'<html>'}</Code> for the whole page.
         </Text>
-        <div className="flex flex-wrap gap-4 rounded-lg border border-surface-border bg-surface-background-primary p-6">
+        <div
+          data-demo
+          className="flex flex-wrap gap-4 rounded-lg border border-surface-border bg-surface-background-primary p-6"
+        >
           {RADIUS_MODES.map((mode) => (
             <ModeSample key={mode} mode={mode} />
           ))}

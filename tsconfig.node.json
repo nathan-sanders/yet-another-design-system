@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "apps/vite.config.ts", "site/vite.config.ts", "site/paths.ts", "scripts"]
+  "include": ["vite.config.ts", "apps/vite.config.ts", "site/vite.config.ts", "site/paths.ts", "site/plain/prerender.ts", "scripts"]
 }

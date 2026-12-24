@@ -15,17 +15,31 @@ export interface SitePage {
   group?: SiteGroup
   /** A Storybook story id, for a page that is not written yet. */
   storybook?: string
+  /**
+   * What the page is, for search results, link previews and `llms.txt`. Only
+   * for a page with no words of its own to take it from: every other page's is
+   * its own opening sentence (`plain/entry.tsx`).
+   */
+  description?: string
+  /** An old address that sends people on. Left out of the sitemap and `llms.txt`. */
+  moved?: boolean
 }
 
 export type SiteGroup = 'Foundations' | 'Components' | 'Data Viz'
 
 export const pages: readonly SitePage[] = [
   { path: '/', title: 'Home' },
-  { path: '/customize', title: 'Customize' },
+  {
+    path: '/customize',
+    title: 'Customize',
+    description:
+      'Preview fonts, neutral ramps, primary color and radius on real components, then copy the theme.css that matches.',
+  },
   { path: '/docs/getting-started', title: 'Getting started' },
   { path: '/docs/theming', title: 'Theming' },
+  { path: '/docs/agents', title: 'Build with an agent' },
   // The old coming-soon page, which now sends people to the app.
-  { path: '/yet-order', title: 'Yet Order' },
+  { path: '/yet-order', title: 'Yet Order', moved: true },
 
   // `Docs · Foundations` (40006772:103786)
   { path: '/docs/foundations/all-tokens', title: 'All tokens', group: 'Foundations' },
@@ -121,7 +135,7 @@ export const pages: readonly SitePage[] = [
   { path: '/docs/data-viz/vertical-bar', title: 'VerticalBar', group: 'Data Viz' },
 ]
 
-export const pagePaths = pages.map((page) => page.path)
+export const SITE = 'https://yet-ds.com'
 
 export const STORYBOOK = 'https://yet-ds.com/storybook/'
 export const FIGMA_COMMUNITY =

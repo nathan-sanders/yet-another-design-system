@@ -20,7 +20,8 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 
 - `paths.ts` — every page in nav order: path, title, nav group, and a Storybook story id for a page
   that is designed but not written yet. Plain data, because `vite.config.ts` imports it too.
-- `main.tsx` — the router. `written` maps a path to its page. A Components or Data Viz entry
+- `main.tsx` — the router. `written.ts` maps a path to its page, for the router and for the
+  build's written-out copies (see Written out below). A Components or Data Viz entry
   loads lazily from `pages/components/{title}.tsx`, which exports `{title}Page`, so the 75 of them
   stay out of the first load. Any entry with neither renders `pages/NotWritten.tsx`.
 - `shell/loadPage.ts` — loads those files. A deploy deletes the old hashed names, so a tab opened
@@ -53,14 +54,42 @@ Storybook's own files (`/iframe.html`, `/index.json`).
 ## Rules
 
 - **Real paths, not hashes.** The apps use `#/` routes because Pages cannot rewrite a deep path.
-  Here the build copies `index.html` into each page's folder instead (`pageFolders()` in
+  Here the build writes an `index.html` into each page's folder instead (`pageFolders()` in
   `vite.config.ts`), so `/docs/theming` is a real file that answers 200. **A new page is an entry
-  in `paths.ts` and a line in `main.tsx`'s `written`**, and the folder comes with it. A component
+  in `paths.ts` and a line in `written.ts`**, and the folder comes with it. A component
   page needs only the entry, titled as the component is imported, and its file.
 - **Links inside the site go through the router**: `render={<RouterLink to=… />}` on NavItem,
   ClickableCard and Link. Links that leave the site are plain `href`s.
 - The golden rule and the Menu.Group test scan `site/` as well as `src/` and `apps/`.
 - Library gaps go in `FINDINGS.md`, and library fixes in their own PR, as in `apps/`.
+
+## Written out, for agents and search
+
+A page needs JavaScript to draw, so until 2026-12-23 every address answered with the same empty
+HTML. Now the build renders each page once more and writes, beside the app: the page's own
+`index.html` (title, description, canonical, link preview, and its words inside `#root`), the page
+as Markdown at the same address plus `.md`, and `llms.txt` and `sitemap.xml`. `robots.txt` and
+`share.png` (the hero at 1200 × 630) are in `public/`.
+
+- **There is one copy of the words.** `plain/entry.tsx` renders the real pages in
+  `PlainContext` (`docs/plain.ts`), and the shared parts answer it: `ExampleCard` gives its
+  description and code, `ComponentPage` all three tabs, `Playground` its props without controls,
+  `ContrastTable` and the token tables their names without values, which only a browser can
+  measure. **A new shared part that shows something the words don't say needs the same.**
+- **A drawing with no words of its own gets `data-demo`** (specimens, tiles, the Scale table's
+  phone copy), and is left out. So are controls, icons and anything `aria-hidden`. A table column
+  that is empty in every row goes too.
+- `plain/tree.ts` reads React's own markup, which is always well formed; it is not an HTML parser
+  for anything else. `plain/write.ts` turns it into blocks, and both the Markdown and the HTML are
+  written from those. `plain/prerender.ts` is the build step; it adds about two seconds.
+- **A page's description is its own**: a component's Usage paragraph, or the page's first line.
+  Only Customize, which has nothing to read, carries one in `paths.ts`. An address that sends
+  people on is `moved` there, which keeps it out of the sitemap and search.
+- With JavaScript the words are hidden before the first paint (`data-js`, set in `index.html`), and
+  React replaces them, so a reader never sees them flash.
+- The files exist only in a build: `npm run site:build`, then `npm run site:preview`.
+
+`/docs/agents`, Build with an agent, has no Figma frame. Home's agent card leads to it.
 
 ## Home
 

@@ -7,6 +7,7 @@ import { Tabs } from '../../src/components/Tabs'
 import { Heading, Text } from '../../src/components/Text'
 import { cn } from '../../src/lib/cn'
 import { storybookStory } from '../paths'
+import { usePlain } from './plain'
 
 /**
  * The component frames' example card: a recessed preview of the real
@@ -48,6 +49,16 @@ export function ExampleCard({
   /** Space above and below the preview, as a spacing step: 40 or 32. */
   previewPadding?: 8 | 10
 }) {
+  const plain = usePlain()
+  if (plain) {
+    return (
+      <>
+        <Text>{description}</Text>
+        <CodeBlock code={code} language="tsx" />
+      </>
+    )
+  }
+
   const tabs = hero ? (['code', 'description'] as const) : (['description', 'code'] as const)
 
   return (
