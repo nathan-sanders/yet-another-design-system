@@ -25,7 +25,7 @@
       "name": "accordion",
       "type": "registry:component",
       "title": "Accordion",
-      "description": "The YADS Accordion component, in components/Accordion.",
+      "description": "A stack of sections, one open at a time.",
       "files": [
         {
           "path": "src/components/Accordion/Accordion.tsx",
@@ -53,7 +53,7 @@
       "name": "alert-dialog",
       "type": "registry:component",
       "title": "AlertDialog",
-      "description": "The YADS AlertDialog component, in components/AlertDialog.",
+      "description": "Confirm something you cannot undo.",
       "files": [
         {
           "path": "src/components/AlertDialog/AlertDialog.tsx",
@@ -77,7 +77,7 @@
       "name": "app-shell",
       "type": "registry:component",
       "title": "AppShell",
-      "description": "The YADS AppShell component, in components/AppShell.",
+      "description": "The frame an app sits in.",
       "files": [
         {
           "path": "src/components/AppShell/AppShell.tsx",
@@ -111,7 +111,7 @@
       "name": "area-series",
       "type": "registry:component",
       "title": "AreaSeries",
-      "description": "The YADS AreaSeries component, in components/AreaSeries.",
+      "description": "How much, over time.",
       "files": [
         {
           "path": "src/components/AreaSeries/AreaSeries.tsx",
@@ -136,7 +136,7 @@
       "name": "aspect-ratio",
       "type": "registry:component",
       "title": "AspectRatio",
-      "description": "The YADS AspectRatio component, in components/AspectRatio.",
+      "description": "A box that keeps its shape.",
       "files": [
         {
           "path": "src/components/AspectRatio/AspectRatio.tsx",
@@ -160,7 +160,7 @@
       "name": "autocomplete",
       "type": "registry:component",
       "title": "Autocomplete",
-      "description": "The YADS Autocomplete component, in components/Autocomplete.",
+      "description": "Free text that suggests without constraining.",
       "files": [
         {
           "path": "src/components/Autocomplete/Autocomplete.tsx",
@@ -196,7 +196,7 @@
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
-      "description": "The YADS Avatar component, in components/Avatar.",
+      "description": "Avatar: a person. AvatarGroup: a stack of people, overlapped.",
       "files": [
         {
           "path": "src/components/Avatar/Avatar.tsx",
@@ -239,7 +239,7 @@
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
-      "description": "The YADS Badge component, in components/Badge.",
+      "description": "A status label.",
       "files": [
         {
           "path": "src/components/Badge/Badge.tsx",
@@ -265,7 +265,7 @@
       "name": "banner",
       "type": "registry:component",
       "title": "Banner",
-      "description": "The YADS Banner component, in components/Banner.",
+      "description": "A persistent page message.",
       "files": [
         {
           "path": "src/components/Banner/Banner.tsx",
@@ -292,7 +292,7 @@
       "name": "bento-grid",
       "type": "registry:component",
       "title": "BentoGrid",
-      "description": "The YADS BentoGrid component, in components/BentoGrid.",
+      "description": "The mosaic of Content Blocks a dashboard sits in.",
       "files": [
         {
           "path": "src/components/BentoGrid/BentoGrid.tsx",
@@ -316,7 +316,7 @@
       "name": "breadcrumbs",
       "type": "registry:component",
       "title": "Breadcrumbs",
-      "description": "The YADS Breadcrumbs component, in components/Breadcrumbs.",
+      "description": "A trail to the current page.",
       "files": [
         {
           "path": "src/components/Breadcrumbs/Breadcrumbs.tsx",
@@ -343,7 +343,7 @@
       "name": "button",
       "type": "registry:component",
       "title": "Button",
-      "description": "The YADS Button component, in components/Button.",
+      "description": "The action control.",
       "files": [
         {
           "path": "src/components/Button/Button.tsx",
@@ -371,7 +371,7 @@
       "name": "calendar",
       "type": "registry:component",
       "title": "Calendar",
-      "description": "The YADS Calendar component, in components/Calendar.",
+      "description": "Calendar: pick a date, or a range, from a month grid. DatePicker: a Calendar in a panel, with presets and a footer. DateInput: one date, typed or picked from a month under the field.",
       "files": [
         {
           "path": "src/components/Calendar/Calendar.tsx",
@@ -434,7 +434,7 @@
       "name": "card",
       "type": "registry:component",
       "title": "Card",
-      "description": "The YADS Card component, in components/Card.",
+      "description": "Card: the plain container. ClickableCard: a Card that is one hit target.",
       "files": [
         {
           "path": "src/components/Card/Card.tsx",
@@ -470,7 +470,7 @@
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",
-      "description": "The YADS Carousel component, in components/Carousel.",
+      "description": "A browsable set, one screen at a time.",
       "files": [
         {
           "path": "src/components/Carousel/Carousel.tsx",
@@ -497,7 +497,7 @@
       "name": "chart",
       "type": "registry:component",
       "title": "Chart",
-      "description": "The YADS Chart component, in components/Chart.",
+      "description": "The chrome every chart sits in.",
       "files": [
         {
           "path": "src/components/Chart/ChartClickParts.tsx",
@@ -583,7 +583,7 @@
       "name": "chat",
       "type": "registry:component",
       "title": "Chat",
-      "description": "The YADS Chat component, in components/Chat.",
+      "description": "ChatMessage: one turn of a conversation. ThoughtProcess: what an assistant did before it answered, folded away. ToolCall: one thing an assistant did on the way. ChatComposer: where a message is written and sent.",
       "files": [
         {
           "path": "src/components/Chat/ChatComposer.tsx",
@@ -646,7 +646,7 @@
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",
-      "description": "The YADS Checkbox component, in components/Checkbox.",
+      "description": "Tick one thing on or off.",
       "files": [
         {
           "path": "src/components/Checkbox/Checkbox.tsx",
@@ -680,7 +680,7 @@
       "name": "code",
       "type": "registry:component",
       "title": "Code",
-      "description": "The YADS Code component, in components/Code.",
+      "description": "A short technical reference inside a sentence.",
       "files": [
         {
           "path": "src/components/Code/Code.tsx",
@@ -709,7 +709,7 @@
       "name": "code-block",
       "type": "registry:component",
       "title": "CodeBlock",
-      "description": "The YADS CodeBlock component, in components/CodeBlock.",
+      "description": "Read-only code that stands on its own, diffs included.",
       "files": [
         {
           "path": "src/components/CodeBlock/CodeBlock.tsx",
@@ -750,7 +750,7 @@
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",
-      "description": "The YADS Combobox component, in components/Combobox.",
+      "description": "A long list, filtered by typing.",
       "files": [
         {
           "path": "src/components/Combobox/Combobox.tsx",
@@ -791,7 +791,7 @@
       "name": "content-block",
       "type": "registry:component",
       "title": "ContentBlock",
-      "description": "The YADS ContentBlock component, in components/ContentBlock.",
+      "description": "A card that owns one region of a page.",
       "files": [
         {
           "path": "src/components/ContentBlock/BlockHeader.tsx",
@@ -826,7 +826,7 @@
       "name": "context-menu",
       "type": "registry:component",
       "title": "ContextMenu",
-      "description": "The YADS ContextMenu component, in components/ContextMenu.",
+      "description": "A Menu's actions, opened by right-click.",
       "files": [
         {
           "path": "src/components/ContextMenu/ContextMenu.tsx",
@@ -852,7 +852,7 @@
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
-      "description": "The YADS Dialog component, in components/Dialog.",
+      "description": "A modal surface that blocks the page.",
       "files": [
         {
           "path": "src/components/Dialog/Dialog.tsx",
@@ -885,7 +885,7 @@
       "name": "divider",
       "type": "registry:component",
       "title": "Divider",
-      "description": "The YADS Divider component, in components/Divider.",
+      "description": "A line separating content.",
       "files": [
         {
           "path": "src/components/Divider/Divider.tsx",
@@ -910,7 +910,7 @@
       "name": "donut",
       "type": "registry:component",
       "title": "Donut",
-      "description": "The YADS Donut component, in components/Donut.",
+      "description": "Parts of one whole.",
       "files": [
         {
           "path": "src/components/Donut/Donut.tsx",
@@ -940,7 +940,7 @@
       "name": "drag-and-drop",
       "type": "registry:component",
       "title": "DragAndDrop",
-      "description": "The YADS DragAndDrop component, in components/DragAndDrop.",
+      "description": "The drag foundation: a root, sortable containers and items, a grip.",
       "files": [
         {
           "path": "src/components/DragAndDrop/DragAndDrop.tsx",
@@ -1031,7 +1031,7 @@
       "name": "drawer",
       "type": "registry:component",
       "title": "Drawer",
-      "description": "The YADS Drawer component, in components/Drawer.",
+      "description": "A surface that slides over the page.",
       "files": [
         {
           "path": "src/components/Drawer/Drawer.tsx",
@@ -1073,7 +1073,7 @@
       "name": "field",
       "type": "registry:component",
       "title": "Field",
-      "description": "The YADS Field component, in components/Field.",
+      "description": "Label, sub-label, validation.",
       "files": [
         {
           "path": "src/components/Field/Field.tsx",
@@ -1098,7 +1098,7 @@
       "name": "file-input",
       "type": "registry:component",
       "title": "FileInput",
-      "description": "The YADS FileInput component, in components/FileInput.",
+      "description": "Choose a file to upload, by browsing or dropping.",
       "files": [
         {
           "path": "src/components/FileInput/FileInput.tsx",
@@ -1143,7 +1143,7 @@
       "name": "form",
       "type": "registry:component",
       "title": "Form",
-      "description": "The YADS Form component, in components/Form.",
+      "description": "The form around a set of fields, and when they are checked.",
       "files": [
         {
           "path": "src/components/Form/Form.tsx",
@@ -1168,7 +1168,7 @@
       "name": "gauge",
       "type": "registry:component",
       "title": "Gauge",
-      "description": "The YADS Gauge component, in components/Gauge.",
+      "description": "How far along.",
       "files": [
         {
           "path": "src/components/Gauge/Gauge.tsx",
@@ -1194,7 +1194,7 @@
       "name": "heat-map",
       "type": "registry:component",
       "title": "HeatMap",
-      "description": "The YADS HeatMap component, in components/HeatMap.",
+      "description": "How much, across two dimensions.",
       "files": [
         {
           "path": "src/components/HeatMap/HeatMap.tsx",
@@ -1222,7 +1222,7 @@
       "name": "horizontal-bar",
       "type": "registry:component",
       "title": "HorizontalBar",
-      "description": "The YADS HorizontalBar component, in components/HorizontalBar.",
+      "description": "How much, per named category, when the label needs the room.",
       "files": [
         {
           "path": "src/components/HorizontalBar/HorizontalBar.tsx",
@@ -1247,7 +1247,7 @@
       "name": "icon",
       "type": "registry:component",
       "title": "Icon",
-      "description": "The YADS Icon component, in components/Icon.",
+      "description": "Any Lucide glyph.",
       "files": [
         {
           "path": "src/components/Icon/Icon.tsx",
@@ -1277,7 +1277,7 @@
       "name": "input",
       "type": "registry:component",
       "title": "Input",
-      "description": "The YADS Input component, in components/Input.",
+      "description": "Input: a line of free text. InputGroup: a line of free text with attachments.",
       "files": [
         {
           "path": "src/components/Input/Input.tsx",
@@ -1320,7 +1320,7 @@
       "name": "kbd",
       "type": "registry:component",
       "title": "Kbd",
-      "description": "The YADS Kbd component, in components/Kbd.",
+      "description": "A keyboard shortcut.",
       "files": [
         {
           "path": "src/components/Kbd/Kbd.tsx",
@@ -1350,7 +1350,7 @@
       "name": "line-series",
       "type": "registry:component",
       "title": "LineSeries",
-      "description": "The YADS LineSeries component, in components/LineSeries.",
+      "description": "Change over time.",
       "files": [
         {
           "path": "src/components/LineSeries/LineSeries.tsx",
@@ -1375,7 +1375,7 @@
       "name": "link",
       "type": "registry:component",
       "title": "Link",
-      "description": "The YADS Link component, in components/Link.",
+      "description": "Inline and standalone navigation.",
       "files": [
         {
           "path": "src/components/Link/Link.tsx",
@@ -1403,7 +1403,7 @@
       "name": "menu",
       "type": "registry:component",
       "title": "Menu",
-      "description": "The YADS Menu component, in components/Menu.",
+      "description": "Actions in a popup.",
       "files": [
         {
           "path": "src/components/Menu/Menu.tsx",
@@ -1438,7 +1438,7 @@
       "name": "metric",
       "type": "registry:component",
       "title": "Metric",
-      "description": "The YADS Metric component, in components/Metric.",
+      "description": "A labeled number and what it did.",
       "files": [
         {
           "path": "src/components/Metric/Metric.tsx",
@@ -1481,7 +1481,7 @@
       "name": "nav",
       "type": "registry:component",
       "title": "Nav",
-      "description": "The YADS Nav component, in components/Nav.",
+      "description": "NavItem: one row of a navigation bar. SideNav: the application rail. TopNav: the horizontal bar. ResponsiveNav: TopNav above 768, MobileNav below. MobileNav: the phone bar and its bottom sheet.",
       "files": [
         {
           "path": "src/components/Nav/MobileNav.tsx",
@@ -1556,7 +1556,7 @@
       "name": "number-input",
       "type": "registry:component",
       "title": "NumberInput",
-      "description": "The YADS NumberInput component, in components/NumberInput.",
+      "description": "An exact number, nudged by one.",
       "files": [
         {
           "path": "src/components/NumberInput/NumberInput.tsx",
@@ -1585,7 +1585,7 @@
       "name": "otp-input",
       "type": "registry:component",
       "title": "OTPInput",
-      "description": "The YADS OTPInput component, in components/OTPInput.",
+      "description": "A code somebody was just sent.",
       "files": [
         {
           "path": "src/components/OTPInput/OTPInput.tsx",
@@ -1612,7 +1612,7 @@
       "name": "outline",
       "type": "registry:component",
       "title": "Outline",
-      "description": "The YADS Outline component, in components/Outline.",
+      "description": "The headings on this page, with the one in view marked.",
       "files": [
         {
           "path": "src/components/Outline/Outline.tsx",
@@ -1647,7 +1647,7 @@
       "name": "pagination",
       "type": "registry:component",
       "title": "Pagination",
-      "description": "The YADS Pagination component, in components/Pagination.",
+      "description": "Move through a data set a page at a time.",
       "files": [
         {
           "path": "src/components/Pagination/Pagination.tsx",
@@ -1679,7 +1679,7 @@
       "name": "panel",
       "type": "registry:component",
       "title": "Panel",
-      "description": "The YADS Panel component, in components/Panel.",
+      "description": "A region beside the page that pushes it over.",
       "files": [
         {
           "path": "src/components/Panel/Panel.tsx",
@@ -1721,7 +1721,7 @@
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
-      "description": "The YADS Popover component, in components/Popover.",
+      "description": "A panel of content, on click.",
       "files": [
         {
           "path": "src/components/Popover/Popover.tsx",
@@ -1749,7 +1749,7 @@
       "name": "progress-bar",
       "type": "registry:component",
       "title": "ProgressBar",
-      "description": "The YADS ProgressBar component, in components/ProgressBar.",
+      "description": "How far along a task is.",
       "files": [
         {
           "path": "src/components/ProgressBar/ProgressBar.tsx",
@@ -1774,7 +1774,7 @@
       "name": "questionnaire",
       "type": "registry:component",
       "title": "Questionnaire",
-      "description": "The YADS Questionnaire component, in components/Questionnaire.",
+      "description": "An assistant asking before it acts, one question at a time.",
       "files": [
         {
           "path": "src/components/Questionnaire/Questionnaire.tsx",
@@ -1822,7 +1822,7 @@
       "name": "radar",
       "type": "registry:component",
       "title": "Radar",
-      "description": "The YADS Radar component, in components/Radar.",
+      "description": "Several series across a few dimensions.",
       "files": [
         {
           "path": "src/components/Radar/Radar.tsx",
@@ -1846,7 +1846,7 @@
       "name": "radial",
       "type": "registry:component",
       "title": "Radial",
-      "description": "The YADS Radial component, in components/Radial.",
+      "description": "How much, per category, on a common scale.",
       "files": [
         {
           "path": "src/components/Radial/Radial.tsx",
@@ -1871,7 +1871,7 @@
       "name": "radio",
       "type": "registry:component",
       "title": "Radio",
-      "description": "The YADS Radio component, in components/Radio.",
+      "description": "Radio: exactly one of a visible list. Radio.Card: exactly one of a visible set, each option a card.",
       "files": [
         {
           "path": "src/components/Radio/Radio.tsx",
@@ -1903,7 +1903,7 @@
       "name": "resize",
       "type": "registry:component",
       "title": "Resize",
-      "description": "The YADS Resize component, in components/Resize.",
+      "description": "The strip you drag to change a size.",
       "files": [
         {
           "path": "src/components/Resize/ResizeHandle.tsx",
@@ -1928,7 +1928,7 @@
       "name": "sankey",
       "type": "registry:component",
       "title": "Sankey",
-      "description": "The YADS Sankey component, in components/Sankey.",
+      "description": "Where a quantity went, stage to stage.",
       "files": [
         {
           "path": "src/components/Sankey/Sankey.tsx",
@@ -1957,7 +1957,7 @@
       "name": "scatter",
       "type": "registry:component",
       "title": "Scatter",
-      "description": "The YADS Scatter component, in components/Scatter.",
+      "description": "Two measures against each other, one mark per observation.",
       "files": [
         {
           "path": "src/components/Scatter/Scatter.tsx",
@@ -1986,7 +1986,7 @@
       "name": "segmented-control",
       "type": "registry:component",
       "title": "SegmentedControl",
-      "description": "The YADS SegmentedControl component, in components/SegmentedControl.",
+      "description": "One of a few, all visible.",
       "files": [
         {
           "path": "src/components/SegmentedControl/SegmentedControl.tsx",
@@ -2014,7 +2014,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "The YADS Select component, in components/Select.",
+      "description": "A dropdown for picking one value from a long list.",
       "files": [
         {
           "path": "src/components/Select/Select.tsx",
@@ -2049,7 +2049,7 @@
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
-      "description": "The YADS Skeleton component, in components/Skeleton.",
+      "description": "The shape of content still loading.",
       "files": [
         {
           "path": "src/components/Skeleton/Skeleton.tsx",
@@ -2073,7 +2073,7 @@
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",
-      "description": "The YADS Slider component, in components/Slider.",
+      "description": "An approximate number.",
       "files": [
         {
           "path": "src/components/Slider/Slider.tsx",
@@ -2102,7 +2102,7 @@
       "name": "spark",
       "type": "registry:component",
       "title": "Spark",
-      "description": "The YADS Spark component, in components/Spark.",
+      "description": "A shape the size of a word.",
       "files": [
         {
           "path": "src/components/Spark/Spark.tsx",
@@ -2127,7 +2127,7 @@
       "name": "stacked-bar",
       "type": "registry:component",
       "title": "StackedBar",
-      "description": "The YADS StackedBar component, in components/StackedBar.",
+      "description": "The parts of one whole, in a row or a table cell.",
       "files": [
         {
           "path": "src/components/StackedBar/StackedBar.tsx",
@@ -2157,7 +2157,7 @@
       "name": "stepper",
       "type": "registry:component",
       "title": "Stepper",
-      "description": "The YADS Stepper component, in components/Stepper.",
+      "description": "Where someone is in a sequence of steps.",
       "files": [
         {
           "path": "src/components/Stepper/Stepper.tsx",
@@ -2190,7 +2190,7 @@
       "name": "switch",
       "type": "registry:component",
       "title": "Switch",
-      "description": "The YADS Switch component, in components/Switch.",
+      "description": "A toggle for a setting that applies at once.",
       "files": [
         {
           "path": "src/components/Switch/Switch.tsx",
@@ -2217,7 +2217,7 @@
       "name": "table",
       "type": "registry:component",
       "title": "Table",
-      "description": "The YADS Table component, in components/Table.",
+      "description": "Structured data in rows and columns.",
       "files": [
         {
           "path": "src/components/Table/ResizeHandle.tsx",
@@ -2277,7 +2277,7 @@
       "name": "tabs",
       "type": "registry:component",
       "title": "Tabs",
-      "description": "The YADS Tabs component, in components/Tabs.",
+      "description": "Switch between panels.",
       "files": [
         {
           "path": "src/components/Tabs/Tabs.tsx",
@@ -2305,7 +2305,7 @@
       "name": "text",
       "type": "registry:component",
       "title": "Text",
-      "description": "The YADS Text component, in components/Text.",
+      "description": "Text: body copy on a Figma text style. Heading: <h1>–<h6> on a Figma text style.",
       "files": [
         {
           "path": "src/components/Text/Heading.tsx",
@@ -2340,7 +2340,7 @@
       "name": "text-area",
       "type": "registry:component",
       "title": "TextArea",
-      "description": "The YADS TextArea component, in components/TextArea.",
+      "description": "More than one line of free text.",
       "files": [
         {
           "path": "src/components/TextArea/TextArea.tsx",
@@ -2371,7 +2371,7 @@
       "name": "theme-control",
       "type": "registry:component",
       "title": "ThemeControl",
-      "description": "The YADS ThemeControl component, in components/ThemeControl.",
+      "description": "The light/dark switch.",
       "files": [
         {
           "path": "src/components/ThemeControl/ThemeControl.tsx",
@@ -2395,7 +2395,7 @@
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",
-      "description": "The YADS Toast component, in components/Toast.",
+      "description": "A notification that leaves.",
       "files": [
         {
           "path": "src/components/Toast/Toast.tsx",
@@ -2433,7 +2433,7 @@
       "name": "token",
       "type": "registry:component",
       "title": "Token",
-      "description": "The YADS Token component, in components/Token.",
+      "description": "One chosen value as a pill.",
       "files": [
         {
           "path": "src/components/Token/Token.tsx",
@@ -2471,7 +2471,7 @@
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",
-      "description": "The YADS Tooltip component, in components/Tooltip.",
+      "description": "A label for what you point at.",
       "files": [
         {
           "path": "src/components/Tooltip/Tooltip.tsx",
@@ -2497,7 +2497,7 @@
       "name": "top-bar",
       "type": "registry:component",
       "title": "TopBar",
-      "description": "The YADS TopBar component, in components/TopBar.",
+      "description": "The page header beside a SideNav.",
       "files": [
         {
           "path": "src/components/TopBar/TopBar.tsx",
@@ -2518,7 +2518,7 @@
       "name": "tree-list",
       "type": "registry:component",
       "title": "TreeList",
-      "description": "The YADS TreeList component, in components/TreeList.",
+      "description": "A hierarchy you can fold and walk.",
       "files": [
         {
           "path": "src/components/TreeList/TreeList.tsx",
@@ -2556,7 +2556,7 @@
       "name": "tree-map",
       "type": "registry:component",
       "title": "TreeMap",
-      "description": "The YADS TreeMap component, in components/TreeMap.",
+      "description": "Parts of a whole, past a donut's limit.",
       "files": [
         {
           "path": "src/components/TreeMap/TreeMap.tsx",
@@ -2580,7 +2580,7 @@
       "name": "vertical-bar",
       "type": "registry:component",
       "title": "VerticalBar",
-      "description": "The YADS VerticalBar component, in components/VerticalBar.",
+      "description": "How much, per category.",
       "files": [
         {
           "path": "src/components/VerticalBar/VerticalBar.tsx",

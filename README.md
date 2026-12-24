@@ -99,7 +99,8 @@ or written by hand).
 
 **How the registry is made.** `registry.json` is generated, never hand-edited:
 `scripts/build-registry.ts` follows every component's imports from its `index.ts`, so a file only
-a story uses never ships, and each item's YADS and npm dependencies are read off the code.
+a story uses never ships, and each item's YADS and npm dependencies are read off the code. Its
+description, which `npx shadcn search @yads` matches, is its row in `src/components/CLAUDE.md`.
 `src/registry.test.ts` fails when the committed file falls behind the source — run
 `npm run registry` and commit the result. Files are copied byte for byte and keep their relative
 imports (`../Icon`, `../../lib/cn`), which is why `components/` and `lib/` have to be siblings, as

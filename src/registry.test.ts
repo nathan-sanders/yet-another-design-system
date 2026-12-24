@@ -3,7 +3,12 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { buildRegistry, serialize, toItemName } from '../scripts/build-registry.ts'
+import {
+  buildRegistry,
+  describeComponents,
+  serialize,
+  toItemName,
+} from '../scripts/build-registry.ts'
 
 /**
  * registry.json is what `npx shadcn add @yads/<name>` installs from, and it is
@@ -40,6 +45,37 @@ describe('registry.json', () => {
     expect(toItemName('AlertDialog')).toBe('alert-dialog')
     expect(toItemName('OTPInput')).toBe('otp-input')
     expect(toItemName('TextArea')).toBe('text-area')
+  })
+
+  it('says what each component is for, never a stock line', () => {
+    const components = buildRegistry(ROOT).items.filter((i) => i.type === 'registry:component')
+    // The same sentence with only the name swapped in is what made every search
+    // match everything, so take the name out and look for repeats.
+    const seen = new Map<string, string>()
+    for (const { name, title, description } of components) {
+      const text = description.replaceAll(title, '').trim()
+      expect(text, `${name} has no description`).not.toMatch(/^\W*$/)
+      expect(description, `${name} has the stock description`).not.toMatch(/\bYADS\b|components\//)
+      expect(seen.get(text), `${name} is described in the same words as another item`).toBe(
+        undefined,
+      )
+      seen.set(text, name)
+    }
+  })
+
+  it('takes the description from the index table, naming each part of a shared folder', () => {
+    const table = [
+      '| [Menu](Menu/CLAUDE.md) | actions in a `popup` | notes |',
+      '| [Calendar](Calendar/CLAUDE.md) | pick a date | notes |',
+      '| [DateInput](Calendar/CLAUDE.md) | one date, typed | notes |',
+    ].join('\n')
+    expect([...describeComponents(['Calendar', 'Menu'], table)]).toEqual([
+      ['Calendar', 'Calendar: pick a date. DateInput: one date, typed.'],
+      ['Menu', 'Actions in a popup.'],
+    ])
+    expect(() => describeComponents(['Menu', 'Gadget'], table)).toThrow(
+      /No row in the index table of src\/components\/CLAUDE\.md for: Gadget\./,
+    )
   })
 
   it('ships no story, test or story-only helper', () => {

@@ -15,7 +15,7 @@ const selectedStates = [
 ] as const
 
 /**
- * **Switch**: a setting that applies at once.
+ * **Switch**: a toggle for a setting that applies at once.
  *
  * Import it as the examples below do, `import { Switch } from 'yet-another-design-system'`. In this
  * repo that name is `src/index.ts`, so it works in `apps/` and anywhere outside `src/`. Inside
@@ -41,7 +41,7 @@ const selectedStates = [
  * Why each rule holds, and the decisions behind the props, are in
  * `src/components/Switch/CLAUDE.md`.
  *
- * @summary a setting that applies at once
+ * @summary a toggle for a setting that applies at once
  */
 const meta = {
   title: 'Components/Switch',

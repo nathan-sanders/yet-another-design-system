@@ -8,6 +8,11 @@
 // notice until someone's install broke. `src/registry.test.ts` fails when the
 // committed registry.json no longer matches what this script would write.
 //
+// A component's description is its row in the index table of
+// src/components/CLAUDE.md. `npx shadcn search` and shadcn's MCP server match on
+// the name and the description and nothing else, so that line is how an agent
+// looking for "date" or "dialog" finds the right component.
+//
 //   node scripts/build-registry.ts          write registry.json
 //   npm run registry                        that, then `shadcn build` into dist-registry/r
 //
@@ -17,6 +22,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
+
+import { readTable } from './build-component-index.ts'
 
 /** The namespace the docs tell people to register in their components.json. */
 export const NAMESPACE = '@yads'
@@ -60,6 +67,36 @@ export function toItemName(folder: string): string {
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
     .toLowerCase()
+}
+
+/**
+ * What each component folder is for, from the index table in
+ * src/components/CLAUDE.md. A folder that ships several components (Calendar has
+ * DatePicker and DateInput) names each one, because the folder is the only thing
+ * a search can return. Throws when a folder has no row, since an item without a
+ * real description is one nobody finds.
+ */
+export function describeComponents(folders: string[], table: string): Map<string, string> {
+  const rows = readTable(table)
+  const missing = folders.filter((f) => !rows.some((r) => r.folder === f))
+  if (missing.length) {
+    throw new Error(
+      `No row in the index table of src/components/CLAUDE.md for: ${missing.join(', ')}. ` +
+        'The registry describes a component with that row, so add one saying what it is for: ' +
+        `| [${missing[0]}](${missing[0]}/CLAUDE.md) | what it is for | notes |`,
+    )
+  }
+  return new Map(
+    folders.map((folder) => {
+      const entries = rows.filter((r) => r.folder === folder).map((r) => r.entry)
+      const text =
+        entries.length === 1
+          ? `${entries[0].purpose[0].toUpperCase()}${entries[0].purpose.slice(1)}.`
+          : entries.map((e) => `${e.name}: ${e.purpose}.`).join(' ')
+      // The table is Markdown and a description is plain text.
+      return [folder, text.replaceAll('`', '')]
+    }),
+  )
 }
 
 /** `@base-ui/react/dialog` → `@base-ui/react`, `recharts/types/x` → `recharts`. */
@@ -121,6 +158,10 @@ export function buildRegistry(root: string = process.cwd()): Registry {
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .sort()
+  const descriptions = describeComponents(
+    folders,
+    fs.readFileSync(path.join(componentsDir, 'CLAUDE.md'), 'utf8'),
+  )
 
   const entries: string[] = []
   for (const folder of folders) {
@@ -228,7 +269,7 @@ export function buildRegistry(root: string = process.cwd()): Registry {
         title: owner.title,
         description:
           owner.kind === 'component'
-            ? `The YADS ${owner.title} component, in components/${owner.title}.`
+            ? descriptions.get(owner.title)!
             : `Shared YADS helper ${owner.title}, in lib/.`,
         files: [...files].sort().map((abs) => {
           const rel = posix(path.relative(root, abs))
@@ -238,7 +279,9 @@ export function buildRegistry(root: string = process.cwd()): Registry {
           // keep their relative imports (`../Icon`, `../../lib/cn`), which hold
           // as long as components/ and lib/ are siblings — true of every
           // layout `shadcn init` makes.
-          const target = rel.replace(/^src\/components\//, '@components/').replace(/^src\/lib\//, '@lib/')
+          const target = rel
+            .replace(/^src\/components\//, '@components/')
+            .replace(/^src\/lib\//, '@lib/')
           // `registry:file` makes the CLI write the file byte for byte. As
           // `registry:component` it runs its code transforms first, and those
           // drop the doc comment at the top of any file that opens with one —
@@ -270,5 +313,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const registry = buildRegistry()
   fs.writeFileSync(out, serialize(registry))
   const components = registry.items.filter((i) => i.type === 'registry:component').length
-  console.log(`registry.json: theme, ${components} components, ${registry.items.length - components - 1} lib files`)
+  console.log(
+    `registry.json: theme, ${components} components, ${registry.items.length - components - 1} lib files`,
+  )
 }

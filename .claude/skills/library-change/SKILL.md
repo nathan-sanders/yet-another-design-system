@@ -58,7 +58,8 @@ Run the component's stories alone as you go:
   made false; a stale record is worse than a short one.
 - If a Best practices rule changed, change it in both copies (record and Figma Docs block), then
   `npm run component-index`, which also rewrites the comment the Storybook MCP serves for it.
-- If the component's files or imports changed, run `node scripts/build-registry.ts`.
+- If the component's files, imports or row in the `src/components/CLAUDE.md` table changed, run
+  `node scripts/build-registry.ts`. The row is the component's description in the registry.
 
 ## 7. Verify, then open the PR
 

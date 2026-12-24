@@ -16,7 +16,9 @@ generated `docs/component-index.md` is how apps sessions learn the component exi
 on a folder with no row, and on an index that no longer matches the records. The same command writes
 the `/** */` block above each story's `const meta`, which is what the Storybook MCP serves for the
 component; `src/story-docs.test.ts` holds it. **A row's "what it is for" is read on its own** there,
-as the component's summary, so write it to stand alone rather than lean on the row above.
+as the component's summary, so write it to stand alone rather than lean on the row above. It is also
+the component's description in the shadcn registry, which is what `npx shadcn search` matches, so
+use the word somebody would search for, and run `node scripts/build-registry.ts` when a row changes.
 
 ## Focus
 
@@ -132,16 +134,16 @@ wrong instruction sitting on the canvas where the next person reads it.
 | [Popover](Popover/CLAUDE.md) | a panel of content, on click | the library's first `role="dialog"`; Figma's own drawing has no accessible name, which is why `label` exists |
 | [Dialog](Dialog/CLAUDE.md) | a modal surface that blocks the page | the first genuinely modal component; `Body` is the scroll container Popover was standing in for, and the one part Figma cannot draw |
 | [AlertDialog](AlertDialog/CLAUDE.md) | confirm something you cannot undo | the sharing rule at its limit — Base UI hands over every part but the Root |
-| [Switch](Switch/CLAUDE.md) | a setting that applies at once | knob grows 14 → 16 as it slides |
+| [Switch](Switch/CLAUDE.md) | a toggle for a setting that applies at once | knob grows 14 → 16 as it slides |
 | [Slider](Slider/CLAUDE.md) | an approximate number | `range` derived from an array value; the number fields are `NumberInput` with the steppers off, and they made it controlled from the inside |
 | [Link](Link/CLAUDE.md) | inline and standalone navigation | what Button's removed `link` appearance became |
 | [Input](Input/CLAUDE.md) | a line of free text | the field alone |
 | [InputGroup](Input/CLAUDE.md) | a line of free text with attachments | `InputGroup.Addon` takes `icon` for a glyph, or children for a Button or a chip |
 | [TextArea](TextArea/CLAUDE.md) | more than one line of free text | Input's box made multi-line on Base UI's `Input` with `render={<textarea />}`; height is `rows`, the counter reports and never truncates |
 | [Field](Field/CLAUDE.md) | label, sub-label, validation | wraps a control; owns the label |
-| [FileInput](FileInput/CLAUDE.md) | choose a file, by browsing or dropping | a real `<input type="file">` under Base UI's `Input`, kept in the accessibility tree where Astryx hides it; `input` is Input's box, `dropzone` the same box dashed; rejections come back through `onFileReject` and the message goes in the Field; its drag half is `useFileDrop`, for a region that is not a control |
+| [FileInput](FileInput/CLAUDE.md) | choose a file to upload, by browsing or dropping | a real `<input type="file">` under Base UI's `Input`, kept in the accessibility tree where Astryx hides it; `input` is Input's box, `dropzone` the same box dashed; rejections come back through `onFileReject` and the message goes in the Field; its drag half is `useFileDrop`, for a region that is not a control |
 | [Form](Form/CLAUDE.md) | the form around a set of fields, and when they are checked | Base UI's Form: `noValidate`, checked on submit, first invalid focused, server errors by name; `Row` is Astryx's equal columns at 16, `Actions` is the button row twelve stories had hand-rolled; `name` goes on the Field, and it found the Field's label swallowing every control's own |
-| [Select](Select/CLAUDE.md) | one value from a long list | needs `items` on Root to render a label |
+| [Select](Select/CLAUDE.md) | a dropdown for picking one value from a long list | needs `items` on Root to render a label |
 | [NumberInput](NumberInput/CLAUDE.md) | an exact number, nudged by one | Input's box borrowed; the ring is scoped to the caret because the steppers are inside it |
 | [OTPInput](OTPInput/CLAUDE.md) | a code somebody was just sent | square slots at the field's own height; Base UI throws away `aria-label` on the first one |
 | [Token](Token/CLAUDE.md) | one chosen value as a pill | 20 / 24 tall, so a field full of them never grows; `Token.Action` lets a menu's trigger be the pill itself |
