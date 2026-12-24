@@ -41,18 +41,40 @@ specific, not because it is decorated.
   Secondary for an action on the thing in front of you (Edit, Review, Ask for info).
 - **When actions sit together, they run quiet to loud**, left to right: Decline (ghost), Ask for
   info (secondary), Accept (primary).
-- **Rank text with weight and color before size.** On the web, a row is a base title with a
-  `size="sm" color="subtle"` line under it. That pair does most of the work.
+- **Rank text with weight and color before size.** Titles are emphasized or semibold, details are
+  `color="subtle"`. In a message list or on a card, the detail is a `size="sm"` line under the title.
+  In a table it is a column of its own, not a second line.
 - **One big heading at most**, and only for a greeting or the item being read. Section titles on the
   web are `base` semibold.
 - **Never use** uppercase labels, gradients, colored section backgrounds, or an icon in a tinted
   circle above every heading.
+
+## Give everything a face
+
+A quiet page needs something to recognize. Without it, a screen is tidy and lifeless: all text and
+status pills. So before you lay anything out, decide what each kind of thing looks like, and draw it
+that way everywhere it appears.
+
+- **A person** is an Avatar beside their name, in tables too (`x-small`). Use a photo, or initials
+  when there is none.
+- **A category or a project** is a 16px dot in its own hue beside its name:
+  `size-4 rounded-full inset-ring bg-decorative-purple-background inset-ring-decorative-purple-highlight`.
+- **A physical thing, a place or a picture** is a photo. If you have no photos, use its category's
+  icon in its category's hue, and say in your reply that real photos should go there.
+- **A channel, a company or a file type** is its mark.
+- **A number that moves** can carry a small trend: a Spark, a Progress Bar.
+
+Most rows show one or two of these. This is where a page's color comes from. **If status badges are
+the only color on the page, it isn't finished.**
 
 ## Density and space
 
 - Gaps, smallest to largest: 8 inside a group, 12 between related blocks, 16 between groups,
   24 around a reading pane.
 - Use default sizes. `small` is for a control inside a row or a card. `large` is for phones.
+- **A table row is one line, 40 tall.** Go taller only when a cell holds something that needs it, like
+  a stack of avatars or a chart. When text doesn't fit, choose what to leave out ("Sony FX6 and 4
+  more") and let the open item show the rest.
 - **Separate with a line or with space before you add a box.** Rows in a list are divided by a
   border, not put in a card each.
 - Page regions are Content Blocks. Discrete things you could reorder are Cards. A subtle Card is for
@@ -82,6 +104,10 @@ specific, not because it is decorated.
 | A value somebody can change in place       | Token that opens a menu                                  |
 
 Undo beats asking first. Save the Alert Dialog for what can't be undone.
+
+**Say each thing once.** The nav holds places to go. If the page already groups its rows by Late, Going
+out and Coming back, the nav doesn't list them again. If every row in a group has the same status,
+the group's title says it and the rows don't need a badge.
 
 ## Color
 
@@ -114,6 +140,7 @@ Undo beats asking first. Save the Alert Dialog for what can't be undone.
 
 - Invent one believable place and stay in it. The same people, projects and numbers turn up on
   every screen, and they add up: a count in the nav equals the rows on the page.
+- Make up your own people and places. The names in the example apps belong to those apps.
 - Use specific names. "Final electrical inspection" and "$312K of $480K", never "Task 1" or lorem
   ipsum.
 - Show the uneven cases: a long title, a missing photo, something late, an empty value as "—".
@@ -133,10 +160,12 @@ Undo beats asking first. Save the Alert Dialog for what can't be undone.
 Take a screenshot in light and in dark, on the web at 1440 and at 390 wide, and answer each one:
 
 1. Squint. Is the first thing you see the content, or the chrome?
-2. Is there more than one primary button in the page? Which one goes?
-3. Can any box be replaced by a line or by space?
-4. Does every color mean something?
-5. Do the numbers agree with each other and with the nav?
-6. Is anything there only to fill space? Remove it.
-7. What does it look like empty, with one item, and with a title twice as long?
-8. Are there any raw colors, `dark:` colors, or `font-medium`? Replace them with tokens.
+2. Cover the status badges. Is there still something to recognize each row by?
+3. Is anything said twice, in the nav and the page, or in a group and its rows?
+4. Is there more than one primary button in the page? Which one goes?
+5. Can any box be replaced by a line or by space?
+6. Does every color mean something?
+7. Do the numbers agree with each other and with the nav?
+8. Is anything there only to fill space? Remove it.
+9. What does it look like empty, with one item, and with a title twice as long?
+10. Are there any raw colors, `dark:` colors, or `font-medium`? Replace them with tokens.

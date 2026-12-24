@@ -18,7 +18,9 @@ Example: [All campaigns](https://yet-ds.com/apps/social/#/plan/campaigns),
 [My work](https://yet-ds.com/apps/project/#/my-work/list)
 
 - One **Table** and nothing else. No row of stat cards above it.
-- First column: the name, with its color dot or icon. It is the link that opens the row.
+- Rows are one line, 40 tall.
+- First column: the name, with its color dot, avatar, photo or icon. It is the link that opens the
+  row.
 - Then status, dates, people (**Avatar** and name) and numbers. Five to seven columns.
 - Group by what needs doing: Overdue, Today, This week, Later. A group header carries its count and
   can carry a short note.
