@@ -143,6 +143,9 @@ export const FIGMA_COMMUNITY =
 export const GITHUB = 'https://github.com/nathan-sanders/yet-another-design-system'
 export const APPS = 'https://yet-ds.com/apps/'
 
+/** Where the build puts the design skill (`plain/prerender.ts`). A file, not a page. */
+export const DESIGN_SKILL = '/skills/yads-design/SKILL.md'
+
 /** A Storybook story, opened at its own page in the published Storybook. */
 export function storybookStory(id: string) {
   return `${STORYBOOK}?path=/story/${id}`

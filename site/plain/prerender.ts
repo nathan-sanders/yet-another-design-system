@@ -1,9 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { createServer } from 'vite'
 
-import { APPS, SITE } from '../paths.ts'
+import { APPS, DESIGN_SKILL, SITE } from '../paths.ts'
 import { pageHtml, sitemap } from './head.ts'
 
 /** The shape `entry.tsx` exports. Restated, because this file is Node's and that one is the app's. */
@@ -24,10 +25,13 @@ interface Entry {
 
 const NAME = 'Yet Another Design System'
 
+/** The skill as the repo keeps it. The site serves a copy, so there is one to edit. */
+const skillDir = fileURLToPath(new URL('../../.claude/skills/yads-design', import.meta.url))
+
 /**
  * Writes the built site out for whatever cannot run it: per page an
  * `index.html` with its own head and words and a Markdown file beside it, then
- * `llms.txt` and `sitemap.xml`.
+ * `llms.txt`, `sitemap.xml` and the design skill.
  *
  * It renders the real pages through a Vite server that never listens, so
  * `import.meta.glob`, `?raw` and the aliases mean what they mean in the app.
@@ -69,6 +73,7 @@ export async function prerender({ configFile, outDir }: { configFile: string; ou
     }
 
     write('llms.txt', llms)
+    cpSync(skillDir, join(outDir, dirname(DESIGN_SKILL)), { recursive: true })
     write(
       'sitemap.xml',
       sitemap([
