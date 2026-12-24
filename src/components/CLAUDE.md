@@ -16,7 +16,9 @@ generated `docs/component-index.md` is how apps sessions learn the component exi
 on a folder with no row, and on an index that no longer matches the records. The same command writes
 the `/** */` block above each story's `const meta`, which is what the Storybook MCP serves for the
 component; `src/story-docs.test.ts` holds it. **A row's "what it is for" is read on its own** there,
-as the component's summary, so write it to stand alone rather than lean on the row above.
+as the component's summary, so write it to stand alone rather than lean on the row above. It is also
+the component's description in the shadcn registry, which is what `npx shadcn search` matches, so
+use the word somebody would search for, and run `node scripts/build-registry.ts` when a row changes.
 
 ## Focus
 
