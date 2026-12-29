@@ -210,8 +210,10 @@ function Overview() {
                 code={undoCode}
                 description={
                   <>
-                    <Code>action</Code> is a label and a handler. The toast leaves after five
-                    seconds, so it can never be the only way to the action.
+                    <Code>action</Code> is a label and a handler. Pressing it runs the handler and
+                    closes the toast, unless the handler updated that toast by adding another with
+                    its <Code>id</Code>. Left alone, the toast leaves after five seconds, so it can
+                    never be the only way to the action.
                   </>
                 }
                 preview={
@@ -317,7 +319,7 @@ function Overview() {
             rows={[
               ['Title', 'The semibold first line. Required: it names the toast.'],
               ['Description', 'An optional second line at regular weight.'],
-              ['Action', 'An optional small overlay Button.'],
+              ['Action', 'An optional small overlay Button. Pressing it closes the toast.'],
               ['Dismiss', 'An icon-only overlay Button. Every toast in the viewport has one.'],
               [
                 'Stack',
@@ -380,7 +382,10 @@ function Accessibility() {
               ],
               ['Shift + Tab', 'From the region, back to where focus was before F6.'],
               ['Escape', 'Closes the toast that has focus.'],
-              ['Enter or Space', 'Activates the focused action or dismiss button.'],
+              [
+                'Enter or Space',
+                'Activates the focused action or dismiss button. Both close the toast.',
+              ],
             ]}
           />
         </DocSection>,

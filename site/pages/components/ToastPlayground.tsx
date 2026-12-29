@@ -86,7 +86,8 @@ export function ToastPlayground() {
       description: (
         <>
           <Code>{'{ label, onClick }'}</Code>: draws a small overlay button before the dismiss
-          button. Undo, for anything reversible. Type a label to add one.
+          button. Undo, for anything reversible. Pressing it runs <Code>onClick</Code>, then closes
+          the toast. Type a label to add one.
         </>
       ),
       control: (

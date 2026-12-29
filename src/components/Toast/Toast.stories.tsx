@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 
 import { Toast } from './Toast'
 import type { ToastPosition, ToastType } from './styles'
@@ -92,12 +92,20 @@ export const AllTypes: Story = {
     // table cell collapses to the width of its longest word.
     <div className="grid w-fit grid-cols-[max-content_repeat(3,20rem)] items-center gap-x-6 gap-y-3">
       <span />
-      <Text render={<span />} size="sm" color="subtle">Title only</Text>
-      <Text render={<span />} size="sm" color="subtle">With description</Text>
-      <Text render={<span />} size="sm" color="subtle">Action + dismiss</Text>
+      <Text render={<span />} size="sm" color="subtle">
+        Title only
+      </Text>
+      <Text render={<span />} size="sm" color="subtle">
+        With description
+      </Text>
+      <Text render={<span />} size="sm" color="subtle">
+        Action + dismiss
+      </Text>
       {types.map((type) => (
         <Fragment key={type}>
-          <Text render={<span />} size="sm" color="subtle" className="capitalize">{type}</Text>
+          <Text render={<span />} size="sm" color="subtle" className="capitalize">
+            {type}
+          </Text>
           <Toast type={type} title="Toast title" />
           <Toast {...args} type={type} />
           <Toast
@@ -138,7 +146,11 @@ function StackingDemo({ position = 'bottom-right' }: { position?: ToastPosition 
 
   const messages: { type: ToastType; title: string; description: string }[] = [
     { type: 'default', title: 'Message sent', description: 'Sarah Chen will be notified.' },
-    { type: 'success', title: 'Changes saved', description: 'Version 3.2.0 is live in production.' },
+    {
+      type: 'success',
+      title: 'Changes saved',
+      description: 'Version 3.2.0 is live in production.',
+    },
     { type: 'default', title: 'Report ready', description: 'Your export finished processing.' },
     { type: 'danger', title: 'Upload failed', description: 'The file was larger than 25 MB.' },
   ]
@@ -159,8 +171,8 @@ function StackingDemo({ position = 'bottom-right' }: { position?: ToastPosition 
       </div>
       <Text color="subtle" className="max-w-2xl">
         Hover the stack to expand it. Drag a toast down or to the right to throw it away. Press F6
-        to move the keyboard into the notification region — Base UI pauses every dismiss timer
-        while the stack is hovered or focused, so nothing disappears while you are reading it.
+        to move the keyboard into the notification region — Base UI pauses every dismiss timer while
+        the stack is hovered or focused, so nothing disappears while you are reading it.
       </Text>
       <Toast.Viewport position={position} />
     </div>
@@ -350,15 +362,17 @@ function PromiseDemo() {
       setTimeout(() => (shouldFail ? reject(new Error('Connection lost')) : resolve('ok')), 2000),
     )
     // Swallowed so a rejected demo promise does not surface as an unhandled one.
-    toast.promise(work, {
-      loading: { title: 'Publishing…', description: 'This takes a moment.' },
-      success: { type: 'success', title: 'Published', description: 'Your post is live.' },
-      error: (error: Error) => ({
-        type: 'danger',
-        title: 'Could not publish',
-        description: error.message,
-      }),
-    }).catch(() => {})
+    toast
+      .promise(work, {
+        loading: { title: 'Publishing…', description: 'This takes a moment.' },
+        success: { type: 'success', title: 'Published', description: 'Your post is live.' },
+        error: (error: Error) => ({
+          type: 'danger',
+          title: 'Could not publish',
+          description: error.message,
+        }),
+      })
+      .catch(() => {})
   }
 
   return (
@@ -414,10 +428,10 @@ function GuidanceDemo() {
   return (
     <div className="flex max-w-2xl flex-col gap-4">
       <div className="flex flex-col gap-2 rounded-lg border border-surface-border bg-surface-background-primary p-4">
-        <Text weight="semibold" color="emphasized">Documents</Text>
-        {items.length === 0 && (
-          <Text color="subtle">Everything here has been deleted.</Text>
-        )}
+        <Text weight="semibold" color="emphasized">
+          Documents
+        </Text>
+        {items.length === 0 && <Text color="subtle">Everything here has been deleted.</Text>}
         {items.map((item) => (
           <div key={item} className="flex items-center justify-between gap-4">
             <Text render={<span />}>{item}</Text>
@@ -477,5 +491,155 @@ export const DangerTimeout: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Fail a payment' }))
     await expect(canvas.getByLabelText('Timeouts')).toHaveTextContent('0')
+  },
+}
+
+const onUndo = fn()
+
+function ActionClosesDemo() {
+  const toast = Toast.useToast()
+  return (
+    <Button
+      appearance="secondary"
+      onClick={() =>
+        toast.add({
+          title: 'Item deleted',
+          // No timer, so only the action can be what closes it.
+          timeout: 0,
+          action: { label: 'Undo', onClick: onUndo },
+        })
+      }
+    >
+      Delete
+    </Button>
+  )
+}
+
+/**
+ * Pressing the action runs its handler, then closes the toast: once "Undo" has
+ * run, "Item deleted" is no longer true. The same from the keyboard, where F6
+ * and Tab reach the button, and focus then goes back to where it was.
+ */
+export const ActionCloses: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Toast.Provider>
+      <ActionClosesDemo />
+      <Toast.Viewport />
+    </Toast.Provider>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const remove = within(canvasElement).getByRole('button', { name: 'Delete' })
+    const gone = () =>
+      waitFor(() => expect(screen.queryByRole('dialog', { name: 'Item deleted' })).toBeNull())
+    onUndo.mockClear()
+
+    await step('Pointer', async () => {
+      await userEvent.click(remove)
+      await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+      await expect(onUndo).toHaveBeenCalledTimes(1)
+      await gone()
+    })
+
+    for (const [name, key] of [
+      ['Enter', '{Enter}'],
+      ['Space', ' '],
+    ] as const) {
+      await step(name, async () => {
+        onUndo.mockClear()
+        remove.focus()
+        await userEvent.keyboard('{Enter}')
+        const undo = await screen.findByRole('button', { name: 'Undo' })
+        await userEvent.keyboard('{F6}')
+        for (let i = 0; i < 4 && document.activeElement !== undo; i += 1) await userEvent.tab()
+        await expect(undo).toHaveFocus()
+        await userEvent.keyboard(key)
+        await expect(onUndo).toHaveBeenCalledTimes(1)
+        await gone()
+        await expect(remove).toHaveFocus()
+      })
+    }
+  },
+}
+
+function ActionReplacesDemo() {
+  const toast = Toast.useToast()
+
+  const fail = () =>
+    toast.add({
+      id: 'payment',
+      type: 'danger',
+      title: 'Payment failed',
+      action: {
+        label: 'Retry',
+        // It has an action of its own: without one the button unmounts, and
+        // nothing is left that could close the toast by mistake.
+        onClick: () =>
+          toast.add({
+            id: 'payment',
+            title: 'Retrying…',
+            timeout: 0,
+            action: { label: 'Cancel' },
+          }),
+      },
+    })
+
+  const archive = () =>
+    toast.add({
+      title: 'Idea archived',
+      timeout: 0,
+      action: {
+        label: 'Undo',
+        onClick: () => toast.add({ title: 'Idea restored', timeout: 0 }),
+      },
+    })
+
+  return (
+    <div className="flex gap-2">
+      <Button appearance="secondary" onClick={fail}>
+        Fail a payment
+      </Button>
+      <Button appearance="secondary" onClick={archive}>
+        Archive an idea
+      </Button>
+    </div>
+  )
+}
+
+/**
+ * A handler can say what happened next. Adding with the same `id` updates the
+ * toast in place, and a toast its own handler has just rewritten stays open;
+ * adding a new one leaves that one up while the first closes.
+ */
+export const ActionReplaces: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Toast.Provider>
+      <ActionReplacesDemo />
+      <Toast.Viewport />
+    </Toast.Provider>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement)
+    const toastNamed = (name: string) => screen.queryByRole('dialog', { name })
+
+    await step('The same id: the toast is updated and stays', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Fail a payment' }))
+      const card = await screen.findByRole('dialog', { name: 'Payment failed' })
+      await userEvent.click(within(card).getByRole('button', { name: 'Retry' }))
+      await waitFor(() => expect(card).toHaveAccessibleName('Retrying…'))
+      // Past the exit, so a card on its way out would be gone by now.
+      await new Promise((resolve) => setTimeout(resolve, 600))
+      await expect(toastNamed('Retrying…')).toBe(card)
+      await userEvent.click(within(card).getByRole('button', { name: 'Cancel' }))
+      await waitFor(() => expect(toastNamed('Retrying…')).toBeNull())
+    })
+
+    await step('A new toast: it stays and the first one leaves', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Archive an idea' }))
+      await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+      await waitFor(() => expect(toastNamed('Idea archived')).toBeNull())
+      await expect(toastNamed('Idea restored')).toBeVisible()
+    })
   },
 }
