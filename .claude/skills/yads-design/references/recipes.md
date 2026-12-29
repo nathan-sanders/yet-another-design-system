@@ -90,11 +90,10 @@ Example: [New post](https://yet-ds.com/apps/social/#/plan/compose)
 ## Phone: what changes
 
 - One column with 16 at the sides. No tables, no side panels, no multi-pane.
-- Everything you press is `size="large"`. The page title is `lg` bold beside the back arrow, and
-  section titles are `lg` bold too. A place or a thing being sold gets a `2xl` name.
-- **The main action is full width in a footer that stays put**, with its price or consequence near
-  it: "Start 30-day free trial", then "Then $96 a year. Cancel anytime."
-- Extra choices open in a bottom **Drawer**, not a Dialog.
+- The page title is `lg` bold beside the back arrow, and section titles are `lg` bold too. A place or
+  a thing being sold gets a `2xl` name.
+- **Content sits straight on the page.** Rows are divided by a line, not put in a box. Save the
+  **Card** for the one thing that is happening now, and for a choice in a list of choices.
 - Photos lead. A store or an item is a photo, a semibold name, and one line of facts.
 - Filters are a row that scrolls sideways past the edge, so it is clear there are more.
 - Rows that open something end in a chevron.
@@ -102,6 +101,49 @@ Example: [New post](https://yet-ds.com/apps/social/#/plan/compose)
 Examples: [a store](https://yet-ds.com/apps/order/#/store/protein-plates),
 [Orders](https://yet-ds.com/apps/order/#/orders),
 [Yet Pass](https://yet-ds.com/apps/order/#/yet-pass)
+
+## Phone: the first screen
+
+Example: [Home](https://yet-ds.com/apps/order/#/home)
+
+- No back arrow and no big title. The top row says what the screen is set to, like the address or
+  the child, as a ghost button that changes it. The account and notifications are at the far end.
+  Give the page an `h1` even when nobody sees it.
+- **What is happening now comes first**: the order on its way, the next lesson. It is a **Card** with
+  its next step in it, the way [Orders](https://yet-ds.com/apps/order/#/orders) shows one in progress.
+- Then the ways in, or what comes later, in sections with an `lg` bold title. "See all" is at the far
+  end of the title when there are more.
+- If people come to search, the search box floats at the bottom, where a thumb reaches.
+
+## Phone: buttons
+
+- **`large` is for the button that finishes the screen or the drawer**, for the next step on the card
+  that is happening now ("Track order"), and for the icon buttons in the top bar.
+- **A button in a row or a section is the default size and as wide as its words**: Reorder, View
+  receipt, Edit. `small` is for one on a photo, in a banner or beside a section title.
+- **The main action is full width in a footer that stays put**, with its price or consequence near
+  it: "Start 30-day free trial", then "Then $96 a year. Cancel anytime."
+- **Two buttons in a stack: the primary is on top**, and the way out is under it. Secondary when it
+  is a real alternative ("Refund this item"), ghost when it is a way past ("Skip", "Not now").
+- **Two in one row**: the quieter one is on the left, as wide as its words, and the primary fills the
+  rest. Reset, then "Show 12 results".
+
+## Phone: a drawer or a page
+
+- **A bottom Drawer is for one short thing that hands you back to the page you were on**: pick an
+  address or a time, set the filters, read the fees, answer one question. It changes the page behind
+  it. Use it where the web would use a Dialog.
+- **A page is for a step with a result of its own**, or one that scrolls: an item and its options,
+  the cart, checkout, a refund. The phone's back button leaves it, and nothing is lost.
+- A drawer doesn't open another drawer. If a step needs that, it is a page.
+- What can't be undone is still an **Alert Dialog**.
+
+## Phone: toasts
+
+- `<Toast.Viewport position="bottom-center">`, raised to clear the page's footer or floating search:
+  nothing the person needs next is under it.
+- Close any toast when a drawer opens or a new step begins. It would cover the buttons, and its Undo
+  belongs to the last step.
 
 ## Empty and missing
 
