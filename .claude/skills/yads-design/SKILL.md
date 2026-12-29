@@ -40,7 +40,7 @@ specific, not because it is decorated.
 - **Everything else is ghost or secondary.** Ghost for tools in a bar (Filter, Sort, More).
   Secondary for an action on the thing in front of you (Edit, Review, Ask for info).
 - **When actions sit together, they run quiet to loud**, left to right: Decline (ghost), Ask for
-  info (secondary), Accept (primary).
+  info (secondary), Accept (primary). Stacked on a phone, the primary is on top.
 - **Rank text with weight and color before size.** Titles are emphasized or semibold, details are
   `color="subtle"`. In a message list or on a card, the detail is a `size="sm"` line under the title.
   In a table it is a column of its own, not a second line.
@@ -61,6 +61,9 @@ that way everywhere it appears.
   `size-4 rounded-full inset-ring bg-decorative-purple-background inset-ring-decorative-purple-highlight`.
 - **A physical thing, a place or a picture** is a photo. If you have no photos, use its category's
   icon in its category's hue, and say in your reply that real photos should go there.
+- **A day somebody has to show up** (a lesson, a visit, a delivery) is a date tile, when the row has
+  no photo or person to know it by: the short month over the day, in its category's hue.
+  `size-12 rounded-container-inner bg-decorative-purple-background text-decorative-purple-foreground`.
 - **A channel, a company or a file type** is its mark.
 - **A number that moves** can carry a small trend: a Spark, a Progress Bar.
 
@@ -71,7 +74,8 @@ the only color on the page, it isn't finished.**
 
 - Gaps, smallest to largest: 8 inside a group, 12 between related blocks, 16 between groups,
   24 around a reading pane.
-- Use default sizes. `small` is for a control inside a row or a card. `large` is for phones.
+- Use default sizes. `small` is for a control inside a row or a card. `large` is for a phone's main
+  action and top bar, not for every button on it.
 - **A table row is one line, 40 tall.** Go taller only when a cell holds something that needs it, like
   a stack of avatars or a chart. When text doesn't fit, choose what to leave out ("Sony FX6 and 4
   more") and let the open item show the rest.
