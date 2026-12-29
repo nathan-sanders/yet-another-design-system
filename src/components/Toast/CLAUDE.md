@@ -16,7 +16,7 @@ Figma is the one that drifts. `overflow-clip` not ported, for the third time.
 dismisses on a timer, pauses that timer while you look at it, and animates in a portal. Sixth
 Base UI component. API follows Astryx's split: `Toast.Provider` + `Toast.Viewport` +
 `Toast.useToast()` for real use, and a plain `<Toast>` that draws the card inline "for previews
-and documentation" — which *is* the Figma component, and is what makes the variant story a static
+and documentation" — which _is_ the Figma component, and is what makes the variant story a static
 grid like Banner's. `Toast.Viewport` takes no children, deliberately unlike Base UI's docs, which
 have every app hand-assemble Root/Content/Title/Description/Close. Raw parts attached as usual.
 **Unlike Tooltip there is no ARIA to patch** — verified in `node_modules`, not assumed. The
@@ -46,7 +46,7 @@ a live stack in the browser; do that for any component whose interesting state i
 one. (1) Base UI puts `aria-hidden` on `Toast.Close` while the stack is collapsed but leaves it
 tabbable, so the tabindex is kept in lockstep via `Toast.Content`'s render callback. (2) A
 `priority: 'high'` toast is aria-hidden until the viewport is focused; the root's tabindex is read
-back off its own resolved `aria-hidden` so it cannot drift, but an action button *inside* the
+back off its own resolved `aria-hidden` so it cannot drift, but an action button _inside_ the
 hidden subtree is still focusable and axe flags that too. Which is why **danger gets `timeout: 0`
 but not `priority: 'high'`** — a toast that never leaves does not need to interrupt, and the
 viewport's polite live region announces it anyway.
@@ -65,6 +65,25 @@ caller's, or `0` for danger. Spreading the options after danger's `0` let an exp
 `timeout: undefined`, which is what a wrapper passing its own optional prop writes, restore the 5s
 default, so a danger toast left before it could be read (WCAG 2.2.1). The `DangerTimeout` story
 asserts it. Site FINDINGS 40.
+
+## The action closes the toast (2026-12-29)
+
+Pressing the action runs its handler, then closes the toast. Base UI's `Toast.Action` only runs the
+handler, so "Item deleted" stayed up after Undo had put the item back, until its timer ran out (and
+for good on a danger toast). `ManagedToastAction` in `Toast.tsx` does it for every toast the viewport
+draws, including one added through `createToastManager` with raw `actionProps`. The raw
+`Toast.Action` is Base UI's own and still doesn't.
+
+**The trap is the same `id`.** A Retry that adds "Retrying…" under its own toast's `id` updates that
+card, and closing it after the handler takes the new message away; closing it before the handler
+makes Base UI ignore a `toast.update`. So it closes only if the handler left this toast alone,
+compared by `updateKey` and `actionProps` in an effect, once the handler's update has rendered. A
+toast added with another `id`, or none, stays while the first one leaves. The `ActionCloses` and
+`ActionReplaces` stories assert both.
+
+No prop keeps the toast open: every `action` in `apps/`, `site/` and the stories was read, and none
+wants it. An async handler closes the toast when it is pressed, not when it settles; add a toast for
+the result.
 
 ## Best practices
 

@@ -26,6 +26,10 @@ export interface ToastAddOptions extends Omit<BaseAddOptions, 'type' | 'actionPr
    * Renders the action button. Base UI's own shape is a raw `actionProps` bag;
    * this narrows it to the two things a toast action ever is, so callers never
    * hand-assemble button props.
+   *
+   * Pressing it runs `onClick`, then closes the toast. To say what happened
+   * next, add another toast from the handler; one with this toast's `id`
+   * updates it in place, and it stays.
    */
   action?: ToastActionOptions
 }
